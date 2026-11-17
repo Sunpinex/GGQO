@@ -1,85 +1,69 @@
-# 脚本索引
+# GGQO 异构查询优化项目
 
-按实施阶段分组。每个阶段只保留复现实验结果所需的入口脚本；探索期的一次性脚本已移到 `_artifacts/scripts_stage*_debug/`。
+## 项目入口
 
-## 阶段 2：计划描述与执行入口
-
-| 脚本 | 用途 |
+| 入口 | 文件 |
 | --- | --- |
-| `stage2_checks.py` | 计划描述与运行记录的格式检查 |
-| `stage2_demo.py` | 端到端演示 |
+| 项目地图 | [PROJECT_MAP.md](PROJECT_MAP.md) |
+| 阶段清单 | [ExperimentsChecklist.md](ExperimentsChecklist.md) |
+| 文档索引 | [docs/README.md](docs/README.md) |
+| 脚本索引 | [scripts/README.md](scripts/README.md)、[scripts/INDEX.csv](scripts/INDEX.csv) |
+| 结果索引 | [results/README.md](results/README.md) |
 
-## 阶段 3：注入能力与比较器
+## 当前进度
 
-| 脚本 | 用途 |
+| 阶段 | 状态 |
 | --- | --- |
-| `stage3_patch.py` | 注入层源码补丁 |
-| `stage3_inject_test.py` | 设备与结构注入测试 |
-| `stage3_soft_check.py` | 软约束行为检查 |
+| 1 环境与基线 | 已完成 |
+| 2 计划描述与执行入口 | 已完成 |
+| 3 注入能力与比较器 | 已完成 |
+| 4 先导验证 | 已完成 |
+| 5 标签与基线 | 已完成（2026-11-17） |
+| 6 可微代价模型 | 已完成（2026-11-17，含 Pinned 边界与重扫限制） |
+| 7 代价注入与并行度决策 | 已完成（2026-11-17） |
+| 8 连续表示与估计器 | 已完成（2026-11-17） |
+| 9 联合搜索器与注入 | 已完成（2026-11-17） |
+| 10 估计器训练与方向保真 | 已完成（2026-11-17，负结果：方向目标未胜出） |
 
-## 阶段 4：先导验证
+## 目录结构
 
-| 脚本 | 用途 |
-| --- | --- |
-| `stage4_pilot.py` | 信噪比与联合间隙先导 |
-| `stage4_tune_native.py` | 原生参数调优基线 |
-| `stage4_smoke.py` | 快速回归 |
+```text
+configs/      环境、数据划分与问题查询配置
+docs/         阶段文档与索引（历史文档在 docs/_archive/）
+results/      各阶段证据（早期探索结果在 results/_legacy/）
+scripts/      各阶段核心入口（调试脚本在 _artifacts/scripts_stage*_debug/）
+src/ggqo2/    执行入口、计划描述、记录、标签格式与代价模型
+_artifacts/   归档：调试脚本、历史文档、旧结果
+```
 
-## 阶段 5：标签与基线
+索引：
 
-| 脚本 | 用途 |
-| --- | --- |
-| `stage5_collect.py` | 标签采集 |
-| `stage5_validate.py` | 标签校验 |
-| `stage5_baselines.py` | 基线冻结 |
-| `stage5_coverage.py` | 覆盖统计 |
-| `stage5_fusion_map.py` | 融合映射 |
-| `stage5_concurrency.py` | 并发与显存测量 |
-| `stage5_subgraph.py` | 小子图参照 |
-| `stage5_val_rehearsal.py` | 验证集预演 |
-| `stage5_fallback_report.py` | 回退清单 |
-| `stage5_accumulation.py` | 适配层累计规则 |
-| `stage5_cost_equivalence.py` | 代价适配等价性 |
-| `stage5_freeze.py` | 基线冻结记录 |
-| `stage5_smoke_after_cleanup.sh` | 清理后回归 |
+- [PROJECT_MAP.md](PROJECT_MAP.md)：目录、阶段与入口总览；
+- [docs/README.md](docs/README.md)：按阶段列出全部文档；
+- [scripts/README.md](scripts/README.md)：按阶段列出核心脚本；
+- [results/README.md](results/README.md)：按阶段列出结果文件。
 
-## 阶段 6：可微代价模型
+## 运行环境
 
-| 脚本 | 用途 |
-| --- | --- |
-| `stage6_microbench.py` | 扫描与启动开销微基准 |
-| `stage6_transfer.py` | 设备边界传输 |
-| `stage6_parallel.py`、`stage6_parallel_fit.py` | 并行度与拟合 |
-| `stage6_memory.py`、`stage6_peak_memory.py`、`stage6_peak_sampled.py` | 显存与峰值 |
-| `stage6_concurrency.py` | 并发干扰 |
-| `stage6_solver.py` | 并发循环求解与回退 |
-| `stage6_residual.py` | 残差与数值检查 |
-| `stage6_holdout.py` | 留出验证 |
-| `stage6_scaling.py` | 规模外推 |
-| `stage6_cache.py` | 缓存折减 |
-| `stage6_bandwidth.cu`、`stage6_bandwidth_run.sh` | 纯带宽与批处理开销 |
-| `stage6_pinned_verify.py`、`stage6_pinned_onegpu_verify.py` | Pinned 正确性与耗时 |
-| `stage6_make_pindim.sh`、`stage6_make_build_big2.sh` | 重建标定用合成表 |
-| `stage6_calib.sh`、`stage6_mp_compare.sh` | 单趟/多分区对照 |
-| `stage6_threshold_scan2.sh`、`stage6_threshold_scan3.sh` | 阈值边界扫描 |
-| `stage6_licensed_run.sh` | 带许可证重启并测多分区 |
-| `stage6_partition_cap.sh` | 分区上限代码位置核对 |
+- 服务器：PostgreSQL 17.11，端口 5433；
+- PG-Strom 6.2.0，CUDA 12.8，四张 RTX 4090；
+- 许可证：HeteroDB 试用许可，四张 GPU，有效期至 2027-02-28；
+- 带许可证重启：`bash /home/xsy/GGQO/restart_db_licensed.sh`。
 
-## 项目运维
+## 入口
 
-| 脚本 | 用途 |
-| --- | --- |
-| `make_splits.py` | 数据划分 |
-| `project_smoke.sh`、`project_smoke2.sh` | 环境与阶段回归 |
-| `project_cleanup_verify.sh` | 清理后验证 |
-| `project_db_sizes.sh` | 数据库占用 |
-| `repro_pinned_upstream.sh` | 上游 Pinned 问题复现 |
+```bash
+# 模块入口
+PYTHONPATH=src python -m ggqo2 --bench tpch --query-id 5 --mode native
 
-## 归档
+# 标签采集与校验
+python scripts/stage5_collect.py
+python scripts/stage5_validate.py
 
-| 目录 | 内容 |
-| --- | --- |
-| `_artifacts/scripts_stage3_debug/` | 注入构建与 Pinned 探测 |
-| `_artifacts/scripts_stage4_debug/` | 连接顺序补丁实验 |
-| `_artifacts/scripts_stage5_debug/` | 代价适配与分区实验 |
-| `_artifacts/scripts_stage6_debug/` | Pinned 调试、CUDA 工具链与构建排查 |
+# 清理后的回归
+bash scripts/stage5_smoke_after_cleanup.sh
+```
+
+## 文档
+
+从 [docs/README.md](docs/README.md) 进入。

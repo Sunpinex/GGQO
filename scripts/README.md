@@ -1,6 +1,8 @@
 # 脚本索引
 
-按实施阶段分组。每个阶段只保留复现实验结果所需的入口脚本；探索期的一次性脚本已移到 `_artifacts/scripts_stage*_debug/`。
+按实施阶段分组。每个阶段只列出复现实验结果所需的入口脚本；探索期的一次性脚本已移到 `_artifacts/scripts_stage*_debug/`。
+
+全量 169 个脚本见 `INDEX.csv`，列为阶段、类别、脚本名与描述；类别分 experiment（60）、tool（55）、one-off（55）。脚本必须保留在 `scripts/` 下一层，因为多数脚本用 `Path(__file__).resolve().parent.parent` 定位仓库根。
 
 ## 阶段 2：计划描述与执行入口
 
@@ -75,6 +77,38 @@
 | `stage7_parallel_repeat.py` | 并行规则三次重复与阈值标定 |
 | `stage7_run.py` | 统一入口：计划、定价、执行、回退 |
 | `stage7_host_model.py` | 宿主侧模型定价补丁（已应用） |
+
+## 阶段 8：连续表示与估计器
+
+| 脚本 | 用途 |
+| --- | --- |
+| `stage8_collect_card.py`、`stage8_cardinality_patch.py`、`stage8_cardinality_build.sh` | 基数标签采集与宿主补丁 |
+| `stage8_estimator_test.py`、`stage8_gradient_check.py` | 估计器拟合与梯度检查 |
+| `stage8_inject.py` | 解码描述到 GUC 的注入与计划核对 |
+| `stage8_decode_tests.py`、`stage8_plan_consistency.py` | 解码合法性与计划一致性 |
+| `stage8_native_compare.py`、`stage8_injectability.py` | 原生对照与可注入性 |
+
+## 阶段 9：联合搜索器与注入
+
+| 脚本 | 用途 |
+| --- | --- |
+| `stage9_coverage.py` | 覆盖入口：梯度设备/驻留、8 候选、稳态门禁 |
+| `stage9_joint.py` | 联合搜索原型 |
+| `stage9_direction_verify.py`、`stage9_build_side_patch.py` | 构建侧交换验证与宿主补丁 |
+| `stage9_structure_heuristic.py` | 升序结构与实测最优差距 |
+| `stage9_fusion_flag.py` | 融合与预聚合开关组合 |
+| `stage9_dma_*.py`、`stage9_cold_restart.py`、`stage9_cache_prep.py` | DMA、冷热与缓存预建 |
+| `stage9_pinned_*.py` | Pinned 阈值、触发矩阵与效果 |
+
+## 阶段 10：估计器训练与方向保真
+
+| 脚本 | 用途 |
+| --- | --- |
+| `stage10_labels_v2.py`、`stage10_label_stats.py` | 固定预算方向标签与统计 |
+| `stage10_separation.py` | 多最优/非凸分离 |
+| `stage10_four_variants.py`、`stage10_backbone.py` | 四组决策层与骨干重训 |
+| `stage10_job_eval.py` | JOB 子图端到端验证 |
+| `stage10_active_sampling.py` | 主动采样负面对照 |
 
 ## 项目运维
 
