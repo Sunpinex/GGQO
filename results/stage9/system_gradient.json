@@ -1,0 +1,152 @@
+{
+ "cases": [
+  {
+   "query": 3,
+   "gradient": {
+    "mask": [
+     true,
+     true,
+     true
+    ],
+    "cache": true,
+    "workers": 2,
+    "discrete_cost": 87.75,
+    "gap": 0.0001
+   },
+   "native": {
+    "first_ms": 180.4,
+    "warm_ms": 194.8,
+    "planning_ms": 2.33
+   },
+   "selected_fusion": false,
+   "validated": {
+    "first_ms": 169.8,
+    "warm_ms": 164.8,
+    "planning_ms": 0.871
+   },
+   "fallback": false,
+   "final_ms": 164.8,
+   "final_delta_pct": -15.4,
+   "result_equal": true,
+   "plan_verified": true,
+   "overhead": {
+    "native_wall_ms": 843.0,
+    "search_ms": 4.98,
+    "probe_executions": 2,
+    "total_wall_ms": 2048.0
+   },
+   "probes": [
+    {
+     "fusion": false,
+     "first_ms": 151.7,
+     "matched": true
+    },
+    {
+     "fusion": true,
+     "first_ms": 180.2,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "query": 5,
+   "gradient": {
+    "mask": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "cache": true,
+    "workers": 2,
+    "discrete_cost": 191.17,
+    "gap": 0.0001
+   },
+   "native": {
+    "first_ms": 127.3,
+    "warm_ms": 148.9,
+    "planning_ms": 7.321
+   },
+   "selected_fusion": true,
+   "validated": {
+    "first_ms": 172.4,
+    "warm_ms": 166.3,
+    "planning_ms": 4.171
+   },
+   "fallback": true,
+   "final_ms": 148.9,
+   "final_delta_pct": 0.0,
+   "result_equal": true,
+   "plan_verified": true,
+   "overhead": {
+    "native_wall_ms": 683.5,
+    "search_ms": 19.34,
+    "probe_executions": 2,
+    "total_wall_ms": 1902.8
+   },
+   "probes": [
+    {
+     "fusion": false,
+     "first_ms": 180.6,
+     "matched": true
+    },
+    {
+     "fusion": true,
+     "first_ms": 167.4,
+     "matched": true
+    }
+   ]
+  },
+  {
+   "query": 10,
+   "gradient": {
+    "mask": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "cache": true,
+    "workers": 2,
+    "discrete_cost": 122.13,
+    "gap": 0.0001
+   },
+   "native": {
+    "first_ms": 364.8,
+    "warm_ms": 361.8,
+    "planning_ms": 1.866
+   },
+   "selected_fusion": false,
+   "validated": {
+    "first_ms": 265.2,
+    "warm_ms": 270.4,
+    "planning_ms": 1.494
+   },
+   "fallback": false,
+   "final_ms": 270.4,
+   "final_delta_pct": -25.26,
+   "result_equal": true,
+   "plan_verified": true,
+   "overhead": {
+    "native_wall_ms": 1525.9,
+    "search_ms": 15.13,
+    "probe_executions": 2,
+    "total_wall_ms": 2741.0
+   },
+   "probes": [
+    {
+     "fusion": false,
+     "first_ms": 304.2,
+     "matched": true
+    },
+    {
+     "fusion": true,
+     "first_ms": 337.1,
+     "matched": true
+    }
+   ]
+  }
+ ]
+}
