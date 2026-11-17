@@ -15,8 +15,8 @@ import numpy as np
 
 from . import estimator
 from .costmodel import PARALLEL, join_ms, scan_ms
-from .representation import (DecodeLimits, QueryGraph, Solution, decode,
-                             project_solution)
+from .representation import (DecodeLimits, QueryGraph, Solution, _dfs_order,
+                             decode, project_solution, sample_tree)
 
 CPU_JOIN_FACTOR = 2.38      # 阶段 8 实测：CPU 连接 2327.2 ms 对 GPU 976.4 ms
 CACHE_FACTOR = 0.298        # 阶段 6 缓存因子
@@ -306,6 +306,98 @@ def score_breakdown(graph, order, device_probs, cache_prob, workers,
     return {"cost": total / factor, "probe_rows": probe_rows / factor,
             "final_rows": cur, "max_inter": max_inter / factor,
             "sum_inter": sum_inter / factor}
+
+
+def joint_search(graph, rows, widths, params, iters=80, temp=1.0, lr=0.5, seed=0):
+    """联合搜索原型：结构按温度采样，设备与驻留同步做梯度更新。"""
+    rng = np.random.default_rng(seed)
+    adj = np.full((graph.n, graph.n), 0.5)
+    for i in range(graph.n):
+        for j in range(i + 1, graph.n):
+            if graph.edge_pred(i, j):
+                adj[i, j] = adj[j, i] = 0.5
+    device = np.zeros(graph.n)
+    cache = 0.0
+    best_cost = math.inf
+    best_sol = None
+    best_desc = None
+    relaxed = None
+    smooth_sum = 0.0
+    smooth_n = 0
+    for t in range(iters):
+        temperature = max(0.1, temp * (1.0 - t / iters))
+        tree = sample_tree(graph, adj, temperature, rng)
+        order = _dfs_order(graph, tree, np.ones(graph.n))
+        if len(order) != graph.n:
+            continue
+        cost, grad, gcache = smooth_cost_grad(graph, order, device, cache, 2,
+                                              rows, widths, params)
+        smooth_sum += cost
+        smooth_n += 1
+        device -= lr * grad
+        cache -= lr * gcache
+        device = np.clip(device, -20.0, 20.0)
+        cache = float(np.clip(cache, -20.0, 20.0))
+        # 结构强化：对采样树做小幅加权
+        for i, j in tree:
+            adj[i, j] = adj[j, i] = min(3.0, adj[i, j] + 0.02)
+        # 离散化该结构并评分
+        tree_adj = np.zeros((graph.n, graph.n))
+        for i, j in tree:
+            tree_adj[i, j] = tree_adj[j, i] = 1.0
+        sol = Solution(
+            adjacency=tree_adj,
+            device=np.where(device > 0, 1.0, -1.0),
+            algo_gpu=np.tile([1.0, 0.0], (graph.n, 1)),
+            algo_cpu=np.tile([1.0, 0.0, 0.0], (graph.n, 1)),
+            direction=np.zeros(graph.n),
+            residency=np.full(graph.n, cache),
+            parallel=np.array([0.0, 1.0]),
+        )
+        dcost, desc = plan_cost(graph, sol, rows, widths, params)
+        if math.isinf(dcost):
+            sol = Solution(
+                adjacency=tree_adj,
+                device=np.ones(graph.n),
+                algo_gpu=np.tile([1.0, 0.0], (graph.n, 1)),
+                algo_cpu=np.tile([1.0, 0.0, 0.0], (graph.n, 1)),
+                direction=np.zeros(graph.n),
+                residency=np.full(graph.n, 1.0),
+                parallel=np.array([0.0, 1.0]),
+            )
+            dcost, desc = plan_cost(graph, sol, rows, widths, params)
+        if dcost < best_cost:
+            best_cost, best_sol, best_desc = dcost, sol, desc
+            relaxed = cost
+    if best_sol is None:
+        adj_chain = np.zeros((graph.n, graph.n))
+        for i in range(graph.n - 1):
+            adj_chain[i, i + 1] = adj_chain[i + 1, i] = 1.0
+        best_sol = Solution(
+            adjacency=adj_chain,
+            device=np.ones(graph.n),
+            algo_gpu=np.tile([1.0, 0.0], (graph.n, 1)),
+            algo_cpu=np.tile([1.0, 0.0, 0.0], (graph.n, 1)),
+            direction=np.zeros(graph.n),
+            residency=np.ones(graph.n),
+            parallel=np.array([0.0, 1.0]),
+        )
+        best_desc = decode(graph, best_sol, LIMITS)
+    order_idx = [graph.relations.index(r) for r in best_desc["order"]]
+    probs = np.array([1.0 if best_desc["devices"][r] == "gpu" else 0.0
+                      for r in graph.relations])
+    workers = (0, 2)[int(np.argmax(best_sol.parallel))]
+    best_cost = score_order(graph, order_idx, probs, 1.0 if best_sol.residency[0] > 0 else 0.0,
+                            workers, rows, widths, params)
+    if relaxed is None or not math.isfinite(relaxed):
+        relaxed = best_cost
+    if smooth_n:
+        relaxed = smooth_sum / smooth_n
+    return {"solution": best_sol, "descriptor": best_desc,
+            "discrete_cost": best_cost,
+            "relaxed_cost": relaxed,
+            "gap": (relaxed / best_cost - 1.0) if relaxed else None,
+            "iterations": iters}
 
 
 def enumerate_orders(graph):

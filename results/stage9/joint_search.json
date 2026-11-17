@@ -1,0 +1,131 @@
+{
+ "iters": 80,
+ "cases": [
+  {
+   "query": 3,
+   "native_warm": 174.6,
+   "joint": {
+    "order": [
+     "customer",
+     "orders",
+     "lineitem"
+    ],
+    "devices": {
+     "customer": "gpu",
+     "orders": "gpu",
+     "lineitem": "gpu"
+    },
+    "cache": true,
+    "workers": 2,
+    "discrete_cost": 87.75,
+    "relaxed_cost": 90.55,
+    "gap": 0.032,
+    "search_ms": 15.2
+   },
+   "validated_ms": 178.1,
+   "delta_pct": 2.0,
+   "fallback": true,
+   "result_equal": true,
+   "plan_verified": {
+    "matched": true,
+    "mismatches": []
+   }
+  },
+  {
+   "query": 5,
+   "native_warm": 137.3,
+   "joint": {
+    "order": [
+     "customer",
+     "orders",
+     "lineitem",
+     "supplier",
+     "nation",
+     "region"
+    ],
+    "devices": {
+     "customer": "gpu",
+     "orders": "gpu",
+     "lineitem": "gpu",
+     "supplier": "gpu",
+     "nation": "gpu",
+     "region": "gpu"
+    },
+    "cache": true,
+    "workers": 2,
+    "discrete_cost": 191.17,
+    "relaxed_cost": 193.42,
+    "gap": 0.0118,
+    "search_ms": 20.7
+   },
+   "validated_ms": 178.4,
+   "delta_pct": 29.93,
+   "fallback": true,
+   "result_equal": true,
+   "plan_verified": {
+    "matched": true,
+    "mismatches": []
+   }
+  },
+  {
+   "query": 10,
+   "native_warm": 333.1,
+   "joint": {
+    "order": [
+     "customer",
+     "orders",
+     "lineitem",
+     "nation"
+    ],
+    "devices": {
+     "customer": "gpu",
+     "orders": "gpu",
+     "lineitem": "gpu",
+     "nation": "gpu"
+    },
+    "cache": true,
+    "workers": 2,
+    "discrete_cost": 122.13,
+    "relaxed_cost": 123.15,
+    "gap": 0.0084,
+    "search_ms": 12.3
+   },
+   "validated_ms": 299.6,
+   "delta_pct": -10.06,
+   "fallback": false,
+   "result_equal": true,
+   "plan_verified": {
+    "matched": true,
+    "mismatches": []
+   }
+  },
+  {
+   "query": 19,
+   "native_warm": 73.7,
+   "joint": {
+    "order": [
+     "part",
+     "lineitem"
+    ],
+    "devices": {
+     "part": "gpu",
+     "lineitem": "gpu"
+    },
+    "cache": true,
+    "workers": 2,
+    "discrete_cost": 49.1,
+    "relaxed_cost": 51.26,
+    "gap": 0.0439,
+    "search_ms": 10.0
+   },
+   "validated_ms": 73.1,
+   "delta_pct": -0.81,
+   "fallback": false,
+   "result_equal": true,
+   "plan_verified": {
+    "matched": true,
+    "mismatches": []
+   }
+  }
+ ]
+}
