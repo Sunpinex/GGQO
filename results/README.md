@@ -107,6 +107,7 @@
 | `four_variants.json` | 四组决策层对照 |
 | `backbone.json` | 估计器骨干重训对照 |
 | `job_eval.json` | JOB 子图端到端验证 |
+| `active_sampling.json` | 主动采样负面对照 |
 
 ## 归档
 
