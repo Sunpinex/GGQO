@@ -81,6 +81,8 @@
 | `structure_fit.json` | 结构代价拟合与排序检验 |
 | `structure_data.json` | 五个顺序的稳态结构测量 |
 | `structure_refit.json` | 特征筛选与留一误差 |
+| `cold_restart.json` | 重启加 fadvise 的冷热 DMA |
+| `config_overhead.json` | 配置切换会话开销 |
 
 ## 归档
 
