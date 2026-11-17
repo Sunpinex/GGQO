@@ -1,0 +1,200 @@
+# -*- coding: utf-8 -*-
+"""阶段 9：联合搜索器。
+
+在阶段 8 的连续表示上搜索设备、连接结构、驻留与并行度；
+用阶段 7 代价模型与阶段 8 估计器评分，离散化解码后返回计划描述。
+"""
+from __future__ import annotations
+
+import itertools
+import math
+import random
+from dataclasses import dataclass
+
+import numpy as np
+
+from . import estimator
+from .costmodel import PARALLEL, join_ms, scan_ms
+from .representation import DecodeLimits, QueryGraph, Solution, decode
+
+CPU_JOIN_FACTOR = 2.38      # 阶段 8 实测：CPU 连接 2327.2 ms 对 GPU 976.4 ms
+CACHE_FACTOR = 0.298        # 阶段 6 缓存因子
+LIMITS = DecodeLimits(max_relations=12, max_candidates=100000)
+
+
+def _sigmoid(x: float) -> float:
+    return 1.0 / (1.0 + math.exp(-max(-30.0, min(30.0, x))))
+
+
+def _parallel_factor(workers: int) -> float:
+    if workers <= 0:
+        return 1.0
+    return 1.0 + PARALLEL["A"] * (1.0 - math.exp(-PARALLEL["b"] * workers))
+
+
+def _scan_cost(rows: float, gpu_prob: float, cache: bool) -> float:
+    gpu = scan_ms("gpu", rows)
+    cpu = scan_ms("cpu", rows)
+    if cache:
+        gpu *= CACHE_FACTOR
+    return gpu_prob * gpu + (1.0 - gpu_prob) * cpu
+
+
+def _join_cost(rows: float, gpu_prob: float) -> float:
+    gpu = join_ms(max(1.0, rows) * 32)
+    cpu = CPU_JOIN_FACTOR * gpu
+    return gpu_prob * gpu + (1.0 - gpu_prob) * cpu
+
+
+def score_order(graph, order, device_probs, cache_prob, workers, rows, widths,
+                params, relaxed=False):
+    """按给定顺序、设备概率、缓存概率与 worker 数计算估计耗时。"""
+    total = 0.0
+    cur_rows = float(rows[graph.relations[order[0]]])
+    total += _scan_cost(cur_rows, device_probs[order[0]], cache_prob if relaxed else cache_prob > 0.5)
+    for pos in range(1, len(order)):
+        rel = order[pos]
+        total += _scan_cost(float(rows[graph.relations[rel]]),
+                            device_probs[rel], cache_prob if relaxed else cache_prob > 0.5)
+        rec = {"join_type": "Hash Join",
+               "left_card": cur_rows,
+               "right_card": float(rows[graph.relations[rel]]),
+               "equality": 1,
+               "left_width": widths[graph.relations[order[pos - 1]]],
+               "right_width": widths[graph.relations[rel]]}
+        cur_rows = max(1.0, estimator.predict_rows(params, rec))
+        total += _join_cost(cur_rows, device_probs[rel])
+    return total / _parallel_factor(workers)
+
+
+def plan_cost(graph, sol: Solution, rows, widths, params, relaxed=False):
+    desc = decode(graph, sol, LIMITS)
+    if not desc["legal"]:
+        return math.inf, desc
+    order = [graph.relations.index(r) for r in desc["order"]]
+    soft = np.array([_sigmoid(float(x)) for x in sol.device])
+    cache_p = _sigmoid(float(sol.residency[0]))
+    workers = (0, 2)[int(np.argmax(sol.parallel))]
+    cost = score_order(graph, order, soft, cache_p, workers, rows, widths, params,
+                       relaxed=relaxed)
+    return cost, desc
+
+
+def random_solution(graph, rng: random.Random) -> Solution:
+    adj = np.zeros((graph.n, graph.n))
+    for i in range(graph.n):
+        for j in range(i + 1, graph.n):
+            if graph.edge_pred(i, j):
+                adj[i, j] = adj[j, i] = rng.uniform(0.0, 1.0)
+    return Solution(
+        adjacency=adj,
+        device=np.array([rng.gauss(0.0, 1.0) for _ in range(graph.n)]),
+        algo_gpu=np.tile([1.0, 0.0], (graph.n, 1)),
+        algo_cpu=np.tile([1.0, 0.0, 0.0], (graph.n, 1)),
+        direction=np.zeros(graph.n),
+        residency=np.full(graph.n, rng.gauss(0.0, 1.0)),
+        parallel=np.array([0.0, 1.0]) if rng.random() < 0.5 else np.array([1.0, 0.0]),
+    )
+
+
+def perturb(graph, sol: Solution, rng: random.Random) -> Solution:
+    adj = sol.adjacency.copy()
+    device = sol.device.copy()
+    residency = sol.residency.copy()
+    parallel = sol.parallel.copy()
+    move = rng.randrange(4)
+    edges = [(i, j) for i in range(graph.n) for j in range(i + 1, graph.n)
+             if graph.edge_pred(i, j)]
+    if move == 0 and edges:
+        i, j = rng.choice(edges)
+        adj[i, j] = adj[j, i] = adj[i, j] + rng.gauss(0.0, 0.5)
+    elif move == 1:
+        i = rng.randrange(graph.n)
+        device[i] += rng.gauss(0.0, 0.7)
+    elif move == 2:
+        residency[:] += rng.gauss(0.0, 0.7)
+    else:
+        parallel[0] += rng.gauss(0.0, 0.7)
+    return Solution(adj, device, sol.algo_gpu, sol.algo_cpu, sol.direction,
+                    residency, parallel)
+
+
+@dataclass
+class SearchResult:
+    solution: Solution
+    cost: float
+    relaxed_cost: float
+    descriptor: dict
+    stats: dict
+    trace: list
+
+
+def search(graph, rows, widths, params, budget=240, restarts=2, seed=0) -> SearchResult:
+    rng = random.Random(seed)
+    best = None
+    best_cost = math.inf
+    stats = {"candidates": 0, "rejected": 0}
+    trace = []
+    for _restart in range(restarts):
+        sol = random_solution(graph, rng)
+        cur_cost, cur_desc = plan_cost(graph, sol, rows, widths, params)
+        while math.isinf(cur_cost):
+            stats["rejected"] += 1
+            sol = random_solution(graph, rng)
+            cur_cost, cur_desc = plan_cost(graph, sol, rows, widths, params)
+        temperature = 1.0
+        for step in range(budget):
+            cand = perturb(graph, sol, rng)
+            cost, desc = plan_cost(graph, cand, rows, widths, params)
+            stats["candidates"] += 1
+            if math.isinf(cost):
+                stats["rejected"] += 1
+            elif cost < cur_cost or rng.random() < math.exp(-(cost - cur_cost) / max(temperature, 1e-9)):
+                sol, cur_cost, cur_desc = cand, cost, desc
+            if cost < best_cost:
+                best, best_cost = cand, cost
+            temperature *= 0.995
+            if step % 20 == 0:
+                trace.append({"restart": _restart, "step": step,
+                              "best_cost": round(best_cost, 2)})
+    best_relaxed, _ = plan_cost(graph, best, rows, widths, params, relaxed=True)
+    desc = decode(graph, best, LIMITS)
+    return SearchResult(best, best_cost, best_relaxed, desc, stats, trace)
+
+
+def enumerate_orders(graph):
+    orders = []
+
+    def rec(order, used):
+        if len(order) == graph.n:
+            orders.append(order)
+            return
+        for v in range(graph.n):
+            if v in used:
+                continue
+            if any(graph.edge_pred(v, u) for u in order):
+                rec(order + [v], used | {v})
+
+    for start in range(graph.n):
+        rec([start], {start})
+    return orders
+
+
+def exhaustive(graph, rows, widths, params):
+    """小图穷举：顺序、设备、缓存、并行度的全部组合。"""
+    best = math.inf
+    best_desc = None
+    count = 0
+    for order in enumerate_orders(graph):
+        for bits in itertools.product([0.0, 1.0], repeat=graph.n):
+            for cache in (0.0, 1.0):
+                for workers in (0, 2):
+                    count += 1
+                    cost = score_order(graph, order, np.array(bits), cache, workers,
+                                       rows, widths, params)
+                    if cost < best:
+                        best = cost
+                        best_desc = {"order": [graph.relations[i] for i in order],
+                                     "devices": [("gpu" if b > 0.5 else "cpu") for b in bits],
+                                     "cache": bool(cache), "workers": workers}
+    return best, count, best_desc
