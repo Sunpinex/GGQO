@@ -325,13 +325,13 @@
   "relation_probe": {
    "problems": [
     "relation-cap:20>12",
-    "candidate-cap:262144000000000000000000>64"
+    "candidate-cap:262144000000000000000000>100000"
    ],
    "candidates": 262144000000000000000000
   },
   "candidate_probe": {
    "problems": [
-    "candidate-cap:262144>64"
+    "candidate-cap:262144>100000"
    ],
    "candidates": 262144
   }

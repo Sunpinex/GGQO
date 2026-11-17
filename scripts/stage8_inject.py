@@ -14,7 +14,9 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from ggqo2.config import load_env  # noqa: E402
 from ggqo2.db import result_digest, run_psql  # noqa: E402
-from ggqo2.representation import QueryGraph, Solution, decode, one_hot_tree  # noqa: E402
+from ggqo2.representation import (  # noqa: E402
+    DecodeLimits, QueryGraph, Solution, decode, one_hot_tree,
+)
 
 QUERY_DIR = Path("/home/xsy/GGQO/tpchgen/queries")
 GRAPHS = {
@@ -100,10 +102,16 @@ def main() -> int:
     env = load_env(ROOT / "configs" / "server.yaml")
     tuning = json.loads((ROOT / "results/stage4/tuning_summary.json").read_text())
     base = [f"SET {k} = {v}" for k, v in tuning["configs"][tuning["best_config"]].items()]
-    out = {"cases": []}
+    out = {"cases": [], "limits": {"max_relations": 12, "max_candidates": 100000}}
+    limits = DecodeLimits(max_relations=12, max_candidates=100000)
     for q, (relations, preds) in GRAPHS.items():
         graph = QueryGraph(relations, preds)
-        desc = decode(graph, solution(graph))
+        desc = decode(graph, solution(graph), limits)
+        if not desc["legal"]:
+            out["cases"].append({"query": q, "rejected": desc["problems"],
+                                 "executed": False})
+            print(out["cases"][-1], flush=True)
+            continue
         order_idx = [graph.relations.index(r) for r in desc["order"]]
         injected = plan(env, (QUERY_DIR / f"tpch-{q:02d}.sql").read_text().strip().rstrip(";"),
                         base + gucs_for(desc, order_idx, graph))
@@ -129,6 +137,19 @@ def main() -> int:
             "error": err,
         })
         print(out["cases"][-1], flush=True)
+
+    bad = QueryGraph(GRAPHS[3][0], GRAPHS[3][1], join_types={(0, 1): "right"})
+    bd = decode(bad, solution(bad), limits)
+    big = QueryGraph([f"r{i}" for i in range(20)],
+                     {(i, i + 1): "k = k" for i in range(19)})
+    gd = decode(big, solution(big), limits)
+    out["rejected_probe"] = {
+        "right_join": {"legal": bd["legal"], "problems": bd["problems"],
+                       "executed": False},
+        "relation_cap": {"legal": gd["legal"], "problems": gd["problems"],
+                         "executed": False},
+    }
+
     p = ROOT / "results/stage8"
     p.mkdir(parents=True, exist_ok=True)
     (p / "inject_decode.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n",

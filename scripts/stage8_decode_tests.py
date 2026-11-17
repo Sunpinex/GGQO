@@ -67,7 +67,7 @@ def main() -> int:
         out["cases"].append(rec)
         print(name, got["order"], got["legal"], flush=True)
 
-    limits = DecodeLimits(max_relations=12, max_candidates=64)
+    limits = DecodeLimits(max_relations=12, max_candidates=100000)
     chain = QueryGraph([f"r{i}" for i in range(20)],
                        {(i, i + 1): "k = k" for i in range(19)})
     cap_rel = decode(chain, generic_solution(20), limits)

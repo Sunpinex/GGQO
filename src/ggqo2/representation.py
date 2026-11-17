@@ -29,7 +29,7 @@ ENFORCEABLE_CPU_ALGOS = ("hash",)
 @dataclass
 class DecodeLimits:
     max_relations: int = 12
-    max_candidates: int = 64
+    max_candidates: int = 100000
 
 
 

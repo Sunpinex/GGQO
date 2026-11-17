@@ -29,7 +29,7 @@
    "native_rows": 11378,
    "injected_rows": 11378,
    "result_equal": true,
-   "injected_ms": 182.3,
+   "injected_ms": 180.9,
    "error": null
   },
   {
@@ -67,7 +67,7 @@
    "native_rows": 5,
    "injected_rows": 5,
    "result_equal": true,
-   "injected_ms": 183.0,
+   "injected_ms": 174.7,
    "error": null
   },
   {
@@ -101,8 +101,29 @@
    "native_rows": 20,
    "injected_rows": 20,
    "result_equal": true,
-   "injected_ms": 291.5,
+   "injected_ms": 330.8,
    "error": null
   }
- ]
+ ],
+ "limits": {
+  "max_relations": 12,
+  "max_candidates": 100000
+ },
+ "rejected_probe": {
+  "right_join": {
+   "legal": false,
+   "problems": [
+    "unsupported-join-type:right"
+   ],
+   "executed": false
+  },
+  "relation_cap": {
+   "legal": false,
+   "problems": [
+    "relation-cap:20>12",
+    "candidate-cap:262144000000000000000000>100000"
+   ],
+   "executed": false
+  }
+ }
 }
