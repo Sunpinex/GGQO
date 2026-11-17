@@ -90,6 +90,11 @@
 | `pinned_retest.json` | Pinned 阈值与设备强制复测 |
 | `pinned_matrix.json` | Pinned 触发矩阵 |
 | `pinned_effect.json` | Pinned 开/关的 DMA 与耗时 |
+| `joint_search.json` | 联合搜索原型 |
+| `structure_relax.json` | 结构松弛—离散间隙 |
+| `direction.json` | 构建侧交换验证 |
+| `fusion_flag.json` | 融合与预聚合开关组合 |
+| `structure_heuristic.json` | 升序启发式与实测最优差距 |
 
 ## 归档
 

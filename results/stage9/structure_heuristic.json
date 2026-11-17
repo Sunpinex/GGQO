@@ -1,0 +1,55 @@
+{
+ "cases": [
+  {
+   "query": 3,
+   "n_orders": 4,
+   "best_order": [
+    "customer",
+    "orders",
+    "lineitem"
+   ],
+   "best_ms": 173.8,
+   "ascending_ms": 173.8,
+   "gap_pct": 0.0
+  },
+  {
+   "query": 5,
+   "n_orders": 1,
+   "best_order": [
+    "customer",
+    "orders",
+    "lineitem",
+    "supplier",
+    "nation",
+    "region"
+   ],
+   "best_ms": 179.4,
+   "ascending_ms": 179.4,
+   "gap_pct": 0.0
+  },
+  {
+   "query": 10,
+   "n_orders": 8,
+   "best_order": [
+    "orders",
+    "customer",
+    "lineitem",
+    "nation"
+   ],
+   "best_ms": 290.7,
+   "ascending_ms": 305.8,
+   "gap_pct": 5.19
+  },
+  {
+   "query": 19,
+   "n_orders": 2,
+   "best_order": [
+    "part",
+    "lineitem"
+   ],
+   "best_ms": 67.6,
+   "ascending_ms": 67.6,
+   "gap_pct": 0.0
+  }
+ ]
+}

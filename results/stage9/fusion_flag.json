@@ -1,0 +1,70 @@
+{
+ "cases": [
+  {
+   "query": 3,
+   "combos": [
+    {
+     "fusion": false,
+     "preagg": false,
+     "ms": 163.5,
+     "equal": true,
+     "preagg_nodes": 0
+    },
+    {
+     "fusion": false,
+     "preagg": true,
+     "ms": 159.3,
+     "equal": true,
+     "preagg_nodes": 0
+    },
+    {
+     "fusion": true,
+     "preagg": false,
+     "ms": 154.1,
+     "equal": true,
+     "preagg_nodes": 0
+    },
+    {
+     "fusion": true,
+     "preagg": true,
+     "ms": 183.0,
+     "equal": true,
+     "preagg_nodes": 1
+    }
+   ]
+  },
+  {
+   "query": 10,
+   "combos": [
+    {
+     "fusion": false,
+     "preagg": false,
+     "ms": 306.0,
+     "equal": true,
+     "preagg_nodes": 0
+    },
+    {
+     "fusion": false,
+     "preagg": true,
+     "ms": 311.5,
+     "equal": true,
+     "preagg_nodes": 0
+    },
+    {
+     "fusion": true,
+     "preagg": false,
+     "ms": 317.1,
+     "equal": true,
+     "preagg_nodes": 0
+    },
+    {
+     "fusion": true,
+     "preagg": true,
+     "ms": 293.0,
+     "equal": true,
+     "preagg_nodes": 1
+    }
+   ]
+  }
+ ]
+}

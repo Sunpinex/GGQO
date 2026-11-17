@@ -44,7 +44,7 @@ INJECT = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(INJECT)
 
 
-def prelude(base, tables, mask, cache, fusion, workers, pinned="0"):
+def prelude(base, tables, mask, cache, fusion_flag, preagg, workers, pinned="0"):
     scan = ";".join(f"scan:{i + 1}={'gpu' if mask[i] else 'cpu'}"
                     for i in range(len(tables)))
     parts = [f"SET pg_strom.device_map = '{scan}'"]
@@ -59,7 +59,8 @@ def prelude(base, tables, mask, cache, fusion, workers, pinned="0"):
         f"SET pg_strom.pinned_inner_buffer_threshold = '{pinned}'",
         "SET enable_mergejoin = 'off'", "SET enable_nestloop = 'off'",
         f"SET pg_strom.enable_gpucache = '{'on' if cache else 'off'}'",
-        f"SET pg_strom.enable_gpupreagg = '{'on' if fusion else 'off'}'",
+        f"SET pg_strom.enable_fusion = '{'on' if fusion_flag else 'off'}'",
+        f"SET pg_strom.enable_gpupreagg = '{'on' if preagg else 'off'}'",
         f"SET max_parallel_workers_per_gather = {workers}",
     ]
 
@@ -104,19 +105,21 @@ def main() -> int:
         search_ms = (time.monotonic() - t0) * 1000
 
         probes = []
-        for fusion in (False, True):
-            for pinned in ("0", "2MB"):
-                stmts = prelude(base, tables, grad["mask"], grad["cache"], fusion,
-                                grad["workers"], pinned)
-                first, plan = run_once(env, sql, stmts)
-                probes.append({"fusion": fusion, "pinned_setting": pinned,
-                               "pinned": plan_pinned(plan),
-                               "first_ms": round(first, 1), "stmts": stmts,
-                               "plan": INJECT.verify(plan, {
-                                   "order": tables,
-                                   "devices": {t: ("gpu" if grad["mask"][i] else "cpu")
-                                               for i, t in enumerate(tables)},
-                                   "workers": grad["workers"]}, graph)})
+        for fusion_flag in (False, True):
+            for preagg in (False, True):
+                for pinned in ("0", "2MB"):
+                    stmts = prelude(base, tables, grad["mask"], grad["cache"],
+                                    fusion_flag, preagg, grad["workers"], pinned)
+                    first, plan = run_once(env, sql, stmts)
+                    probes.append({"fusion_flag": fusion_flag, "preagg": preagg,
+                                   "pinned_setting": pinned,
+                                   "pinned": plan_pinned(plan),
+                                   "first_ms": round(first, 1), "stmts": stmts,
+                                   "plan": INJECT.verify(plan, {
+                                       "order": tables,
+                                       "devices": {t: ("gpu" if grad["mask"][i] else "cpu")
+                                                   for i, t in enumerate(tables)},
+                                       "workers": grad["workers"]}, graph)})
         verified = [p for p in probes if p["plan"]["matched"]]
         if not verified:
             out["cases"].append({"query": q, "native_ms": native["warm_ms"],
@@ -132,7 +135,8 @@ def main() -> int:
             "gradient": {"mask": grad["mask"], "cache": grad["cache"],
                          "workers": grad["workers"],
                          "cost_ms": round(grad["discrete_cost"], 2)},
-            "fusion": best["fusion"],
+            "fusion_flag": best["fusion_flag"],
+            "preagg": best["preagg"],
             "pinned_setting": best["pinned_setting"],
             "pinned_used": best["pinned"],
             "validated_ms": validated["warm_ms"],
