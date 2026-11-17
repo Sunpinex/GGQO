@@ -1,0 +1,16 @@
+{
+ "cases": [
+  {
+   "query": "query12",
+   "error": "no-tables"
+  },
+  {
+   "query": "query13",
+   "error": "no-tables"
+  },
+  {
+   "query": "query15",
+   "error": "no-tables"
+  }
+ ]
+}

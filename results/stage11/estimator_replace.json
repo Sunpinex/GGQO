@@ -1,0 +1,110 @@
+{
+ "cases": [
+  {
+   "query": 3,
+   "variants": {
+    "stage8": {
+     "order": [
+      "customer",
+      "orders",
+      "lineitem"
+     ],
+     "cost": 87.75,
+     "ms": 149.2,
+     "equal": true
+    },
+    "naive_product": {
+     "order": [
+      "customer",
+      "orders",
+      "lineitem"
+     ],
+     "cost": 716293362128.54,
+     "ms": 159.6,
+     "equal": true
+    }
+   }
+  },
+  {
+   "query": 5,
+   "variants": {
+    "stage8": {
+     "order": [
+      "customer",
+      "orders",
+      "lineitem",
+      "supplier",
+      "nation",
+      "region"
+     ],
+     "cost": 191.17,
+     "ms": 185.0,
+     "equal": true
+    },
+    "naive_product": {
+     "order": [
+      "customer",
+      "orders",
+      "lineitem",
+      "supplier",
+      "nation",
+      "region"
+     ],
+     "cost": 3403104093584505.0,
+     "ms": 166.0,
+     "equal": true
+    }
+   }
+  },
+  {
+   "query": 10,
+   "variants": {
+    "stage8": {
+     "order": [
+      "customer",
+      "orders",
+      "lineitem",
+      "nation"
+     ],
+     "cost": 122.13,
+     "ms": 297.8,
+     "equal": true
+    },
+    "naive_product": {
+     "order": [
+      "customer",
+      "orders",
+      "lineitem",
+      "nation"
+     ],
+     "cost": 2507023783332.34,
+     "ms": 273.8,
+     "equal": true
+    }
+   }
+  },
+  {
+   "query": 19,
+   "variants": {
+    "stage8": {
+     "order": [
+      "part",
+      "lineitem"
+     ],
+     "cost": 49.1,
+     "ms": 79.0,
+     "equal": true
+    },
+    "naive_product": {
+     "order": [
+      "part",
+      "lineitem"
+     ],
+     "cost": 6367086.26,
+     "ms": 72.2,
+     "equal": true
+    }
+   }
+  }
+ ]
+}

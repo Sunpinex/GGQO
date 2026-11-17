@@ -123,6 +123,10 @@
 | `parallel.json` | 并行度单列 |
 | `job_inventory.json` | JOB 113 条结构分类 |
 | `job_plans.json` | JOB 113 条计划级 GPU 清点 |
+| `estimator_replace.json` | 估计器替换对照 |
+| `tpcds_inventory.json` | TPC-DS 99 条结构分类 |
+| `tpcds_plans.json` | TPC-DS 99 条计划级 GPU 清点 |
+| `tpcds_eval.json` | TPC-DS 抽样执行记录 |
 
 ## 归档
 
