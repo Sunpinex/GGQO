@@ -99,7 +99,25 @@ def main() -> int:
         sampling[str(temp)] = {k: round(v / 400, 3) for k, v in counts.items()}
     out["sampling"] = sampling
 
-    print(json.dumps({k: out[k] for k in ("caps", "sampling")}, ensure_ascii=False, indent=1))
+    g3 = QueryGraph(CASES[1][1], CASES[1][2])
+    right = QueryGraph(CASES[1][1], CASES[1][2], join_types={(0, 1): "right"})
+    outer = QueryGraph(CASES[1][1], CASES[1][2], outer_refs=[2])
+    left = QueryGraph(CASES[1][1], CASES[1][2], join_types={(0, 1): "left"})
+    left_ok = decode(left, build_solution(left))
+    left_bad_sol = build_solution(left)
+    left_bad_sol.direction[1] = 1.0
+    left_bad = decode(left, left_bad_sol)
+    out["join_semantics"] = {
+        "right": {"legal": decode(right, build_solution(right))["legal"],
+                  "problems": decode(right, build_solution(right))["problems"]},
+        "outer_ref": {"legal": decode(outer, build_solution(outer))["legal"],
+                      "problems": decode(outer, build_solution(outer))["problems"]},
+        "left": {"legal": left_ok["legal"], "problems": left_ok["problems"]},
+        "left_swap": {"legal": left_bad["legal"], "problems": left_bad["problems"]},
+    }
+
+    print(json.dumps({k: out[k] for k in ("caps", "sampling", "join_semantics")},
+                     ensure_ascii=False, indent=1))
     p = ROOT / "results/stage8"
     p.mkdir(parents=True, exist_ok=True)
     (p / "decode_tests.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n",

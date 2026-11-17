@@ -53,6 +53,7 @@
      "pos": 1,
      "inner": "orders",
      "predicate": "c_custkey = o_custkey",
+     "join_type": "inner",
      "device": "gpu",
      "algorithm": "hash",
      "build": "inner"
@@ -61,6 +62,7 @@
      "pos": 2,
      "inner": "lineitem",
      "predicate": "o_orderkey = l_orderkey",
+     "join_type": "inner",
      "device": "gpu",
      "algorithm": "hash",
      "build": "inner"
@@ -130,6 +132,7 @@
      "pos": 1,
      "inner": "orders",
      "predicate": "c_custkey = o_custkey",
+     "join_type": "inner",
      "device": "gpu",
      "algorithm": "hash",
      "build": "inner"
@@ -138,6 +141,7 @@
      "pos": 2,
      "inner": "lineitem",
      "predicate": "o_orderkey = l_orderkey",
+     "join_type": "inner",
      "device": "gpu",
      "algorithm": "hash",
      "build": "inner"
@@ -146,6 +150,7 @@
      "pos": 3,
      "inner": "supplier",
      "predicate": "c_nationkey = s_nationkey",
+     "join_type": "inner",
      "device": "gpu",
      "algorithm": "hash",
      "build": "inner"
@@ -154,6 +159,7 @@
      "pos": 4,
      "inner": "nation",
      "predicate": "s_nationkey = n_nationkey",
+     "join_type": "inner",
      "device": "gpu",
      "algorithm": "hash",
      "build": "inner"
@@ -162,6 +168,7 @@
      "pos": 5,
      "inner": "region",
      "predicate": "n_regionkey = r_regionkey",
+     "join_type": "inner",
      "device": "gpu",
      "algorithm": "hash",
      "build": "inner"
@@ -217,6 +224,7 @@
      "pos": 1,
      "inner": "orders",
      "predicate": "c_custkey = o_custkey",
+     "join_type": "inner",
      "device": "gpu",
      "algorithm": "hash",
      "build": "inner"
@@ -225,6 +233,7 @@
      "pos": 2,
      "inner": "lineitem",
      "predicate": "o_orderkey = l_orderkey",
+     "join_type": "inner",
      "device": "gpu",
      "algorithm": "hash",
      "build": "inner"
@@ -233,6 +242,7 @@
      "pos": 3,
      "inner": "nation",
      "predicate": "c_nationkey = n_nationkey",
+     "join_type": "inner",
      "device": "gpu",
      "algorithm": "hash",
      "build": "inner"
@@ -283,6 +293,7 @@
      "pos": 1,
      "inner": "part",
      "predicate": "ps_partkey = p_partkey",
+     "join_type": "inner",
      "device": "gpu",
      "algorithm": "hash",
      "build": "inner"
@@ -291,6 +302,7 @@
      "pos": 2,
      "inner": "supplier",
      "predicate": "ps_suppkey = s_suppkey",
+     "join_type": "inner",
      "device": "gpu",
      "algorithm": "hash",
      "build": "inner"
@@ -334,6 +346,30 @@
    "01": 0.98,
    "12": 0.655,
    "02": 0.365
+  }
+ },
+ "join_semantics": {
+  "right": {
+   "legal": false,
+   "problems": [
+    "unsupported-join-type:right"
+   ]
+  },
+  "outer_ref": {
+   "legal": false,
+   "problems": [
+    "unsupported-outer-ref"
+   ]
+  },
+  "left": {
+   "legal": true,
+   "problems": []
+  },
+  "left_swap": {
+   "legal": false,
+   "problems": [
+    "left-join-swap:orders"
+   ]
   }
  }
 }

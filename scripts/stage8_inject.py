@@ -20,9 +20,14 @@ QUERY_DIR = Path("/home/xsy/GGQO/tpchgen/queries")
 GRAPHS = {
     3: (["customer", "orders", "lineitem"],
         {(0, 1): "c_custkey = o_custkey", (1, 2): "o_orderkey = l_orderkey"}),
+    5: (["customer", "orders", "lineitem", "supplier", "nation", "region"],
+        {(0, 1): "c_custkey = o_custkey", (1, 2): "o_orderkey = l_orderkey",
+         (2, 3): "l_suppkey = s_suppkey", (0, 3): "c_nationkey = s_nationkey",
+         (3, 4): "s_nationkey = n_nationkey", (4, 5): "n_regionkey = r_regionkey"}),
     10: (["customer", "orders", "lineitem", "nation"],
          {(0, 1): "c_custkey = o_custkey", (1, 2): "o_orderkey = l_orderkey",
           (0, 3): "c_nationkey = n_nationkey"}),
+    16: (["partsupp", "part"], {(0, 1): "ps_partkey = p_partkey"}),
 }
 
 

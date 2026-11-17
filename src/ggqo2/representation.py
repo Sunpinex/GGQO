@@ -21,6 +21,7 @@ DEVICES = ("cpu", "gpu")
 GPU_ALGOS = ("hash", "nestloop")
 CPU_ALGOS = ("hash", "merge", "nestloop")
 WORKER_CHOICES = (0, 2)
+SUPPORTED_JOIN_TYPES = ("inner", "left")
 
 
 @dataclass
@@ -35,9 +36,14 @@ class QueryGraph:
     relations: list[str]
     predicates: dict[tuple[int, int], str]
     rows: dict[str, int] = field(default_factory=dict)
+    join_types: dict[tuple[int, int], str] = field(default_factory=dict)
+    outer_refs: list[int] = field(default_factory=list)
 
     def __post_init__(self):
         self.predicates = {tuple(sorted(k)): v for k, v in self.predicates.items()}
+        self.join_types = {tuple(sorted(k)): v for k, v in self.join_types.items()}
+        for key in self.predicates:
+            self.join_types.setdefault(key, "inner")
 
     @property
     def n(self) -> int:
@@ -113,6 +119,11 @@ def sample_tree(graph: QueryGraph, scores: np.ndarray, temperature: float = 1.0,
 def decode(graph: QueryGraph, sol: Solution, limits: DecodeLimits | None = None) -> dict:
     """解码为左深连接计划，并返回合法性检查结果。"""
     problems: list[str] = []
+    for (_a, _b), jt in graph.join_types.items():
+        if jt not in SUPPORTED_JOIN_TYPES:
+            problems.append(f"unsupported-join-type:{jt}")
+    if graph.outer_refs:
+        problems.append("unsupported-outer-ref")
     candidates = 1 if graph.n < 2 else graph.n ** (graph.n - 2)
     if limits is not None:
         if graph.n > limits.max_relations:
@@ -136,9 +147,11 @@ def decode(graph: QueryGraph, sol: Solution, limits: DecodeLimits | None = None)
     for pos, rel in enumerate(order[1:], start=1):
         inner = rel
         pred = None
+        pred_key = None
         for prev in accumulated:
             pred = graph.edge_pred(prev, inner)
             if pred is not None:
+                pred_key = tuple(sorted((prev, inner)))
                 break
         if pred is None:
             problems.append(f"missing-predicate:{inner}")
@@ -148,6 +161,9 @@ def decode(graph: QueryGraph, sol: Solution, limits: DecodeLimits | None = None)
         if join_gpu and not accumulated_gpu:
             problems.append(f"gpu-join-on-cpu-outer:{inner}")
         swap = sol.direction[inner] > 0
+        join_type = graph.join_types.get(pred_key, "inner")
+        if join_type == "left" and swap:
+            problems.append(f"left-join-swap:{graph.relations[inner]}")
         build = "outer" if swap else "inner"
         if join_gpu:
             algo = GPU_ALGOS[int(np.argmax(sol.algo_gpu[inner]))]
@@ -160,7 +176,8 @@ def decode(graph: QueryGraph, sol: Solution, limits: DecodeLimits | None = None)
         if swap and not accumulated_gpu:
             problems.append(f"swap-on-cpu-subtree:{inner}")
         joins.append({"pos": pos, "inner": graph.relations[inner],
-                      "predicate": pred, "device": "gpu" if join_gpu else "cpu",
+                      "predicate": pred, "join_type": join_type,
+                      "device": "gpu" if join_gpu else "cpu",
                       "algorithm": algo, "build": build})
         accumulated.append(inner)
         accumulated_gpu = join_gpu
