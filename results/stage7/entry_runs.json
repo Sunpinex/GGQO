@@ -7,19 +7,19 @@
    "tables": [
     "lineitem"
    ],
-   "workers": 2,
+   "max_rel_rows": 6,
+   "workers": 0,
    "native": {
-    "ms": 65.8,
-    "cost": 64279.59,
+    "ms": 76.7,
+    "cost": 131226.37,
     "gpu_nodes": 1,
-    "workers": 2,
+    "workers": 0,
     "nodes": {
-     "Gather": 1,
      "Custom Scan": 1
     }
    },
    "model": {
-    "ms": 74.2,
+    "ms": 62.1,
     "cost": 40311.49,
     "gpu_nodes": 1,
     "workers": 0,
@@ -27,7 +27,7 @@
      "Custom Scan": 1
     }
    },
-   "delta_pct": 12.77,
+   "delta_pct": -19.04,
    "plan_changed": false
   },
   {
@@ -37,9 +37,10 @@
     "orders",
     "lineitem"
    ],
+   "max_rel_rows": 322290,
    "workers": 2,
    "native": {
-    "ms": 168.8,
+    "ms": 189.2,
     "cost": 149248.17,
     "gpu_nodes": 3,
     "workers": 2,
@@ -50,7 +51,7 @@
     }
    },
    "model": {
-    "ms": 329.4,
+    "ms": 347.7,
     "cost": 97585.11,
     "gpu_nodes": 3,
     "workers": 0,
@@ -59,7 +60,7 @@
      "Custom Scan": 3
     }
    },
-   "delta_pct": 95.14,
+   "delta_pct": 83.77,
    "plan_changed": false
   },
   {
@@ -68,9 +69,10 @@
     "orders",
     "lineitem"
    ],
+   "max_rel_rows": 2000208,
    "workers": 2,
    "native": {
-    "ms": 710.3,
+    "ms": 619.2,
     "cost": 123764.15,
     "gpu_nodes": 2,
     "workers": 2,
@@ -84,7 +86,7 @@
     }
    },
    "model": {
-    "ms": 890.8,
+    "ms": 909.2,
     "cost": 56742.12,
     "gpu_nodes": 2,
     "workers": 0,
@@ -96,7 +98,7 @@
      "Hash": 1
     }
    },
-   "delta_pct": 25.41,
+   "delta_pct": 46.83,
    "plan_changed": false
   },
   {
@@ -109,36 +111,37 @@
     "nation",
     "region"
    ],
-   "workers": 2,
+   "max_rel_rows": 10000,
+   "workers": 0,
    "native": {
-    "ms": 153.9,
-    "cost": 64341.29,
+    "ms": 147.4,
+    "cost": 149436.53,
     "gpu_nodes": 3,
-    "workers": 2,
+    "workers": 0,
     "nodes": {
      "Sort": 2,
-     "Aggregate": 2,
-     "Gather Merge": 1,
+     "Aggregate": 1,
      "Custom Scan": 3,
-     "Seq Scan": 3
+     "Hash Join": 1,
+     "Seq Scan": 3,
+     "Hash": 1
     }
    },
    "model": {
-    "ms": 143.5,
-    "cost": 37327.57,
+    "ms": 160.7,
+    "cost": 37731.14,
     "gpu_nodes": 2,
-    "workers": 2,
+    "workers": 0,
     "nodes": {
      "Sort": 2,
-     "Aggregate": 2,
-     "Gather Merge": 1,
+     "Aggregate": 1,
      "Custom Scan": 2,
      "Seq Scan": 4,
      "Hash Join": 3,
      "Hash": 3
     }
    },
-   "delta_pct": -6.76,
+   "delta_pct": 9.02,
    "plan_changed": true
   },
   {
@@ -146,20 +149,20 @@
    "tables": [
     "lineitem"
    ],
-   "workers": 2,
+   "max_rel_rows": 1,
+   "workers": 0,
    "native": {
-    "ms": 59.2,
-    "cost": 51233.63,
+    "ms": 49.8,
+    "cost": 120368.87,
     "gpu_nodes": 1,
-    "workers": 2,
+    "workers": 0,
     "nodes": {
      "Aggregate": 1,
-     "Gather": 1,
      "Custom Scan": 1
     }
    },
    "model": {
-    "ms": 49.7,
+    "ms": 46.8,
     "cost": 3055.69,
     "gpu_nodes": 1,
     "workers": 0,
@@ -168,7 +171,7 @@
      "Custom Scan": 1
     }
    },
-   "delta_pct": -16.05,
+   "delta_pct": -6.02,
    "plan_changed": false
   },
   {
@@ -180,38 +183,35 @@
     "orders",
     "customer"
    ],
-   "workers": 2,
+   "max_rel_rows": 17647,
+   "workers": 0,
    "native": {
-    "ms": 147.6,
-    "cost": 64180.74,
+    "ms": 155.3,
+    "cost": 150348.03,
     "gpu_nodes": 4,
-    "workers": 2,
+    "workers": 0,
     "nodes": {
-     "Aggregate": 2,
-     "Gather Merge": 1,
+     "Aggregate": 1,
      "Sort": 1,
-     "Hash Join": 1,
      "Custom Scan": 4,
-     "Seq Scan": 2,
-     "Hash": 1
+     "Seq Scan": 2
     }
    },
    "model": {
-    "ms": 268.6,
-    "cost": 51558.07,
+    "ms": 427.6,
+    "cost": 52180.36,
     "gpu_nodes": 2,
-    "workers": 2,
+    "workers": 0,
     "nodes": {
-     "Aggregate": 2,
-     "Gather Merge": 1,
+     "Aggregate": 1,
      "Sort": 1,
-     "Hash Join": 4,
      "Custom Scan": 2,
-     "Hash": 4,
+     "Hash Join": 3,
+     "Hash": 3,
      "Seq Scan": 4
     }
    },
-   "delta_pct": 81.98,
+   "delta_pct": 175.34,
    "plan_changed": true
   },
   {
@@ -225,36 +225,35 @@
     "customer",
     "region"
    ],
-   "workers": 2,
+   "max_rel_rows": 2657,
+   "workers": 0,
    "native": {
-    "ms": 179.6,
-    "cost": 66197.78,
+    "ms": 156.8,
+    "cost": 153737.96,
     "gpu_nodes": 5,
-    "workers": 2,
+    "workers": 0,
     "nodes": {
-     "Aggregate": 1,
-     "Sort": 1,
-     "Hash Join": 2,
-     "Seq Scan": 3,
-     "Hash": 2,
      "Custom Scan": 5,
-     "Gather": 1
+     "Hash Join": 1,
+     "Seq Scan": 3,
+     "Hash": 1
     }
    },
    "model": {
-    "ms": 217.8,
-    "cost": 41410.69,
+    "ms": 230.7,
+    "cost": 41523.72,
     "gpu_nodes": 3,
-    "workers": 2,
+    "workers": 0,
     "nodes": {
+     "Aggregate": 1,
+     "Sort": 1,
      "Custom Scan": 3,
      "Seq Scan": 5,
      "Hash Join": 3,
-     "Hash": 3,
-     "Gather": 1
+     "Hash": 3
     }
    },
-   "delta_pct": 21.27,
+   "delta_pct": 47.13,
    "plan_changed": true
   },
   {
@@ -267,37 +266,36 @@
     "partsupp",
     "orders"
    ],
-   "workers": 2,
+   "max_rel_rows": 40404,
+   "workers": 0,
    "native": {
-    "ms": 861.7,
-    "cost": 73057.27,
-    "gpu_nodes": 5,
-    "workers": 2,
+    "ms": 765.0,
+    "cost": 170751.02,
+    "gpu_nodes": 4,
+    "workers": 0,
     "nodes": {
      "Aggregate": 1,
      "Sort": 1,
-     "Custom Scan": 5,
-     "Gather": 1,
-     "Seq Scan": 1
-    }
-   },
-   "model": {
-    "ms": 477.7,
-    "cost": 79296.19,
-    "gpu_nodes": 3,
-    "workers": 2,
-    "nodes": {
-     "Aggregate": 2,
-     "Gather Merge": 1,
-     "Sort": 1,
-     "Custom Scan": 3,
      "Hash Join": 1,
-     "Seq Scan": 3,
+     "Custom Scan": 4,
+     "Seq Scan": 2,
      "Hash": 1
     }
    },
-   "delta_pct": -44.56,
-   "plan_changed": true
+   "model": {
+    "ms": 725.0,
+    "cost": 83115.72,
+    "gpu_nodes": 4,
+    "workers": 0,
+    "nodes": {
+     "Aggregate": 1,
+     "Sort": 1,
+     "Custom Scan": 4,
+     "Seq Scan": 2
+    }
+   },
+   "delta_pct": -5.23,
+   "plan_changed": false
   },
   {
    "query": 10,
@@ -307,37 +305,36 @@
     "lineitem",
     "nation"
    ],
-   "workers": 2,
+   "max_rel_rows": 54393,
+   "workers": 0,
    "native": {
-    "ms": 345.8,
-    "cost": 74379.92,
+    "ms": 353.5,
+    "cost": 155239.28,
     "gpu_nodes": 3,
-    "workers": 2,
+    "workers": 0,
     "nodes": {
      "Limit": 1,
      "Sort": 1,
-     "Gather": 1,
      "Custom Scan": 3,
      "Seq Scan": 1
     }
    },
    "model": {
-    "ms": 366.6,
-    "cost": 42036.79,
+    "ms": 567.8,
+    "cost": 49030.57,
     "gpu_nodes": 2,
-    "workers": 2,
+    "workers": 0,
     "nodes": {
      "Limit": 1,
      "Sort": 2,
-     "Aggregate": 2,
-     "Gather Merge": 1,
+     "Aggregate": 1,
      "Hash Join": 3,
      "Custom Scan": 2,
      "Hash": 3,
      "Seq Scan": 2
     }
    },
-   "delta_pct": 6.02,
+   "delta_pct": 60.62,
    "plan_changed": true
   },
   {
@@ -348,37 +345,35 @@
     "supplier",
     "nation"
    ],
-   "workers": 2,
+   "max_rel_rows": 4686,
+   "workers": 0,
    "native": {
-    "ms": 132.6,
-    "cost": 25414.36,
-    "gpu_nodes": 2,
-    "workers": 2,
+    "ms": 115.7,
+    "cost": 36799.04,
+    "gpu_nodes": 4,
+    "workers": 0,
     "nodes": {
-     "Sort": 2,
-     "Aggregate": 3,
-     "Gather": 1,
-     "Custom Scan": 2,
-     "Seq Scan": 4,
-     "Gather Merge": 1
+     "Sort": 1,
+     "Aggregate": 2,
+     "Custom Scan": 4,
+     "Seq Scan": 2
     }
    },
    "model": {
-    "ms": 146.0,
-    "cost": 47881.09,
-    "gpu_nodes": 0,
-    "workers": 2,
+    "ms": 105.1,
+    "cost": 54089.7,
+    "gpu_nodes": 2,
+    "workers": 0,
     "nodes": {
-     "Sort": 2,
-     "Aggregate": 4,
-     "Gather": 1,
-     "Hash Join": 4,
-     "Seq Scan": 6,
-     "Hash": 4,
-     "Gather Merge": 1
+     "Sort": 1,
+     "Aggregate": 2,
+     "Custom Scan": 2,
+     "Hash Join": 2,
+     "Seq Scan": 4,
+     "Hash": 2
     }
    },
-   "delta_pct": 10.11,
+   "delta_pct": -9.16,
    "plan_changed": true
   },
   {
@@ -387,19 +382,19 @@
     "orders",
     "lineitem"
    ],
-   "workers": 2,
+   "max_rel_rows": 29006,
+   "workers": 0,
    "native": {
-    "ms": 105.7,
-    "cost": 63909.59,
+    "ms": 86.1,
+    "cost": 148798.44,
     "gpu_nodes": 2,
-    "workers": 2,
+    "workers": 0,
     "nodes": {
-     "Gather": 1,
      "Custom Scan": 2
     }
    },
    "model": {
-    "ms": 85.4,
+    "ms": 91.7,
     "cost": 31180.1,
     "gpu_nodes": 2,
     "workers": 0,
@@ -407,7 +402,7 @@
      "Custom Scan": 2
     }
    },
-   "delta_pct": -19.21,
+   "delta_pct": 6.5,
    "plan_changed": false
   },
   {
@@ -416,22 +411,21 @@
     "customer",
     "orders"
    ],
-   "workers": 2,
+   "max_rel_rows": 150000,
+   "workers": 0,
    "native": {
-    "ms": 1669.7,
-    "cost": 44845.26,
-    "gpu_nodes": 1,
-    "workers": 2,
+    "ms": 1540.7,
+    "cost": 55565.42,
+    "gpu_nodes": 2,
+    "workers": 0,
     "nodes": {
      "Sort": 1,
      "Aggregate": 1,
-     "Gather": 1,
-     "Custom Scan": 1,
-     "Seq Scan": 1
+     "Custom Scan": 2
     }
    },
    "model": {
-    "ms": 1517.2,
+    "ms": 1569.3,
     "cost": 46503.52,
     "gpu_nodes": 2,
     "workers": 0,
@@ -441,8 +435,8 @@
      "Custom Scan": 2
     }
    },
-   "delta_pct": -9.13,
-   "plan_changed": true
+   "delta_pct": 1.86,
+   "plan_changed": false
   },
   {
    "query": 14,
@@ -450,33 +444,32 @@
     "lineitem",
     "part"
    ],
-   "workers": 2,
+   "max_rel_rows": 80483,
+   "workers": 0,
    "native": {
-    "ms": 93.1,
-    "cost": 55180.08,
+    "ms": 82.0,
+    "cost": 124512.46,
     "gpu_nodes": 2,
-    "workers": 2,
+    "workers": 0,
     "nodes": {
      "Aggregate": 1,
-     "Gather": 1,
      "Custom Scan": 2
     }
    },
    "model": {
-    "ms": 108.4,
-    "cost": 10911.82,
+    "ms": 129.3,
+    "cost": 17348.2,
     "gpu_nodes": 1,
-    "workers": 2,
+    "workers": 0,
     "nodes": {
-     "Aggregate": 2,
-     "Gather": 1,
+     "Aggregate": 1,
      "Hash Join": 1,
      "Custom Scan": 1,
      "Hash": 1,
      "Seq Scan": 1
     }
    },
-   "delta_pct": 16.43,
+   "delta_pct": 57.68,
    "plan_changed": true
   },
   {
@@ -485,22 +478,22 @@
     "supplier",
     "lineitem"
    ],
-   "workers": 2,
+   "max_rel_rows": 10008,
+   "workers": 0,
    "native": {
-    "ms": 112.4,
-    "cost": 52207.07,
+    "ms": 109.8,
+    "cost": 118802.97,
     "gpu_nodes": 2,
-    "workers": 2,
+    "workers": 0,
     "nodes": {
      "Sort": 1,
-     "Gather": 1,
      "Custom Scan": 2,
      "Aggregate": 1,
      "CTE Scan": 2
     }
    },
    "model": {
-    "ms": 97.5,
+    "ms": 113.1,
     "cost": 5083.49,
     "gpu_nodes": 1,
     "workers": 0,
@@ -514,7 +507,7 @@
      "Hash": 1
     }
    },
-   "delta_pct": -13.26,
+   "delta_pct": 3.01,
    "plan_changed": true
   },
   {
@@ -525,9 +518,10 @@
     "partsupp",
     "customer"
    ],
+   "max_rel_rows": 400000,
    "workers": 2,
    "native": {
-    "ms": 219.6,
+    "ms": 209.7,
     "cost": 37016.03,
     "gpu_nodes": 1,
     "workers": 2,
@@ -542,7 +536,7 @@
     }
    },
    "model": {
-    "ms": 223.6,
+    "ms": 198.7,
     "cost": 36971.74,
     "gpu_nodes": 1,
     "workers": 2,
@@ -556,7 +550,7 @@
      "Custom Scan": 1
     }
    },
-   "delta_pct": 1.82,
+   "delta_pct": -5.25,
    "plan_changed": false
   },
   {
@@ -565,20 +559,20 @@
     "lineitem",
     "part"
    ],
-   "workers": 2,
+   "max_rel_rows": 490,
+   "workers": 0,
    "native": {
-    "ms": 79.3,
-    "cost": 54519.44,
+    "ms": 71.8,
+    "cost": 128134.51,
     "gpu_nodes": 2,
-    "workers": 2,
+    "workers": 0,
     "nodes": {
      "Aggregate": 1,
-     "Gather": 1,
      "Custom Scan": 2
     }
    },
    "model": {
-    "ms": 59.5,
+    "ms": 63.0,
     "cost": 5065.0,
     "gpu_nodes": 2,
     "workers": 0,
@@ -589,7 +583,7 @@
      "Hash": 1
     }
    },
-   "delta_pct": -24.97,
+   "delta_pct": -12.26,
    "plan_changed": false
   },
   {
@@ -598,9 +592,10 @@
     "customer",
     "orders"
    ],
+   "max_rel_rows": 1500000,
    "workers": 2,
    "native": {
-    "ms": 259.5,
+    "ms": 235.2,
     "cost": 43868.07,
     "gpu_nodes": 2,
     "workers": 2,
@@ -616,7 +611,7 @@
     }
    },
    "model": {
-    "ms": 240.1,
+    "ms": 231.4,
     "cost": 40222.39,
     "gpu_nodes": 2,
     "workers": 2,
@@ -630,7 +625,7 @@
      "Hash": 1
     }
    },
-   "delta_pct": -7.48,
+   "delta_pct": -1.62,
    "plan_changed": false
   }
  ],
@@ -639,7 +634,7 @@
   "compared": 17,
   "fallback": 0,
   "fallback_rate": 0.0,
-  "median_delta_pct": 1.82,
-  "plan_changed": 9
+  "median_delta_pct": 3.01,
+  "plan_changed": 7
  }
 }

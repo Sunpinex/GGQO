@@ -7,16 +7,16 @@
    "tables": [
     "lineitem"
    ],
-   "workers": 2,
+   "max_rel_rows": 1,
+   "workers": 0,
    "fallback": "simulated model failure",
    "native": {
-    "ms": 63.3,
-    "cost": 51233.63,
+    "ms": 52.6,
+    "cost": 120368.87,
     "gpu_nodes": 1,
-    "workers": 2,
+    "workers": 0,
     "nodes": {
      "Aggregate": 1,
-     "Gather": 1,
      "Custom Scan": 1
     }
    }

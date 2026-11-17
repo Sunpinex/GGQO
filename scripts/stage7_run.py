@@ -50,8 +50,18 @@ def node_types(node, acc=None):
     return acc
 
 
+def max_rel_rows(node) -> float:
+    best = 0.0
+    if node.get("Relation Name"):
+        best = max(best, node.get("Plan Rows", 0))
+    for c in node.get("Plans", []):
+        best = max(best, max_rel_rows(c))
+    return best
+
+
 def costs_finite(node) -> bool:
-    if not math.isfinite(node.get("Total Cost", 0.0)):
+    cost = node.get("Total Cost", 0.0)
+    if not math.isfinite(cost) or cost < 0:
         return False
     return all(costs_finite(c) for c in node.get("Plans", []))
 
@@ -101,10 +111,14 @@ def main() -> int:
             continue
         sql = f.read_text().strip().rstrip(";")
         tabs = tables_of(sql)
-        rows = {t: int(run_psql(env, "tpch", [f"SELECT count(*) FROM {t}"]).out.strip())
-                for t in tabs}
-        workers = parallel_workers(max(rows.values()))
-        rec = {"query": q, "tables": tabs, "workers": workers}
+        serial_plan = json.loads(
+            run_psql(env, "tpch",
+                     base + ["SET max_parallel_workers_per_gather = 0",
+                             f"EXPLAIN (FORMAT JSON) {sql}"],
+                     timeout_s=120).out)[0]["Plan"]
+        feature = max_rel_rows(serial_plan)
+        workers = parallel_workers(feature)
+        rec = {"query": q, "tables": tabs, "max_rel_rows": feature, "workers": workers}
         try:
             native = run(env, sql, base, workers, False, args.reps)
             if args.simulate_failure and first:
