@@ -3,7 +3,7 @@
   {
    "query": 3,
    "tables": 3,
-   "native_ms": 185.3,
+   "native_ms": 184.7,
    "gradient": {
     "mask": [
      true,
@@ -14,21 +14,22 @@
     "workers": 2,
     "cost_ms": 87.75
    },
-   "fusion": false,
+   "fusion_flag": false,
+   "preagg": false,
    "pinned_setting": "2MB",
    "pinned_used": true,
-   "validated_ms": 153.1,
+   "validated_ms": 166.1,
    "fallback": false,
-   "final_ms": 153.1,
-   "final_delta_pct": -17.38,
+   "final_ms": 166.1,
+   "final_delta_pct": -10.07,
    "result_equal": true,
    "plan_verified": true,
-   "search_ms": 4.94
+   "search_ms": 5.11
   },
   {
    "query": 5,
    "tables": 6,
-   "native_ms": 147.7,
+   "native_ms": 140.0,
    "gradient": {
     "mask": [
      true,
@@ -42,21 +43,22 @@
     "workers": 2,
     "cost_ms": 191.17
    },
-   "fusion": true,
-   "pinned_setting": "0",
-   "pinned_used": false,
-   "validated_ms": 171.9,
+   "fusion_flag": false,
+   "preagg": true,
+   "pinned_setting": "2MB",
+   "pinned_used": true,
+   "validated_ms": 169.0,
    "fallback": true,
-   "final_ms": 147.7,
+   "final_ms": 140.0,
    "final_delta_pct": 0.0,
    "result_equal": true,
    "plan_verified": true,
-   "search_ms": 19.07
+   "search_ms": 12.34
   },
   {
    "query": 6,
    "tables": 1,
-   "native_ms": 50.4,
+   "native_ms": 56.0,
    "gradient": {
     "mask": [
      true
@@ -65,21 +67,22 @@
     "workers": 2,
     "cost_ms": 9.83
    },
-   "fusion": true,
-   "pinned_setting": "2MB",
+   "fusion_flag": true,
+   "preagg": true,
+   "pinned_setting": "0",
    "pinned_used": false,
-   "validated_ms": 51.3,
-   "fallback": true,
-   "final_ms": 50.4,
-   "final_delta_pct": 0.0,
+   "validated_ms": 46.9,
+   "fallback": false,
+   "final_ms": 46.9,
+   "final_delta_pct": -16.25,
    "result_equal": true,
    "plan_verified": true,
-   "search_ms": 8.98
+   "search_ms": 9.7
   },
   {
    "query": 10,
    "tables": 4,
-   "native_ms": 347.1,
+   "native_ms": 332.3,
    "gradient": {
     "mask": [
      true,
@@ -91,21 +94,22 @@
     "workers": 2,
     "cost_ms": 122.13
    },
-   "fusion": false,
+   "fusion_flag": false,
+   "preagg": false,
    "pinned_setting": "2MB",
    "pinned_used": true,
-   "validated_ms": 245.1,
+   "validated_ms": 262.3,
    "fallback": false,
-   "final_ms": 245.1,
-   "final_delta_pct": -29.39,
+   "final_ms": 262.3,
+   "final_delta_pct": -21.07,
    "result_equal": true,
    "plan_verified": true,
-   "search_ms": 6.1
+   "search_ms": 12.22
   },
   {
    "query": 12,
    "tables": 2,
-   "native_ms": 94.8,
+   "native_ms": 93.9,
    "gradient": {
     "mask": [
      true,
@@ -115,21 +119,22 @@
     "workers": 2,
     "cost_ms": 85.74
    },
-   "fusion": false,
+   "fusion_flag": true,
+   "preagg": true,
    "pinned_setting": "0",
    "pinned_used": false,
-   "validated_ms": 92.8,
-   "fallback": false,
-   "final_ms": 92.8,
-   "final_delta_pct": -2.11,
+   "validated_ms": 98.0,
+   "fallback": true,
+   "final_ms": 93.9,
+   "final_delta_pct": 0.0,
    "result_equal": true,
    "plan_verified": true,
-   "search_ms": 5.98
+   "search_ms": 15.05
   },
   {
    "query": 14,
    "tables": 2,
-   "native_ms": 85.2,
+   "native_ms": 91.3,
    "gradient": {
     "mask": [
      true,
@@ -139,21 +144,22 @@
     "workers": 2,
     "cost_ms": 70.81
    },
-   "fusion": true,
+   "fusion_flag": true,
+   "preagg": true,
    "pinned_setting": "0",
    "pinned_used": false,
-   "validated_ms": 86.8,
+   "validated_ms": 95.4,
    "fallback": true,
-   "final_ms": 85.2,
+   "final_ms": 91.3,
    "final_delta_pct": 0.0,
    "result_equal": true,
    "plan_verified": true,
-   "search_ms": 3.97
+   "search_ms": 11.58
   },
   {
    "query": 19,
    "tables": 2,
-   "native_ms": 76.2,
+   "native_ms": 83.8,
    "gradient": {
     "mask": [
      true,
@@ -163,16 +169,17 @@
     "workers": 2,
     "cost_ms": 49.1
    },
-   "fusion": false,
-   "pinned_setting": "2MB",
+   "fusion_flag": false,
+   "preagg": true,
+   "pinned_setting": "0",
    "pinned_used": false,
-   "validated_ms": 77.7,
-   "fallback": true,
-   "final_ms": 76.2,
-   "final_delta_pct": 0.0,
+   "validated_ms": 75.6,
+   "fallback": false,
+   "final_ms": 75.6,
+   "final_delta_pct": -9.79,
    "result_equal": true,
    "plan_verified": true,
-   "search_ms": 7.88
+   "search_ms": 11.3
   }
  ]
 }
