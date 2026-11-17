@@ -77,6 +77,8 @@
 | `workingset.json` | 连接缓冲区工作集统计 |
 | `transfer_estimate.json` | 行数乘宽度的传输估计 |
 | `transfer_repro.json` | 阶段 6 传输用例复现 |
+| `structure_rank.json` | 八顺序秩相关与成对排序 |
+| `cpu_algos.json` | CPU 哈希、合并与嵌套循环对比 |
 | `dma_measured.json` | NVML PCIe 吞吐积分的实测 DMA |
 | `structure_fit.json` | 结构代价拟合与排序检验 |
 | `structure_data.json` | 五个顺序的稳态结构测量 |

@@ -1,0 +1,176 @@
+{
+ "n_points": 15,
+ "rank_corr": [
+  {
+   "query": 3,
+   "feature": "cost",
+   "spearman": -0.4
+  },
+  {
+   "query": 3,
+   "feature": "probe_rows",
+   "spearman": 0.8
+  },
+  {
+   "query": 3,
+   "feature": "max_inter",
+   "spearman": 0.8
+  },
+  {
+   "query": 3,
+   "feature": "sum_inter",
+   "spearman": 0.8
+  },
+  {
+   "query": 3,
+   "feature": "final_rows",
+   "spearman": 0.4
+  },
+  {
+   "query": 3,
+   "feature": "first_rows",
+   "spearman": 0.8
+  },
+  {
+   "query": 3,
+   "feature": "last_rows",
+   "spearman": -0.6
+  },
+  {
+   "query": 3,
+   "feature": "max_rows_pos",
+   "spearman": -0.6
+  },
+  {
+   "query": 3,
+   "feature": "ascending",
+   "spearman": -0.4
+  },
+  {
+   "query": 10,
+   "feature": "cost",
+   "spearman": 0.143
+  },
+  {
+   "query": 10,
+   "feature": "probe_rows",
+   "spearman": -0.333
+  },
+  {
+   "query": 10,
+   "feature": "max_inter",
+   "spearman": -0.476
+  },
+  {
+   "query": 10,
+   "feature": "sum_inter",
+   "spearman": -0.333
+  },
+  {
+   "query": 10,
+   "feature": "final_rows",
+   "spearman": -0.119
+  },
+  {
+   "query": 10,
+   "feature": "first_rows",
+   "spearman": -0.476
+  },
+  {
+   "query": 10,
+   "feature": "last_rows",
+   "spearman": -0.19
+  },
+  {
+   "query": 10,
+   "feature": "max_rows_pos",
+   "spearman": -0.167
+  },
+  {
+   "query": 10,
+   "feature": "ascending",
+   "spearman": -0.714
+  }
+ ],
+ "single_top1": [
+  {
+   "feature": "cost",
+   "hit": 0,
+   "total": 2
+  },
+  {
+   "feature": "probe_rows",
+   "hit": 1,
+   "total": 2
+  },
+  {
+   "feature": "max_inter",
+   "hit": 1,
+   "total": 2
+  },
+  {
+   "feature": "sum_inter",
+   "hit": 1,
+   "total": 2
+  },
+  {
+   "feature": "final_rows",
+   "hit": 1,
+   "total": 2
+  },
+  {
+   "feature": "first_rows",
+   "hit": 1,
+   "total": 2
+  },
+  {
+   "feature": "last_rows",
+   "hit": 0,
+   "total": 2
+  },
+  {
+   "feature": "max_rows_pos",
+   "hit": 0,
+   "total": 2
+  },
+  {
+   "feature": "ascending",
+   "hit": 0,
+   "total": 2
+  }
+ ],
+ "pairwise": {
+  "folds": [
+   {
+    "held_out": 3,
+    "top1_ok": true,
+    "weights": [
+     -309.4275,
+     256795.0809,
+     -38729.689,
+     256795.0809,
+     -305627.5776,
+     -110975.6636,
+     -132833.6809,
+     5.2598,
+     0.0975
+    ]
+   },
+   {
+    "held_out": 10,
+    "top1_ok": false,
+    "weights": [
+     86.1936,
+     -16954.0417,
+     4408.7322,
+     -16954.0417,
+     -53823.3625,
+     12914.885,
+     198459.9064,
+     -0.4107,
+     1.4505
+    ]
+   }
+  ]
+ }
+}

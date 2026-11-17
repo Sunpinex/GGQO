@@ -30,6 +30,7 @@ CASES = {
         {(0, 1): "k", (1, 2): "k", (2, 3): "k", (0, 3): "k", (3, 4): "k", (4, 5): "k"}),
     10: (["customer", "orders", "lineitem", "nation"],
          {(0, 1): "k", (1, 2): "k", (0, 3): "k"}),
+    19: (["part", "lineitem"], {(0, 1): "k"}),
 }
 
 
@@ -63,7 +64,7 @@ def main() -> int:
     base = [f"SET {k} = {v}" for k, v in tuning["configs"][tuning["best_config"]].items()]
     params = json.loads((ROOT / "results/stage8/estimator.json").read_text())["params"]
     rng = random.Random(7)
-    out = {"orders_per_query": 5, "cases": []}
+    out = {"orders_per_query": 8, "cases": []}
     for q, (tables, preds) in CASES.items():
         graph = QueryGraph(tables, preds)
         rows = {t: int(run_psql(env, "tpch", [f"SELECT count(*) FROM {t}"]).out.strip())
@@ -89,7 +90,7 @@ def main() -> int:
             picks.append(reversed_order)
         pool = [o for o in legal if o not in picks]
         rng.shuffle(pool)
-        picks += pool[:max(0, 5 - len(picks))]
+        picks += pool[:max(0, 8 - len(picks))]
 
         cases = []
         for order in picks:
