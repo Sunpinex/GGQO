@@ -24,6 +24,13 @@ WORKER_CHOICES = (0, 2)
 
 
 @dataclass
+class DecodeLimits:
+    max_relations: int = 12
+    max_candidates: int = 64
+
+
+
+@dataclass
 class QueryGraph:
     relations: list[str]
     predicates: dict[tuple[int, int], str]
@@ -95,9 +102,23 @@ def _dfs_order(graph: QueryGraph, tree: list[tuple[int, int]],
     return order
 
 
-def decode(graph: QueryGraph, sol: Solution) -> dict:
+def sample_tree(graph: QueryGraph, scores: np.ndarray, temperature: float = 1.0,
+                rng: np.random.Generator | None = None) -> list[tuple[int, int]]:
+    """按 Gumbel 扰动采样生成树；温度趋于 0 时收敛到最大生成树。"""
+    rng = np.random.default_rng() if rng is None else rng
+    noise = rng.gumbel(size=scores.shape)
+    return _kruskal(graph, scores + temperature * noise)
+
+
+def decode(graph: QueryGraph, sol: Solution, limits: DecodeLimits | None = None) -> dict:
     """解码为左深连接计划，并返回合法性检查结果。"""
     problems: list[str] = []
+    candidates = 1 if graph.n < 2 else graph.n ** (graph.n - 2)
+    if limits is not None:
+        if graph.n > limits.max_relations:
+            problems.append(f"relation-cap:{graph.n}>{limits.max_relations}")
+        if candidates > limits.max_candidates:
+            problems.append(f"candidate-cap:{candidates}>{limits.max_candidates}")
     tree = _kruskal(graph, sol.adjacency)
     if len(tree) != graph.n - 1:
         problems.append("spanning-tree-not-connected")
@@ -153,6 +174,9 @@ def decode(graph: QueryGraph, sol: Solution) -> dict:
         "joins": joins,
         "legal": not problems,
         "problems": problems,
+        "candidates_estimate": candidates,
+        "max_relations": limits.max_relations if limits else None,
+        "max_candidates": limits.max_candidates if limits else None,
     }
 
 

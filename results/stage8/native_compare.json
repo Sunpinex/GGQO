@@ -1,0 +1,91 @@
+{
+ "cases": [
+  {
+   "query": 3,
+   "overrides": [
+    "1,2,3=258743",
+    "1,2=57978"
+   ],
+   "joins": [
+    {
+     "relids": [
+      1,
+      2,
+      3
+     ],
+     "rows": 258743.2,
+     "actual": 30130.0
+    },
+    {
+     "relids": [
+      1,
+      2
+     ],
+     "rows": 57978.5,
+     "actual": 146895.0
+    }
+   ],
+   "native": {
+    "ms": 1318.9,
+    "cost": 208651.56,
+    "plan": "5b1e23cce6ab"
+   },
+   "estimator": {
+    "ms": 504.6,
+    "cost": 195172.68,
+    "plan": "1471504e02c1"
+   },
+   "delta_pct": -61.74,
+   "plan_changed": true
+  },
+  {
+   "query": 10,
+   "overrides": [
+    "1,2,3,4=11924",
+    "1,2,3=40126",
+    "2,3=126004"
+   ],
+   "joins": [
+    {
+     "relids": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "rows": 11924.4,
+     "actual": 94907.0
+    },
+    {
+     "relids": [
+      1,
+      2,
+      3
+     ],
+     "rows": 40126.4,
+     "actual": 94907.0
+    },
+    {
+     "relids": [
+      2,
+      3
+     ],
+     "rows": 126004.5,
+     "actual": 94907.0
+    }
+   ],
+   "native": {
+    "ms": 353.9,
+    "cost": 155239.28,
+    "plan": "7e4eeafb6dd5"
+   },
+   "estimator": {
+    "ms": 333.4,
+    "cost": 152853.72,
+    "plan": "b2d7dbe64077"
+   },
+   "delta_pct": -5.79,
+   "plan_changed": true
+  }
+ ]
+}

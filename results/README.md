@@ -52,6 +52,8 @@
 | `plan_consistency.json` | 真实计划的结构一致性 |
 | `cardinality.jsonl` | 连接基数样本 |
 | `estimator.json` | 基础估计器参数与指标 |
+| `gradient.json` | 链式梯度与结构扰动 |
+| `native_compare.json` | 估计器基数的原生规划器对照 |
 
 ## 归档
 
