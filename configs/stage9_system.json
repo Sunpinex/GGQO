@@ -1,0 +1,39 @@
+{
+ "version": "stage9-2026-11-17",
+ "entry": "scripts/stage9_coverage.py",
+ "model": {
+  "source": "src/ggqo2/costmodel.py",
+  "ms_per_cost": 0.0037,
+  "join_input": "GpuJoin buffer bytes"
+ },
+ "estimator": {
+  "path": "results/stage8/estimator.json",
+  "type": "linear"
+ },
+ "search": {
+  "structure": "ascending",
+  "device": "gradient 200 steps, lr 1.0, projection + local flips",
+  "residency": ["cache on/off", "pinned 2MB"],
+  "fusion": ["enable_fusion on/off", "enable_gpupreagg on/off"],
+  "workers": [0, 2],
+  "candidates": 8,
+  "timeout_ms": "max(500, 2*native_warm)"
+ },
+ "gate": {
+  "warmup": 1,
+  "reps": 3,
+  "criterion": "validated warm median <= native warm median",
+  "fallback": "native",
+  "peak_limit_mib": 4096
+ },
+ "split": {
+  "dev": [3, 5, 6, 10, 12],
+  "val": [14, 19]
+ },
+ "supported_queries": [3, 5, 6, 10, 12, 14, 19],
+ "boundaries": [
+  "fusion mapping per node has no interface",
+  "GPU algorithm space is hash only",
+  "structure uses ascending heuristic"
+ ]
+}
