@@ -77,7 +77,7 @@ def main() -> int:
     tuning = json.loads((ROOT / "results/stage4/tuning_summary.json").read_text())
     base = [f"SET {k} = {v}" for k, v in tuning["configs"][tuning["best_config"]].items()]
     params = json.loads((ROOT / "results/stage8/estimator.json").read_text())["params"]
-    out = {"top_k": 3, "cases": []}
+    out = {"top_k": 8, "cases": []}
     for q, tables in TABLES.items():
         graph = QueryGraph(tables, {}) if False else QueryGraph(tables, {
             (i, i + 1): "k = k" for i in range(len(tables) - 1)})
@@ -97,13 +97,13 @@ def main() -> int:
 
         t_search = time.monotonic()
         order = list(range(len(tables)))
+        mask = tuple([True] * len(tables))
         scored = []
-        for mask in itertools.product([False, True], repeat=len(tables)):
-            for cache, fusion, workers in itertools.product((False, True),
-                                                            (False, True), (0, 2)):
-                cost = search.score_order(graph, order, np.array(mask, dtype=float),
-                                          float(cache), workers, rows, widths, params)
-                scored.append((cost, mask, cache, fusion, workers))
+        for cache, fusion, workers in itertools.product((False, True),
+                                                        (False, True), (0, 2)):
+            cost = search.score_order(graph, order, np.array(mask, dtype=float),
+                                      float(cache), workers, rows, widths, params)
+            scored.append((cost, mask, cache, fusion, workers))
         scored.sort(key=lambda x: x[0])
         search_ms = (time.monotonic() - t_search) * 1000
         top = scored[:out["top_k"]]

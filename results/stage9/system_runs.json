@@ -1,9 +1,9 @@
 {
- "top_k": 3,
+ "top_k": 8,
  "cases": [
   {
    "query": 3,
-   "native_ms": 184.4,
+   "native_ms": 188.4,
    "selected": {
     "mask": [
      true,
@@ -12,23 +12,23 @@
     ],
     "cache": true,
     "fusion": false,
-    "workers": 2,
-    "probe_ms": 186.5
+    "workers": 0,
+    "probe_ms": 155.6
    },
-   "validated_ms": 178.3,
-   "selected_delta_pct": -3.32,
+   "validated_ms": 165.6,
+   "selected_delta_pct": -12.11,
    "fallback": false,
-   "final_ms": 178.3,
-   "final_delta_pct": -3.32,
+   "final_ms": 165.6,
+   "final_delta_pct": -12.11,
    "result_equal": true,
    "plan_verified": true,
    "overhead": {
-    "native_wall_ms": 621.6,
-    "search_ms": 0.84,
-    "probe_ms": 624.5,
-    "validate_ms": 602.3,
-    "planning_ms": 1.778,
-    "probe_executions": 3
+    "native_wall_ms": 632.1,
+    "search_ms": 0.26,
+    "probe_ms": 1562.6,
+    "validate_ms": 561.0,
+    "planning_ms": 1.889,
+    "probe_executions": 8
    },
    "probes": [
     {
@@ -41,7 +41,7 @@
      "cache": true,
      "fusion": false,
      "workers": 2,
-     "probe_ms": 186.5,
+     "probe_ms": 168.4,
      "plan": {
       "matched": true,
       "mismatches": []
@@ -57,35 +57,113 @@
      "cache": true,
      "fusion": true,
      "workers": 2,
-     "probe_ms": 193.0,
+     "probe_ms": 209.6,
      "plan": {
       "matched": true,
       "mismatches": []
      }
     },
     {
-     "cost_ms": 92.61,
+     "cost_ms": 123.1,
      "mask": [
-      false,
+      true,
+      true,
+      true
+     ],
+     "cache": false,
+     "fusion": false,
+     "workers": 2,
+     "probe_ms": 170.1,
+     "plan": {
+      "matched": true,
+      "mismatches": []
+     }
+    },
+    {
+     "cost_ms": 123.1,
+     "mask": [
+      true,
+      true,
+      true
+     ],
+     "cache": false,
+     "fusion": true,
+     "workers": 2,
+     "probe_ms": 181.5,
+     "plan": {
+      "matched": true,
+      "mismatches": []
+     }
+    },
+    {
+     "cost_ms": 257.04,
+     "mask": [
+      true,
       true,
       true
      ],
      "cache": true,
      "fusion": false,
-     "workers": 2,
-     "probe_ms": 170.6,
+     "workers": 0,
+     "probe_ms": 155.6,
      "plan": {
-      "matched": false,
-      "mismatches": [
-       "device:customer:gpu"
-      ]
+      "matched": true,
+      "mismatches": []
+     }
+    },
+    {
+     "cost_ms": 257.04,
+     "mask": [
+      true,
+      true,
+      true
+     ],
+     "cache": true,
+     "fusion": true,
+     "workers": 0,
+     "probe_ms": 163.5,
+     "plan": {
+      "matched": true,
+      "mismatches": []
+     }
+    },
+    {
+     "cost_ms": 360.61,
+     "mask": [
+      true,
+      true,
+      true
+     ],
+     "cache": false,
+     "fusion": false,
+     "workers": 0,
+     "probe_ms": 159.2,
+     "plan": {
+      "matched": true,
+      "mismatches": []
+     }
+    },
+    {
+     "cost_ms": 360.61,
+     "mask": [
+      true,
+      true,
+      true
+     ],
+     "cache": false,
+     "fusion": true,
+     "workers": 0,
+     "probe_ms": 184.6,
+     "plan": {
+      "matched": true,
+      "mismatches": []
      }
     }
    ]
   },
   {
    "query": 5,
-   "native_ms": 143.9,
+   "native_ms": 154.2,
    "selected": {
     "mask": [
      true,
@@ -98,22 +176,22 @@
     "cache": true,
     "fusion": true,
     "workers": 2,
-    "probe_ms": 156.1
+    "probe_ms": 160.7
    },
-   "validated_ms": 170.9,
-   "selected_delta_pct": 18.75,
+   "validated_ms": 175.0,
+   "selected_delta_pct": 13.48,
    "fallback": true,
-   "final_ms": 143.9,
+   "final_ms": 154.2,
    "final_delta_pct": 0.0,
    "result_equal": true,
    "plan_verified": true,
    "overhead": {
-    "native_wall_ms": 526.9,
-    "search_ms": 18.25,
-    "probe_ms": 613.7,
-    "validate_ms": 592.3,
-    "planning_ms": 7.062,
-    "probe_executions": 3
+    "native_wall_ms": 527.4,
+    "search_ms": 1.01,
+    "probe_ms": 1655.8,
+    "validate_ms": 611.9,
+    "planning_ms": 7.279,
+    "probe_executions": 8
    },
    "probes": [
     {
@@ -129,7 +207,7 @@
      "cache": true,
      "fusion": false,
      "workers": 2,
-     "probe_ms": 189.0,
+     "probe_ms": 169.6,
      "plan": {
       "matched": true,
       "mismatches": []
@@ -148,16 +226,54 @@
      "cache": true,
      "fusion": true,
      "workers": 2,
-     "probe_ms": 156.1,
+     "probe_ms": 160.7,
      "plan": {
       "matched": true,
       "mismatches": []
      }
     },
     {
-     "cost_ms": 196.03,
+     "cost_ms": 231.14,
      "mask": [
-      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "cache": false,
+     "fusion": false,
+     "workers": 2,
+     "probe_ms": 181.7,
+     "plan": {
+      "matched": true,
+      "mismatches": []
+     }
+    },
+    {
+     "cost_ms": 231.14,
+     "mask": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "cache": false,
+     "fusion": true,
+     "workers": 2,
+     "probe_ms": 168.1,
+     "plan": {
+      "matched": true,
+      "mismatches": []
+     }
+    },
+    {
+     "cost_ms": 560.0,
+     "mask": [
+      true,
       true,
       true,
       true,
@@ -166,20 +282,75 @@
      ],
      "cache": true,
      "fusion": false,
-     "workers": 2,
-     "probe_ms": 190.6,
+     "workers": 0,
+     "probe_ms": 202.3,
      "plan": {
-      "matched": false,
-      "mismatches": [
-       "device:customer:gpu"
-      ]
+      "matched": true,
+      "mismatches": []
+     }
+    },
+    {
+     "cost_ms": 560.0,
+     "mask": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "cache": true,
+     "fusion": true,
+     "workers": 0,
+     "probe_ms": 176.4,
+     "plan": {
+      "matched": true,
+      "mismatches": []
+     }
+    },
+    {
+     "cost_ms": 677.08,
+     "mask": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "cache": false,
+     "fusion": false,
+     "workers": 0,
+     "probe_ms": 208.5,
+     "plan": {
+      "matched": true,
+      "mismatches": []
+     }
+    },
+    {
+     "cost_ms": 677.08,
+     "mask": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "cache": false,
+     "fusion": true,
+     "workers": 0,
+     "probe_ms": 214.7,
+     "plan": {
+      "matched": true,
+      "mismatches": []
      }
     }
    ]
   },
   {
    "query": 10,
-   "native_ms": 362.9,
+   "native_ms": 353.5,
    "selected": {
     "mask": [
      true,
@@ -187,25 +358,25 @@
      true,
      true
     ],
-    "cache": true,
-    "fusion": false,
-    "workers": 2,
-    "probe_ms": 284.3
+    "cache": false,
+    "fusion": true,
+    "workers": 0,
+    "probe_ms": 272.6
    },
-   "validated_ms": 287.1,
-   "selected_delta_pct": -20.88,
+   "validated_ms": 311.0,
+   "selected_delta_pct": -12.03,
    "fallback": false,
-   "final_ms": 287.1,
-   "final_delta_pct": -20.88,
+   "final_ms": 311.0,
+   "final_delta_pct": -12.03,
    "result_equal": true,
    "plan_verified": true,
    "overhead": {
-    "native_wall_ms": 1173.0,
-    "search_ms": 8.19,
-    "probe_ms": 978.3,
-    "validate_ms": 910.8,
-    "planning_ms": 1.79,
-    "probe_executions": 3
+    "native_wall_ms": 1153.3,
+    "search_ms": 0.22,
+    "probe_ms": 2544.1,
+    "validate_ms": 990.5,
+    "planning_ms": 3.002,
+    "probe_executions": 8
    },
    "probes": [
     {
@@ -219,7 +390,7 @@
      "cache": true,
      "fusion": false,
      "workers": 2,
-     "probe_ms": 284.3,
+     "probe_ms": 289.5,
      "plan": {
       "matched": true,
       "mismatches": []
@@ -236,29 +407,112 @@
      "cache": true,
      "fusion": true,
      "workers": 2,
-     "probe_ms": 323.1,
+     "probe_ms": 306.1,
      "plan": {
       "matched": true,
       "mismatches": []
      }
     },
     {
-     "cost_ms": 126.99,
+     "cost_ms": 158.96,
      "mask": [
-      false,
+      true,
+      true,
+      true,
+      true
+     ],
+     "cache": false,
+     "fusion": false,
+     "workers": 2,
+     "probe_ms": 287.9,
+     "plan": {
+      "matched": true,
+      "mismatches": []
+     }
+    },
+    {
+     "cost_ms": 158.96,
+     "mask": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "cache": false,
+     "fusion": true,
+     "workers": 2,
+     "probe_ms": 308.4,
+     "plan": {
+      "matched": true,
+      "mismatches": []
+     }
+    },
+    {
+     "cost_ms": 357.77,
+     "mask": [
+      true,
       true,
       true,
       true
      ],
      "cache": true,
      "fusion": false,
-     "workers": 2,
-     "probe_ms": 312.4,
+     "workers": 0,
+     "probe_ms": 306.3,
      "plan": {
-      "matched": false,
-      "mismatches": [
-       "device:customer:gpu"
-      ]
+      "matched": true,
+      "mismatches": []
+     }
+    },
+    {
+     "cost_ms": 357.77,
+     "mask": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "cache": true,
+     "fusion": true,
+     "workers": 0,
+     "probe_ms": 305.0,
+     "plan": {
+      "matched": true,
+      "mismatches": []
+     }
+    },
+    {
+     "cost_ms": 465.65,
+     "mask": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "cache": false,
+     "fusion": false,
+     "workers": 0,
+     "probe_ms": 311.9,
+     "plan": {
+      "matched": true,
+      "mismatches": []
+     }
+    },
+    {
+     "cost_ms": 465.65,
+     "mask": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "cache": false,
+     "fusion": true,
+     "workers": 0,
+     "probe_ms": 272.6,
+     "plan": {
+      "matched": true,
+      "mismatches": []
      }
     }
    ]
