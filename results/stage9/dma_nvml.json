@@ -1,0 +1,49 @@
+{
+ "counter": "NVML_PCIE_UTIL_TX_BYTES (KB/s integrated)",
+ "cases": [
+  {
+   "query": 3,
+   "samples": 3,
+   "tx_mib": 191.85,
+   "per_gpu_mib": [
+    59.16,
+    3.92,
+    29.53,
+    99.24
+   ]
+  },
+  {
+   "query": 5,
+   "samples": 2,
+   "tx_mib": 253.01,
+   "per_gpu_mib": [
+    97.34,
+    141.69,
+    12.94,
+    1.05
+   ]
+  },
+  {
+   "query": 10,
+   "samples": 4,
+   "tx_mib": 94.79,
+   "per_gpu_mib": [
+    67.72,
+    4.8,
+    20.9,
+    1.37
+   ]
+  },
+  {
+   "query": 14,
+   "samples": 2,
+   "tx_mib": 7.02,
+   "per_gpu_mib": [
+    0.43,
+    3.47,
+    2.74,
+    0.37
+   ]
+  }
+ ]
+}

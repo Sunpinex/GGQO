@@ -77,6 +77,7 @@
 | `workingset.json` | 连接缓冲区工作集统计 |
 | `transfer_estimate.json` | 行数乘宽度的传输估计 |
 | `transfer_repro.json` | 阶段 6 传输用例复现 |
+| `dma_measured.json` | NVML PCIe 吞吐积分的实测 DMA |
 
 ## 归档
 
