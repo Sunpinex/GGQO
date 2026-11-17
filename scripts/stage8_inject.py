@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""阶段 8：把解码描述映射为 GUC 并执行，验证结果与可注入性。"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+
+from ggqo2.config import load_env  # noqa: E402
+from ggqo2.db import result_digest, run_psql  # noqa: E402
+from ggqo2.representation import QueryGraph, Solution, decode, one_hot_tree  # noqa: E402
+
+QUERY_DIR = Path("/home/xsy/GGQO/tpchgen/queries")
+GRAPHS = {
+    3: (["customer", "orders", "lineitem"],
+        {(0, 1): "c_custkey = o_custkey", (1, 2): "o_orderkey = l_orderkey"}),
+    10: (["customer", "orders", "lineitem", "nation"],
+         {(0, 1): "c_custkey = o_custkey", (1, 2): "o_orderkey = l_orderkey",
+          (0, 3): "c_nationkey = n_nationkey"}),
+}
+
+
+def solution(graph):
+    return Solution(
+        adjacency=one_hot_tree(graph, [(i, i + 1) for i in range(graph.n - 1)]),
+        device=np.full(graph.n, 1.0),
+        algo_gpu=np.tile([1.0, 0.0], (graph.n, 1)),
+        algo_cpu=np.tile([1.0, 0.0, 0.0], (graph.n, 1)),
+        direction=np.zeros(graph.n),
+        residency=np.ones(graph.n),
+        parallel=np.array([0.0, 1.0]),
+    )
+
+
+def gucs_for(desc: dict, order_idx: list[int], graph: QueryGraph) -> list[str]:
+    """把解码描述映射为设备、顺序、并行、缓存的 GUC。"""
+    scan = ";".join(f"scan:{i + 1}={desc['devices'][r]}"
+                    for i, r in enumerate(graph.relations))
+    joins = []
+    for pos in range(1, len(order_idx)):
+        ids = ",".join(str(i + 1) for i in order_idx[:pos + 1])
+        rel = graph.relations[order_idx[pos]]
+        joins.append(f"join:{ids}={desc['devices'][rel]}")
+    out = [f"SET pg_strom.device_map = '{scan + ';' + ';'.join(joins)}'",
+           f"SET pg_strom.join_order = '{','.join(str(i + 1) for i in order_idx)}'",
+           f"SET max_parallel_workers_per_gather = {desc['workers']}",
+           "SET pg_strom.enable_gpucache = 'on'",
+           "SET pg_strom.pinned_inner_buffer_threshold = '0'"]
+    return out
+
+
+def plan(env, sql, prelude):
+    res = run_psql(env, "tpch", prelude + [f"EXPLAIN (FORMAT JSON) {sql}"], timeout_s=120)
+    if res.rc != 0:
+        raise RuntimeError(res.err[:160])
+    return json.loads(res.out)[0]["Plan"]
+
+
+def main() -> int:
+    env = load_env(ROOT / "configs" / "server.yaml")
+    tuning = json.loads((ROOT / "results/stage4/tuning_summary.json").read_text())
+    base = [f"SET {k} = {v}" for k, v in tuning["configs"][tuning["best_config"]].items()]
+    out = {"cases": []}
+    for q, (relations, preds) in GRAPHS.items():
+        graph = QueryGraph(relations, preds)
+        desc = decode(graph, solution(graph))
+        order_idx = [graph.relations.index(r) for r in desc["order"]]
+        injected = plan(env, (QUERY_DIR / f"tpch-{q:02d}.sql").read_text().strip().rstrip(";"),
+                        base + gucs_for(desc, order_idx, graph))
+        sql = (QUERY_DIR / f"tpch-{q:02d}.sql").read_text().strip().rstrip(";")
+        n0, h0, _ = result_digest(env, "tpch", sql, base)
+        try:
+            n1, h1, res = result_digest(env, "tpch", sql, base + gucs_for(desc, order_idx, graph))
+            err = None
+        except Exception as exc:
+            n1 = h1 = None
+            err = str(exc)[:160]
+            res = None
+        out["cases"].append({
+            "query": q,
+            "decoded_order": desc["order"],
+            "decoded_devices": desc["devices"],
+            "gucs": gucs_for(desc, order_idx, graph),
+            "injected_plan_cost": round(injected["Total Cost"], 2),
+            "injected_gpu_only": "GPU" in " ".join(k for k in injected if isinstance(k, str)),
+            "native_rows": n0, "injected_rows": n1,
+            "result_equal": h0 == h1 if h1 is not None else False,
+            "injected_ms": round(res.elapsed_ms, 1) if res else None,
+            "error": err,
+        })
+        print(out["cases"][-1], flush=True)
+    p = ROOT / "results/stage8"
+    p.mkdir(parents=True, exist_ok=True)
+    (p / "inject_decode.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n",
+                                          encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -83,7 +83,9 @@ def main() -> int:
         def run(extra):
             vals, root_cost, h = [], None, None
             for _ in range(2):
-                res = run_psql(env, "tpch", base + ["SET max_parallel_workers_per_gather=0"] +
+                res = run_psql(env, "tpch",
+                               base + ["SET max_parallel_workers_per_gather=0",
+                                       "SET pg_strom.model_costs='on'"] +
                                extra + [f"EXPLAIN (ANALYZE, FORMAT JSON) {sql}"],
                                timeout_s=240)
                 doc = json.loads(res.out)[0]

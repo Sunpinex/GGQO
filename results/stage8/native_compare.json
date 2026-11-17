@@ -26,16 +26,16 @@
     }
    ],
    "native": {
-    "ms": 1318.9,
-    "cost": 208651.56,
-    "plan": "5b1e23cce6ab"
+    "ms": 342.8,
+    "cost": 97585.11,
+    "plan": "04bebee7ce29"
    },
    "estimator": {
-    "ms": 504.6,
-    "cost": 195172.68,
-    "plan": "1471504e02c1"
+    "ms": 285.7,
+    "cost": 86372.21,
+    "plan": "3c19a7fb3f93"
    },
-   "delta_pct": -61.74,
+   "delta_pct": -16.66,
    "plan_changed": true
   },
   {
@@ -75,16 +75,16 @@
     }
    ],
    "native": {
-    "ms": 353.9,
-    "cost": 155239.28,
-    "plan": "7e4eeafb6dd5"
+    "ms": 577.0,
+    "cost": 49030.57,
+    "plan": "66ebb7d85027"
    },
    "estimator": {
-    "ms": 333.4,
-    "cost": 152853.72,
-    "plan": "b2d7dbe64077"
+    "ms": 573.9,
+    "cost": 47053.93,
+    "plan": "7937aa595dc1"
    },
-   "delta_pct": -5.79,
+   "delta_pct": -0.54,
    "plan_changed": true
   }
  ]

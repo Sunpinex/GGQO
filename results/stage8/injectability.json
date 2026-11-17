@@ -1,0 +1,86 @@
+{
+ "query": 3,
+ "baseline_plan": "19fb81969f47",
+ "baseline_rows": 11378,
+ "controls": [
+  {
+   "control": "baseline",
+   "mechanism": "none",
+   "strength": "none",
+   "plan_changed": false,
+   "result_equal": true,
+   "result_risk": false,
+   "error": null
+  },
+  {
+   "control": "scan_device_cpu",
+   "mechanism": "device_map",
+   "strength": "hard",
+   "plan_changed": true,
+   "result_equal": true,
+   "result_risk": false,
+   "error": null
+  },
+  {
+   "control": "join_order",
+   "mechanism": "join_order",
+   "strength": "hard",
+   "plan_changed": false,
+   "result_equal": true,
+   "result_risk": false,
+   "error": null
+  },
+  {
+   "control": "parallel_off",
+   "mechanism": "max_parallel",
+   "strength": "hard",
+   "plan_changed": true,
+   "result_equal": true,
+   "result_risk": false,
+   "error": null
+  },
+  {
+   "control": "cache_off",
+   "mechanism": "enable_gpucache",
+   "strength": "soft",
+   "plan_changed": false,
+   "result_equal": true,
+   "result_risk": false,
+   "error": null
+  },
+  {
+   "control": "fusion_off",
+   "mechanism": "enable_gpupreagg",
+   "strength": "hard",
+   "plan_changed": true,
+   "result_equal": true,
+   "result_risk": false,
+   "error": null
+  },
+  {
+   "control": "pinned_1mb",
+   "mechanism": "pinned_threshold",
+   "strength": "hard",
+   "plan_changed": true,
+   "result_equal": false,
+   "result_risk": true,
+   "error": null
+  },
+  {
+   "control": "algorithm_gpu_nestloop",
+   "mechanism": "none",
+   "strength": "unavailable",
+   "plan_changed": null,
+   "result_equal": null,
+   "error": "GPU 嵌套循环仅在无哈希键时作为回退，无独立开关"
+  },
+  {
+   "control": "build_side_swap",
+   "mechanism": "none",
+   "strength": "unavailable",
+   "plan_changed": null,
+   "result_equal": null,
+   "error": "构建侧由规划器决定，无独立开关"
+  }
+ ]
+}

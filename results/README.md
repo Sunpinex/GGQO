@@ -54,6 +54,8 @@
 | `estimator.json` | 基础估计器参数与指标 |
 | `gradient.json` | 链式梯度与结构扰动 |
 | `native_compare.json` | 估计器基数的原生规划器对照 |
+| `inject_decode.json` | 解码计划的注入与结果一致性 |
+| `injectability.json` | 逐层可注入性矩阵 |
 
 ## 归档
 
