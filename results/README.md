@@ -114,6 +114,7 @@
 | 文件 | 内容 |
 | --- | --- |
 | `inventory.json` | TPC-H 22 条覆盖与 JOB 对照清点 |
+| `b4_baseline.json` | B4 强解耦基线四配置测量 |
 
 ## 归档
 
