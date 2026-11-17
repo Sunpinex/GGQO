@@ -1,0 +1,39 @@
+{
+ "n": 25,
+ "variants": {
+  "qerror": {
+   "sign_accuracy": 0.75,
+   "sign_n": 8,
+   "same_accuracy": 0.0,
+   "same_n": 17,
+   "value_mae": 0.863
+  },
+  "cost_value": {
+   "sign_accuracy": 0.875,
+   "sign_n": 8,
+   "same_accuracy": 0.0,
+   "same_n": 17,
+   "value_mae": 0.913
+  },
+  "naive": {
+   "sign_accuracy": 0.5,
+   "sign_n": 8,
+   "same_accuracy": 0.471,
+   "same_n": 17,
+   "value_mae": null
+  },
+  "direction": {
+   "sign_accuracy": 0.375,
+   "sign_n": 8,
+   "same_accuracy": 0.529,
+   "same_n": 17,
+   "value_mae": null
+  }
+ },
+ "collection": {
+  "pairs": 25,
+  "executions_per_pair": 4,
+  "total_executions": 100,
+  "note": "含基准与扰动各四次执行"
+ }
+}
