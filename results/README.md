@@ -69,6 +69,7 @@
 | `selection.json` | 选择集、复核集与原生门禁 |
 | `system_runs.json` | 端到端系统、探测复核与开销 |
 | `memory.json` | 峰值显存与首次/后续执行耗时 |
+| `system_warm.json` | 稳态口径的系统结果与门禁 |
 
 ## 归档
 
