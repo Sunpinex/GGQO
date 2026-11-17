@@ -1,0 +1,256 @@
+{
+ "model_version": "stage7-2026-11-17",
+ "reps": 3,
+ "runs": [
+  {
+   "query": 3,
+   "tables": [
+    "customer",
+    "orders",
+    "lineitem"
+   ],
+   "max_rel_rows": 322290,
+   "workers": 2,
+   "native": {
+    "ms": 193.0,
+    "cost": 149248.17,
+    "gpu_nodes": 3,
+    "workers": 2,
+    "nodes": {
+     "Sort": 1,
+     "Gather": 1,
+     "Custom Scan": 3
+    }
+   },
+   "model": {
+    "ms": 334.5,
+    "cost": 97585.11,
+    "gpu_nodes": 3,
+    "workers": 0,
+    "nodes": {
+     "Sort": 1,
+     "Custom Scan": 3
+    }
+   },
+   "delta_pct": 73.32,
+   "plan_changed": false
+  },
+  {
+   "query": 5,
+   "tables": [
+    "supplier",
+    "customer",
+    "orders",
+    "lineitem",
+    "nation",
+    "region"
+   ],
+   "max_rel_rows": 10000,
+   "workers": 0,
+   "native": {
+    "ms": 147.6,
+    "cost": 149436.53,
+    "gpu_nodes": 3,
+    "workers": 0,
+    "nodes": {
+     "Sort": 2,
+     "Aggregate": 1,
+     "Custom Scan": 3,
+     "Hash Join": 1,
+     "Seq Scan": 3,
+     "Hash": 1
+    }
+   },
+   "model": {
+    "ms": 176.9,
+    "cost": 37731.14,
+    "gpu_nodes": 2,
+    "workers": 0,
+    "nodes": {
+     "Sort": 2,
+     "Aggregate": 1,
+     "Custom Scan": 2,
+     "Seq Scan": 4,
+     "Hash Join": 3,
+     "Hash": 3
+    }
+   },
+   "delta_pct": 19.85,
+   "plan_changed": true
+  },
+  {
+   "query": 6,
+   "tables": [
+    "lineitem"
+   ],
+   "max_rel_rows": 1,
+   "workers": 0,
+   "native": {
+    "ms": 56.2,
+    "cost": 120368.87,
+    "gpu_nodes": 1,
+    "workers": 0,
+    "nodes": {
+     "Aggregate": 1,
+     "Custom Scan": 1
+    }
+   },
+   "model": {
+    "ms": 49.6,
+    "cost": 3055.69,
+    "gpu_nodes": 1,
+    "workers": 0,
+    "nodes": {
+     "Aggregate": 1,
+     "Custom Scan": 1
+    }
+   },
+   "delta_pct": -11.74,
+   "plan_changed": false
+  },
+  {
+   "query": 10,
+   "tables": [
+    "customer",
+    "orders",
+    "lineitem",
+    "nation"
+   ],
+   "max_rel_rows": 54393,
+   "workers": 0,
+   "native": {
+    "ms": 353.7,
+    "cost": 155239.28,
+    "gpu_nodes": 3,
+    "workers": 0,
+    "nodes": {
+     "Limit": 1,
+     "Sort": 1,
+     "Custom Scan": 3,
+     "Seq Scan": 1
+    }
+   },
+   "model": {
+    "ms": 578.9,
+    "cost": 49030.57,
+    "gpu_nodes": 2,
+    "workers": 0,
+    "nodes": {
+     "Limit": 1,
+     "Sort": 2,
+     "Aggregate": 1,
+     "Hash Join": 3,
+     "Custom Scan": 2,
+     "Hash": 3,
+     "Seq Scan": 2
+    }
+   },
+   "delta_pct": 63.67,
+   "plan_changed": true
+  },
+  {
+   "query": 12,
+   "tables": [
+    "orders",
+    "lineitem"
+   ],
+   "max_rel_rows": 29006,
+   "workers": 0,
+   "native": {
+    "ms": 103.1,
+    "cost": 148798.44,
+    "gpu_nodes": 2,
+    "workers": 0,
+    "nodes": {
+     "Custom Scan": 2
+    }
+   },
+   "model": {
+    "ms": 97.9,
+    "cost": 31180.1,
+    "gpu_nodes": 2,
+    "workers": 0,
+    "nodes": {
+     "Custom Scan": 2
+    }
+   },
+   "delta_pct": -5.04,
+   "plan_changed": false
+  },
+  {
+   "query": 14,
+   "tables": [
+    "lineitem",
+    "part"
+   ],
+   "max_rel_rows": 80483,
+   "workers": 0,
+   "native": {
+    "ms": 92.3,
+    "cost": 124512.46,
+    "gpu_nodes": 2,
+    "workers": 0,
+    "nodes": {
+     "Aggregate": 1,
+     "Custom Scan": 2
+    }
+   },
+   "model": {
+    "ms": 132.0,
+    "cost": 17348.2,
+    "gpu_nodes": 1,
+    "workers": 0,
+    "nodes": {
+     "Aggregate": 1,
+     "Hash Join": 1,
+     "Custom Scan": 1,
+     "Hash": 1,
+     "Seq Scan": 1
+    }
+   },
+   "delta_pct": 43.01,
+   "plan_changed": true
+  },
+  {
+   "query": 19,
+   "tables": [
+    "lineitem",
+    "part"
+   ],
+   "max_rel_rows": 490,
+   "workers": 0,
+   "native": {
+    "ms": 79.7,
+    "cost": 128134.51,
+    "gpu_nodes": 2,
+    "workers": 0,
+    "nodes": {
+     "Aggregate": 1,
+     "Custom Scan": 2
+    }
+   },
+   "model": {
+    "ms": 70.0,
+    "cost": 5065.0,
+    "gpu_nodes": 2,
+    "workers": 0,
+    "nodes": {
+     "Aggregate": 1,
+     "Hash Join": 1,
+     "Custom Scan": 2,
+     "Hash": 1
+    }
+   },
+   "delta_pct": -12.17,
+   "plan_changed": false
+  }
+ ],
+ "summary": {
+  "n": 7,
+  "compared": 7,
+  "fallback": 0,
+  "fallback_rate": 0.0,
+  "median_delta_pct": 19.85,
+  "plan_changed": 3
+ }
+}
