@@ -1,0 +1,25 @@
+{
+ "rows": 6001215,
+ "model_ms": 96.606,
+ "model_cost": 26109.645,
+ "baseline": {
+  "gpu_startup": 100.0,
+  "gpu_total": 164490.58,
+  "root_total": 164490.58
+ },
+ "identity": {
+  "gpu_total": 164490.58,
+  "root_total": 164490.58,
+  "ok": true
+ },
+ "model_write": {
+  "gpu_total": 26109.65,
+  "root_total": 26109.65,
+  "ok": true
+ },
+ "high_write": {
+  "chosen": "Seq Scan",
+  "root_total": 190551.8,
+  "flipped_to_cpu": true
+ }
+}

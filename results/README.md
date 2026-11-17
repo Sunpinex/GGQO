@@ -35,11 +35,13 @@
 | 文件 | 内容 |
 | --- | --- |
 | `units.json` | 毫秒与 PostgreSQL 代价单位换算 |
-| `inject_scan.json` | 单表扫描注入一致性 |
-| `inject_join.json` | 两表连接注入一致性 |
-| `parallel_features.json` | 并行特征规则与留一验证 |
-| `parallel_holdout.json` | 留出与回退统计 |
-| `parallel_rule.json` | 早期成本阈值规则对照 |
+| `candidates.json` | 候选路径代价、适配层等价与设备/结构耗时 |
+| `subpath.json` | 子路径代价一致性 |
+| `entry_runs.json` | 统一入口的 17 条查询对比 |
+| `entry_fallback.json` | 模拟失败的回退样本 |
+| `parallel_repeat.json` | 并行规则三次重复与留出 |
+
+`_archive/` 保存阶段 7 早期的注入测试与并行规则版本。
 
 ## 归档
 

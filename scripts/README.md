@@ -65,6 +65,17 @@
 | `stage6_licensed_run.sh` | 带许可证重启并测多分区 |
 | `stage6_partition_cap.sh` | 分区上限代码位置核对 |
 
+## 阶段 7：代价注入与并行度决策
+
+| 脚本 | 用途 |
+| --- | --- |
+| `stage7_calibrate_units.py` | 毫秒与 PostgreSQL 代价单位换算 |
+| `stage7_candidates.py` | 候选路径代价、适配层等价与设备/结构耗时 |
+| `stage7_subpath.py` | 子路径代价一致性 |
+| `stage7_parallel_repeat.py` | 并行规则三次重复与阈值标定 |
+| `stage7_run.py` | 统一入口：计划、定价、执行、回退 |
+| `stage7_host_model.py` | 宿主侧模型定价补丁（已应用） |
+
 ## 项目运维
 
 | 脚本 | 用途 |
@@ -83,3 +94,4 @@
 | `_artifacts/scripts_stage4_debug/` | 连接顺序补丁实验 |
 | `_artifacts/scripts_stage5_debug/` | 代价适配与分区实验 |
 | `_artifacts/scripts_stage6_debug/` | Pinned 调试、CUDA 工具链与构建排查 |
+| `_artifacts/scripts_stage7_debug/` | 注入探针、早期并行规则与构建修正 |

@@ -1,0 +1,57 @@
+{
+ "trained_threshold": 361145.0,
+ "train_accuracy": 0.833,
+ "holdout": [
+  {
+   "query": 1,
+   "max_rel_rows": 6,
+   "decision": "serial",
+   "serial_ms": 70.54,
+   "parallel_ms": 71.68,
+   "chosen_ms": 70.54,
+   "actual_gain": -0.0162
+  },
+  {
+   "query": 6,
+   "max_rel_rows": 1,
+   "decision": "serial",
+   "serial_ms": 51.32,
+   "parallel_ms": 58.4,
+   "chosen_ms": 51.32,
+   "actual_gain": -0.1379
+  },
+  {
+   "query": 11,
+   "max_rel_rows": 4686,
+   "decision": "serial",
+   "serial_ms": 120.62,
+   "parallel_ms": 124.49,
+   "chosen_ms": 120.62,
+   "actual_gain": -0.0321
+  },
+  {
+   "query": 15,
+   "max_rel_rows": 10008,
+   "decision": "serial",
+   "serial_ms": 106.94,
+   "parallel_ms": 107.47,
+   "chosen_ms": 106.94,
+   "actual_gain": -0.0049
+  },
+  {
+   "query": 19,
+   "max_rel_rows": 490,
+   "decision": "serial",
+   "serial_ms": 73.36,
+   "parallel_ms": 79.3,
+   "chosen_ms": 73.36,
+   "actual_gain": -0.081
+  }
+ ],
+ "holdout_serial_ms": 422.8,
+ "holdout_parallel_ms": 441.3,
+ "holdout_rule_ms": 422.8,
+ "holdout_rule_vs_serial_pct": 0.0,
+ "fallback_count": 0,
+ "fallback_rate": 0.0
+}
