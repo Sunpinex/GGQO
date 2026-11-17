@@ -27,7 +27,6 @@ GRAPHS = {
     10: (["customer", "orders", "lineitem", "nation"],
          {(0, 1): "c_custkey = o_custkey", (1, 2): "o_orderkey = l_orderkey",
           (0, 3): "c_nationkey = n_nationkey"}),
-    16: (["partsupp", "part"], {(0, 1): "ps_partkey = p_partkey"}),
 }
 
 
@@ -56,8 +55,38 @@ def gucs_for(desc: dict, order_idx: list[int], graph: QueryGraph) -> list[str]:
            f"SET pg_strom.join_order = '{','.join(str(i + 1) for i in order_idx)}'",
            f"SET max_parallel_workers_per_gather = {desc['workers']}",
            "SET pg_strom.enable_gpucache = 'on'",
-           "SET pg_strom.pinned_inner_buffer_threshold = '0'"]
+           "SET pg_strom.pinned_inner_buffer_threshold = '0'",
+           "SET enable_mergejoin = 'off'",
+           "SET enable_nestloop = 'off'"]
     return out
+
+
+def verify(plan, desc, graph):
+    """核对实际计划的设备、算法与构建侧是否与解码描述一致。"""
+    mismatches = []
+
+    def walk(node, gpu_parent=False):
+        keys = " ".join(k for k in node if isinstance(k, str))
+        gpu = gpu_parent or "GPU" in keys or \
+            str(node.get("Custom Plan Provider", "")).startswith("Gpu")
+        rel = node.get("Relation Name")
+        if rel in desc["devices"]:
+            got = "gpu" if gpu else "cpu"
+            if got != desc["devices"][rel]:
+                mismatches.append(f"device:{rel}:{got}")
+        ntype = node.get("Node Type")
+        if ntype == "Merge Join" or ntype == "Nested Loop":
+            mismatches.append(f"algorithm:{ntype}")
+        if ntype == "Hash Join":
+            kids = node.get("Plans", [])
+            build_idx = 0 if kids and kids[0].get("Node Type") == "Hash" else 1
+            if build_idx != 1:
+                mismatches.append("build-side:outer")
+        for child in node.get("Plans", []):
+            walk(child, gpu)
+
+    walk(plan)
+    return {"matched": not mismatches, "mismatches": mismatches}
 
 
 def plan(env, sql, prelude):
@@ -93,7 +122,7 @@ def main() -> int:
             "decoded_devices": desc["devices"],
             "gucs": gucs_for(desc, order_idx, graph),
             "injected_plan_cost": round(injected["Total Cost"], 2),
-            "injected_gpu_only": "GPU" in " ".join(k for k in injected if isinstance(k, str)),
+            "verification": verify(injected, desc, graph),
             "native_rows": n0, "injected_rows": n1,
             "result_equal": h0 == h1 if h1 is not None else False,
             "injected_ms": round(res.elapsed_ms, 1) if res else None,

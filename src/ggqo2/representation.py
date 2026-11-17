@@ -22,6 +22,8 @@ GPU_ALGOS = ("hash", "nestloop")
 CPU_ALGOS = ("hash", "merge", "nestloop")
 WORKER_CHOICES = (0, 2)
 SUPPORTED_JOIN_TYPES = ("inner", "left")
+ENFORCEABLE_GPU_ALGOS = ("hash",)
+ENFORCEABLE_CPU_ALGOS = ("hash",)
 
 
 @dataclass
@@ -38,6 +40,7 @@ class QueryGraph:
     rows: dict[str, int] = field(default_factory=dict)
     join_types: dict[tuple[int, int], str] = field(default_factory=dict)
     outer_refs: list[int] = field(default_factory=list)
+    subplan_relations: list[int] = field(default_factory=list)
 
     def __post_init__(self):
         self.predicates = {tuple(sorted(k)): v for k, v in self.predicates.items()}
@@ -124,6 +127,8 @@ def decode(graph: QueryGraph, sol: Solution, limits: DecodeLimits | None = None)
             problems.append(f"unsupported-join-type:{jt}")
     if graph.outer_refs:
         problems.append("unsupported-outer-ref")
+    if graph.subplan_relations:
+        problems.append(f"unsupported-subplan:{','.join(str(i) for i in graph.subplan_relations)}")
     candidates = 1 if graph.n < 2 else graph.n ** (graph.n - 2)
     if limits is not None:
         if graph.n > limits.max_relations:
@@ -162,17 +167,25 @@ def decode(graph: QueryGraph, sol: Solution, limits: DecodeLimits | None = None)
             problems.append(f"gpu-join-on-cpu-outer:{inner}")
         swap = sol.direction[inner] > 0
         join_type = graph.join_types.get(pred_key, "inner")
-        if join_type == "left" and swap:
-            problems.append(f"left-join-swap:{graph.relations[inner]}")
-        build = "outer" if swap else "inner"
+        if swap:
+            problems.append(f"unsupported-build-swap:{graph.relations[inner]}")
+        build = "inner"
         if join_gpu:
-            algo = GPU_ALGOS[int(np.argmax(sol.algo_gpu[inner]))]
-            if algo == "hash" and "=" not in pred:
-                problems.append(f"hash-without-equality:{inner}")
+            choice = GPU_ALGOS[int(np.argmax(sol.algo_gpu[inner]))]
+            if choice not in ENFORCEABLE_GPU_ALGOS:
+                problems.append(f"unsupported-algorithm:gpu:{choice}")
+            if "=" not in pred:
+                problems.append(f"unsupported-gpu-nestloop:{inner}")
+                algo = "nestloop"
+            else:
+                algo = "hash"
         else:
-            algo = CPU_ALGOS[int(np.argmax(sol.algo_cpu[inner]))]
-            if algo in ("hash", "merge") and "=" not in pred:
-                problems.append(f"{algo}-without-equality:{inner}")
+            choice = CPU_ALGOS[int(np.argmax(sol.algo_cpu[inner]))]
+            if choice not in ENFORCEABLE_CPU_ALGOS:
+                problems.append(f"unsupported-algorithm:cpu:{choice}")
+            if "=" not in pred:
+                problems.append(f"hash-without-equality:{inner}")
+            algo = "hash"
         if swap and not accumulated_gpu:
             problems.append(f"swap-on-cpu-subtree:{inner}")
         joins.append({"pos": pos, "inner": graph.relations[inner],

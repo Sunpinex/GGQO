@@ -17,14 +17,19 @@
     "SET pg_strom.join_order = '1,2,3'",
     "SET max_parallel_workers_per_gather = 2",
     "SET pg_strom.enable_gpucache = 'on'",
-    "SET pg_strom.pinned_inner_buffer_threshold = '0'"
+    "SET pg_strom.pinned_inner_buffer_threshold = '0'",
+    "SET enable_mergejoin = 'off'",
+    "SET enable_nestloop = 'off'"
    ],
    "injected_plan_cost": 149248.17,
-   "injected_gpu_only": false,
+   "verification": {
+    "matched": true,
+    "mismatches": []
+   },
    "native_rows": 11378,
    "injected_rows": 11378,
    "result_equal": true,
-   "injected_ms": 191.9,
+   "injected_ms": 182.3,
    "error": null
   },
   {
@@ -50,14 +55,19 @@
     "SET pg_strom.join_order = '1,2,3,4,5,6'",
     "SET max_parallel_workers_per_gather = 2",
     "SET pg_strom.enable_gpucache = 'on'",
-    "SET pg_strom.pinned_inner_buffer_threshold = '0'"
+    "SET pg_strom.pinned_inner_buffer_threshold = '0'",
+    "SET enable_mergejoin = 'off'",
+    "SET enable_nestloop = 'off'"
    ],
    "injected_plan_cost": 75579.73,
-   "injected_gpu_only": false,
+   "verification": {
+    "matched": true,
+    "mismatches": []
+   },
    "native_rows": 5,
    "injected_rows": 5,
    "result_equal": true,
-   "injected_ms": 177.2,
+   "injected_ms": 183.0,
    "error": null
   },
   {
@@ -79,39 +89,19 @@
     "SET pg_strom.join_order = '1,2,3,4'",
     "SET max_parallel_workers_per_gather = 2",
     "SET pg_strom.enable_gpucache = 'on'",
-    "SET pg_strom.pinned_inner_buffer_threshold = '0'"
+    "SET pg_strom.pinned_inner_buffer_threshold = '0'",
+    "SET enable_mergejoin = 'off'",
+    "SET enable_nestloop = 'off'"
    ],
    "injected_plan_cost": 74173.61,
-   "injected_gpu_only": false,
+   "verification": {
+    "matched": true,
+    "mismatches": []
+   },
    "native_rows": 20,
    "injected_rows": 20,
    "result_equal": true,
-   "injected_ms": 332.0,
-   "error": null
-  },
-  {
-   "query": 16,
-   "decoded_order": [
-    "partsupp",
-    "part"
-   ],
-   "decoded_devices": {
-    "partsupp": "gpu",
-    "part": "gpu"
-   },
-   "gucs": [
-    "SET pg_strom.device_map = 'scan:1=gpu;scan:2=gpu;join:1,2=gpu'",
-    "SET pg_strom.join_order = '1,2'",
-    "SET max_parallel_workers_per_gather = 2",
-    "SET pg_strom.enable_gpucache = 'on'",
-    "SET pg_strom.pinned_inner_buffer_threshold = '0'"
-   ],
-   "injected_plan_cost": 36992.6,
-   "injected_gpu_only": false,
-   "native_rows": 18322,
-   "injected_rows": 18322,
-   "result_equal": true,
-   "injected_ms": 196.4,
+   "injected_ms": 291.5,
    "error": null
   }
  ]

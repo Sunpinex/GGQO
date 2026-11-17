@@ -113,10 +113,26 @@ def main() -> int:
         "outer_ref": {"legal": decode(outer, build_solution(outer))["legal"],
                       "problems": decode(outer, build_solution(outer))["problems"]},
         "left": {"legal": left_ok["legal"], "problems": left_ok["problems"]},
-        "left_swap": {"legal": left_bad["legal"], "problems": left_bad["problems"]},
+        "swap": {"legal": left_bad["legal"], "problems": left_bad["problems"]},
     }
 
-    print(json.dumps({k: out[k] for k in ("caps", "sampling", "join_semantics")},
+    algo_nest = build_solution(g3)
+    algo_nest.algo_gpu = np.tile(np.array([0.0, 1.0]), (3, 1))
+    algo_merge = build_solution(g3)
+    algo_merge.device = np.full(3, -1.0)
+    algo_merge.algo_cpu = np.tile(np.array([0.0, 1.0, 0.0]), (3, 1))
+    out["algorithm_semantics"] = {
+        "gpu_nestloop": {"legal": decode(g3, algo_nest)["legal"],
+                         "problems": decode(g3, algo_nest)["problems"]},
+        "cpu_merge": {"legal": decode(g3, algo_merge)["legal"],
+                      "problems": decode(g3, algo_merge)["problems"]},
+    }
+    subplan = QueryGraph(CASES[1][1], CASES[1][2], subplan_relations=[0])
+    out["subplan"] = {"legal": decode(subplan, build_solution(subplan))["legal"],
+                      "problems": decode(subplan, build_solution(subplan))["problems"]}
+
+    print(json.dumps({k: out[k] for k in ("caps", "sampling", "join_semantics",
+                                          "algorithm_semantics")},
                      ensure_ascii=False, indent=1))
     p = ROOT / "results/stage8"
     p.mkdir(parents=True, exist_ok=True)

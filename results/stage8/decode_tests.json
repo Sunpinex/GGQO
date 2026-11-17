@@ -365,11 +365,33 @@
    "legal": true,
    "problems": []
   },
-  "left_swap": {
+  "swap": {
    "legal": false,
    "problems": [
-    "left-join-swap:orders"
+    "unsupported-build-swap:orders"
    ]
   }
+ },
+ "algorithm_semantics": {
+  "gpu_nestloop": {
+   "legal": false,
+   "problems": [
+    "unsupported-algorithm:gpu:nestloop",
+    "unsupported-algorithm:gpu:nestloop"
+   ]
+  },
+  "cpu_merge": {
+   "legal": false,
+   "problems": [
+    "unsupported-algorithm:cpu:merge",
+    "unsupported-algorithm:cpu:merge"
+   ]
+  }
+ },
+ "subplan": {
+  "legal": false,
+  "problems": [
+   "unsupported-subplan:0"
+  ]
  }
 }
