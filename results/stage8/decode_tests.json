@@ -1,0 +1,297 @@
+{
+ "cases": [
+  {
+   "name": "q6",
+   "order": [
+    "lineitem"
+   ],
+   "tree": [],
+   "devices": {
+    "lineitem": "gpu"
+   },
+   "residency": {
+    "lineitem": "cached"
+   },
+   "workers": 2,
+   "joins": [],
+   "legal": true,
+   "problems": []
+  },
+  {
+   "name": "q3",
+   "order": [
+    "customer",
+    "orders",
+    "lineitem"
+   ],
+   "tree": [
+    [
+     "orders",
+     "lineitem"
+    ],
+    [
+     "customer",
+     "orders"
+    ]
+   ],
+   "devices": {
+    "customer": "gpu",
+    "orders": "gpu",
+    "lineitem": "gpu"
+   },
+   "residency": {
+    "customer": "cached",
+    "orders": "cached",
+    "lineitem": "cached"
+   },
+   "workers": 2,
+   "joins": [
+    {
+     "pos": 1,
+     "inner": "orders",
+     "predicate": "c_custkey = o_custkey",
+     "device": "gpu",
+     "algorithm": "hash",
+     "build": "inner"
+    },
+    {
+     "pos": 2,
+     "inner": "lineitem",
+     "predicate": "o_orderkey = l_orderkey",
+     "device": "gpu",
+     "algorithm": "hash",
+     "build": "inner"
+    }
+   ],
+   "legal": true,
+   "problems": [],
+   "illegal_probe": {
+    "legal": true,
+    "problems": []
+   }
+  },
+  {
+   "name": "q5",
+   "order": [
+    "customer",
+    "orders",
+    "lineitem",
+    "supplier",
+    "nation",
+    "region"
+   ],
+   "tree": [
+    [
+     "nation",
+     "region"
+    ],
+    [
+     "lineitem",
+     "supplier"
+    ],
+    [
+     "orders",
+     "lineitem"
+    ],
+    [
+     "customer",
+     "orders"
+    ],
+    [
+     "lineitem",
+     "nation"
+    ]
+   ],
+   "devices": {
+    "customer": "gpu",
+    "orders": "gpu",
+    "lineitem": "gpu",
+    "supplier": "gpu",
+    "nation": "gpu",
+    "region": "gpu"
+   },
+   "residency": {
+    "customer": "cached",
+    "orders": "cached",
+    "lineitem": "cached",
+    "supplier": "cached",
+    "nation": "cached",
+    "region": "cached"
+   },
+   "workers": 2,
+   "joins": [
+    {
+     "pos": 1,
+     "inner": "orders",
+     "predicate": "c_custkey = o_custkey",
+     "device": "gpu",
+     "algorithm": "hash",
+     "build": "inner"
+    },
+    {
+     "pos": 2,
+     "inner": "lineitem",
+     "predicate": "o_orderkey = l_orderkey",
+     "device": "gpu",
+     "algorithm": "hash",
+     "build": "inner"
+    },
+    {
+     "pos": 3,
+     "inner": "supplier",
+     "predicate": "l_suppkey = s_suppkey",
+     "device": "gpu",
+     "algorithm": "hash",
+     "build": "inner"
+    },
+    {
+     "pos": 4,
+     "inner": "nation",
+     "predicate": "l_nationkey = n_nationkey",
+     "device": "gpu",
+     "algorithm": "hash",
+     "build": "inner"
+    },
+    {
+     "pos": 5,
+     "inner": "region",
+     "predicate": "n_regionkey = r_regionkey",
+     "device": "gpu",
+     "algorithm": "hash",
+     "build": "inner"
+    }
+   ],
+   "legal": true,
+   "problems": [],
+   "illegal_probe": {
+    "legal": true,
+    "problems": []
+   }
+  },
+  {
+   "name": "q10",
+   "order": [
+    "customer",
+    "orders",
+    "lineitem",
+    "nation"
+   ],
+   "tree": [
+    [
+     "orders",
+     "lineitem"
+    ],
+    [
+     "customer",
+     "orders"
+    ],
+    [
+     "customer",
+     "nation"
+    ]
+   ],
+   "devices": {
+    "customer": "gpu",
+    "orders": "gpu",
+    "lineitem": "gpu",
+    "nation": "gpu"
+   },
+   "residency": {
+    "customer": "cached",
+    "orders": "cached",
+    "lineitem": "cached",
+    "nation": "cached"
+   },
+   "workers": 2,
+   "joins": [
+    {
+     "pos": 1,
+     "inner": "orders",
+     "predicate": "c_custkey = o_custkey",
+     "device": "gpu",
+     "algorithm": "hash",
+     "build": "inner"
+    },
+    {
+     "pos": 2,
+     "inner": "lineitem",
+     "predicate": "o_orderkey = l_orderkey",
+     "device": "gpu",
+     "algorithm": "hash",
+     "build": "inner"
+    },
+    {
+     "pos": 3,
+     "inner": "nation",
+     "predicate": "c_nationkey = n_nationkey",
+     "device": "gpu",
+     "algorithm": "hash",
+     "build": "inner"
+    }
+   ],
+   "legal": true,
+   "problems": [],
+   "illegal_probe": {
+    "legal": false,
+    "problems": [
+     "gpu-join-on-cpu-outer:3"
+    ]
+   }
+  },
+  {
+   "name": "q16",
+   "order": [
+    "partsupp",
+    "part",
+    "supplier"
+   ],
+   "tree": [
+    [
+     "partsupp",
+     "part"
+    ],
+    [
+     "partsupp",
+     "supplier"
+    ]
+   ],
+   "devices": {
+    "partsupp": "gpu",
+    "part": "gpu",
+    "supplier": "gpu"
+   },
+   "residency": {
+    "partsupp": "cached",
+    "part": "cached",
+    "supplier": "cached"
+   },
+   "workers": 2,
+   "joins": [
+    {
+     "pos": 1,
+     "inner": "part",
+     "predicate": "ps_partkey = p_partkey",
+     "device": "gpu",
+     "algorithm": "hash",
+     "build": "inner"
+    },
+    {
+     "pos": 2,
+     "inner": "supplier",
+     "predicate": "ps_suppkey = s_suppkey",
+     "device": "gpu",
+     "algorithm": "hash",
+     "build": "inner"
+    }
+   ],
+   "legal": true,
+   "problems": [],
+   "illegal_probe": {
+    "legal": false,
+    "problems": [
+     "gpu-join-on-cpu-outer:2"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,164 @@
+# -*- coding: utf-8 -*-
+"""阶段 8：联合连续表示与合法解码。
+
+连续变量：
+- adjacency：关系图上的对称软邻接分数，决定生成树与连接顺序；
+- device：每个关系上的设备 logits（CPU / GPU）；
+- algo：每个连接在设备门控候选集上的算法 logits；
+- direction：每个连接构建侧选择；
+- residency：基表缓存开关；
+- parallel：串行或两个 worker。
+
+解码：最大生成树 -> 深度优先顺序 -> 左深连接计划 -> 合法性检查。
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+import numpy as np
+
+DEVICES = ("cpu", "gpu")
+GPU_ALGOS = ("hash", "nestloop")
+CPU_ALGOS = ("hash", "merge", "nestloop")
+WORKER_CHOICES = (0, 2)
+
+
+@dataclass
+class QueryGraph:
+    relations: list[str]
+    predicates: dict[tuple[int, int], str]
+    rows: dict[str, int] = field(default_factory=dict)
+
+    def __post_init__(self):
+        self.predicates = {tuple(sorted(k)): v for k, v in self.predicates.items()}
+
+    @property
+    def n(self) -> int:
+        return len(self.relations)
+
+    def edge_pred(self, a: int, b: int) -> str | None:
+        return self.predicates.get(tuple(sorted((a, b))))
+
+
+@dataclass
+class Solution:
+    adjacency: np.ndarray
+    device: np.ndarray          # shape (n,)：>0 表示 GPU
+    algo_gpu: np.ndarray        # shape (n, 2)：hash / nestloop
+    algo_cpu: np.ndarray        # shape (n, 3)：hash / merge / nestloop
+    direction: np.ndarray       # shape (n,)：>0 表示交换构建侧
+    residency: np.ndarray       # shape (n,)：>0 表示缓存基表
+    parallel: np.ndarray        # shape (2,)：串行 / 两 worker
+
+
+def _kruskal(graph: QueryGraph, scores: np.ndarray) -> list[tuple[int, int]]:
+    edges = []
+    for i in range(graph.n):
+        for j in range(i + 1, graph.n):
+            if (i, j) in graph.predicates:
+                edges.append((float(scores[i, j]), i, j))
+    edges.sort(reverse=True)
+    parent = list(range(graph.n))
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    tree = []
+    for _score, i, j in edges:
+        ri, rj = find(i), find(j)
+        if ri != rj:
+            parent[ri] = rj
+            tree.append((i, j))
+    return tree
+
+
+def _dfs_order(graph: QueryGraph, tree: list[tuple[int, int]],
+               device_scores: np.ndarray) -> list[int]:
+    adj = {i: [] for i in range(graph.n)}
+    for i, j in tree:
+        adj[i].append(j)
+        adj[j].append(i)
+    root = int(np.argmax(device_scores)) if graph.n else 0
+    order, seen = [], set()
+
+    def visit(u):
+        seen.add(u)
+        order.append(u)
+        for v in sorted(adj[u], key=lambda x: -device_scores[x]):
+            if v not in seen:
+                visit(v)
+
+    visit(root)
+    return order
+
+
+def decode(graph: QueryGraph, sol: Solution) -> dict:
+    """解码为左深连接计划，并返回合法性检查结果。"""
+    problems: list[str] = []
+    tree = _kruskal(graph, sol.adjacency)
+    if len(tree) != graph.n - 1:
+        problems.append("spanning-tree-not-connected")
+    order = _dfs_order(graph, tree, sol.device)
+    if len(order) != graph.n:
+        problems.append("incomplete-order")
+
+    dev = ["gpu" if sol.device[i] > 0 else "cpu" for i in range(graph.n)]
+    cache = ["cached" if sol.residency[i] > 0 else "host" for i in range(graph.n)]
+    workers = WORKER_CHOICES[int(np.argmax(sol.parallel))]
+
+    joins = []
+    accumulated = [order[0]] if order else []
+    accumulated_gpu = dev[order[0]] == "gpu" if order else False
+    for pos, rel in enumerate(order[1:], start=1):
+        inner = rel
+        pred = None
+        for prev in accumulated:
+            pred = graph.edge_pred(prev, inner)
+            if pred is not None:
+                break
+        if pred is None:
+            problems.append(f"missing-predicate:{inner}")
+            accumulated.append(inner)
+            continue
+        join_gpu = dev[inner] == "gpu"
+        if join_gpu and not accumulated_gpu:
+            problems.append(f"gpu-join-on-cpu-outer:{inner}")
+        swap = sol.direction[inner] > 0
+        build = "outer" if swap else "inner"
+        if join_gpu:
+            algo = GPU_ALGOS[int(np.argmax(sol.algo_gpu[inner]))]
+            if algo == "hash" and "=" not in pred:
+                problems.append(f"hash-without-equality:{inner}")
+        else:
+            algo = CPU_ALGOS[int(np.argmax(sol.algo_cpu[inner]))]
+            if algo in ("hash", "merge") and "=" not in pred:
+                problems.append(f"{algo}-without-equality:{inner}")
+        if swap and not accumulated_gpu:
+            problems.append(f"swap-on-cpu-subtree:{inner}")
+        joins.append({"pos": pos, "inner": graph.relations[inner],
+                      "predicate": pred, "device": "gpu" if join_gpu else "cpu",
+                      "algorithm": algo, "build": build})
+        accumulated.append(inner)
+        accumulated_gpu = join_gpu
+
+    return {
+        "order": [graph.relations[i] for i in order],
+        "tree": [(graph.relations[i], graph.relations[j]) for i, j in tree],
+        "devices": {graph.relations[i]: dev[i] for i in range(graph.n)},
+        "residency": {graph.relations[i]: cache[i] for i in range(graph.n)},
+        "workers": workers,
+        "joins": joins,
+        "legal": not problems,
+        "problems": problems,
+    }
+
+
+def one_hot_tree(graph: QueryGraph, edges: list[tuple[int, int]]) -> np.ndarray:
+    """把指定生成树的边设为 1，其余为 0。"""
+    mat = np.zeros((graph.n, graph.n), dtype=float)
+    for i, j in edges:
+        mat[i, j] = mat[j, i] = 1.0
+    return mat
