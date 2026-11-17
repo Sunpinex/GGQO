@@ -103,6 +103,7 @@
 | `direction_labels.json` | 小子图方向标签与预测符号 |
 | `direction_labels_v2.json` | 固定预算的 25 对方向标签 |
 | `label_stats.json` | 可判定率、符号准确率与值误差 |
+| `separation.json` | 歧义对与多最优对 |
 
 ## 归档
 
