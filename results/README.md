@@ -67,6 +67,7 @@
 | `cache_fusion.json` | 缓存、融合与并行度的 8 种组合 |
 | `cache_fusion_validate.json` | 新一批测量复核最优组合 |
 | `selection.json` | 选择集、复核集与原生门禁 |
+| `system_runs.json` | 端到端系统、探测复核与开销 |
 
 ## 归档
 
