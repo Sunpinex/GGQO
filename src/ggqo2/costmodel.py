@@ -93,7 +93,10 @@ def pinned_plan(buffer_bytes: float, threshold_mib: float,
 
 
 def join_ms(build_bytes: float, workers: int = 0) -> float:
-    """连接时间：启动 + 纯传输 + 构建与哈希。"""
+    """连接时间：启动 + 缓冲区传输项 + 构建与哈希。
+
+    build_bytes 为 GpuJoin 连接缓冲区字节（工作集），不是 DMA 传输量。
+    """
     mib = build_bytes / (1024 * 1024)
     base = JOIN["startup"] + transfer_ms(build_bytes) + mib * JOIN_BUILD_MS_PER_MIB
     if workers <= 0:

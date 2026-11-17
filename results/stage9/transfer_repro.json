@@ -1,0 +1,48 @@
+{
+ "cases": {
+  "lineitem_supplier": {
+   "now": {
+    "ms": 60.2,
+    "bytes": 483328
+   },
+   "stage6": {
+    "ms": 93.194,
+    "bytes": 483328
+   },
+   "bytes_ratio": 1.0
+  },
+  "lineitem_part": {
+   "now": {
+    "ms": 111.7,
+    "bytes": 9604956
+   },
+   "stage6": {
+    "ms": 146.226,
+    "bytes": 9604956
+   },
+   "bytes_ratio": 1.0
+  },
+  "lineitem_partssupp": {
+   "now": {
+    "ms": 270.5,
+    "bytes": 44805652
+   },
+   "stage6": {
+    "ms": 329.048,
+    "bytes": 44805652
+   },
+   "bytes_ratio": 1.0
+  },
+  "lineitem_orders": {
+   "now": {
+    "ms": 435.5,
+    "bytes": 84001423
+   },
+   "stage6": {
+    "ms": 498.661,
+    "bytes": 84001423
+   },
+   "bytes_ratio": 1.0
+  }
+ }
+}
