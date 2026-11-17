@@ -182,9 +182,9 @@ def decode(graph: QueryGraph, sol: Solution, limits: DecodeLimits | None = None)
             problems.append(f"gpu-join-on-cpu-outer:{inner}")
         swap = sol.direction[inner] > 0
         join_type = graph.join_types.get(pred_key, "inner")
-        if swap:
-            problems.append(f"unsupported-build-swap:{graph.relations[inner]}")
-        build = "inner"
+        if swap and join_type == "left":
+            problems.append(f"left-join-swap:{graph.relations[inner]}")
+        build = "outer" if swap else "inner"
         if join_gpu:
             choice = GPU_ALGOS[int(np.argmax(sol.algo_gpu[inner]))]
             if choice not in ENFORCEABLE_GPU_ALGOS:

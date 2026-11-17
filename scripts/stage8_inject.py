@@ -61,6 +61,13 @@ def gucs_for(desc: dict, order_idx: list[int], graph: QueryGraph) -> list[str]:
            "SET pg_strom.pinned_inner_buffer_threshold = '0'",
            "SET enable_mergejoin = 'off'",
            "SET enable_nestloop = 'off'"]
+    builds = []
+    for pos, join in enumerate(desc.get("joins", []), start=1):
+        if join.get("build") == "outer":
+            ids = ",".join(str(k + 1) for k in order_idx[:pos + 1])
+            inner = ",".join(str(k + 1) for k in order_idx[:pos])
+            builds.append(f"{ids}={inner}")
+    out.append(f"SET pg_strom.join_build = '{';'.join(builds)}'")
     return out
 
 

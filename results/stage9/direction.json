@@ -1,0 +1,26 @@
+{
+ "baseline": {
+  "n": 11378,
+  "digest": 1587942089454600635
+ },
+ "cases": [
+  {
+   "label": "default",
+   "build": "",
+   "equal": true,
+   "ms": 159.8
+  },
+  {
+   "label": "build_lineitem",
+   "build": "1,2,3=3",
+   "equal": true,
+   "ms": 1298.3
+  },
+  {
+   "label": "build_orders_customer",
+   "build": "1,2=2;1,2,3=3",
+   "equal": true,
+   "ms": 1507.9
+  }
+ ]
+}
