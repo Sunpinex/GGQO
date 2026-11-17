@@ -1,0 +1,18 @@
+{
+ "cases": [
+  {
+   "query": 10,
+   "cold_no_cache_ms": 2460.3,
+   "cold_with_cache_ms": 2458.1,
+   "warm_ms": 452.1,
+   "cache_prepare_ms": -2.2
+  },
+  {
+   "query": 14,
+   "cold_no_cache_ms": 2041.7,
+   "cold_with_cache_ms": 2087.3,
+   "warm_ms": 431.8,
+   "cache_prepare_ms": 45.6
+  }
+ ]
+}

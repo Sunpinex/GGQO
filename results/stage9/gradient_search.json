@@ -15,7 +15,7 @@
     "discrete_cost": 87.75,
     "relaxed_cost": 87.76,
     "gap": 0.0001,
-    "search_ms": 4.92
+    "search_ms": 9.7
    },
    "reference": {
     "cost": 87.75,
@@ -30,9 +30,9 @@
     },
     "regret": 0.0
    },
-   "native_ms": 170.2,
-   "chosen_ms": 187.0,
-   "delta_pct": 9.87,
+   "native_ms": 224.0,
+   "chosen_ms": 190.3,
+   "delta_pct": -15.04,
    "result_equal": true,
    "plan_verified": {
     "matched": true,
@@ -55,7 +55,7 @@
     "discrete_cost": 191.17,
     "relaxed_cost": 191.18,
     "gap": 0.0001,
-    "search_ms": 8.73
+    "search_ms": 22.06
    },
    "reference": {
     "cost": 191.17,
@@ -73,9 +73,9 @@
     },
     "regret": 0.0
    },
-   "native_ms": 148.6,
-   "chosen_ms": 169.0,
-   "delta_pct": 13.73,
+   "native_ms": 158.5,
+   "chosen_ms": 183.0,
+   "delta_pct": 15.46,
    "result_equal": true,
    "plan_verified": {
     "matched": true,
@@ -96,7 +96,7 @@
     "discrete_cost": 122.13,
     "relaxed_cost": 122.14,
     "gap": 0.0001,
-    "search_ms": 6.02
+    "search_ms": 9.14
    },
    "reference": {
     "cost": 122.13,
@@ -112,9 +112,9 @@
     },
     "regret": 0.0
    },
-   "native_ms": 364.7,
-   "chosen_ms": 312.5,
-   "delta_pct": -14.31,
+   "native_ms": 348.7,
+   "chosen_ms": 325.3,
+   "delta_pct": -6.71,
    "result_equal": true,
    "plan_verified": {
     "matched": true,

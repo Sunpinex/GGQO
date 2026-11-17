@@ -79,6 +79,8 @@
 | `transfer_repro.json` | 阶段 6 传输用例复现 |
 | `structure_rank.json` | 八顺序秩相关与成对排序 |
 | `cpu_algos.json` | CPU 哈希、合并与嵌套循环对比 |
+| `split_peak.json` | 开发/验证划分与峰值显存约束 |
+| `cache_prep.json` | 缓存预建与稳态对比 |
 | `dma_measured.json` | NVML PCIe 吞吐积分的实测 DMA |
 | `structure_fit.json` | 结构代价拟合与排序检验 |
 | `structure_data.json` | 五个顺序的稳态结构测量 |

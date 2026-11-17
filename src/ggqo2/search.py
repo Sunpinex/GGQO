@@ -15,7 +15,8 @@ import numpy as np
 
 from . import estimator
 from .costmodel import PARALLEL, join_ms, scan_ms
-from .representation import DecodeLimits, QueryGraph, Solution, decode
+from .representation import (DecodeLimits, QueryGraph, Solution, decode,
+                             project_solution)
 
 CPU_JOIN_FACTOR = 2.38      # 阶段 8 实测：CPU 连接 2327.2 ms 对 GPU 976.4 ms
 CACHE_FACTOR = 0.298        # 阶段 6 缓存因子
@@ -215,8 +216,18 @@ def gradient_device(graph, rows, widths, params, steps=200, lr=1.0, seed=0):
         cache = float(np.clip(cache, -20.0, 20.0))
     relaxed, _, _ = smooth_cost_grad(graph, order, device, cache, 2,
                                      rows, widths, params)
-    mask = [bool(x > 0) for x in device]
-    cache_on = cache > 0
+    # 显式投影：连续解映射到合法离散空间
+    projected = project_solution(graph, Solution(
+        adjacency=np.zeros((n, n)),
+        device=device,
+        algo_gpu=np.tile(np.array([1.0, 0.0]), (n, 1)),
+        algo_cpu=np.tile(np.array([1.0, 0.0, 0.0]), (n, 1)),
+        direction=np.zeros(n),
+        residency=np.full(n, cache),
+        parallel=np.array([0.0, 1.0]),
+    ))
+    mask = [bool(x > 0) for x in projected.device]
+    cache_on = bool(projected.residency[0] > 0)
     workers = 2
     best = (search_choice(graph, order, mask, cache_on, workers,
                           rows, widths, params), mask, cache_on, workers)

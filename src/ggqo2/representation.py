@@ -111,6 +111,21 @@ def _dfs_order(graph: QueryGraph, tree: list[tuple[int, int]],
     return order
 
 
+def project_solution(graph: QueryGraph, sol: Solution) -> Solution:
+    """把连续解投影到合法离散空间：阈值化设备/驻留/并行，算法固定哈希，方向固定内侧。"""
+    adj = np.array(sol.adjacency, dtype=float, copy=True)
+    np.fill_diagonal(adj, 0.0)
+    return Solution(
+        adjacency=adj,
+        device=np.where(np.asarray(sol.device) > 0, 1.0, -1.0),
+        algo_gpu=np.tile(np.array([1.0, 0.0]), (graph.n, 1)),
+        algo_cpu=np.tile(np.array([1.0, 0.0, 0.0]), (graph.n, 1)),
+        direction=np.zeros(graph.n),
+        residency=np.where(np.asarray(sol.residency) > 0, 1.0, -1.0),
+        parallel=np.eye(2)[int(np.argmax(sol.parallel))],
+    )
+
+
 def sample_tree(graph: QueryGraph, scores: np.ndarray, temperature: float = 1.0,
                 rng: np.random.Generator | None = None) -> list[tuple[int, int]]:
     """按 Gumbel 扰动采样生成树；温度趋于 0 时收敛到最大生成树。"""
