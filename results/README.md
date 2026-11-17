@@ -68,6 +68,7 @@
 | `cache_fusion_validate.json` | 新一批测量复核最优组合 |
 | `selection.json` | 选择集、复核集与原生门禁 |
 | `system_runs.json` | 端到端系统、探测复核与开销 |
+| `memory.json` | 峰值显存与首次/后续执行耗时 |
 
 ## 归档
 

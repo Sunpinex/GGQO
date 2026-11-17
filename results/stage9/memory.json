@@ -1,0 +1,58 @@
+{
+ "cases": [
+  {
+   "query": 3,
+   "selected": {
+    "cache": false,
+    "fusion": false,
+    "workers": 0
+   },
+   "native": {
+    "first_ms": 232.3,
+    "warm_ms": 202.1,
+    "peak_used_mib": 3723.2
+   },
+   "chosen": {
+    "first_ms": 178.5,
+    "warm_ms": 184.6,
+    "peak_used_mib": 3731.2
+   }
+  },
+  {
+   "query": 5,
+   "selected": {
+    "cache": false,
+    "fusion": false,
+    "workers": 2
+   },
+   "native": {
+    "first_ms": 149.3,
+    "warm_ms": 157.1,
+    "peak_used_mib": 3719.2
+   },
+   "chosen": {
+    "first_ms": 160.8,
+    "warm_ms": 194.8,
+    "peak_used_mib": 3671.2
+   }
+  },
+  {
+   "query": 10,
+   "selected": {
+    "cache": true,
+    "fusion": false,
+    "workers": 2
+   },
+   "native": {
+    "first_ms": 380.8,
+    "warm_ms": 368.9,
+    "peak_used_mib": 3727.2
+   },
+   "chosen": {
+    "first_ms": 276.6,
+    "warm_ms": 331.9,
+    "peak_used_mib": 3679.2
+   }
+  }
+ ]
+}
