@@ -24,6 +24,25 @@ PINNED = {
     "min_partition_mib": 1024,
     "trigger_estimate_mib": 17.0,
 }
+MS_PER_COST = 0.0037
+PARALLEL_RULE = {"min_table_rows": 236145.0, "workers": 2, "gain_threshold": 0.05}
+MODEL_VERSION = "stage7-2026-11-17"
+
+
+def ms_to_pg(ms: float) -> float:
+    """毫秒换算为 PostgreSQL 代价单位。"""
+    return ms / MS_PER_COST
+
+
+def pg_to_ms(cost: float) -> float:
+    """PostgreSQL 代价单位换算为毫秒。"""
+    return cost * MS_PER_COST
+
+
+def parallel_workers(max_table_rows: float) -> int:
+    """并行度规则：最大表行数达到阈值时启用两个 worker。"""
+    return PARALLEL_RULE["workers"] if max_table_rows >= PARALLEL_RULE["min_table_rows"] else 0
+
 
 
 def scan_ms(device: str, rows: float, workers: int = 0, cache_hit: bool = False) -> float:

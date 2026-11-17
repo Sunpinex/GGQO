@@ -1,0 +1,132 @@
+{
+ "threshold": 236145.0,
+ "train_accuracy": 0.75,
+ "holdout_accuracy": 0.8,
+ "holdout_n": 5,
+ "serial_ms": 5582.9,
+ "parallel_ms": 5052.4,
+ "rule_ms": 5035.2,
+ "rule_vs_serial_pct": -9.81,
+ "rule_vs_parallel_pct": -0.34,
+ "cases": [
+  {
+   "query": 1,
+   "serial_ms": 67.3,
+   "parallel_ms": 68.6,
+   "actual_gain": -0.0194,
+   "max_rel_rows": 6
+  },
+  {
+   "query": 3,
+   "serial_ms": 181.9,
+   "parallel_ms": 158.8,
+   "actual_gain": 0.1273,
+   "max_rel_rows": 322290
+  },
+  {
+   "query": 4,
+   "serial_ms": 893.3,
+   "parallel_ms": 724.7,
+   "actual_gain": 0.1887,
+   "max_rel_rows": 2000208
+  },
+  {
+   "query": 5,
+   "serial_ms": 152.8,
+   "parallel_ms": 141.7,
+   "actual_gain": 0.0725,
+   "max_rel_rows": 10000
+  },
+  {
+   "query": 6,
+   "serial_ms": 49.1,
+   "parallel_ms": 56.0,
+   "actual_gain": -0.1408,
+   "max_rel_rows": 1
+  },
+  {
+   "query": 7,
+   "serial_ms": 158.2,
+   "parallel_ms": 146.1,
+   "actual_gain": 0.0765,
+   "max_rel_rows": 17647
+  },
+  {
+   "query": 8,
+   "serial_ms": 159.9,
+   "parallel_ms": 165.7,
+   "actual_gain": -0.0362,
+   "max_rel_rows": 2657
+  },
+  {
+   "query": 9,
+   "serial_ms": 768.9,
+   "parallel_ms": 850.2,
+   "actual_gain": -0.1058,
+   "max_rel_rows": 40404
+  },
+  {
+   "query": 10,
+   "serial_ms": 344.5,
+   "parallel_ms": 336.3,
+   "actual_gain": 0.0239,
+   "max_rel_rows": 54393
+  },
+  {
+   "query": 11,
+   "serial_ms": 113.4,
+   "parallel_ms": 129.4,
+   "actual_gain": -0.1411,
+   "max_rel_rows": 4686
+  },
+  {
+   "query": 12,
+   "serial_ms": 81.5,
+   "parallel_ms": 94.2,
+   "actual_gain": -0.1565,
+   "max_rel_rows": 29006
+  },
+  {
+   "query": 13,
+   "serial_ms": 1554.2,
+   "parallel_ms": 1498.6,
+   "actual_gain": 0.0358,
+   "max_rel_rows": 150000
+  },
+  {
+   "query": 14,
+   "serial_ms": 96.6,
+   "parallel_ms": 80.6,
+   "actual_gain": 0.1659,
+   "max_rel_rows": 80483
+  },
+  {
+   "query": 15,
+   "serial_ms": 118.3,
+   "parallel_ms": 107.7,
+   "actual_gain": 0.0894,
+   "max_rel_rows": 10008
+  },
+  {
+   "query": 16,
+   "serial_ms": 391.5,
+   "parallel_ms": 192.9,
+   "actual_gain": 0.5072,
+   "max_rel_rows": 400000
+  },
+  {
+   "query": 19,
+   "serial_ms": 72.9,
+   "parallel_ms": 79.7,
+   "actual_gain": -0.0932,
+   "max_rel_rows": 490
+  },
+  {
+   "query": 22,
+   "serial_ms": 378.6,
+   "parallel_ms": 221.2,
+   "actual_gain": 0.4157,
+   "max_rel_rows": 1500000
+  }
+ ]
+}

@@ -1,0 +1,375 @@
+{
+ "model_version": "stage7-2026-11-17",
+ "reps": 3,
+ "runs": [
+  {
+   "query": 1,
+   "tables": [
+    "lineitem"
+   ],
+   "workers": 2,
+   "native": {
+    "ms": 72.7,
+    "cost": 64279.59,
+    "gpu_nodes": 1
+   },
+   "model": {
+    "ms": 70.5,
+    "cost": 40311.49,
+    "gpu_nodes": 1
+   },
+   "delta_pct": -3.03,
+   "plan_changed": false
+  },
+  {
+   "query": 3,
+   "tables": [
+    "customer",
+    "orders",
+    "lineitem"
+   ],
+   "workers": 2,
+   "native": {
+    "ms": 188.9,
+    "cost": 149248.17,
+    "gpu_nodes": 3
+   },
+   "model": {
+    "ms": 363.9,
+    "cost": 97585.11,
+    "gpu_nodes": 3
+   },
+   "delta_pct": 92.64,
+   "plan_changed": false
+  },
+  {
+   "query": 4,
+   "tables": [
+    "orders",
+    "lineitem"
+   ],
+   "workers": 2,
+   "native": {
+    "ms": 514.8,
+    "cost": 123764.15,
+    "gpu_nodes": 2
+   },
+   "model": {
+    "ms": 898.4,
+    "cost": 56742.12,
+    "gpu_nodes": 2
+   },
+   "delta_pct": 74.51,
+   "plan_changed": false
+  },
+  {
+   "query": 5,
+   "tables": [
+    "supplier",
+    "customer",
+    "orders",
+    "lineitem",
+    "nation",
+    "region"
+   ],
+   "workers": 2,
+   "native": {
+    "ms": 152.8,
+    "cost": 64341.29,
+    "gpu_nodes": 3
+   },
+   "model": {
+    "ms": 152.2,
+    "cost": 37327.57,
+    "gpu_nodes": 2
+   },
+   "delta_pct": -0.39,
+   "plan_changed": true
+  },
+  {
+   "query": 6,
+   "tables": [
+    "lineitem"
+   ],
+   "workers": 2,
+   "native": {
+    "ms": 56.4,
+    "cost": 51233.63,
+    "gpu_nodes": 1
+   },
+   "model": {
+    "ms": 56.4,
+    "cost": 3055.69,
+    "gpu_nodes": 1
+   },
+   "delta_pct": 0.0,
+   "plan_changed": false
+  },
+  {
+   "query": 7,
+   "tables": [
+    "nation",
+    "supplier",
+    "lineitem",
+    "orders",
+    "customer"
+   ],
+   "workers": 2,
+   "native": {
+    "ms": 167.2,
+    "cost": 64180.74,
+    "gpu_nodes": 4
+   },
+   "model": {
+    "ms": 262.9,
+    "cost": 51558.07,
+    "gpu_nodes": 2
+   },
+   "delta_pct": 57.24,
+   "plan_changed": true
+  },
+  {
+   "query": 8,
+   "tables": [
+    "nation",
+    "part",
+    "supplier",
+    "lineitem",
+    "orders",
+    "customer",
+    "region"
+   ],
+   "workers": 2,
+   "native": {
+    "ms": 194.3,
+    "cost": 66197.78,
+    "gpu_nodes": 5
+   },
+   "model": {
+    "ms": 246.5,
+    "cost": 41410.69,
+    "gpu_nodes": 3
+   },
+   "delta_pct": 26.87,
+   "plan_changed": true
+  },
+  {
+   "query": 9,
+   "tables": [
+    "nation",
+    "part",
+    "supplier",
+    "lineitem",
+    "partsupp",
+    "orders"
+   ],
+   "workers": 2,
+   "native": {
+    "ms": 905.5,
+    "cost": 73057.27,
+    "gpu_nodes": 5
+   },
+   "model": {
+    "ms": 513.3,
+    "cost": 79296.19,
+    "gpu_nodes": 3
+   },
+   "delta_pct": -43.31,
+   "plan_changed": true
+  },
+  {
+   "query": 10,
+   "tables": [
+    "customer",
+    "orders",
+    "lineitem",
+    "nation"
+   ],
+   "workers": 2,
+   "native": {
+    "ms": 372.4,
+    "cost": 74379.92,
+    "gpu_nodes": 3
+   },
+   "model": {
+    "ms": 463.0,
+    "cost": 42036.79,
+    "gpu_nodes": 2
+   },
+   "delta_pct": 24.33,
+   "plan_changed": true
+  },
+  {
+   "query": 11,
+   "tables": [
+    "part",
+    "partsupp",
+    "supplier",
+    "nation"
+   ],
+   "workers": 2,
+   "native": {
+    "ms": 136.4,
+    "cost": 25414.36,
+    "gpu_nodes": 2
+   },
+   "model": {
+    "ms": 150.1,
+    "cost": 47881.09,
+    "gpu_nodes": 0
+   },
+   "delta_pct": 10.04,
+   "plan_changed": true
+  },
+  {
+   "query": 12,
+   "tables": [
+    "orders",
+    "lineitem"
+   ],
+   "workers": 2,
+   "native": {
+    "ms": 97.9,
+    "cost": 63909.59,
+    "gpu_nodes": 2
+   },
+   "model": {
+    "ms": 99.2,
+    "cost": 31180.1,
+    "gpu_nodes": 2
+   },
+   "delta_pct": 1.33,
+   "plan_changed": false
+  },
+  {
+   "query": 13,
+   "tables": [
+    "customer",
+    "orders"
+   ],
+   "workers": 2,
+   "native": {
+    "ms": 1266.5,
+    "cost": 44845.26,
+    "gpu_nodes": 1
+   },
+   "model": {
+    "ms": 1330.8,
+    "cost": 46503.52,
+    "gpu_nodes": 2
+   },
+   "delta_pct": 5.08,
+   "plan_changed": true
+  },
+  {
+   "query": 14,
+   "tables": [
+    "lineitem",
+    "part"
+   ],
+   "workers": 2,
+   "native": {
+    "ms": 94.3,
+    "cost": 55180.08,
+    "gpu_nodes": 2
+   },
+   "model": {
+    "ms": 110.5,
+    "cost": 10911.82,
+    "gpu_nodes": 1
+   },
+   "delta_pct": 17.18,
+   "plan_changed": true
+  },
+  {
+   "query": 15,
+   "tables": [
+    "supplier",
+    "lineitem"
+   ],
+   "workers": 2,
+   "native": {
+    "ms": 102.9,
+    "cost": 52207.07,
+    "gpu_nodes": 2
+   },
+   "model": {
+    "ms": 98.6,
+    "cost": 5083.49,
+    "gpu_nodes": 1
+   },
+   "delta_pct": -4.18,
+   "plan_changed": true
+  },
+  {
+   "query": 16,
+   "tables": [
+    "part",
+    "supplier",
+    "partsupp",
+    "customer"
+   ],
+   "workers": 2,
+   "native": {
+    "ms": 217.5,
+    "cost": 37016.03,
+    "gpu_nodes": 1
+   },
+   "model": {
+    "ms": 206.9,
+    "cost": 36971.74,
+    "gpu_nodes": 1
+   },
+   "delta_pct": -4.87,
+   "plan_changed": false
+  },
+  {
+   "query": 19,
+   "tables": [
+    "lineitem",
+    "part"
+   ],
+   "workers": 2,
+   "native": {
+    "ms": 85.5,
+    "cost": 54519.44,
+    "gpu_nodes": 2
+   },
+   "model": {
+    "ms": 62.9,
+    "cost": 5065.0,
+    "gpu_nodes": 2
+   },
+   "delta_pct": -26.43,
+   "plan_changed": false
+  },
+  {
+   "query": 22,
+   "tables": [
+    "customer",
+    "orders"
+   ],
+   "workers": 2,
+   "native": {
+    "ms": 222.8,
+    "cost": 43868.07,
+    "gpu_nodes": 2
+   },
+   "model": {
+    "ms": 229.1,
+    "cost": 40222.39,
+    "gpu_nodes": 2
+   },
+   "delta_pct": 2.83,
+   "plan_changed": false
+  }
+ ],
+ "summary": {
+  "n": 17,
+  "compared": 17,
+  "fallback": 0,
+  "fallback_rate": 0.0,
+  "median_delta_pct": 2.83,
+  "plan_changed": 9
+ }
+}
