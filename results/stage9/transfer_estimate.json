@@ -1,0 +1,46 @@
+{
+ "cases": [
+  {
+   "query": 3,
+   "estimated_bytes": 3314688,
+   "estimated_mib": 3.16,
+   "gpu_nodes": 3
+  },
+  {
+   "query": 5,
+   "estimated_bytes": 3612828,
+   "estimated_mib": 3.45,
+   "gpu_nodes": 2
+  },
+  {
+   "query": 6,
+   "estimated_bytes": 96,
+   "estimated_mib": 0.0,
+   "gpu_nodes": 1
+  },
+  {
+   "query": 10,
+   "estimated_bytes": 34168932,
+   "estimated_mib": 32.59,
+   "gpu_nodes": 3
+  },
+  {
+   "query": 12,
+   "estimated_bytes": 591125,
+   "estimated_mib": 0.56,
+   "gpu_nodes": 2
+  },
+  {
+   "query": 14,
+   "estimated_bytes": 1199168,
+   "estimated_mib": 1.14,
+   "gpu_nodes": 2
+  },
+  {
+   "query": 19,
+   "estimated_bytes": 15486,
+   "estimated_mib": 0.01,
+   "gpu_nodes": 2
+  }
+ ]
+}

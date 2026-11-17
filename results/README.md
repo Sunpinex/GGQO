@@ -75,6 +75,7 @@
 | `structure_safe.json` | 结构候选、执行时限与回退 |
 | `coverage.json` | 七条查询的覆盖结果 |
 | `workingset.json` | 连接缓冲区工作集统计 |
+| `transfer_estimate.json` | 行数乘宽度的传输估计 |
 
 ## 归档
 
