@@ -1,0 +1,116 @@
+{
+ "alpha_build": 0.1601,
+ "gamma_probe_ms_per_row": 6.548e-05,
+ "r2": 0.0772,
+ "n": 12,
+ "points": [
+  {
+   "query": 3,
+   "label": "coverage",
+   "base_ms": 472.57,
+   "probe_rows": 73744.8,
+   "measured_ms": 192.7,
+   "predicted_ms": 80.5
+  },
+  {
+   "query": 5,
+   "label": "coverage",
+   "base_ms": 576.23,
+   "probe_rows": 92491.0,
+   "measured_ms": 195.1,
+   "predicted_ms": 98.3
+  },
+  {
+   "query": 6,
+   "label": "coverage",
+   "base_ms": 9.83,
+   "probe_rows": 0.0,
+   "measured_ms": 60.9,
+   "predicted_ms": 1.6
+  },
+  {
+   "query": 10,
+   "label": "coverage",
+   "base_ms": 506.75,
+   "probe_rows": 87436.9,
+   "measured_ms": 318.3,
+   "predicted_ms": 86.9
+  },
+  {
+   "query": 12,
+   "label": "coverage",
+   "base_ms": 169.17,
+   "probe_rows": 2048679.8,
+   "measured_ms": 106.5,
+   "predicted_ms": 161.2
+  },
+  {
+   "query": 14,
+   "label": "coverage",
+   "base_ms": 55.7,
+   "probe_rows": 2048679.8,
+   "measured_ms": 95.8,
+   "predicted_ms": 143.1
+  },
+  {
+   "query": 19,
+   "label": "coverage",
+   "base_ms": 313.37,
+   "probe_rows": 68275.5,
+   "measured_ms": 83.8,
+   "predicted_ms": 54.6
+  },
+  {
+   "query": 3,
+   "label": 0,
+   "base_ms": 1384.31,
+   "probe_rows": 216021.3,
+   "measured_ms": 138.1,
+   "predicted_ms": 235.8
+  },
+  {
+   "query": 3,
+   "label": 1,
+   "base_ms": 1080.56,
+   "probe_rows": 1821813.0,
+   "measured_ms": 329.8,
+   "predicted_ms": 292.3
+  },
+  {
+   "query": 5,
+   "label": 0,
+   "base_ms": 1956.68,
+   "probe_rows": 270934.5,
+   "measured_ms": 177.1,
+   "predicted_ms": 331.0
+  },
+  {
+   "query": 10,
+   "label": 0,
+   "base_ms": 1618.78,
+   "probe_rows": 256129.6,
+   "measured_ms": 321.8,
+   "predicted_ms": 276.0
+  },
+  {
+   "query": 10,
+   "label": 1,
+   "base_ms": 1180.68,
+   "probe_rows": 1837510.5,
+   "measured_ms": 392.2,
+   "predicted_ms": 309.4
+  }
+ ],
+ "ranking": [
+  {
+   "query": 3,
+   "top_matches": true,
+   "n_candidates": 2
+  },
+  {
+   "query": 10,
+   "top_matches": true,
+   "n_candidates": 2
+  }
+ ]
+}
