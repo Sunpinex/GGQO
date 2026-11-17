@@ -97,8 +97,13 @@ def main() -> int:
             verification = inject_mod.verify(ver_plan, desc, graph)
             if not verification["matched"]:
                 raise RuntimeError("plan-mismatch:" + ",".join(verification["mismatches"]))
-            n1, h1, res = result_digest(env, "tpch", sql, base + gucs)
-            exec_ms = round(res.elapsed_ms, 1)
+            n1, h1, _res = result_digest(env, "tpch", sql, base + gucs)
+            exec_times = []
+            for _ in range(2):
+                doc = json.loads(run_psql(env, "tpch", base + gucs +
+                    [f"EXPLAIN (ANALYZE, FORMAT JSON) {sql}"], timeout_s=240).out)[0]
+                exec_times.append(doc["Execution Time"])
+            exec_ms = round(statistics.median(exec_times), 1)
             equal = h0 == h1 and n0 == n1
             error = None
             fallback = False

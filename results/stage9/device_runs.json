@@ -1,0 +1,136 @@
+{
+ "mode": "device-only-exhaustive",
+ "cases": [
+  {
+   "query": 3,
+   "native_ms": 171.7,
+   "candidates": 32,
+   "enum_ms": 0.47,
+   "best_cost_ms": 87.75,
+   "best": {
+    "order": [
+     "customer",
+     "orders",
+     "lineitem"
+    ],
+    "devices": {
+     "customer": "gpu",
+     "orders": "gpu",
+     "lineitem": "gpu"
+    },
+    "cache": true,
+    "workers": 2
+   },
+   "exec_ms": 168.2,
+   "delta_pct": -2.04,
+   "calibration_ratio": 1.92,
+   "result_equal": true,
+   "verification": {
+    "matched": true,
+    "mismatches": []
+   },
+   "fallback": false,
+   "error": null,
+   "scan_only": {
+    "exec_ms": 184.1,
+    "delta_pct": 7.22,
+    "result_equal": true,
+    "verification": {
+     "matched": true,
+     "mismatches": []
+    },
+    "calibration_ratio": 2.1
+   }
+  },
+  {
+   "query": 5,
+   "native_ms": 141.0,
+   "candidates": 256,
+   "enum_ms": 6.22,
+   "best_cost_ms": 191.17,
+   "best": {
+    "order": [
+     "customer",
+     "orders",
+     "lineitem",
+     "supplier",
+     "nation",
+     "region"
+    ],
+    "devices": {
+     "customer": "gpu",
+     "orders": "gpu",
+     "lineitem": "gpu",
+     "supplier": "gpu",
+     "nation": "gpu",
+     "region": "gpu"
+    },
+    "cache": true,
+    "workers": 2
+   },
+   "exec_ms": 176.2,
+   "delta_pct": 25.0,
+   "calibration_ratio": 0.92,
+   "result_equal": true,
+   "verification": {
+    "matched": true,
+    "mismatches": []
+   },
+   "fallback": false,
+   "error": null,
+   "scan_only": {
+    "exec_ms": 149.7,
+    "delta_pct": 6.2,
+    "result_equal": true,
+    "verification": {
+     "matched": true,
+     "mismatches": []
+    },
+    "calibration_ratio": 0.78
+   }
+  },
+  {
+   "query": 10,
+   "native_ms": 356.7,
+   "candidates": 64,
+   "enum_ms": 4.93,
+   "best_cost_ms": 122.13,
+   "best": {
+    "order": [
+     "customer",
+     "orders",
+     "lineitem",
+     "nation"
+    ],
+    "devices": {
+     "customer": "gpu",
+     "orders": "gpu",
+     "lineitem": "gpu",
+     "nation": "gpu"
+    },
+    "cache": true,
+    "workers": 2
+   },
+   "exec_ms": 305.0,
+   "delta_pct": -14.5,
+   "calibration_ratio": 2.5,
+   "result_equal": true,
+   "verification": {
+    "matched": true,
+    "mismatches": []
+   },
+   "fallback": false,
+   "error": null,
+   "scan_only": {
+    "exec_ms": 340.1,
+    "delta_pct": -4.66,
+    "result_equal": true,
+    "verification": {
+     "matched": true,
+     "mismatches": []
+    },
+    "calibration_ratio": 2.78
+   }
+  }
+ ]
+}
