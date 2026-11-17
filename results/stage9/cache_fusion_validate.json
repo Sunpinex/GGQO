@@ -1,0 +1,52 @@
+{
+ "cases": [
+  {
+   "query": 3,
+   "best": {
+    "cache": "off",
+    "fusion": "off",
+    "workers": 0,
+    "ms": 154.8,
+    "plan": "1b4b53a807",
+    "gpu_mentions": 5,
+    "result_equal": true
+   },
+   "native_ms": 174.8,
+   "chosen_ms": 153.9,
+   "delta_pct": -11.96,
+   "result_equal": true
+  },
+  {
+   "query": 5,
+   "best": {
+    "cache": "off",
+    "fusion": "on",
+    "workers": 2,
+    "ms": 164.5,
+    "plan": "05de5ec367",
+    "gpu_mentions": 4,
+    "result_equal": true
+   },
+   "native_ms": 123.9,
+   "chosen_ms": 150.5,
+   "delta_pct": 21.47,
+   "result_equal": true
+  },
+  {
+   "query": 10,
+   "best": {
+    "cache": "off",
+    "fusion": "on",
+    "workers": 0,
+    "ms": 278.8,
+    "plan": "68fca27cec",
+    "gpu_mentions": 5,
+    "result_equal": true
+   },
+   "native_ms": 346.3,
+   "chosen_ms": 278.6,
+   "delta_pct": -19.55,
+   "result_equal": true
+  }
+ ]
+}
