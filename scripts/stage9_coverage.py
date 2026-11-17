@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from ggqo2 import search  # noqa: E402
 from ggqo2.config import load_env  # noqa: E402
 from ggqo2.db import result_digest, run_psql  # noqa: E402
+from ggqo2.labels import plan_pinned  # noqa: E402
 from ggqo2.representation import QueryGraph  # noqa: E402
 
 QUERY_DIR = Path("/home/xsy/GGQO/tpchgen/queries")
@@ -43,7 +44,7 @@ INJECT = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(INJECT)
 
 
-def prelude(base, tables, mask, cache, fusion, workers):
+def prelude(base, tables, mask, cache, fusion, workers, pinned="0"):
     scan = ";".join(f"scan:{i + 1}={'gpu' if mask[i] else 'cpu'}"
                     for i in range(len(tables)))
     parts = [f"SET pg_strom.device_map = '{scan}'"]
@@ -55,7 +56,7 @@ def prelude(base, tables, mask, cache, fusion, workers):
         parts.append(f"SET pg_strom.join_order = "
                      f"'{','.join(str(i + 1) for i in range(len(tables)))}'")
     return base + parts + [
-        "SET pg_strom.pinned_inner_buffer_threshold = '0'",
+        f"SET pg_strom.pinned_inner_buffer_threshold = '{pinned}'",
         "SET enable_mergejoin = 'off'", "SET enable_nestloop = 'off'",
         f"SET pg_strom.enable_gpucache = '{'on' if cache else 'off'}'",
         f"SET pg_strom.enable_gpupreagg = '{'on' if fusion else 'off'}'",
@@ -104,16 +105,18 @@ def main() -> int:
 
         probes = []
         for fusion in (False, True):
-            stmts = prelude(base, tables, grad["mask"], grad["cache"], fusion,
-                            grad["workers"])
-            first, plan = run_once(env, sql, stmts)
-            probes.append({"fusion": fusion, "first_ms": round(first, 1),
-                           "stmts": stmts,
-                           "plan": INJECT.verify(plan, {
-                               "order": tables,
-                               "devices": {t: ("gpu" if grad["mask"][i] else "cpu")
-                                           for i, t in enumerate(tables)},
-                               "workers": grad["workers"]}, graph)})
+            for pinned in ("0", "2MB"):
+                stmts = prelude(base, tables, grad["mask"], grad["cache"], fusion,
+                                grad["workers"], pinned)
+                first, plan = run_once(env, sql, stmts)
+                probes.append({"fusion": fusion, "pinned_setting": pinned,
+                               "pinned": plan_pinned(plan),
+                               "first_ms": round(first, 1), "stmts": stmts,
+                               "plan": INJECT.verify(plan, {
+                                   "order": tables,
+                                   "devices": {t: ("gpu" if grad["mask"][i] else "cpu")
+                                               for i, t in enumerate(tables)},
+                                   "workers": grad["workers"]}, graph)})
         verified = [p for p in probes if p["plan"]["matched"]]
         if not verified:
             out["cases"].append({"query": q, "native_ms": native["warm_ms"],
@@ -130,6 +133,8 @@ def main() -> int:
                          "workers": grad["workers"],
                          "cost_ms": round(grad["discrete_cost"], 2)},
             "fusion": best["fusion"],
+            "pinned_setting": best["pinned_setting"],
+            "pinned_used": best["pinned"],
             "validated_ms": validated["warm_ms"],
             "fallback": fallback,
             "final_ms": native["warm_ms"] if fallback else validated["warm_ms"],
