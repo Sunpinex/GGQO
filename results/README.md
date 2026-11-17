@@ -83,6 +83,9 @@
 | `structure_refit.json` | 特征筛选与留一误差 |
 | `cold_restart.json` | 重启加 fadvise 的冷热 DMA |
 | `config_overhead.json` | 配置切换会话开销 |
+| `pinned_retest.json` | Pinned 阈值与设备强制复测 |
+| `pinned_matrix.json` | Pinned 触发矩阵 |
+| `pinned_effect.json` | Pinned 开/关的 DMA 与耗时 |
 
 ## 归档
 

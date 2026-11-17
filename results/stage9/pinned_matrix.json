@@ -1,0 +1,88 @@
+{
+ "baseline": {
+  "n": 11378,
+  "digest": 1587942089454600635
+ },
+ "cases": [
+  {
+   "workers": 0,
+   "threshold": "1MB",
+   "error": "ERROR:  gpu_service.c:1950  failed on gpuMemoryPrefetchKDS: CUDA_ERROR_INVALID_VALUE"
+  },
+  {
+   "workers": 0,
+   "threshold": "2MB",
+   "equal": true,
+   "pinned": true,
+   "ms": 150.7
+  },
+  {
+   "workers": 0,
+   "threshold": "4MB",
+   "equal": true,
+   "pinned": true,
+   "ms": 165.2
+  },
+  {
+   "workers": 0,
+   "threshold": "8MB",
+   "equal": true,
+   "pinned": false,
+   "ms": 192.5
+  },
+  {
+   "workers": 0,
+   "threshold": "15MB",
+   "equal": true,
+   "pinned": false,
+   "ms": 173.0
+  },
+  {
+   "workers": 0,
+   "threshold": "16MB",
+   "equal": true,
+   "pinned": false,
+   "ms": 201.3
+  },
+  {
+   "workers": 2,
+   "threshold": "1MB",
+   "error": "ERROR:  gpu_service.c:1950  failed on gpuMemoryPrefetchKDS: CUDA_ERROR_INVALID_VALUE"
+  },
+  {
+   "workers": 2,
+   "threshold": "2MB",
+   "equal": true,
+   "pinned": true,
+   "ms": 164.9
+  },
+  {
+   "workers": 2,
+   "threshold": "4MB",
+   "equal": true,
+   "pinned": false,
+   "ms": 182.4
+  },
+  {
+   "workers": 2,
+   "threshold": "8MB",
+   "equal": true,
+   "pinned": false,
+   "ms": 194.0
+  },
+  {
+   "workers": 2,
+   "threshold": "15MB",
+   "equal": true,
+   "pinned": false,
+   "ms": 176.0
+  },
+  {
+   "workers": 2,
+   "threshold": "16MB",
+   "equal": true,
+   "pinned": false,
+   "ms": 176.4
+  }
+ ]
+}
