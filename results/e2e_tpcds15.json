@@ -1,0 +1,115 @@
+{
+ "rows": [
+  {
+   "query": "q07",
+   "native_ms": 776.139,
+   "search_ms": 593.813,
+   "allow": true,
+   "final_ms": 593.813
+  },
+  {
+   "query": "q17",
+   "native_ms": 2037.588,
+   "search_ms": 2081.941,
+   "allow": true,
+   "final_ms": 2037.588
+  },
+  {
+   "query": "q19",
+   "native_ms": 143.001,
+   "search_ms": 165.831,
+   "allow": true,
+   "final_ms": 143.001
+  },
+  {
+   "query": "q25",
+   "native_ms": 1838.95,
+   "search_ms": 840.377,
+   "allow": true,
+   "final_ms": 840.377
+  },
+  {
+   "query": "q26",
+   "native_ms": 471.496,
+   "search_ms": null,
+   "allow": false,
+   "final_ms": 471.496
+  },
+  {
+   "query": "q27",
+   "native_ms": 456.876,
+   "search_ms": 819.768,
+   "allow": true,
+   "final_ms": 456.876
+  },
+  {
+   "query": "q29",
+   "native_ms": 1280.268,
+   "search_ms": 558.154,
+   "allow": true,
+   "final_ms": 558.154
+  },
+  {
+   "query": "q32",
+   "native_ms": 88.001,
+   "search_ms": 85.257,
+   "allow": true,
+   "final_ms": 85.257
+  },
+  {
+   "query": "q48",
+   "native_ms": 218.427,
+   "search_ms": 212.757,
+   "allow": true,
+   "final_ms": 212.757
+  },
+  {
+   "query": "q52",
+   "native_ms": 166.772,
+   "search_ms": 136.111,
+   "allow": true,
+   "final_ms": 136.111
+  },
+  {
+   "query": "q85",
+   "native_ms": 46.631,
+   "search_ms": 61.877,
+   "allow": true,
+   "final_ms": 46.631
+  },
+  {
+   "query": "q02",
+   "native_ms": 796.151,
+   "search_ms": null,
+   "allow": false,
+   "final_ms": 796.151,
+   "note": "不可解析，保持 native"
+  },
+  {
+   "query": "q08",
+   "native_ms": 115.873,
+   "search_ms": null,
+   "allow": false,
+   "final_ms": 115.873,
+   "note": "不可解析，保持 native"
+  },
+  {
+   "query": "q09",
+   "native_ms": 393.745,
+   "search_ms": null,
+   "allow": false,
+   "final_ms": 393.745,
+   "note": "不可解析，保持 native"
+  },
+  {
+   "query": "q21",
+   "native_ms": 74.493,
+   "search_ms": null,
+   "allow": false,
+   "final_ms": 74.493,
+   "note": "不可解析，保持 native"
+  }
+ ],
+ "reduction_pct": 21.810403854898443,
+ "executions": 10
+}

@@ -1,0 +1,33 @@
+{
+ "scan": {
+  "n": 5,
+  "mae_ms": 2.102,
+  "median_rel_error": 0.1167,
+  "max_rel_error": 0.2094
+ },
+ "join": {
+  "n": 4,
+  "mae_ms": 7.365,
+  "median_rel_error": 0.0276,
+  "max_rel_error": 0.0799
+ },
+ "checks": {
+  "edge_finite": true,
+  "edge_values": [
+   6.133,
+   6.134,
+   30.372,
+   3892.213
+  ],
+  "derivative_rows": 1.8e-05,
+  "derivative_bytes": 5e-06,
+  "derivatives_finite": true,
+  "break_even_rows": 81801,
+  "break_even_continuity": true
+ },
+ "residual_scan": {
+  "a": 0.001,
+  "b": 1.0,
+  "median_rel_error": 0.1166
+ }
+}

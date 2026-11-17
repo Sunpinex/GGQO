@@ -1,0 +1,122 @@
+[
+ {
+  "query": "q01",
+  "pick": "native",
+  "pred_gain": 0.0,
+  "native": 113.739,
+  "selected": 113.739,
+  "ratio": 1.0
+ },
+ {
+  "query": "q03",
+  "pick": "native",
+  "pred_gain": 0.0,
+  "native": 233.043,
+  "selected": 233.043,
+  "ratio": 1.0
+ },
+ {
+  "query": "q04",
+  "pick": "native",
+  "pred_gain": 0.00019605864523391405,
+  "native": 600.832,
+  "selected": 600.832,
+  "ratio": 1.0
+ },
+ {
+  "query": "q05",
+  "pick": "native",
+  "pred_gain": 0.0,
+  "native": 234.4745,
+  "selected": 234.4745,
+  "ratio": 1.0
+ },
+ {
+  "query": "q06",
+  "pick": "inj",
+  "pred_gain": 0.8557158627725424,
+  "native": 95.42349999999999,
+  "selected": 287.909,
+  "ratio": 3.017170822700907
+ },
+ {
+  "query": "q07",
+  "pick": "par",
+  "pred_gain": 0.9999685619233583,
+  "native": 230.261,
+  "selected": 284.297,
+  "ratio": 1.234672827791072
+ },
+ {
+  "query": "q08",
+  "pick": "par",
+  "pred_gain": 0.9999986801206202,
+  "native": 237.7805,
+  "selected": 252.77800000000002,
+  "ratio": 1.0630728760348305
+ },
+ {
+  "query": "q09",
+  "pick": "par",
+  "pred_gain": 0.999999976892762,
+  "native": 948.749,
+  "selected": 920.0625,
+  "ratio": 0.9697638679988069
+ },
+ {
+  "query": "q10",
+  "pick": "inj_par",
+  "pred_gain": 0.9930600237826376,
+  "native": 430.303,
+  "selected": 914.832,
+  "ratio": 2.126018177888604
+ },
+ {
+  "query": "q11",
+  "pick": "native",
+  "pred_gain": 0.0,
+  "native": 163.6105,
+  "selected": 163.6105,
+  "ratio": 1.0
+ },
+ {
+  "query": "q12",
+  "pick": "native",
+  "pred_gain": 0.0,
+  "native": 171.582,
+  "selected": 171.582,
+  "ratio": 1.0
+ },
+ {
+  "query": "q13",
+  "pick": "native",
+  "pred_gain": 0.0,
+  "native": 858.3465000000001,
+  "selected": 858.3465000000001,
+  "ratio": 1.0
+ },
+ {
+  "query": "q14",
+  "pick": "native",
+  "pred_gain": 0.0,
+  "native": 153.346,
+  "selected": 153.346,
+  "ratio": 1.0
+ },
+ {
+  "query": "q15",
+  "pick": "native",
+  "pred_gain": 0.0,
+  "native": 147.017,
+  "selected": 147.017,
+  "ratio": 1.0
+ },
+ {
+  "query": "q16",
+  "pick": "inj_par",
+  "pred_gain": 0.9673731203898376,
+  "native": 215.65050000000002,
+  "selected": 356.307,
+  "ratio": 1.6522428651915946
+ }
+]

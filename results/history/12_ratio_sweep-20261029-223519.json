@@ -1,0 +1,97 @@
+{
+  "query": "q3",
+  "n_ops": 3,
+  "baseline": {
+    "T_cpu": 15780212.989744937,
+    "T_gpu": 23396549.707602337,
+    "BW_cpu": 111459120353.73279,
+    "BW_gpu": 918962680825.2192,
+    "BW_pcie": 24878342225.695152
+  },
+  "ratio_sweep": [
+    {
+      "ratio": 0.5,
+      "n_cpu": 3
+    },
+    {
+      "ratio": 0.8,
+      "n_cpu": 3
+    },
+    {
+      "ratio": 1.0,
+      "n_cpu": 3
+    },
+    {
+      "ratio": 1.2,
+      "n_cpu": 0
+    },
+    {
+      "ratio": 1.5,
+      "n_cpu": 0
+    },
+    {
+      "ratio": 2.0,
+      "n_cpu": 0
+    },
+    {
+      "ratio": 3.0,
+      "n_cpu": 0
+    },
+    {
+      "ratio": 4.0,
+      "n_cpu": 0
+    }
+  ],
+  "width_sweep": [
+    {
+      "width_scale": 1,
+      "n_cpu": 0
+    },
+    {
+      "width_scale": 4,
+      "n_cpu": 0
+    },
+    {
+      "width_scale": 16,
+      "n_cpu": 1
+    },
+    {
+      "width_scale": 64,
+      "n_cpu": 2
+    },
+    {
+      "width_scale": 256,
+      "n_cpu": 3
+    }
+  ],
+  "pcie_sweep": [
+    {
+      "bw_pcie_gbs": 5,
+      "n_cpu": 0
+    },
+    {
+      "bw_pcie_gbs": 10,
+      "n_cpu": 0
+    },
+    {
+      "bw_pcie_gbs": 25,
+      "n_cpu": 0
+    },
+    {
+      "bw_pcie_gbs": 50,
+      "n_cpu": 0
+    }
+  ],
+  "_meta": {
+    "environment": "server-4x4090",
+    "config": "configs/server.yaml",
+    "timestamp_utc": "2026-10-29T14:35:19.852270+00:00",
+    "gpu_timing_trustworthy": true,
+    "system_load": {
+      "load1": 2.46,
+      "load5": 2.52,
+      "ncpu": 32,
+      "util_pct": 7.7
+    }
+  }
+}

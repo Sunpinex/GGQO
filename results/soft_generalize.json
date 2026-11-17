@@ -1,0 +1,46 @@
+{
+ "rows": [
+  {
+   "query": "tpcds-50",
+   "native_ms": 75.006,
+   "search_ms": 47.847,
+   "ratio": 0.6379089672826174,
+   "in_training": true
+  },
+  {
+   "query": "tpcds-52",
+   "native_ms": 101.914,
+   "search_ms": 114.653,
+   "ratio": 1.1249975469513511,
+   "in_training": true
+  },
+  {
+   "query": "tpcds-55",
+   "native_ms": 133.511,
+   "search_ms": 101.954,
+   "ratio": 0.7636374530937525,
+   "in_training": true
+  },
+  {
+   "query": "tpcds-58",
+   "native_ms": 190.204,
+   "search_ms": 553.719,
+   "ratio": 2.911184833126538,
+   "in_training": true
+  },
+  {
+   "query": "tpcds-62",
+   "native_ms": 211.124,
+   "search_ms": 208.433,
+   "ratio": 0.9872539360754817,
+   "in_training": true
+  },
+  {
+   "query": "tpcds-69",
+   "native_ms": 388.753,
+   "search_ms": 386.301,
+   "ratio": 0.9936926531756668,
+   "in_training": true
+  }
+ ]
+}

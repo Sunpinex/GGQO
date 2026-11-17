@@ -1,0 +1,34 @@
+{
+  "level": "L4",
+  "phase": "fit",
+  "bench": "tpcds",
+  "source": "L3_joint_*.json",
+  "n_rows": 16,
+  "spearman_before": -0.3735294117647059,
+  "spearman_after": -0.2323529411764706,
+  "params": {
+    "T_cpu": 15780212.989744937,
+    "T_gpu": 2519890.1372094573,
+    "BW_cpu": 111459120353.73279,
+    "BW_gpu": 918962680825.2192,
+    "BW_pcie": 3010888252.305356,
+    "L_gpu": 5.532494653016329e-06,
+    "eff_gpu": {
+      "scan": 1.0,
+      "join": 1.0,
+      "preagg": 1.0
+    }
+  },
+  "_meta": {
+    "environment": "server-4x4090",
+    "config": "configs/server.yaml",
+    "timestamp_utc": "2026-10-30T07:00:10.168024+00:00",
+    "gpu_timing_trustworthy": true,
+    "system_load": {
+      "load1": 3.36,
+      "load5": 1.95,
+      "ncpu": 32,
+      "util_pct": 10.5
+    }
+  }
+}

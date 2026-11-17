@@ -1,0 +1,168 @@
+{
+ "tables": {
+  "region": {
+   "rows": 5,
+   "cpu": {
+    "ms": 0.06,
+    "gpu_nodes": [
+     0,
+     0,
+     0
+    ]
+   },
+   "gpu": {
+    "ms": 0.095,
+    "gpu_nodes": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "nation": {
+   "rows": 25,
+   "cpu": {
+    "ms": 0.042,
+    "gpu_nodes": [
+     0,
+     0,
+     0
+    ]
+   },
+   "gpu": {
+    "ms": 0.105,
+    "gpu_nodes": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "supplier": {
+   "rows": 10000,
+   "cpu": {
+    "ms": 1.08,
+    "gpu_nodes": [
+     0,
+     0,
+     0
+    ]
+   },
+   "gpu": {
+    "ms": 5.75,
+    "gpu_nodes": [
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  "customer": {
+   "rows": 150000,
+   "cpu": {
+    "ms": 18.901,
+    "gpu_nodes": [
+     0,
+     0,
+     0
+    ]
+   },
+   "gpu": {
+    "ms": 12.631,
+    "gpu_nodes": [
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  "partsupp": {
+   "rows": 800000,
+   "cpu": {
+    "ms": 99.095,
+    "gpu_nodes": [
+     0,
+     0,
+     0
+    ]
+   },
+   "gpu": {
+    "ms": 31.013,
+    "gpu_nodes": [
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  "orders": {
+   "rows": 1500000,
+   "cpu": {
+    "ms": 167.288,
+    "gpu_nodes": [
+     0,
+     0,
+     0
+    ]
+   },
+   "gpu": {
+    "ms": 34.735,
+    "gpu_nodes": [
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  "lineitem": {
+   "rows": 6001215,
+   "cpu": {
+    "ms": 693.991,
+    "gpu_nodes": [
+     0,
+     0,
+     0
+    ]
+   },
+   "gpu": {
+    "ms": 97.064,
+    "gpu_nodes": [
+     1,
+     1,
+     1
+    ]
+   }
+  }
+ },
+ "fit": {
+  "cpu": {
+   "startup_ms": 0.5429,
+   "ms_per_mrow": 115.427,
+   "rows_per_ms": 8663.5
+  },
+  "gpu": {
+   "startup_ms": 11.8443,
+   "ms_per_mrow": 14.4154,
+   "rows_per_ms": 69370.4
+  }
+ },
+ "join": {
+  "sql": "SELECT count(*) FROM lineitem l JOIN orders o ON l.l_orderkey = o.o_orderkey",
+  "cpu": {
+   "ms": 2376.444,
+   "gpu_nodes": [
+    0,
+    0,
+    0
+   ]
+  },
+  "gpu": {
+   "ms": 529.345,
+   "gpu_nodes": [
+    1,
+    1,
+    1
+   ]
+  }
+ }
+}

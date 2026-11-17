@@ -1,0 +1,98 @@
+{
+ "n": 11,
+ "rows": [
+  {
+   "query": "q07",
+   "pick": "cpu",
+   "native_ms": 624.227,
+   "pick_ms": 398.099,
+   "ratio": 0.637747165694531,
+   "pred_margin": 0.20159225315403168
+  },
+  {
+   "query": "q17",
+   "pick": "cpu",
+   "native_ms": 2079.8925,
+   "pick_ms": 1905.9665,
+   "ratio": 0.9163774089285864,
+   "pred_margin": 0.32640217073791733
+  },
+  {
+   "query": "q19",
+   "pick": "cpu",
+   "native_ms": 114.04400000000001,
+   "pick_ms": 142.30700000000002,
+   "ratio": 1.2478254007225282,
+   "pred_margin": 0.6095265056056444
+  },
+  {
+   "query": "q25",
+   "pick": "cpu",
+   "native_ms": 1534.879,
+   "pick_ms": 1400.276,
+   "ratio": 0.9123038363284663,
+   "pred_margin": 0.3750856645834346
+  },
+  {
+   "query": "q26",
+   "pick": "cpu",
+   "native_ms": 431.3615,
+   "pick_ms": 231.4995,
+   "ratio": 0.536671677931387,
+   "pred_margin": 0.20011478189214338
+  },
+  {
+   "query": "q27",
+   "pick": "cpu",
+   "native_ms": 569.3075,
+   "pick_ms": 402.44050000000004,
+   "ratio": 0.7068947800617418,
+   "pred_margin": 0.45991516467308047
+  },
+  {
+   "query": "q29",
+   "pick": "cpu",
+   "native_ms": 1292.689,
+   "pick_ms": 1192.4009999999998,
+   "ratio": 0.9224190814650699,
+   "pred_margin": 0.48465460204976
+  },
+  {
+   "query": "q32",
+   "pick": "cpu",
+   "native_ms": 63.649,
+   "pick_ms": 78.118,
+   "ratio": 1.2273248597778441,
+   "pred_margin": 0.6941318929540802
+  },
+  {
+   "query": "q48",
+   "pick": "cpu",
+   "native_ms": 173.455,
+   "pick_ms": 287.52049999999997,
+   "ratio": 1.6576086016546074,
+   "pred_margin": 0.5249839381644233
+  },
+  {
+   "query": "q52",
+   "pick": "cpu",
+   "native_ms": 110.773,
+   "pick_ms": 137.599,
+   "ratio": 1.2421709261282081,
+   "pred_margin": 0.6154249647913737
+  },
+  {
+   "query": "q85",
+   "pick": "native",
+   "native_ms": 51.8255,
+   "pick_ms": 46.7655,
+   "ratio": 0.9023646660427782,
+   "pred_margin": 0.0
+  }
+ ],
+ "native_ms": 7046.103,
+ "pick_ms": 6222.9925,
+ "reduction_pct": 11.681783533394274,
+ "median_ratio": 0.9163774089285864,
+ "n_bad": 4
+}

@@ -1,0 +1,6 @@
+tpcds test id sample: 91 split: test
+test lock: PASS tpcds q91 属于最终测试集，阶段 2 不得执行；只有阶段 11 才能用 --allow-test 放行
+timeout status: timeout
+timeout error: ERROR:  canceling statement due to statement timeout
+cpu request gpu_nodes: 0 match: True
+{"test_lock": true, "timeout_status": "timeout", "cpu_match": true}

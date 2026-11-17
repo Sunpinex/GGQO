@@ -1,0 +1,14 @@
+{
+  "query": "tpch-03.sql",
+  "reps": 5,
+  "cpu_default_ms": 462.397,
+  "cpu_hash_ms": 314.342,
+  "gpu_ms": null,
+  "config": "/mnt/c/Users/Administrator/Documents/26.10/experiments/../configs/local.yaml",
+  "_meta": {
+    "environment": "wsl2-rtx5060ti",
+    "config": "/mnt/c/Users/Administrator/Documents/26.10/experiments/../configs/local.yaml",
+    "timestamp_utc": "2026-10-27T14:08:59.972011+00:00",
+    "gpu_timing_trustworthy": false
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "engine": "torch microbench",
+  "device": "NVIDIA GeForce RTX 4090",
+  "compute_cap": "8.9",
+  "sm_count": 128,
+  "BW_pcie": 24878342225.695152,
+  "BW_cpu": 111459120353.73279,
+  "BW_gpu": 918962680825.2192,
+  "L_gpu": 5.532494653016329e-06,
+  "T_cpu_rows_s": 15780212.989744937,
+  "T_gpu_rows_s": 23396549.707602337,
+  "gpu_cpu_throughput_ratio": 1.4826510721247563,
+  "source_measurements": {
+    "cpu_ms": 380.3,
+    "gpu_ms": 256.5,
+    "rows": 6001215
+  },
+  "trustworthy": true,
+  "_meta": {
+    "environment": "server-4x4090",
+    "config": "configs/server.yaml",
+    "timestamp_utc": "2026-10-29T14:32:09.378707+00:00",
+    "gpu_timing_trustworthy": true,
+    "system_load": {
+      "load1": 1.32,
+      "load5": 2.55,
+      "ncpu": 32,
+      "util_pct": 4.1
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+ "metrics": {
+  "ds_q77": {
+   "tier": "structure",
+   "build_side_bytes": 0,
+   "build_side_gib": 0.0,
+   "vram_ratio": 0.0,
+   "memory_tier_trigger": false,
+   "transfer_bytes": 1280,
+   "transfer_mib": 0.0
+  },
+  "ds_q72": {
+   "tier": "structure",
+   "build_side_bytes": 0,
+   "build_side_gib": 0.0,
+   "vram_ratio": 0.0,
+   "memory_tier_trigger": false,
+   "transfer_bytes": 1426368,
+   "transfer_mib": 1.36
+  },
+  "ds_q29": {
+   "tier": "structure",
+   "build_side_bytes": 0,
+   "build_side_gib": 0.0,
+   "vram_ratio": 0.0,
+   "memory_tier_trigger": false,
+   "transfer_bytes": 0,
+   "transfer_mib": 0.0
+  },
+  "T01": {
+   "tier": "transfer",
+   "build_side_bytes": 0,
+   "build_side_gib": 0.0,
+   "vram_ratio": 0.0,
+   "memory_tier_trigger": false,
+   "transfer_bytes": 13527184,
+   "transfer_mib": 12.9
+  },
+  "T02": {
+   "tier": "transfer",
+   "build_side_bytes": 0,
+   "build_side_gib": 0.0,
+   "vram_ratio": 0.0,
+   "memory_tier_trigger": false,
+   "transfer_bytes": 39835664,
+   "transfer_mib": 37.99
+  },
+  "T03": {
+   "tier": "transfer",
+   "build_side_bytes": 0,
+   "build_side_gib": 0.0,
+   "vram_ratio": 0.0,
+   "memory_tier_trigger": false,
+   "transfer_bytes": 79807728,
+   "transfer_mib": 76.11
+  },
+  "M01": {
+   "tier": "memory",
+   "build_side_bytes": 0,
+   "build_side_gib": 0.0,
+   "vram_ratio": 0.0,
+   "memory_tier_trigger": false,
+   "transfer_bytes": 0,
+   "transfer_mib": 0.0
+  },
+  "M02": {
+   "tier": "memory",
+   "build_side_bytes": 0,
+   "build_side_gib": 0.0,
+   "vram_ratio": 0.0,
+   "memory_tier_trigger": false,
+   "transfer_bytes": 0,
+   "transfer_mib": 0.0
+  }
+ },
+ "decoupled_tpch": {
+  "T01": {
+   "cpu_costs": {
+    "lineitem_first": 197270.25,
+    "orders_first": 197270.25
+   },
+   "chosen_order": "lineitem_first",
+   "placement_times": {
+    "native": 202.12900000000002,
+    "cpu": 523.5895,
+    "map_scan1_cpu": 461.25649999999996,
+    "par_off": 179.466
+   },
+   "best_placement": "par_off",
+   "best_ms": 179.466
+  },
+  "T02": {
+   "cpu_costs": {
+    "lineitem_first": 216687.92,
+    "orders_first": 216687.92
+   },
+   "chosen_order": "lineitem_first",
+   "placement_times": {
+    "native": 324.329,
+    "cpu": 579.549,
+    "map_scan1_cpu": 505.713,
+    "par_off": 270.625
+   },
+   "best_placement": "par_off",
+   "best_ms": 270.625
+  },
+  "T03": {
+   "cpu_costs": {
+    "lineitem_first": 245835.5,
+    "orders_first": 245835.5
+   },
+   "chosen_order": "lineitem_first",
+   "placement_times": {
+    "native": 442.554,
+    "cpu": 673.259,
+    "map_scan1_cpu": 1082.716,
+    "par_off": 471.6635
+   },
+   "best_placement": "native",
+   "best_ms": 442.554
+  }
+ },
+ "vram_gib": 47.37,
+ "build_limit_gib": 35.53
+}

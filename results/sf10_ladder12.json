@@ -1,0 +1,327 @@
+{
+ "n": 12,
+ "rows": [
+  {
+   "query": "4 months@1996-01",
+   "max_bytes_gb": 0.566467778,
+   "gated": false,
+   "picks": {
+    "dev": "cpu",
+    "par": "native",
+    "place": true,
+    "joint": "place"
+   },
+   "ms": {
+    "native": 2888.7985,
+    "dev": 5153.384,
+    "par": 2888.7985,
+    "place": 2025.897,
+    "joint": 2025.897
+   },
+   "ratios": {
+    "dev": 1.7839195084046189,
+    "par": 1.0,
+    "place": 0.7012939808712861,
+    "joint": 0.7012939808712861
+   }
+  },
+  {
+   "query": "6 months@1996-01",
+   "max_bytes_gb": 0.872201496,
+   "gated": false,
+   "picks": {
+    "dev": "cpu",
+    "par": "native",
+    "place": true,
+    "joint": "place"
+   },
+   "ms": {
+    "native": 4137.814,
+    "dev": 5809.21,
+    "par": 4137.814,
+    "place": 3174.7815,
+    "joint": 3174.7815
+   },
+   "ratios": {
+    "dev": 1.4039321245469225,
+    "par": 1.0,
+    "place": 0.7672605631862621,
+    "joint": 0.7672605631862621
+   }
+  },
+  {
+   "query": "8 months@1996-01",
+   "max_bytes_gb": 1.171637004,
+   "gated": false,
+   "picks": {
+    "dev": "cpu",
+    "par": "native",
+    "place": true,
+    "joint": "place"
+   },
+   "ms": {
+    "native": 5384.4105,
+    "dev": 6407.0565,
+    "par": 5384.4105,
+    "place": 5910.436,
+    "joint": 5910.436
+   },
+   "ratios": {
+    "dev": 1.1899271981584614,
+    "par": 1.0,
+    "place": 1.0976941672630642,
+    "joint": 1.0976941672630642
+   }
+  },
+  {
+   "query": "10 months@1996-01",
+   "max_bytes_gb": 1.49068436,
+   "gated": false,
+   "picks": {
+    "dev": "cpu",
+    "par": "native",
+    "place": true,
+    "joint": "place"
+   },
+   "ms": {
+    "native": 6663.173000000001,
+    "dev": 7109.058999999999,
+    "par": 6663.173000000001,
+    "place": 5041.2225,
+    "joint": 5041.2225
+   },
+   "ratios": {
+    "dev": 1.0669179683613195,
+    "par": 1.0,
+    "place": 0.7565798606759871,
+    "joint": 0.7565798606759871
+   }
+  },
+  {
+   "query": "12 months@1996-01",
+   "max_bytes_gb": 1.781293644,
+   "gated": false,
+   "picks": {
+    "dev": "cpu",
+    "par": "native",
+    "place": true,
+    "joint": "place"
+   },
+   "ms": {
+    "native": 14276.7575,
+    "dev": 7722.3025,
+    "par": 14276.7575,
+    "place": 5106.132,
+    "joint": 5106.132
+   },
+   "ratios": {
+    "dev": 0.5409003059693351,
+    "par": 1.0,
+    "place": 0.3576534797904916,
+    "joint": 0.3576534797904916
+   }
+  },
+  {
+   "query": "15 months@1996-01",
+   "max_bytes_gb": 2.190191324,
+   "gated": false,
+   "picks": {
+    "dev": "cpu",
+    "par": "par",
+    "place": true,
+    "joint": "place_par"
+   },
+   "ms": {
+    "native": 17685.226,
+    "dev": 8745.285,
+    "par": 8556.101999999999,
+    "place": 5822.787,
+    "joint": 5199.299499999999
+   },
+   "ratios": {
+    "dev": 0.4944966493501412,
+    "par": 0.4837994153990455,
+    "place": 0.32924583491327736,
+    "joint": 0.2939911257000617
+   }
+  },
+  {
+   "query": "4 months@1994-01",
+   "max_bytes_gb": 0.571420986,
+   "gated": false,
+   "picks": {
+    "dev": "cpu",
+    "par": "native",
+    "place": true,
+    "joint": "place"
+   },
+   "ms": {
+    "native": 2824.2405,
+    "dev": 5213.2355,
+    "par": 2824.2405,
+    "place": 1910.405,
+    "joint": 1910.405
+   },
+   "ratios": {
+    "dev": 1.8458893638838476,
+    "par": 1.0,
+    "place": 0.6764314158089583,
+    "joint": 0.6764314158089583
+   }
+  },
+  {
+   "query": "6 months@1994-01",
+   "max_bytes_gb": 0.87917793,
+   "gated": false,
+   "picks": {
+    "dev": "cpu",
+    "par": "native",
+    "place": true,
+    "joint": "place"
+   },
+   "ms": {
+    "native": 4104.8865000000005,
+    "dev": 5824.782,
+    "par": 4104.8865000000005,
+    "place": 2942.3495000000003,
+    "joint": 2942.3495000000003
+   },
+   "ratios": {
+    "dev": 1.4189873459351432,
+    "par": 1.0,
+    "place": 0.716791925915613,
+    "joint": 0.716791925915613
+   }
+  },
+  {
+   "query": "8 months@1994-01",
+   "max_bytes_gb": 1.183212014,
+   "gated": false,
+   "picks": {
+    "dev": "cpu",
+    "par": "native",
+    "place": true,
+    "joint": "place"
+   },
+   "ms": {
+    "native": 5321.602999999999,
+    "dev": 6512.063,
+    "par": 5321.602999999999,
+    "place": 4300.013,
+    "joint": 4300.013
+   },
+   "ratios": {
+    "dev": 1.2237032713639107,
+    "par": 1.0,
+    "place": 0.8080296482093836,
+    "joint": 0.8080296482093836
+   }
+  },
+  {
+   "query": "10 months@1994-01",
+   "max_bytes_gb": 1.490844992,
+   "gated": false,
+   "picks": {
+    "dev": "cpu",
+    "par": "native",
+    "place": true,
+    "joint": "place"
+   },
+   "ms": {
+    "native": 6903.5845,
+    "dev": 7185.7575,
+    "par": 6903.5845,
+    "place": 4752.623,
+    "joint": 4752.623
+   },
+   "ratios": {
+    "dev": 1.0408734042438388,
+    "par": 1.0,
+    "place": 0.6884283085113247,
+    "joint": 0.6884283085113247
+   }
+  },
+  {
+   "query": "12 months@1994-01",
+   "max_bytes_gb": 1.794080378,
+   "gated": false,
+   "picks": {
+    "dev": "cpu",
+    "par": "native",
+    "place": true,
+    "joint": "place"
+   },
+   "ms": {
+    "native": 14242.1015,
+    "dev": 7834.604,
+    "par": 14242.1015,
+    "place": 4796.102,
+    "joint": 4796.102
+   },
+   "ratios": {
+    "dev": 0.5501016826765348,
+    "par": 1.0,
+    "place": 0.33675521832223987,
+    "joint": 0.33675521832223987
+   }
+  },
+  {
+   "query": "15 months@1994-01",
+   "max_bytes_gb": 2.239696244,
+   "gated": false,
+   "picks": {
+    "dev": "cpu",
+    "par": "par",
+    "place": true,
+    "joint": "place_par"
+   },
+   "ms": {
+    "native": 17632.297,
+    "dev": 8777.866999999998,
+    "par": 8555.5175,
+    "place": 4709.6990000000005,
+    "joint": 3548.9449999999997
+   },
+   "ratios": {
+    "dev": 0.4978288988666649,
+    "par": 0.4852185452638417,
+    "place": 0.26710637870947845,
+    "joint": 0.20127525075150446
+   }
+  }
+ ],
+ "summary": {
+  "dev": {
+   "total_ms": 82294.606,
+   "reduction_pct": 19.370310413054128,
+   "median_ratio": 1.1284225832598904,
+   "p": 0.85009765625,
+   "r": 0.07692307692307693,
+   "holm": 1.0
+  },
+  "par": {
+   "total_ms": 83858.989,
+   "reduction_pct": 17.837576716205326,
+   "median_ratio": 1.0,
+   "p": 0.5,
+   "r": 1.0,
+   "holm": 1.0
+  },
+  "place": {
+   "total_ms": 50492.4475,
+   "reduction_pct": 50.529073941855174,
+   "median_ratio": 0.6948611446913054,
+   "p": 0.0009765625,
+   "r": 0.9743589743589743,
+   "holm": 0.00390625
+  },
+  "joint": {
+   "total_ms": 48708.206,
+   "reduction_pct": 52.27721814334934,
+   "median_ratio": 0.6948611446913054,
+   "p": 0.0009765625,
+   "r": 0.9743589743589743,
+   "holm": 0.00390625
+  }
+ }
+}

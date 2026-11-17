@@ -1,0 +1,120 @@
+# 问题查询清单（机读）
+#
+# 为什么要有这个文件
+# ----------------
+# 四级实验（L1–L4）必须跑在**同一批查询**上才能互相比。但有些查询会让实例
+# 崩溃、有些翻译器处理不了、有些本身就超时。把这些"已知问题"集中成一份清单，
+# 任何一级的运行都能：
+#   1. 用同一份排除集合 → 各级可比
+#   2. 在结果里带上问题类别 → 能解释为什么少了这条
+#
+# 规矩：每一条都要有证据来源，不接受"感觉这条有问题"。
+#       证据写在 evidence 里，指向具体实验或文档。
+#
+# 维护方式：跑完一轮实验后，把新发现的问题追加到对应类别，并写清证据。
+
+categories:
+
+  # GPU 路径必崩（执行期）。这是**正确性**问题，不是性能问题。
+  crash_gpu:
+    tpch: [18]
+    tpcds: [5, 6, 33, 56, 60]
+    evidence: >
+      TPC-H q18：三地四卡验证。TPC-DS 5 条：2026-10-30 普查，
+      签名两分：q06 是 CUDA_ERROR_ASSERT，q05/q33/q56/q60 是 parallel worker SIGSEGV。
+      **2026-11-08 复验（scripts/probe_unusable.py，不加任何 device_map）**：
+      这一类的根因是 **GPU + 并行**，与我们的注入无关。关掉并行后全部可跑——
+        TPC-H q18      并行：CUDA_ERROR_ASSERT (CONTEXT: parallel worker) → 串行：4889 ms
+        TPC-DS q05     并行：整个服务器断连                                  → 串行：1625 ms
+        TPC-DS q33/q56/q60  并行：同上                                → 串行：527/755/346 ms
+      所以这些查询不是"原版不能用"，而是"原版开并行不能用"。
+      本项目的 server.yaml 里 gpu_parallel=true，因此在跑批里依然排除。
+
+  # 串行也救不回来的（2026-11-08 实测）：关掉并行仍然崩，属于 PG-Strom 内核/驱动层缺陷。
+  # 这一类永久排除，重试没有意义。
+  crash_serial_too:
+    tpch: []
+    tpcds: [6, 64]
+    evidence: >
+      2026-11-08 串行复验（max_parallel_workers_per_gather=0）：
+      q06 仍是 CUDA_ERROR_ASSERT（gpu_service.c:3954），
+      q64 仍是后端崩溃。其余崩溃类在串行下都能跑完，见 crash_gpu 的证据。
+
+  # 只要让它出一次执行计划就崩（规划阶段），执行期检测来不及。
+  crash_plan:
+    tpch: []
+    tpcds: [14, 39, 64]
+    evidence: >
+      q64：2026-10-30 计划扫描时复现两次（EXPLAIN COSTS OFF 即崩）。
+      **2026-11-08 复验**：q64 在原生、并行关闭下**仍然崩**（后端进程死），确属 PG-Strom 缺陷。
+      q14/q39：复验显示原生可跑（286 / 55 行计划），因此它们属于
+      **crash_forced** 那一类——原生正常、施加 device_map 后才崩，是注入层引入的。
+
+  # 原生能正常跑，但施加 device_map 后崩溃。
+  # 这一类是**注入层自己引入的新失败模式**，做 L2/L3 时必须先验证可执行性。
+  crash_forced:
+    tpch: [17, 21]
+    tpcds: []
+    evidence: >
+      TPC-H q17：2026-10-30 L2/TPC-H 跑批时崩溃（它在 L1 里是超时类，
+      原生下是"慢"，强制 map 后变成"崩"——同一类别下行为变了）。
+      TPC-H q21：2026-10-30 L3/TPC-H 跑批时崩溃，同属"强制后崩"。
+      （TPC-DS q14/q39 已按最新事实移到 crash_plan。）
+
+  # 翻译器无法把算子映射到 relids（FROM 里有子查询），四级实验都覆盖不到。
+  untranslatable:
+    # ✅ 2026-11-07 已解决，列表清空（保留类别与证据，便于追溯）
+    tpch: []
+    tpcds: []
+    evidence: >
+      原问题：嵌套查询里 relids 是**按 planner level 各自编号**的，
+      外层 {1} 与内层 {1} 是两张不同的表，`scan:1=cpu` 会同时命中，无法单独指派。
+      解决（C 侧，见 02_方法设计.md《实施记录：思路 B 落地》）：
+        1. 注入日志 GGQO_DEV 输出 (optype, level, relids, alias)
+        2. device_map 支持 `optype@level:relids=device`，可精确到层
+        3. ggqo/devicelog.py 读日志建"关系名→relid"映射，取代解析 SQL 文本
+      实测（reps=1）：TPC-DS q28/q44/q49/q67 现在可决策，L2 0.924、L3 1.013；
+      TPC-H q22 L2 0.851、L3 0.924。修复前这些查询要么无法翻译，
+      要么套用不带层级的 map 导致 1.6 倍退化。
+
+  # 模型决策导致的严重退化（查询本身没问题，是 L2/L3/L4 的 device_map 害的）
+  degraded_by_model:
+    tpch: [1]
+    tpcds: []
+    evidence: >
+      TPC-H q01：L3 只识别出 1 个算子（preagg:1），把它判给 CPU，
+      整条查询退化成 CPU 计划——99.7 ms → 4419.9 ms（44 倍）。
+      **已由护栏修复**：单算子计划不再强制，回到 101.8 ms。
+      TPC-DS q43：曾是 L3 比 L2 慢 5.00 倍；**已由碎片化预算修复**
+      （跨设备 2 处 → 退回原生），现为 54.5 ms ≈ 原生 54.1 ms。
+
+  # 超过服务端超时（120s），需要单独的超时预算。
+  timeout:
+    tpch: [17, 20, 21]
+    tpcds: [4, 11, 74]
+    evidence: >
+      TPC-DS 三条：2026-10-30 普查。TPC-H q17/q20：早先 L1（CPU 路径也超时）。
+      **重要**：2026-10-30 补跑 TPC-H L1 时发现，q17/q20 超时后后端卡在
+      wait_event_type=IPC，statement_timeout 不再生效（分别挂了 28 分钟和 13 分钟），
+      并把后续的 q21 一起拖死。
+      所以这类查询既不能跑，也不能只靠超时兜住——必须显式
+      pg_terminate_backend（已加入 ggqo.dbsafe.kill_stuck）。
+      q21 同时出现在 crash_forced 里：它在 L2 下是崩溃，在 L1 下是挂死。
+
+  # 长查询（>30s），跑各级时要单独放宽 statement_timeout，否则会被截断成"超时"。
+  long:
+    tpch: [2]
+    tpcds: [1]
+    evidence: >
+      TPC-DS q01 实测 113.6 s，配置的 120 s 只剩 5% 余量；
+      TPC-H q02 曾测到 33.4 s。
+
+# 各级运行默认排除哪些类别。
+# 为什么"强制崩"和"无法翻译"不默认排除：
+#   crash_forced 是 L2/L3 自己造成的问题，排除掉就看不见了，必须让它暴露出来；
+#   untranslatable 同理，它是翻译器的缺陷，掩盖了就永远不会修。
+default_exclude:
+  L1: [crash_gpu, crash_plan]
+  L2: [crash_gpu, crash_plan]
+  L3: [crash_gpu, crash_plan]
+  L4: [crash_gpu, crash_plan]

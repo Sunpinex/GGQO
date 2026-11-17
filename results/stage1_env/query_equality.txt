@@ -1,0 +1,91 @@
+== TABLE SIZES ==
+lineitem|6001215
+orders|1500000
+== RESULT CPU ==
+SET
+151331|5506910820.83
+== RESULT GPU ==
+SET
+151331|5506910820.83
+== PLAN CPU ==
+SET
+                                                                          QUERY PLAN                                                                          
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize Aggregate  (cost=219216.07..219216.09 rows=1 width=28) (actual time=1275.436..1340.343 rows=1 loops=1)
+   Output: count(*), (sum((lineitem.l_extendedprice * ('1'::numeric - lineitem.l_discount))))::numeric(20,2)
+   ->  Gather  (cost=219215.85..219216.06 rows=2 width=40) (actual time=1275.425..1340.333 rows=3 loops=1)
+         Output: (PARTIAL count(*)), (PARTIAL sum((lineitem.l_extendedprice * ('1'::numeric - lineitem.l_discount))))
+         Workers Planned: 2
+         Workers Launched: 2
+         ->  Partial Aggregate  (cost=218215.85..218215.86 rows=1 width=40) (actual time=1269.060..1269.063 rows=1 loops=3)
+               Output: PARTIAL count(*), PARTIAL sum((lineitem.l_extendedprice * ('1'::numeric - lineitem.l_discount)))
+               Worker 0:  actual time=1266.055..1266.057 rows=1 loops=1
+               Worker 1:  actual time=1265.978..1265.980 rows=1 loops=1
+               ->  Parallel Hash Join  (cost=39754.65..211543.31 rows=667253 width=12) (actual time=1044.277..1245.048 rows=50444 loops=3)
+                     Output: lineitem.l_extendedprice, lineitem.l_discount
+                     Hash Cond: (lineitem.l_orderkey = orders.o_orderkey)
+                     Worker 0:  actual time=1045.885..1240.169 rows=48043 loops=1
+                     Worker 1:  actual time=1050.038..1246.510 rows=57631 loops=1
+                     ->  Parallel Seq Scan on public.lineitem  (cost=0.00..146797.25 rows=1358185 width=20) (actual time=0.024..517.894 rows=1080592 loops=3)
+                           Output: lineitem.l_extendedprice, lineitem.l_discount, lineitem.l_orderkey
+                           Filter: (lineitem.l_shipdate > '1995-03-15'::date)
+                           Rows Removed by Filter: 919813
+                           Worker 0:  actual time=0.028..502.458 rows=1211741 loops=1
+                           Worker 1:  actual time=0.028..525.706 rows=1086292 loops=1
+                     ->  Parallel Hash  (cost=34716.50..34716.50 rows=307052 width=8) (actual time=169.468..169.469 rows=242435 loops=3)
+                           Output: orders.o_orderkey
+                           Buckets: 262144  Batches: 8  Memory Usage: 5696kB
+                           Worker 0:  actual time=167.934..167.934 rows=254697 loops=1
+                           Worker 1:  actual time=169.860..169.861 rows=247717 loops=1
+                           ->  Parallel Seq Scan on public.orders  (cost=0.00..34716.50 rows=307052 width=8) (actual time=0.030..102.318 rows=242435 loops=3)
+                                 Output: orders.o_orderkey
+                                 Filter: (orders.o_orderdate < '1995-03-15'::date)
+                                 Rows Removed by Filter: 257565
+                                 Worker 0:  actual time=0.027..92.829 rows=254697 loops=1
+                                 Worker 1:  actual time=0.027..99.614 rows=247717 loops=1
+ Planning Time: 0.397 ms
+ Execution Time: 1340.420 ms
+(34 rows)
+
+== PLAN GPU ==
+SET
+                                                                              QUERY PLAN                                                                              
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=95453.49..95453.50 rows=1 width=28) (actual time=424.659..430.237 rows=1 loops=1)
+   Output: pgstrom.fcount((pgstrom.nrows())), (pgstrom.sum_numeric((pgstrom.psum((lineitem.l_extendedprice * ('1'::numeric - lineitem.l_discount))))))::numeric(20,2)
+   ->  Gather  (cost=95453.38..95453.48 rows=1 width=40) (actual time=423.585..430.217 rows=1 loops=1)
+         Output: (pgstrom.nrows()), (pgstrom.psum((lineitem.l_extendedprice * ('1'::numeric - lineitem.l_discount))))
+         Workers Planned: 2
+         Workers Launched: 2
+         ->  Parallel Custom Scan (GpuPreAgg) on public.lineitem  (cost=94453.38..94453.38 rows=1 width=40) (actual time=401.045..401.048 rows=0 loops=3)
+               Output: (pgstrom.nrows()), (pgstrom.psum((lineitem.l_extendedprice * ('1'::numeric - lineitem.l_discount))))
+               GPU Projection: pgstrom.nrows(), pgstrom.psum((lineitem.l_extendedprice * ('1'::numeric - lineitem.l_discount)))
+               GPU Scan Quals: (lineitem.l_shipdate > '1995-03-15'::date) [plan: 6000624 -> 3259645, exec: 146445 -> 115544]
+               GPU Join Quals [1]: (lineitem.l_orderkey = orders.o_orderkey) [plan: 3259645 -> 667253, exec: 115544 -> 0]
+               GPU Outer Hash [1]: lineitem.l_orderkey
+               GPU Inner Hash [1]: orders.o_orderkey
+               GpuJoin buffer usage: 38.84MB
+               GPU Group Key: 
+               Scan-Engine: VFS with GPU0; buffer=20365312, vfs=3084330424596430848, direct=1, ntuples=146445
+               Worker 0:  actual time=402.091..402.094 rows=0 loops=1
+               Worker 1:  actual time=420.205..420.208 rows=1 loops=1
+               ->  Parallel Custom Scan (GpuScan) on public.orders  (cost=100.00..18776.90 rows=736924 width=8) (actual time=16.712..40.748 rows=242435 loops=3)
+                     Output: orders.o_orderkey
+                     GPU Projection: orders.o_orderkey
+                     GPU Scan Quals: (orders.o_orderdate < '1995-03-15'::date) [plan: 1500000 -> 736924, exec: 55025 -> 26904]
+                     Scan-Engine: VFS with GPU0; ntuples=55025
+                     Worker 0:  actual time=3.391..3.393 rows=0 loops=1
+                     Worker 1:  actual time=4.241..4.242 rows=0 loops=1
+ Planning Time: 0.776 ms
+ Execution Time: 433.813 ms
+(27 rows)
+
+== TIMING 3 REPS ==
+off rep1 "Execution Time": 946.647
+off rep2 "Execution Time": 907.646
+off rep3 "Execution Time": 1136.087
+on rep1 "Execution Time": 501.100
+on rep2 "Execution Time": 682.513
+on rep3 "Execution Time": 526.041
+== GPU NODE COUNT IN GPU PLAN ==
+2

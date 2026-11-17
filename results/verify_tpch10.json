@@ -1,0 +1,147 @@
+{
+ "rounds": 2,
+ "margin": 0.05,
+ "start": "1996-01-01",
+ "detail": [
+  {
+   "query": "4 months",
+   "pick": "cpu",
+   "pred_gain": 0.4919013809902327,
+   "rounds": [
+    {
+     "native": 5237.032,
+     "selected": 11190.241,
+     "ratio": 2.136752458262619
+    },
+    {
+     "native": 5691.255,
+     "selected": 7865.94,
+     "ratio": 1.3821099212739545
+    }
+   ]
+  },
+  {
+   "query": "6 months",
+   "pick": "cpu",
+   "pred_gain": 0.5218569981273784,
+   "rounds": [
+    {
+     "native": 6401.561,
+     "selected": 8010.306,
+     "ratio": 1.2513051113626816
+    },
+    {
+     "native": 6277.582,
+     "selected": 8952.128,
+     "ratio": 1.426047162745146
+    }
+   ]
+  },
+  {
+   "query": "8 months",
+   "pick": "cpu",
+   "pred_gain": 0.5469630739185107,
+   "rounds": [
+    {
+     "native": 9252.425,
+     "selected": 11903.436,
+     "ratio": 1.2865206689057194
+    },
+    {
+     "native": 8574.089,
+     "selected": 10003.85,
+     "ratio": 1.166753692433097
+    }
+   ]
+  },
+  {
+   "query": "10 months",
+   "pick": "cpu",
+   "pred_gain": 0.5700482515431512,
+   "rounds": [
+    {
+     "native": 11248.526,
+     "selected": 11244.982,
+     "ratio": 0.9996849364974576
+    },
+    {
+     "native": 11613.846,
+     "selected": 11530.223,
+     "ratio": 0.9927997150986848
+    }
+   ]
+  },
+  {
+   "query": "11 months",
+   "pick": "cpu",
+   "pred_gain": 0.5796359063301953,
+   "rounds": [
+    {
+     "native": 18283.159,
+     "selected": 10794.396,
+     "ratio": 0.5904010351821587
+    },
+    {
+     "native": 18480.167,
+     "selected": 13304.773,
+     "ratio": 0.7199487428874425
+    }
+   ]
+  },
+  {
+   "query": "12 months",
+   "pick": "cpu",
+   "pred_gain": 0.5882834893023049,
+   "rounds": [
+    {
+     "native": 19366.098,
+     "selected": 11296.38,
+     "ratio": 0.5833069728346928
+    },
+    {
+     "native": 23627.645,
+     "selected": 14780.884,
+     "ratio": 0.6255758455825792
+    }
+   ]
+  },
+  {
+   "query": "13 months",
+   "pick": "cpu",
+   "pred_gain": 0.5965798166450973,
+   "rounds": [
+    {
+     "native": 18812.189,
+     "selected": 11352.315,
+     "ratio": 0.6034552916728617
+    },
+    {
+     "native": 23778.659,
+     "selected": 16007.322,
+     "ratio": 0.6731801822802539
+    }
+   ]
+  },
+  {
+   "query": "15 months",
+   "pick": "cpu",
+   "pred_gain": 0.6106408092229024,
+   "rounds": [
+    {
+     "native": 24429.113,
+     "selected": 13970.534,
+     "ratio": 0.5718805263211971
+    },
+    {
+     "native": 25048.317,
+     "selected": 16199.17,
+     "ratio": 0.6467169031755706
+    }
+   ]
+  }
+ ],
+ "per_round_reduction": [
+  20.585235598697103,
+  19.861044900235246
+ ]
+}

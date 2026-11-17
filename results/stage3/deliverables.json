@@ -1,0 +1,146 @@
+{
+ "comparator": [
+  {
+   "query": "q1_scan",
+   "target": "scan:lineitem=cpu",
+   "expected": true,
+   "result": {
+    "match": true,
+    "items": [
+     {
+      "optype": "scan",
+      "rels": [
+       "lineitem"
+      ],
+      "device": "cpu",
+      "match": true,
+      "actual": "cpu",
+      "node_id": "0.0.0.0",
+      "reason": ""
+     }
+    ]
+   }
+  },
+  {
+   "query": "q2_join2",
+   "target": "scan:lineitem=cpu",
+   "expected": true,
+   "result": {
+    "match": true,
+    "items": [
+     {
+      "optype": "scan",
+      "rels": [
+       "lineitem"
+      ],
+      "device": "cpu",
+      "match": true,
+      "actual": "cpu",
+      "node_id": "0.0.0.0.0",
+      "reason": ""
+     }
+    ]
+   }
+  },
+  {
+   "query": "q2_join2",
+   "target": "join:lineitem,orders=gpu",
+   "expected": true,
+   "result": {
+    "match": true,
+    "items": [
+     {
+      "optype": "join",
+      "rels": [
+       "lineitem",
+       "orders"
+      ],
+      "device": "gpu",
+      "match": true,
+      "actual": "gpu",
+      "node_id": "0.0.0",
+      "reason": ""
+     }
+    ]
+   }
+  },
+  {
+   "query": "q3_join3",
+   "target": "scan:customer=gpu",
+   "expected": false,
+   "result": {
+    "match": false,
+    "items": [
+     {
+      "optype": "scan",
+      "rels": [
+       "customer"
+      ],
+      "device": "gpu",
+      "match": false,
+      "actual": "cpu",
+      "node_id": "0.0.0.0.0",
+      "reason": "device_mismatch"
+     }
+    ]
+   }
+  }
+ ],
+ "fallback": {
+  "used": "native",
+  "reason": "目标未命中，回退原生计划",
+  "failed_items": [
+   {
+    "optype": "scan",
+    "rels": [
+     "customer"
+    ],
+    "device": "gpu",
+    "match": false,
+    "actual": "cpu",
+    "node_id": "0.0.0.0.0",
+    "reason": "device_mismatch"
+   }
+  ],
+  "native_plan": null
+ },
+ "perturbations": {
+  "query": "q2_join2",
+  "injectable_rels": [
+   "lineitem",
+   "orders"
+  ],
+  "count": 4,
+  "items": [
+   {
+    "kind": "device_flip",
+    "optype": "join",
+    "rels": [
+     "lineitem",
+     "orders"
+    ],
+    "from": "gpu",
+    "to": "cpu"
+   },
+   {
+    "kind": "device_flip",
+    "optype": "scan",
+    "rels": [
+     "orders"
+    ],
+    "from": "gpu",
+    "to": "cpu"
+   },
+   {
+    "kind": "fusion_toggle",
+    "from": "on",
+    "to": "off"
+   },
+   {
+    "kind": "parallel_toggle",
+    "from": "on",
+    "to": "off"
+   }
+  ]
+ }
+}

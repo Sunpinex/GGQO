@@ -1,0 +1,18 @@
+  训练 370 / 测试 60；列数 777
+Traceback (most recent call last):
+  File "/home/xsy/GGQO/repo/experiments/diff_estimator3.py", line 187, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/xsy/GGQO/repo/experiments/diff_estimator3.py", line 158, in main
+    loss = loss + lossf(model(r["X"], r["cols"]), r["y"])
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/xsy/.conda/envs/ggqo/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/xsy/.conda/envs/ggqo/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/xsy/GGQO/repo/experiments/diff_estimator3.py", line 148, in forward
+    return self.net(torch.cat([X, e])).squeeze(-1)
+                    ^^^^^^^^^^^^^^^^^
+RuntimeError: Tensors must have same number of dimensions: got 2 and 1

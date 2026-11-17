@@ -1,0 +1,9 @@
+  q03              native=      57  pick(scan3)=      45  final=      45  0.786
+  q10              native=    4876  pick(scan1)=    5741  final=    4876  1.000
+  q58              native=     545  pick(scan1)=     977  final=     545  1.000
+  3t_ss_dd_item    native=     280  pick(join12)=     150  final=     150  0.535
+  2t_ss_dd         native=     137  pick(scan2)=     123  final=     123  0.899
+  3t_cs_dd_item    native=     251  pick(join12)=     162  final=     162  0.646
+
+  合计 6 条：6.15s → 5.90s（降 +4.0%），回退 0 条
+  -> results/devmap_policy.json

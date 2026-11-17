@@ -1,0 +1,12 @@
+================================================================================================================
+L3 联合族（4 表 + 大构建侧）· tpch10 · 4 条 · 结构×配置 穷举
+================================================================================================================
+  查询            native     结构最优     放置最优   联合oracle      系统     捕获  oracle 组合
+Traceback (most recent call last):
+  File "/home/xsy/GGQO/repo/experiments/joint_family.py", line 156, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/xsy/GGQO/repo/experiments/joint_family.py", line 109, in main
+    system = probe[("native", "place")] if mx >= 0.3 else nat
+             ~~~~~^^^^^^^^^^^^^^^^^^^^^
+KeyError: ('native', 'place')

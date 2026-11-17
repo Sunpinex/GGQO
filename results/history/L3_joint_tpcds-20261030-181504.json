@@ -1,0 +1,95 @@
+{
+  "level": "L3",
+  "bench": "tpcds",
+  "platform_source": "psi + eff (fully calibrated)",
+  "steps": 300,
+  "results": [
+    {
+      "query": "q22",
+      "device_map": "scan:2=cpu; join:1,2=cpu; scan:3=gpu; join:1,2,3=gpu; preagg:1,2,3=gpu",
+      "n_ops": 5,
+      "n_cpu": 2,
+      "n_cross": 1,
+      "q": [
+        0.0,
+        0.0,
+        1.0,
+        0.9981526732444763,
+        0.9898403286933899
+      ],
+      "cost": {
+        "total": 0.009506210684776306,
+        "isolation": 0.008503202348947525,
+        "rescan": 0.0,
+        "boundary": 9.393482469022274e-05,
+        "upload": 0.000909073743969202
+      },
+      "ms": 4002.315,
+      "status": "OK",
+      "cv_pct": 0.0
+    },
+    {
+      "query": "q10",
+      "device_map": "scan:3=gpu; scan:1=gpu; join:1=gpu; scan:2=gpu; join:1,2=gpu; join:1,2,3=gpu; preagg:1,2,3=gpu",
+      "n_ops": 7,
+      "n_cpu": 0,
+      "n_cross": 0,
+      "q": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "cost": {
+        "total": 0.1703256070613861,
+        "isolation": 0.1693974733352661,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0009281263337470591
+      },
+      "ms": 1340.151,
+      "status": "OK",
+      "cv_pct": 0.0
+    },
+    {
+      "query": "q47",
+      "device_map": "scan:3=cpu; join:2,3=cpu; scan:4=gpu; join:2,3,4=gpu; join:1,2,3,4=gpu; preagg:1,2,3,4=gpu",
+      "n_ops": 6,
+      "n_cpu": 2,
+      "n_cross": 1,
+      "q": [
+        0.0,
+        0.0,
+        0.5989846587181091,
+        0.607483983039856,
+        0.625869631767273,
+        0.6100081205368042
+      ],
+      "cost": {
+        "total": 0.006776559166610241,
+        "isolation": 0.006624686531722546,
+        "rescan": 0.0,
+        "boundary": 3.810414909821702e-06,
+        "upload": 0.00014806230319663882
+      },
+      "ms": 992.289,
+      "status": "OK",
+      "cv_pct": 0.0
+    }
+  ],
+  "_meta": {
+    "environment": "server-4x4090",
+    "config": "configs/server.yaml",
+    "timestamp_utc": "2026-10-30T10:15:04.118698+00:00",
+    "gpu_timing_trustworthy": true,
+    "system_load": {
+      "load1": 2.01,
+      "load5": 2.67,
+      "ncpu": 32,
+      "util_pct": 6.3
+    }
+  }
+}

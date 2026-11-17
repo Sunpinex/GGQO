@@ -1,0 +1,4 @@
+query,model_pick,measured_best,hit
+3t_ss_dd_item,join12,join12,hit
+2t_ss_dd,scan2,scan2,hit
+3t_cs_dd_item,join12,join12,hit

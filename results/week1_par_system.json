@@ -1,0 +1,22 @@
+{
+ "tpch": {
+  "n": 8,
+  "median_sys_over_nat": 0.9011305030147096,
+  "median_sys_over_oracle": 1.0,
+  "total_native_s": 9.712148000000001,
+  "total_system_s": 8.0532985,
+  "reduction_pct": 17.08015054960037,
+  "max_gain": 0.5639442400717448,
+  "worst": 1.038227981030167
+ },
+ "tpch10": {
+  "n": 8,
+  "median_sys_over_nat": 0.8000867239216334,
+  "median_sys_over_oracle": 1.0046472070073262,
+  "total_native_s": 80.65154,
+  "total_system_s": 54.17450100000001,
+  "reduction_pct": 32.82893172281645,
+  "max_gain": 0.48173503647036287,
+  "worst": 1.0489468514302982
+ }
+}

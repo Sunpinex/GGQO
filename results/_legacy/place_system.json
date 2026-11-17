@@ -1,0 +1,64 @@
+{
+ "db": "tpch10",
+ "thresh_gb": 0.5,
+ "rows": [
+  {
+   "months": "6 months",
+   "build_est_gb": 0.0,
+   "ms": {
+    "native": 3934.179,
+    "cpu": 5813.762500000001,
+    "par": 4054.6839999999997,
+    "place": 3029.4584999999997,
+    "place_par": 3192.3720000000003
+   },
+   "rule": "native",
+   "ratio_place": 0.7700357558718095,
+   "ratio_pick": 1.0
+  },
+  {
+   "months": "9 months",
+   "build_est_gb": 0.0,
+   "ms": {
+    "native": 6065.3275,
+    "cpu": 6788.0470000000005,
+    "par": 6342.6505,
+    "place": 5758.535,
+    "place_par": 5404.4985
+   },
+   "rule": "native",
+   "ratio_place": 0.949418642274469,
+   "ratio_pick": 1.0
+  },
+  {
+   "months": "12 months",
+   "build_est_gb": 0.0,
+   "ms": {
+    "native": 14367.047999999999,
+    "cpu": 7803.3205,
+    "par": 8524.3935,
+    "place": 4947.517,
+    "place_par": 5745.775
+   },
+   "rule": "native",
+   "ratio_place": 0.3443655927090938,
+   "ratio_pick": 1.0
+  },
+  {
+   "months": "15 months",
+   "build_est_gb": 0.0,
+   "ms": {
+    "native": 17742.7195,
+    "cpu": 8750.5895,
+    "par": 8625.251499999998,
+    "place": 4778.1525,
+    "place_par": 4543.7965
+   },
+   "rule": "native",
+   "ratio_place": 0.26930214953801196,
+   "ratio_pick": 1.0
+  }
+ ],
+ "rule_reduction_pct": 0.0,
+ "oracle_reduction_pct": 57.431537527813944
+}

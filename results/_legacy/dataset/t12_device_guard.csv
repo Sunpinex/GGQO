@@ -1,0 +1,5 @@
+threshold,reduction_pct,median_ratio,n_regress
+T=0 (无守卫),19.37,1.128,7
+T=1.0,27.3,1.0,3
+T=1.3 (采用),29.4,1.0,1
+T=1.5 (事后最优),30.1,1.0,0

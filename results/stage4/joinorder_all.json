@@ -1,0 +1,106 @@
+{
+ "tpch_q5": {
+  "orders": {
+   "forward": {
+    "ms": 274.632,
+    "plan": "1213a12509db",
+    "gpu": 2
+   },
+   "reversed": {
+    "ms": 6109.542,
+    "plan": "d0fd850a433a",
+    "gpu": 2
+   },
+   "rotated": {
+    "ms": 6283.474,
+    "plan": "d0fd850a433a",
+    "gpu": 2
+   }
+  },
+  "native": {
+   "ms": 396.439,
+   "plan": "18691550858d",
+   "gpu": 3
+  },
+  "amplification": 22.88,
+  "gap": 0.3073
+ },
+ "tpch_q8": {
+  "orders": {
+   "forward": {
+    "ms": 594.188,
+    "plan": "35ab54e2f976",
+    "gpu": 2
+   },
+   "reversed": {
+    "ms": 508.346,
+    "plan": "09e4f5a0b2ab",
+    "gpu": 4
+   },
+   "rotated": {
+    "ms": 502.368,
+    "plan": "b7573bf03fea",
+    "gpu": 3
+   }
+  },
+  "native": {
+   "ms": 248.876,
+   "plan": "a33cacf7b2f3",
+   "gpu": 5
+  },
+  "amplification": 1.183,
+  "gap": -1.0185
+ },
+ "tpch_q9": {
+  "orders": {
+   "forward": {
+    "ms": 1169.978,
+    "plan": "e3de05ca7f32",
+    "gpu": 1
+   },
+   "reversed": {
+    "ms": 1057.451,
+    "plan": "157181dd0756",
+    "gpu": 2
+   },
+   "rotated": {
+    "ms": 834.697,
+    "plan": "1ed919576019",
+    "gpu": 3
+   }
+  },
+  "native": {
+   "ms": 1065.726,
+   "plan": "5879efbc702b",
+   "gpu": 5
+  },
+  "amplification": 1.402,
+  "gap": 0.2168
+ },
+ "tpcds_q29": {
+  "orders": {
+   "forward": {
+    "ms": 1298.476,
+    "plan": "a1676041f537",
+    "gpu": 1
+   },
+   "reversed": {
+    "ms": 1325.682,
+    "plan": "a1676041f537",
+    "gpu": 1
+   },
+   "rotated": {
+    "ms": 1386.424,
+    "plan": "a1676041f537",
+    "gpu": 1
+   }
+  },
+  "native": {
+   "ms": 1373.725,
+   "plan": "c5aebbd39bed",
+   "gpu": 2
+  },
+  "amplification": 1.068,
+  "gap": 0.0548
+ }
+}

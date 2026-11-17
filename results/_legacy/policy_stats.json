@@ -1,0 +1,24 @@
+{
+ "targets": {
+  "n": 11,
+  "reduction_pct": 25.811397408530855,
+  "median_ratio": 0.9740416706725817,
+  "improved": 6,
+  "equal": 5,
+  "worse": 0,
+  "p": 0.03125,
+  "r": 1.0,
+  "n_eff": 6
+ },
+ "heldout": {
+  "n": 6,
+  "reduction_pct": 6.3414751141639965,
+  "median_ratio": 1.0,
+  "improved": 2,
+  "equal": 4,
+  "worse": 0,
+  "p": 0.5,
+  "r": 1.0,
+  "n_eff": 2
+ }
+}

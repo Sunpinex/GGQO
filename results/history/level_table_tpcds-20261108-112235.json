@@ -1,0 +1,71 @@
+{
+  "level": "L1-L4",
+  "bench": "tpcds",
+  "platform_source": "default (uncalibrated)（L4 验证未通过）",
+  "reps": 1,
+  "steps": 300,
+  "totals": {
+    "L1": 1311.551,
+    "L2": 1404.747,
+    "L3": 1338.021,
+    "L4": 1267.289
+  },
+  "rows": [
+    {
+      "query": "q05",
+      "n_ops": 4,
+      "lookup_mode": "sql",
+      "serial": true,
+      "ms": {
+        "L1": 1077.069,
+        "L2": 1103.24,
+        "L3": 1088.686,
+        "L4": 1033.233
+      },
+      "maps": {
+        "L2": "scan@0:15=cpu; join@0:15=cpu; preagg@0:15,16=cpu; preagg@0:15=cpu",
+        "L3": "scan@0:15=cpu; join@0:15=cpu; preagg@0:15,16=cpu; preagg@0:15=cpu",
+        "L4": "scan@0:15=cpu; join@0:15=cpu; preagg@0:15,16=cpu; preagg@0:15=cpu"
+      },
+      "guard": {
+        "L2": "已知 GPU 必崩 → 强制全 CPU",
+        "L3": "已知 GPU 必崩 → 强制全 CPU",
+        "L4": "已知 GPU 必崩 → 强制全 CPU"
+      }
+    },
+    {
+      "query": "q33",
+      "n_ops": 8,
+      "lookup_mode": "sql",
+      "serial": true,
+      "ms": {
+        "L1": 234.482,
+        "L2": 301.507,
+        "L3": 249.335,
+        "L4": 234.056
+      },
+      "maps": {
+        "L2": "scan@0:2=cpu; join@0:1,2=cpu; scan@0:4=cpu; join@0:1,2,4=cpu; preagg@0:1,2,3,4=cpu; join@0:2=cpu; join@0:2,4=cpu; preagg@0:2,3,4=cpu",
+        "L3": "scan@0:2=cpu; join@0:1,2=cpu; scan@0:4=cpu; join@0:1,2,4=cpu; preagg@0:1,2,3,4=cpu; join@0:2=cpu; join@0:2,4=cpu; preagg@0:2,3,4=cpu",
+        "L4": "scan@0:2=cpu; join@0:1,2=cpu; scan@0:4=cpu; join@0:1,2,4=cpu; preagg@0:1,2,3,4=cpu; join@0:2=cpu; join@0:2,4=cpu; preagg@0:2,3,4=cpu"
+      },
+      "guard": {
+        "L2": "已知 GPU 必崩 → 强制全 CPU",
+        "L3": "已知 GPU 必崩 → 强制全 CPU",
+        "L4": "已知 GPU 必崩 → 强制全 CPU"
+      }
+    }
+  ],
+  "_meta": {
+    "environment": "server-4x4090",
+    "config": "configs/server.yaml",
+    "timestamp_utc": "2026-11-08T03:22:35.834449+00:00",
+    "gpu_timing_trustworthy": true,
+    "system_load": {
+      "load1": 13.28,
+      "load5": 21.13,
+      "ncpu": 32,
+      "util_pct": 41.5
+    }
+  }
+}

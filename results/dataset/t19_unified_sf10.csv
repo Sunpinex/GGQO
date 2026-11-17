@@ -1,0 +1,13 @@
+query,native_ms,decision,final_ms,ratio
+4 months@1996-01,2873,place,2152,0.749
+6 months@1996-01,4184,place,3058,0.731
+8 months@1996-01,5539,place,5080,0.917
+10 months@1996-01,6865,place,4691,0.683
+12 months@1996-01,14396,place,7364,0.512
+15 months@1996-01,17824,place_par,4356,0.244
+4 months@1994-01,2803,place,2198,0.784
+6 months@1994-01,4153,place,3113,0.75
+8 months@1994-01,5458,place,5340,0.978
+10 months@1994-01,6772,place,6125,0.904
+12 months@1994-01,14424,place,7421,0.515
+15 months@1994-01,17878,place_par,3977,0.222

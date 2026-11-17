@@ -1,0 +1,178 @@
+{
+  "cases": [
+    {
+      "case": "小表全扫",
+      "modes": {
+        "auto": {
+          "gpu_in_plan": false,
+          "ms": 0.0305,
+          "cv_pct": 84.51388096829757,
+          "n": 10,
+          "usable": false
+        },
+        "cpu": {
+          "gpu_in_plan": false,
+          "ms": 0.047,
+          "cv_pct": 85.58403196765535,
+          "n": 10,
+          "usable": false
+        },
+        "gpu": {
+          "gpu_in_plan": false,
+          "ms": 0.031,
+          "cv_pct": 74.33366852776072,
+          "n": 10,
+          "usable": false
+        }
+      }
+    },
+    {
+      "case": "中表过滤(低选择)",
+      "modes": {
+        "auto": {
+          "gpu_in_plan": true,
+          "ms": 36.420500000000004,
+          "cv_pct": 13.419546276254051,
+          "n": 10,
+          "usable": false
+        },
+        "cpu": {
+          "gpu_in_plan": false,
+          "ms": 74.36949999999999,
+          "cv_pct": 8.825196723614576,
+          "n": 10,
+          "usable": true
+        },
+        "gpu": {
+          "gpu_in_plan": true,
+          "ms": 28.529,
+          "cv_pct": 11.873492459788382,
+          "n": 10,
+          "usable": false
+        }
+      }
+    },
+    {
+      "case": "中表过滤(高选择)",
+      "modes": {
+        "auto": {
+          "gpu_in_plan": true,
+          "ms": 34.458,
+          "cv_pct": 13.384331378688705,
+          "n": 10,
+          "usable": false
+        },
+        "cpu": {
+          "gpu_in_plan": false,
+          "ms": 82.78,
+          "cv_pct": 5.139573822260559,
+          "n": 10,
+          "usable": true
+        },
+        "gpu": {
+          "gpu_in_plan": true,
+          "ms": 98.3005,
+          "cv_pct": 17.922925653725635,
+          "n": 10,
+          "usable": false
+        }
+      }
+    },
+    {
+      "case": "大表过滤(低选择)",
+      "modes": {
+        "auto": {
+          "gpu_in_plan": true,
+          "ms": 81.50450000000001,
+          "cv_pct": 8.024057522252495,
+          "n": 10,
+          "usable": true
+        },
+        "cpu": {
+          "gpu_in_plan": false,
+          "ms": 229.425,
+          "cv_pct": 8.33042778660932,
+          "n": 10,
+          "usable": true
+        },
+        "gpu": {
+          "gpu_in_plan": true,
+          "ms": 89.924,
+          "cv_pct": 9.13826707830484,
+          "n": 10,
+          "usable": true
+        }
+      }
+    },
+    {
+      "case": "大表过滤(高选择)",
+      "modes": {
+        "auto": {
+          "gpu_in_plan": true,
+          "ms": 105.50649999999999,
+          "cv_pct": 11.083960409984213,
+          "n": 10,
+          "usable": false
+        },
+        "cpu": {
+          "gpu_in_plan": false,
+          "ms": 346.321,
+          "cv_pct": 6.430237471171892,
+          "n": 10,
+          "usable": true
+        },
+        "gpu": {
+          "gpu_in_plan": true,
+          "ms": 322.688,
+          "cv_pct": 10.253908536540592,
+          "n": 10,
+          "usable": false
+        }
+      }
+    },
+    {
+      "case": "大表求和",
+      "modes": {
+        "auto": {
+          "gpu_in_plan": true,
+          "ms": 101.9475,
+          "cv_pct": 9.958344402716726,
+          "n": 10,
+          "usable": true
+        },
+        "cpu": {
+          "gpu_in_plan": false,
+          "ms": 314.2555,
+          "cv_pct": 6.827656211031783,
+          "n": 10,
+          "usable": true
+        },
+        "gpu": {
+          "gpu_in_plan": true,
+          "ms": 215.44,
+          "cv_pct": 19.48036282005657,
+          "n": 10,
+          "usable": false
+        }
+      }
+    }
+  ],
+  "gaps_pct": [
+    0.0,
+    0.0
+  ],
+  "verdict": "no_gap",
+  "note": "whole-query device forcing only; mixed plans not yet supported",
+  "_meta": {
+    "environment": "server-4x4090",
+    "config": "configs/server.yaml",
+    "timestamp_utc": "2026-10-29T10:39:18.693844+00:00",
+    "gpu_timing_trustworthy": true,
+    "system_load": {
+      "load1": 16.93,
+      "load5": 16.02,
+      "ncpu": 32,
+      "util_pct": 52.9
+    }
+  }
+}

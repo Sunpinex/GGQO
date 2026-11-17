@@ -1,0 +1,57 @@
+{
+  "level": "L1",
+  "description": "PG-Strom 原生（auto）",
+  "queries": [
+    {
+      "query": "q16",
+      "ms": 192.76,
+      "jitter_pct": 4.835148541713516,
+      "cv_pct": 4.835148541713516,
+      "n": 3,
+      "usable": true,
+      "status": "OK"
+    },
+    {
+      "query": "q17",
+      "ms": null,
+      "jitter_pct": 0.0,
+      "cv_pct": 0.0,
+      "n": 0,
+      "usable": false,
+      "status": "失败"
+    },
+    {
+      "query": "q19",
+      "ms": 111.034,
+      "jitter_pct": 8.726686870137838,
+      "cv_pct": 8.726686870137838,
+      "n": 3,
+      "usable": true,
+      "status": "OK"
+    },
+    {
+      "query": "q20",
+      "ms": null,
+      "jitter_pct": 0.0,
+      "cv_pct": 0.0,
+      "n": 0,
+      "usable": false,
+      "status": "失败"
+    }
+  ],
+  "n_ok": 2,
+  "total_ms_usable": 303.794,
+  "session_preamble": "SET pg_strom.enabled=on; SET statement_timeout = '120s';",
+  "_meta": {
+    "environment": "server-4x4090",
+    "config": "configs/server.yaml",
+    "timestamp_utc": "2026-10-29T14:21:22.279124+00:00",
+    "gpu_timing_trustworthy": true,
+    "system_load": {
+      "load1": 6.04,
+      "load5": 10.53,
+      "ncpu": 32,
+      "util_pct": 18.9
+    }
+  }
+}

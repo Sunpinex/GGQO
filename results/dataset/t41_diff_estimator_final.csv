@@ -1,0 +1,5 @@
+metric,value
+v1_model_qerr,25.6
+v2_model_qerr,26.3
+v3_model_qerr,25.31
+pg_qerr,8.5

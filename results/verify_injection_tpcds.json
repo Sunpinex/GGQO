@@ -1,0 +1,92 @@
+[
+ {
+  "query": "q01",
+  "scan_decisions": 4,
+  "scan_cpu": 0,
+  "assertions": 0,
+  "violations": 0,
+  "unverifiable": 6,
+  "ok": true
+ },
+ {
+  "query": "q02",
+  "scan_decisions": 5,
+  "scan_cpu": 0,
+  "assertions": 0,
+  "violations": 0,
+  "unverifiable": 10,
+  "ok": true
+ },
+ {
+  "query": "q03",
+  "scan_decisions": 3,
+  "scan_cpu": 0,
+  "assertions": 0,
+  "violations": 0,
+  "unverifiable": 4,
+  "ok": true
+ },
+ {
+  "query": "q07",
+  "scan_decisions": 5,
+  "scan_cpu": 0,
+  "assertions": 0,
+  "violations": 0,
+  "unverifiable": 16,
+  "ok": true
+ },
+ {
+  "query": "q08",
+  "scan_decisions": 6,
+  "scan_cpu": 1,
+  "assertions": 1,
+  "violations": 0,
+  "unverifiable": 9,
+  "ok": true
+ },
+ {
+  "query": "q09",
+  "scan_decisions": 2,
+  "scan_cpu": 0,
+  "assertions": 0,
+  "violations": 0,
+  "unverifiable": 1,
+  "ok": true
+ },
+ {
+  "query": "q10",
+  "scan_decisions": 7,
+  "scan_cpu": 0,
+  "assertions": 0,
+  "violations": 0,
+  "unverifiable": 9,
+  "ok": true
+ },
+ {
+  "query": "q12",
+  "scan_decisions": 3,
+  "scan_cpu": 1,
+  "assertions": 1,
+  "violations": 0,
+  "unverifiable": 4,
+  "ok": true
+ },
+ {
+  "query": "q13",
+  "scan_decisions": 6,
+  "scan_cpu": 0,
+  "assertions": 0,
+  "violations": 0,
+  "unverifiable": 33,
+  "ok": true
+ },
+ {
+  "query": "q15",
+  "scan_decisions": 4,
+  "scan_cpu": 0,
+  "assertions": 0,
+  "violations": 0,
+  "unverifiable": 9,
+  "ok": true
+ }
+]

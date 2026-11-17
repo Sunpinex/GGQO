@@ -1,0 +1,7 @@
+{"query": "q02", "native_ms": 783.349, "gpu_cpu_ms": 366.456, "off_ms": 361.165, "device_ratio": 0.46780681407648445, "total_ratio": 0.46105248107803803}
+{"query": "q07", "native_ms": 541.476, "gpu_cpu_ms": 396.625, "off_ms": 398.344, "device_ratio": 0.7324886052198066, "total_ratio": 0.7356632611602361}
+{"query": "q10", "native_ms": 1408.919, "gpu_cpu_ms": 4206.937, "off_ms": 4193.81, "device_ratio": 2.9859324773106186, "total_ratio": 2.976615405143944}
+{"query": "q13", "native_ms": 68.269, "gpu_cpu_ms": 223.951, "off_ms": 225.467, "device_ratio": 3.2804201028285163, "total_ratio": 3.3026263750750706}
+{"query": "q18", "native_ms": 511.447, "gpu_cpu_ms": 252.964, "off_ms": 252.394, "device_ratio": 0.4946045240269275, "total_ratio": 0.4934900390460791}
+{"query": "q21", "native_ms": 78.178, "gpu_cpu_ms": 409.737, "off_ms": 408.183, "device_ratio": 5.241078052649083, "total_ratio": 5.22120033769091}
+{"query": "q26", "native_ms": 457.481, "gpu_cpu_ms": 227.861, "off_ms": 226.093, "device_ratio": 0.4980775157875409, "total_ratio": 0.49421287441445655}

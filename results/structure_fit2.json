@@ -1,0 +1,23 @@
+{
+ "features": [
+  "build_ratio_mean",
+  "large_before_dim",
+  "log_build_max",
+  "log_build_sum",
+  "log_out_max",
+  "log_out_sum",
+  "log_rows_max",
+  "n_big_before_dim",
+  "n_gpu",
+  "n_joins",
+  "pos_catalog_sales",
+  "pos_date_dim",
+  "pos_item",
+  "pos_store",
+  "pos_store_sales"
+ ],
+ "n_samples": 73,
+ "n_queries": 19,
+ "loocv_hits": 3,
+ "median_pick_over_best": 1.0362025375719834
+}

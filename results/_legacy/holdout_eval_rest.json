@@ -1,0 +1,31 @@
+{
+ "rows": [
+  {
+   "query": "q08",
+   "native_ms": 946.0235,
+   "dev_ms": 70.193,
+   "par_ms": 266.166,
+   "pick": "dev",
+   "pick_ratio": 0.07419794539987642,
+   "oracle_ratio": 0.07419794539987642
+  },
+  {
+   "query": "q09",
+   "native_ms": 732.1080000000001,
+   "dev_ms": 904.646,
+   "par_ms": 446.994,
+   "pick": "native",
+   "pick_ratio": 1.0,
+   "oracle_ratio": 0.6105574587355964
+  },
+  {
+   "query": "q21",
+   "native_ms": 155.786,
+   "dev_ms": 403.2585,
+   "par_ms": 75.5055,
+   "pick": "dev",
+   "pick_ratio": 2.5885413323405184,
+   "oracle_ratio": 0.4846744893636142
+  }
+ ]
+}

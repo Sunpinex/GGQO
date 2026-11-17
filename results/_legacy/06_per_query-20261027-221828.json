@@ -1,0 +1,72 @@
+{
+  "platform": {
+    "T_cpu": 50000000.0,
+    "T_gpu": 1000000000.0,
+    "BW_gpu": 448000000000.0,
+    "BW_pcie": 12800000000.0
+  },
+  "psi_source": "default",
+  "results": [
+    {
+      "name": "小扫描",
+      "why": "数据量小，传输开销占比高",
+      "n_op": 2,
+      "gpu_count": 2,
+      "device": [
+        "GPU",
+        "GPU"
+      ],
+      "cost_initial": 0.002011667238548398,
+      "cost_final": 0.0020062315743416548,
+      "q": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "大扫描",
+      "why": "数据量大，摊薄传输开销",
+      "n_op": 2,
+      "gpu_count": 2,
+      "device": [
+        "GPU",
+        "GPU"
+      ],
+      "cost_initial": 0.02308213710784912,
+      "cost_final": 0.012409210205078125,
+      "q": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "三表连接",
+      "why": "中间结果要跨设备往返",
+      "n_op": 5,
+      "gpu_count": 5,
+      "device": [
+        "GPU",
+        "GPU",
+        "GPU",
+        "GPU",
+        "GPU"
+      ],
+      "cost_initial": 0.028872955590486526,
+      "cost_final": 0.01676274463534355,
+      "q": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "distinct_decisions": 2,
+  "_meta": {
+    "environment": "wsl2-rtx5060ti",
+    "config": "/mnt/c/Users/Administrator/Documents/26.10/experiments/../configs/local.yaml",
+    "timestamp_utc": "2026-10-27T14:18:28.263252+00:00",
+    "gpu_timing_trustworthy": false
+  }
+}

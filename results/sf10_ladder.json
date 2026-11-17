@@ -1,0 +1,108 @@
+{
+ "n": 4,
+ "thresh_gb": 0.3,
+ "rows": [
+  {
+   "months": "6 months",
+   "max_bytes_gb": 0.872201496,
+   "gated": false,
+   "picks": {
+    "dev": "cpu",
+    "par": "native",
+    "place": true,
+    "joint": "place"
+   },
+   "ms": {
+    "native": 4276.3655,
+    "dev": 5846.106,
+    "par": 4285.364,
+    "place": 3122.4809999999998,
+    "joint": 2944.7285
+   },
+   "ratios": {
+    "dev": 1.367073511373151,
+    "par": 1.002104240154402,
+    "place": 0.7301716843426971,
+    "joint": 0.6886054290728891
+   }
+  },
+  {
+   "months": "9 months",
+   "max_bytes_gb": 1.321617434,
+   "gated": false,
+   "picks": {
+    "dev": "cpu",
+    "par": "native",
+    "place": true,
+    "joint": "place"
+   },
+   "ms": {
+    "native": 6310.8295,
+    "dev": 6812.2995,
+    "par": 6348.4755000000005,
+    "place": 4746.548000000001,
+    "joint": 4878.46
+   },
+   "ratios": {
+    "dev": 1.0794618203518254,
+    "par": 1.0059653013918377,
+    "place": 0.7521274342778553,
+    "joint": 0.7730299162732887
+   }
+  },
+  {
+   "months": "12 months",
+   "max_bytes_gb": 1.781293644,
+   "gated": false,
+   "picks": {
+    "dev": "cpu",
+    "par": "native",
+    "place": true,
+    "joint": "place"
+   },
+   "ms": {
+    "native": 14263.5325,
+    "dev": 7771.146000000001,
+    "par": 14277.7565,
+    "place": 4928.363,
+    "joint": 4918.9865
+   },
+   "ratios": {
+    "dev": 0.5448261852384745,
+    "par": 1.0009972284215007,
+    "place": 0.34552191050849435,
+    "joint": 0.3448645347847737
+   }
+  },
+  {
+   "months": "15 months",
+   "max_bytes_gb": 2.190191324,
+   "gated": false,
+   "picks": {
+    "dev": "cpu",
+    "par": "par",
+    "place": true,
+    "joint": "place_par"
+   },
+   "ms": {
+    "native": 17662.8325,
+    "dev": 8718.4225,
+    "par": 8577.1545,
+    "place": 4699.2345000000005,
+    "joint": 4239.8375
+   },
+   "ratios": {
+    "dev": 0.4936027389717929,
+    "par": 0.48560470128446276,
+    "place": 0.2660521465059469,
+    "joint": 0.24004289798932305
+   }
+  }
+ ],
+ "reduction_pct": {
+  "dev": 31.438406945925014,
+  "par": 21.228072878394556,
+  "place": 58.84459805295062,
+  "joint": 60.05506831232199
+ }
+}

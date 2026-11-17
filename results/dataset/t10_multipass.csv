@@ -1,0 +1,5 @@
+months,divisor,no_partition_ms,partition_1gb_ms,B_over_A,verdict
+6 months,1,2970,3009,1.013,未触发
+9 months,2,4176,4219,1.01,分区并行
+12 months,2,8588,5003,0.583,分区并行
+15 months,3,10731,4713,0.439,分区并行

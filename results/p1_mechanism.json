@@ -1,0 +1,94 @@
+{
+ "psql": {
+  "q07": {
+   "plan_native": "0732621f",
+   "plan_ggqo_cost": "4e87cfa5",
+   "ggqo_cost_changes_plan": true,
+   "device_map_points": 21,
+   "device_map_takes_effect": false,
+   "plan_cpu": "4e87cfa5"
+  },
+  "q26": {
+   "plan_native": "fe7c19bc",
+   "plan_ggqo_cost": "3a375064",
+   "ggqo_cost_changes_plan": true,
+   "device_map_points": 21,
+   "device_map_takes_effect": false,
+   "plan_cpu": "3a375064"
+  },
+  "q48": {
+   "plan_native": "9763a47a",
+   "plan_ggqo_cost": "70f58559",
+   "ggqo_cost_changes_plan": true,
+   "device_map_points": 21,
+   "device_map_takes_effect": false,
+   "plan_cpu": "70f58559"
+  }
+ },
+ "structure": {
+  "q29": {
+   "plan_orig": "099f925b",
+   "plan_best": "c691f0a2",
+   "cost_orig": 0.2470229193333333,
+   "cost_best": 0.2470229193333333,
+   "max_build_mb": 0.000976,
+   "M0_mb": 130.0
+  },
+  "q17": {
+   "plan_orig": "6d0274ac",
+   "plan_best": "2288e4fc",
+   "cost_orig": 0.36676167133333326,
+   "cost_best": 0.36676167133333326,
+   "max_build_mb": 0.002184,
+   "M0_mb": 130.0
+  },
+  "q25": {
+   "plan_orig": "cc4223e0",
+   "plan_best": "1ca611c1",
+   "cost_orig": 0.3191682673333333,
+   "cost_best": 0.3191682673333333,
+   "max_build_mb": 0.001704,
+   "M0_mb": 130.0
+  }
+ },
+ "parallel": {
+  "q07": {
+   "plan_native": "0732621f",
+   "plan_par": "d9067412",
+   "cost_native": 3.907041823666667,
+   "cost_par": 5.012271919000001
+  },
+  "q29": {
+   "plan_native": "099f925b",
+   "plan_par": "099f925b",
+   "cost_native": 0.2470229193333333,
+   "cost_par": 0.2470229193333333
+  },
+  "q48": {
+   "plan_native": "9763a47a",
+   "plan_par": "9763a47a",
+   "cost_native": 1.4436913653333332,
+   "cost_par": 1.4436913653333332
+  }
+ },
+ "noise": {
+  "q07": {
+   "aa_ratios": [
+    0.805,
+    0.862,
+    0.901,
+    0.884
+   ],
+   "range_pct": 9.6
+  },
+  "q48": {
+   "aa_ratios": [
+    0.999,
+    0.969,
+    1.106,
+    0.926
+   ],
+   "range_pct": 18.0
+  }
+ }
+}

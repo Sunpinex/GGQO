@@ -1,0 +1,224 @@
+{
+ "group_2400": [
+  {
+   "ms": 49.72,
+   "wall_ms": 73.9,
+   "top": [
+    {
+     "pid": 376461,
+     "delta_mib": 0,
+     "first_mib": 9,
+     "max_mib": 9
+    },
+    {
+     "pid": 376460,
+     "delta_mib": 0,
+     "first_mib": 9,
+     "max_mib": 9
+    },
+    {
+     "pid": 558910,
+     "delta_mib": 0,
+     "first_mib": 3656,
+     "max_mib": 3656
+    },
+    {
+     "pid": 621945,
+     "delta_mib": 0,
+     "first_mib": 9890,
+     "max_mib": 9890
+    },
+    {
+     "pid": 801893,
+     "delta_mib": 0,
+     "first_mib": 16160,
+     "max_mib": 16160
+    }
+   ]
+  },
+  {
+   "ms": 51.78,
+   "wall_ms": 67.0,
+   "top": [
+    {
+     "pid": 376461,
+     "delta_mib": 0,
+     "first_mib": 9,
+     "max_mib": 9
+    },
+    {
+     "pid": 376460,
+     "delta_mib": 0,
+     "first_mib": 9,
+     "max_mib": 9
+    },
+    {
+     "pid": 558910,
+     "delta_mib": 0,
+     "first_mib": 3656,
+     "max_mib": 3656
+    },
+    {
+     "pid": 621945,
+     "delta_mib": 0,
+     "first_mib": 9890,
+     "max_mib": 9890
+    },
+    {
+     "pid": 801893,
+     "delta_mib": 0,
+     "first_mib": 16160,
+     "max_mib": 16160
+    }
+   ]
+  }
+ ],
+ "group_150k": [
+  {
+   "ms": 1042.477,
+   "wall_ms": 1061.1,
+   "top": [
+    {
+     "pid": 376461,
+     "delta_mib": 0,
+     "first_mib": 9,
+     "max_mib": 9
+    },
+    {
+     "pid": 376460,
+     "delta_mib": 0,
+     "first_mib": 9,
+     "max_mib": 9
+    },
+    {
+     "pid": 558910,
+     "delta_mib": 0,
+     "first_mib": 3656,
+     "max_mib": 3656
+    },
+    {
+     "pid": 621945,
+     "delta_mib": 0,
+     "first_mib": 9890,
+     "max_mib": 9890
+    },
+    {
+     "pid": 801893,
+     "delta_mib": 0,
+     "first_mib": 16160,
+     "max_mib": 16160
+    }
+   ]
+  },
+  {
+   "ms": 1154.79,
+   "wall_ms": 1172.3,
+   "top": [
+    {
+     "pid": 376461,
+     "delta_mib": 0,
+     "first_mib": 9,
+     "max_mib": 9
+    },
+    {
+     "pid": 376460,
+     "delta_mib": 0,
+     "first_mib": 9,
+     "max_mib": 9
+    },
+    {
+     "pid": 558910,
+     "delta_mib": 0,
+     "first_mib": 3656,
+     "max_mib": 3656
+    },
+    {
+     "pid": 621945,
+     "delta_mib": 0,
+     "first_mib": 9890,
+     "max_mib": 9890
+    },
+    {
+     "pid": 801893,
+     "delta_mib": 0,
+     "first_mib": 16160,
+     "max_mib": 16160
+    }
+   ]
+  }
+ ],
+ "group_1_5m": [
+  {
+   "ms": 4573.189,
+   "wall_ms": 4594.3,
+   "top": [
+    {
+     "pid": 376461,
+     "delta_mib": 0,
+     "first_mib": 9,
+     "max_mib": 9
+    },
+    {
+     "pid": 376460,
+     "delta_mib": 0,
+     "first_mib": 9,
+     "max_mib": 9
+    },
+    {
+     "pid": 558910,
+     "delta_mib": 0,
+     "first_mib": 3656,
+     "max_mib": 3656
+    },
+    {
+     "pid": 621945,
+     "delta_mib": 0,
+     "first_mib": 9890,
+     "max_mib": 9890
+    },
+    {
+     "pid": 801893,
+     "delta_mib": 0,
+     "first_mib": 16160,
+     "max_mib": 16160
+    }
+   ]
+  },
+  {
+   "ms": 4619.213,
+   "wall_ms": 4638.2,
+   "top": [
+    {
+     "pid": 376461,
+     "delta_mib": 0,
+     "first_mib": 9,
+     "max_mib": 9
+    },
+    {
+     "pid": 376460,
+     "delta_mib": 0,
+     "first_mib": 9,
+     "max_mib": 9
+    },
+    {
+     "pid": 558910,
+     "delta_mib": 0,
+     "first_mib": 3656,
+     "max_mib": 3656
+    },
+    {
+     "pid": 621945,
+     "delta_mib": 0,
+     "first_mib": 9890,
+     "max_mib": 9890
+    },
+    {
+     "pid": 801893,
+     "delta_mib": 0,
+     "first_mib": 16160,
+     "max_mib": 16160
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+  "raw": {
+    "scan": {
+      "cpu_ms": 216.256,
+      "gpu_ms": 70.717,
+      "ratio": 3.0580482769348247
+    },
+    "join": {
+      "cpu_ms": 295.143,
+      "gpu_ms": 134.039,
+      "ratio": 2.201918844515402
+    },
+    "preagg": {
+      "cpu_ms": 212.485,
+      "gpu_ms": 69.389,
+      "ratio": 3.062228883540619
+    }
+  },
+  "base_ratio_scan": 3.0580482769348247,
+  "eff_gpu": {
+    "scan": 1.0,
+    "join": 0.72,
+    "preagg": 1.001
+  },
+  "note": "eff = (cpu/gpu) / (cpu/gpu of scan)",
+  "_meta": {
+    "environment": "server-4x4090",
+    "config": "configs/server.yaml",
+    "timestamp_utc": "2026-10-30T02:55:44.531766+00:00",
+    "gpu_timing_trustworthy": true,
+    "system_load": {
+      "load1": 1.5,
+      "load5": 1.47,
+      "ncpu": 32,
+      "util_pct": 4.7
+    }
+  }
+}

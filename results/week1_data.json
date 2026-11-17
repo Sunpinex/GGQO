@@ -1,0 +1,20 @@
+{
+ "n": 11,
+ "L2_over_L1": 1.004183770951393,
+ "L3_over_L1": 0.9991271101294823,
+ "L3_over_decoupled": 1.0006408143835366,
+ "wilcoxon_L3_vs_L1": [
+  38.0,
+  0.7001953125
+ ],
+ "wilcoxon_L3_vs_dec": [
+  35.0,
+  0.8984375
+ ],
+ "hit_rate": 0.36363636363636365,
+ "diag_rho_median": -0.25,
+ "diag_hit_rate": 0.2727272727272727,
+ "diag_span_median": 2.4351339784119716e-05,
+ "oracle_gap_median_pct": 15.199667714946907,
+ "oracle_gap_max_pct": 72.61683430420504
+}

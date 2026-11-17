@@ -1,0 +1,15 @@
+  4m@1996-01-01: native=532.544 pinned=370.397 place=379.447
+  4m@1994-01-01: native=510.442 pinned=379.714 place=410.764
+  6m@1996-01-01: native=621.616 pinned=416.351 place=437.367
+  6m@1994-01-01: native=627.388 pinned=390.062 place=412.519
+  8m@1996-01-01: native=758.667 pinned=384.991 place=383.113
+  8m@1994-01-01: native=775.966 pinned=491.163 place=455.538
+  10m@1996-01-01: native=929.384 pinned=492.431 place=493.163
+  10m@1994-01-01: native=960.265 pinned=550.991 place=491.099
+  12m@1996-01-01: native=1125.387 pinned=601.071 place=563.137
+  12m@1994-01-01: native=1415.702 pinned=559.976 place=525.608
+  15m@1996-01-01: native=2682.737 pinned=658.444 place=582.369
+  15m@1994-01-01: native=1852.236 pinned=606.203 place=552.892
+
+  合计 12 条：native 12.79s；仅 pinned 5.90s（降 +53.9%）；pinned+分区 5.69s（降 +55.5%）
+  -> results/duality_ablation.json

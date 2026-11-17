@@ -1,0 +1,141 @@
+{
+  "level": "diagnostic",
+  "description": "强制混合 device_map / 全 CPU / 全 GPU 与原生计划的对比",
+  "bench": "tpcds",
+  "configs": [
+    "auto",
+    "all_cpu",
+    "all_gpu",
+    "mixA",
+    "mixB"
+  ],
+  "reps": 5,
+  "margin": 0.03,
+  "records": [
+    {
+      "query": "q22",
+      "keys": [
+        {
+          "index": 0,
+          "kind": "scan",
+          "relids": [
+            2
+          ],
+          "label": "Custom Scan",
+          "gpu": true
+        },
+        {
+          "index": 1,
+          "kind": "join",
+          "relids": [
+            1,
+            2
+          ],
+          "label": "Custom Scan",
+          "gpu": true
+        },
+        {
+          "index": 2,
+          "kind": "scan",
+          "relids": [
+            3
+          ],
+          "label": "Seq Scan",
+          "gpu": false
+        },
+        {
+          "index": 3,
+          "kind": "join",
+          "relids": [
+            1,
+            2,
+            3
+          ],
+          "label": "Hash Join",
+          "gpu": false
+        },
+        {
+          "index": 4,
+          "kind": "preagg",
+          "relids": [
+            1,
+            2,
+            3
+          ],
+          "label": "Aggregate",
+          "gpu": false
+        }
+      ],
+      "results": {
+        "auto": {
+          "ms": 4228.188,
+          "cv_pct": 4.991028915731649,
+          "n": 5,
+          "usable": true
+        },
+        "all_cpu": {
+          "ms": 3617.666,
+          "cv_pct": 1.4994460853481364,
+          "n": 5,
+          "usable": true
+        },
+        "all_gpu": {
+          "ms": 4198.248,
+          "cv_pct": 3.287103270290468,
+          "n": 5,
+          "usable": true
+        },
+        "mixA": {
+          "ms": 4179.373,
+          "cv_pct": 4.959973287604621,
+          "n": 5,
+          "usable": true
+        },
+        "mixB": {
+          "ms": 4251.544,
+          "cv_pct": 5.19802915021507,
+          "n": 5,
+          "usable": true
+        }
+      },
+      "preamble": {
+        "auto": "SET pg_strom.enabled=on; SET statement_timeout = '300s';",
+        "all_cpu": "SET pg_strom.enabled=off; SET statement_timeout = '300s';",
+        "all_gpu": "SET pg_strom.enabled=on; SET pg_strom.device_map='scan:2=gpu; join:1,2=gpu; scan:3=gpu; join:1,2,3=gpu; preagg:1,2,3=gpu'; SET statement_timeout = '300s';",
+        "mixA": "SET pg_strom.enabled=on; SET pg_strom.device_map='scan:2=cpu; join:1,2=gpu; scan:3=cpu; join:1,2,3=gpu; preagg:1,2,3=gpu'; SET statement_timeout = '300s';",
+        "mixB": "SET pg_strom.enabled=on; SET pg_strom.device_map='scan:2=gpu; join:1,2=gpu; scan:3=gpu; join:1,2,3=gpu; preagg:1,2,3=cpu'; SET statement_timeout = '300s';"
+      },
+      "best": {
+        "best_cfg": "all_cpu",
+        "ms": 3617.666,
+        "auto_ms": 4228.188,
+        "ends_best": 3617.666,
+        "gain_vs_auto_pct": 14.43932956623499,
+        "verdict": "存在配置优于原生"
+      }
+    }
+  ],
+  "verdicts": [
+    {
+      "query": "q22",
+      "best_cfg": "all_cpu",
+      "ms": 3617.666,
+      "auto_ms": 4228.188,
+      "ends_best": 3617.666,
+      "gain_vs_auto_pct": 14.43932956623499,
+      "verdict": "存在配置优于原生"
+    }
+  ],
+  "_meta": {
+    "environment": "server-4x4090",
+    "config": "configs/server.yaml",
+    "timestamp_utc": "2026-10-30T05:46:46.249821+00:00",
+    "gpu_timing_trustworthy": true,
+    "system_load": {
+      "load1": 8.28,
+      "load5": 3.98,
+      "ncpu": 32,
+      "util_pct": 25.9
+    }
+  }
+}

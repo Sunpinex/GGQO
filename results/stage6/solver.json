@@ -1,0 +1,36 @@
+{
+ "iterations": 3,
+ "converged": false,
+ "fallback": true,
+ "gpu_queries": 3,
+ "max_iter": 10,
+ "assignment": {
+  "tpch_q5": "fusion_off",
+  "tpch_q9": "order_rot",
+  "tpch_q10": "order_rev",
+  "tpch_q16": "cpu"
+ },
+ "details": {
+  "tpch_q5": {
+   "config": "fusion_off",
+   "isolated_ms": 199.6,
+   "adjusted_ms": 247.5
+  },
+  "tpch_q9": {
+   "config": "order_rot",
+   "isolated_ms": 561.5,
+   "adjusted_ms": 696.3
+  },
+  "tpch_q10": {
+   "config": "order_rev",
+   "isolated_ms": 319.8,
+   "adjusted_ms": 709.9
+  },
+  "tpch_q16": {
+   "config": "cpu",
+   "isolated_ms": 201.4,
+   "adjusted_ms": 201.4
+  }
+ },
+ "estimated_wall_ms": 709.9
+}

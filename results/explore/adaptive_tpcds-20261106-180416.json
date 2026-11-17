@@ -1,0 +1,63 @@
+{
+  "level": "adaptive",
+  "bench": "tpcds",
+  "passes": [
+    {
+      "pass": 1,
+      "policy_ms": 187746.22200000007,
+      "native_ms": 72933.88,
+      "oracle_ms": 67337.016,
+      "ratio": 2.574197643125528,
+      "probed_this_pass": 71,
+      "queries": 89
+    },
+    {
+      "pass": 2,
+      "policy_ms": 67428.13599999997,
+      "native_ms": 72864.28700000001,
+      "oracle_ms": 67150.521,
+      "ratio": 0.9253934784265433,
+      "probed_this_pass": 2,
+      "queries": 89
+    },
+    {
+      "pass": 3,
+      "policy_ms": 69782.06799999998,
+      "native_ms": 72876.11600000005,
+      "oracle_ms": 66403.96600000003,
+      "ratio": 0.9575437307882865,
+      "probed_this_pass": 16,
+      "queries": 89
+    },
+    {
+      "pass": 4,
+      "policy_ms": 65938.51400000001,
+      "native_ms": 72876.11600000005,
+      "oracle_ms": 66403.96600000003,
+      "ratio": 0.9048028026081956,
+      "probed_this_pass": 0,
+      "queries": 89
+    }
+  ],
+  "policy_stats": {
+    "probed": 89,
+    "known": 89,
+    "cpu_wins": 48,
+    "gpu_wins": 41,
+    "overhead_ms": 66403.96600000001,
+    "elapsed_ms": 390894.94000000006
+  },
+  "max_query_s": 20.0,
+  "_meta": {
+    "environment": "server-4x4090",
+    "config": "configs/server.yaml",
+    "timestamp_utc": "2026-11-06T10:04:16.032524+00:00",
+    "gpu_timing_trustworthy": true,
+    "system_load": {
+      "load1": 1.58,
+      "load5": 1.45,
+      "ncpu": 32,
+      "util_pct": 4.9
+    }
+  }
+}

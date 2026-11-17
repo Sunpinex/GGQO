@@ -1,0 +1,82 @@
+[
+ {
+  "query": "4 months",
+  "cost_nat": 1.8818387091333333,
+  "cost_inj": 1.2944792172,
+  "pick": "nat",
+  "native": 4009.571,
+  "selected": 4009.571,
+  "oracle": 4009.571,
+  "ratio": 1.0
+ },
+ {
+  "query": "6 months",
+  "cost_nat": 2.8796938402666665,
+  "cost_inj": 1.6179950738,
+  "pick": "nat",
+  "native": 5647.644,
+  "selected": 5647.644,
+  "oracle": 5647.644,
+  "ratio": 1.0
+ },
+ {
+  "query": "8 months",
+  "cost_nat": 3.856991728933333,
+  "cost_inj": 1.9348459597599998,
+  "pick": "nat",
+  "native": 8073.207,
+  "selected": 8073.207,
+  "oracle": 8073.207,
+  "ratio": 1.0
+ },
+ {
+  "query": "10 months",
+  "cost_nat": 4.8983004632,
+  "cost_inj": 2.2724499989600004,
+  "pick": "inj",
+  "native": 10364.439,
+  "selected": 8568.312,
+  "oracle": 8568.312,
+  "ratio": 0.8267029214026924
+ },
+ {
+  "query": "11 months",
+  "cost_nat": 11.432880128,
+  "cost_inj": 2.4302642728000006,
+  "pick": "inj",
+  "native": 15806.391,
+  "selected": 11749.338,
+  "oracle": 11749.338,
+  "ratio": 0.7433283157426639
+ },
+ {
+  "query": "12 months",
+  "cost_nat": 12.416357532,
+  "cost_inj": 2.57996115176,
+  "pick": "inj",
+  "native": 16307.445,
+  "selected": 8888.448,
+  "oracle": 8888.448,
+  "ratio": 0.5450546054271531
+ },
+ {
+  "query": "13 months",
+  "cost_nat": 13.417625198,
+  "cost_inj": 2.73236628908,
+  "pick": "inj",
+  "native": 19196.147,
+  "selected": 9505.203,
+  "oracle": 9505.203,
+  "ratio": 0.49516202392073777
+ },
+ {
+  "query": "15 months",
+  "cost_nat": 15.258969238666667,
+  "cost_inj": 3.01264110172,
+  "pick": "inj",
+  "native": 19717.002,
+  "selected": 11987.312,
+  "oracle": 11987.312,
+  "ratio": 0.6079682905139432
+ }
+]

@@ -1,0 +1,115 @@
+{
+  "level": "L1-L4",
+  "bench": "tpcds",
+  "platform_source": "default (uncalibrated)（L4 验证未通过）",
+  "reps": 1,
+  "steps": 300,
+  "totals": {
+    "L1": 29280.546,
+    "L2": 30172.104,
+    "L3": 29516.951,
+    "L4": 30192.992
+  },
+  "rows": [
+    {
+      "query": "q14",
+      "n_ops": 7,
+      "lookup_mode": "sql",
+      "serial": true,
+      "ms": {
+        "L1": 24199.588,
+        "L2": 24109.108,
+        "L3": 24421.754,
+        "L4": 24011.266
+      },
+      "maps": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      },
+      "guard": {
+        "L2": "强制 map 会崩 → 退回原生计划",
+        "L3": "强制 map 会崩 → 退回原生计划",
+        "L4": "强制 map 会崩 → 退回原生计划"
+      }
+    },
+    {
+      "query": "q23",
+      "n_ops": 9,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 2448.38,
+        "L2": 2456.494,
+        "L3": 2489.361,
+        "L4": 2571.121
+      },
+      "maps": {
+        "L2": "scan@0:2=gpu; join@0:1,2=gpu; scan@0:3=gpu; join@0:1,2,3=gpu; preagg@0:1,2,3=gpu; preagg@0:1,2=gpu; preagg@0:1=gpu; join@0:2=gpu; preagg@0:2=gpu",
+        "L3": "scan@0:2=gpu; join@0:1,2=cpu; scan@0:3=cpu; join@0:1,2,3=cpu; preagg@0:1,2,3=cpu; preagg@0:1,2=cpu; preagg@0:1=cpu; join@0:2=cpu; preagg@0:2=cpu",
+        "L4": "scan@0:2=gpu; join@0:1,2=cpu; scan@0:3=cpu; join@0:1,2,3=cpu; preagg@0:1,2,3=cpu; preagg@0:1,2=cpu; preagg@0:1=cpu; join@0:2=cpu; preagg@0:2=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q24",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 66.569,
+        "L2": 78.183,
+        "L3": 57.206,
+        "L4": 80.521
+      },
+      "maps": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      },
+      "guard": {
+        "L2": "跨设备 2 处 > 1，碎片化过度 → 用原生",
+        "L3": "跨设备 6 处 > 1，碎片化过度 → 用原生",
+        "L4": "跨设备 6 处 > 1，碎片化过度 → 用原生"
+      }
+    },
+    {
+      "query": "q39",
+      "n_ops": 5,
+      "lookup_mode": "sql",
+      "serial": true,
+      "ms": {
+        "L1": 2566.009,
+        "L2": 3528.319,
+        "L3": 2548.63,
+        "L4": 3530.084
+      },
+      "maps": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      },
+      "guard": {
+        "L2": "强制 map 会崩 → 退回原生计划",
+        "L3": "强制 map 会崩 → 退回原生计划",
+        "L4": "强制 map 会崩 → 退回原生计划"
+      }
+    }
+  ],
+  "_meta": {
+    "environment": "server-4x4090",
+    "config": "configs/server.yaml",
+    "timestamp_utc": "2026-11-08T03:31:46.096561+00:00",
+    "gpu_timing_trustworthy": true,
+    "system_load": {
+      "load1": 21.32,
+      "load5": 20.05,
+      "ncpu": 32,
+      "util_pct": 66.6
+    }
+  }
+}

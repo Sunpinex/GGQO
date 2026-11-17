@@ -1,0 +1,27 @@
+{
+ "q29": {
+  "n_items": 8,
+  "times": {
+   "original": {
+    "error": "ERROR:  canceling statement due to statement timeout"
+   },
+   "reversed": {
+    "error": "[client timeout]"
+   },
+   "rotated": {
+    "error": "ERROR:  canceling statement due to statement timeout"
+   }
+  },
+  "native": {
+   "error": "ERROR:  canceling statement due to statement timeout\n\n[client timeout]"
+  },
+  "amplification": null,
+  "best_over_native": null
+ },
+ "q77": {
+  "error": "parse_failed"
+ },
+ "q72": {
+  "error": "parse_failed"
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "rows": [
+  {
+   "query": "4 months",
+   "max_est": 2919937.0,
+   "used": true,
+   "native": 3833.185,
+   "system": 5425.783,
+   "ratio": 1.4154764249573137
+  },
+  {
+   "query": "6 months",
+   "max_est": 4495884.0,
+   "used": true,
+   "native": 4497.461,
+   "system": 8361.211,
+   "ratio": 1.8590958320705835
+  },
+  {
+   "query": "8 months",
+   "max_est": 6039366.0,
+   "used": true,
+   "native": 6838.658,
+   "system": 6732.583,
+   "ratio": 0.9844889158077504
+  },
+  {
+   "query": "10 months",
+   "max_est": 7683940.0,
+   "used": true,
+   "native": 7576.383,
+   "system": 8008.246,
+   "ratio": 1.0570012102080901
+  },
+  {
+   "query": "11 months",
+   "max_est": 8452704.0,
+   "used": true,
+   "native": 14001.344,
+   "system": 7683.727,
+   "ratio": 0.5487849595010308
+  },
+  {
+   "query": "12 months",
+   "max_est": 9181926.0,
+   "used": true,
+   "native": 15210.802,
+   "system": 8055.152,
+   "ratio": 0.5295678689394551
+  },
+  {
+   "query": "13 months",
+   "max_est": 9924339.0,
+   "used": true,
+   "native": 16300.562,
+   "system": 9137.808,
+   "ratio": 0.5605823897360104
+  },
+  {
+   "query": "15 months",
+   "max_est": 11289646.0,
+   "used": true,
+   "native": 18368.531,
+   "system": 8906.508,
+   "ratio": 0.48487862203025384
+  }
+ ],
+ "gate": 400000,
+ "fallback_rate": 0.375
+}

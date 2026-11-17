@@ -1,0 +1,20 @@
+{
+  "verdict": "reject",
+  "ratio": 1.0186223263010434,
+  "n": 5,
+  "reason": "fit 没有明显更好（1.019），退回 base 常数",
+  "fit_file": "L4_fit-20261106-153354.json",
+  "bench": "tpcds",
+  "_meta": {
+    "environment": "server-4x4090",
+    "config": "configs/server.yaml",
+    "timestamp_utc": "2026-11-06T13:27:56.887549+00:00",
+    "gpu_timing_trustworthy": true,
+    "system_load": {
+      "load1": 1.13,
+      "load5": 1.5,
+      "ncpu": 32,
+      "util_pct": 3.5
+    }
+  }
+}

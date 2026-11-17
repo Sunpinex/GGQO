@@ -1,0 +1,14 @@
+{
+  "cpu_ms": 380.3,
+  "gpu_ms": 256.5,
+  "gradient_at_q0.5": -123.80000000000001,
+  "final_q": 1.0,
+  "slow_gpu_converges_to_cpu": false,
+  "fast_gpu_gradient_negative": true,
+  "_meta": {
+    "environment": "server-4x4090",
+    "config": "configs/server.yaml",
+    "timestamp_utc": "2026-10-29T10:24:40.623229+00:00",
+    "gpu_timing_trustworthy": true
+  }
+}

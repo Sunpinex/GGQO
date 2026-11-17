@@ -1,0 +1,4 @@
+K,additive_regret_median,additive_p90,multiplier_regret_median,multiplier_p90,flip_rate,additive_wrong_rate
+4,1.0,1.0,1.0,1.0,0.0,0.07894736842105263
+8,1.0,1.0,1.0,1.0,0.0,0.02631578947368421
+16,1.0,1.0032710275101244,1.0,1.0,0.10526315789473684,0.10526315789473684

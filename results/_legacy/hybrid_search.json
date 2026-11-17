@@ -1,0 +1,46 @@
+{
+ "rows": [
+  {
+   "query": "tpcds-50",
+   "native_ms": 87.715,
+   "model_ms": 44.835,
+   "mixed_ms": 47.911,
+   "probe3_ms": 42.336
+  },
+  {
+   "query": "tpcds-52",
+   "native_ms": 126.172,
+   "model_ms": 102.587,
+   "mixed_ms": 108.317,
+   "probe3_ms": 91.379
+  },
+  {
+   "query": "tpcds-55",
+   "native_ms": 120.963,
+   "model_ms": 124.511,
+   "mixed_ms": 101.767,
+   "probe3_ms": 101.117
+  },
+  {
+   "query": "tpcds-58",
+   "native_ms": 202.061,
+   "model_ms": 560.225,
+   "mixed_ms": 202.061,
+   "probe3_ms": 202.061
+  },
+  {
+   "query": "tpcds-62",
+   "native_ms": 211.474,
+   "model_ms": 195.955,
+   "mixed_ms": 162.267,
+   "probe3_ms": 161.015
+  },
+  {
+   "query": "tpcds-69",
+   "native_ms": 331.102,
+   "model_ms": 396.729,
+   "mixed_ms": 331.102,
+   "probe3_ms": 331.102
+  }
+ ]
+}

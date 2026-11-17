@@ -1,0 +1,721 @@
+[
+ {
+  "query": "q01",
+  "tier": "GPU",
+  "gpu_nodes": 2,
+  "gpu_shape": false,
+  "cats": [
+   "long"
+  ]
+ },
+ {
+  "query": "q02",
+  "tier": "GPU",
+  "gpu_nodes": 3,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q03",
+  "tier": "回退",
+  "gpu_nodes": 0,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q04",
+  "tier": "排除",
+  "gpu_nodes": null,
+  "gpu_shape": false,
+  "cats": [
+   "timeout"
+  ]
+ },
+ {
+  "query": "q05",
+  "tier": "排除",
+  "gpu_nodes": null,
+  "gpu_shape": false,
+  "cats": [
+   "crash_gpu"
+  ]
+ },
+ {
+  "query": "q06",
+  "tier": "排除",
+  "gpu_nodes": null,
+  "gpu_shape": false,
+  "cats": [
+   "crash_gpu",
+   "crash_serial_too"
+  ]
+ },
+ {
+  "query": "q07",
+  "tier": "GPU",
+  "gpu_nodes": 3,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q08",
+  "tier": "GPU",
+  "gpu_nodes": 3,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q09",
+  "tier": "GPU",
+  "gpu_nodes": 15,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q10",
+  "tier": "GPU",
+  "gpu_nodes": 7,
+  "gpu_shape": true,
+  "cats": []
+ },
+ {
+  "query": "q11",
+  "tier": "排除",
+  "gpu_nodes": null,
+  "gpu_shape": false,
+  "cats": [
+   "timeout"
+  ]
+ },
+ {
+  "query": "q12",
+  "tier": "GPU",
+  "gpu_nodes": 2,
+  "gpu_shape": true,
+  "cats": []
+ },
+ {
+  "query": "q13",
+  "tier": "GPU",
+  "gpu_nodes": 3,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q14",
+  "tier": "排除",
+  "gpu_nodes": null,
+  "gpu_shape": false,
+  "cats": [
+   "crash_plan"
+  ]
+ },
+ {
+  "query": "q15",
+  "tier": "GPU",
+  "gpu_nodes": 2,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q16",
+  "tier": "GPU",
+  "gpu_nodes": 2,
+  "gpu_shape": true,
+  "cats": []
+ },
+ {
+  "query": "q17",
+  "tier": "GPU",
+  "gpu_nodes": 2,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q18",
+  "tier": "GPU",
+  "gpu_nodes": 2,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q19",
+  "tier": "GPU",
+  "gpu_nodes": 2,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q20",
+  "tier": "GPU",
+  "gpu_nodes": 2,
+  "gpu_shape": true,
+  "cats": []
+ },
+ {
+  "query": "q21",
+  "tier": "GPU",
+  "gpu_nodes": 3,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q22",
+  "tier": "GPU",
+  "gpu_nodes": 2,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q23",
+  "tier": "GPU",
+  "gpu_nodes": 9,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q24",
+  "tier": "GPU",
+  "gpu_nodes": 2,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q25",
+  "tier": "GPU",
+  "gpu_nodes": 2,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q26",
+  "tier": "GPU",
+  "gpu_nodes": 3,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q27",
+  "tier": "GPU",
+  "gpu_nodes": 2,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q28",
+  "tier": "GPU",
+  "gpu_nodes": 6,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q29",
+  "tier": "GPU",
+  "gpu_nodes": 2,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q30",
+  "tier": "GPU",
+  "gpu_nodes": 2,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q31",
+  "tier": "GPU",
+  "gpu_nodes": 2,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q32",
+  "tier": "GPU",
+  "gpu_nodes": 3,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q33",
+  "tier": "排除",
+  "gpu_nodes": null,
+  "gpu_shape": false,
+  "cats": [
+   "crash_gpu"
+  ]
+ },
+ {
+  "query": "q34",
+  "tier": "GPU",
+  "gpu_nodes": 3,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q35",
+  "tier": "GPU",
+  "gpu_nodes": 6,
+  "gpu_shape": true,
+  "cats": []
+ },
+ {
+  "query": "q36",
+  "tier": "GPU",
+  "gpu_nodes": 2,
+  "gpu_shape": true,
+  "cats": []
+ },
+ {
+  "query": "q37",
+  "tier": "GPU",
+  "gpu_nodes": 2,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q38",
+  "tier": "GPU",
+  "gpu_nodes": 7,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q39",
+  "tier": "排除",
+  "gpu_nodes": null,
+  "gpu_shape": false,
+  "cats": [
+   "crash_plan"
+  ]
+ },
+ {
+  "query": "q40",
+  "tier": "GPU",
+  "gpu_nodes": 3,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q41",
+  "tier": "GPU",
+  "gpu_nodes": 2,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q42",
+  "tier": "GPU",
+  "gpu_nodes": 2,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q43",
+  "tier": "GPU",
+  "gpu_nodes": 2,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q44",
+  "tier": "GPU",
+  "gpu_nodes": 4,
+  "gpu_shape": true,
+  "cats": []
+ },
+ {
+  "query": "q45",
+  "tier": "GPU",
+  "gpu_nodes": 2,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q46",
+  "tier": "GPU",
+  "gpu_nodes": 2,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q47",
+  "tier": "GPU",
+  "gpu_nodes": 3,
+  "gpu_shape": true,
+  "cats": []
+ },
+ {
+  "query": "q48",
+  "tier": "GPU",
+  "gpu_nodes": 3,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q49",
+  "tier": "GPU",
+  "gpu_nodes": 3,
+  "gpu_shape": true,
+  "cats": []
+ },
+ {
+  "query": "q50",
+  "tier": "GPU",
+  "gpu_nodes": 2,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q51",
+  "tier": "GPU",
+  "gpu_nodes": 4,
+  "gpu_shape": true,
+  "cats": []
+ },
+ {
+  "query": "q52",
+  "tier": "GPU",
+  "gpu_nodes": 2,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q53",
+  "tier": "GPU",
+  "gpu_nodes": 1,
+  "gpu_shape": true,
+  "cats": []
+ },
+ {
+  "query": "q54",
+  "tier": "GPU",
+  "gpu_nodes": 5,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q55",
+  "tier": "GPU",
+  "gpu_nodes": 2,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q56",
+  "tier": "排除",
+  "gpu_nodes": null,
+  "gpu_shape": false,
+  "cats": [
+   "crash_gpu"
+  ]
+ },
+ {
+  "query": "q57",
+  "tier": "GPU",
+  "gpu_nodes": 3,
+  "gpu_shape": true,
+  "cats": []
+ },
+ {
+  "query": "q58",
+  "tier": "GPU",
+  "gpu_nodes": 9,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q59",
+  "tier": "GPU",
+  "gpu_nodes": 3,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q60",
+  "tier": "排除",
+  "gpu_nodes": null,
+  "gpu_shape": false,
+  "cats": [
+   "crash_gpu"
+  ]
+ },
+ {
+  "query": "q61",
+  "tier": "GPU",
+  "gpu_nodes": 6,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q62",
+  "tier": "GPU",
+  "gpu_nodes": 2,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q63",
+  "tier": "GPU",
+  "gpu_nodes": 1,
+  "gpu_shape": true,
+  "cats": []
+ },
+ {
+  "query": "q64",
+  "tier": "排除",
+  "gpu_nodes": null,
+  "gpu_shape": false,
+  "cats": [
+   "crash_serial_too",
+   "crash_plan"
+  ]
+ },
+ {
+  "query": "q65",
+  "tier": "GPU",
+  "gpu_nodes": 4,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q66",
+  "tier": "GPU",
+  "gpu_nodes": 4,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q67",
+  "tier": "GPU",
+  "gpu_nodes": 3,
+  "gpu_shape": true,
+  "cats": []
+ },
+ {
+  "query": "q68",
+  "tier": "GPU",
+  "gpu_nodes": 3,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q69",
+  "tier": "GPU",
+  "gpu_nodes": 8,
+  "gpu_shape": true,
+  "cats": []
+ },
+ {
+  "query": "q70",
+  "tier": "GPU",
+  "gpu_nodes": 4,
+  "gpu_shape": true,
+  "cats": []
+ },
+ {
+  "query": "q71",
+  "tier": "GPU",
+  "gpu_nodes": 7,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q72",
+  "tier": "GPU",
+  "gpu_nodes": 3,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q73",
+  "tier": "GPU",
+  "gpu_nodes": 3,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q74",
+  "tier": "排除",
+  "gpu_nodes": null,
+  "gpu_shape": false,
+  "cats": [
+   "timeout"
+  ]
+ },
+ {
+  "query": "q75",
+  "tier": "GPU",
+  "gpu_nodes": 9,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q76",
+  "tier": "GPU",
+  "gpu_nodes": 6,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q77",
+  "tier": "GPU",
+  "gpu_nodes": 12,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q78",
+  "tier": "GPU",
+  "gpu_nodes": 6,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q79",
+  "tier": "GPU",
+  "gpu_nodes": 3,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q80",
+  "tier": "GPU",
+  "gpu_nodes": 9,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q81",
+  "tier": "GPU",
+  "gpu_nodes": 2,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q82",
+  "tier": "GPU",
+  "gpu_nodes": 2,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q83",
+  "tier": "GPU",
+  "gpu_nodes": 6,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q84",
+  "tier": "GPU",
+  "gpu_nodes": 3,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q85",
+  "tier": "GPU",
+  "gpu_nodes": 2,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q86",
+  "tier": "GPU",
+  "gpu_nodes": 2,
+  "gpu_shape": true,
+  "cats": []
+ },
+ {
+  "query": "q87",
+  "tier": "GPU",
+  "gpu_nodes": 7,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q88",
+  "tier": "GPU",
+  "gpu_nodes": 24,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q89",
+  "tier": "GPU",
+  "gpu_nodes": 3,
+  "gpu_shape": true,
+  "cats": []
+ },
+ {
+  "query": "q90",
+  "tier": "GPU",
+  "gpu_nodes": 2,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q91",
+  "tier": "GPU",
+  "gpu_nodes": 2,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q92",
+  "tier": "GPU",
+  "gpu_nodes": 3,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q93",
+  "tier": "GPU",
+  "gpu_nodes": 1,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q94",
+  "tier": "GPU",
+  "gpu_nodes": 1,
+  "gpu_shape": true,
+  "cats": []
+ },
+ {
+  "query": "q95",
+  "tier": "GPU",
+  "gpu_nodes": 2,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q96",
+  "tier": "GPU",
+  "gpu_nodes": 1,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q97",
+  "tier": "GPU",
+  "gpu_nodes": 4,
+  "gpu_shape": false,
+  "cats": []
+ },
+ {
+  "query": "q98",
+  "tier": "GPU",
+  "gpu_nodes": 2,
+  "gpu_shape": true,
+  "cats": []
+ },
+ {
+  "query": "q99",
+  "tier": "GPU",
+  "gpu_nodes": 2,
+  "gpu_shape": false,
+  "cats": []
+ }
+]

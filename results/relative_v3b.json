@@ -1,0 +1,4 @@
+{
+ "note": "相对定价 = v3b(候选)/v3b(native)，锚定实测 native",
+ "tpcds_dev_median_err": 107.40566972455274
+}

@@ -1,0 +1,48 @@
+{
+ "n_train": 324,
+ "n_test": 41,
+ "median_qerror": 1.5531724674290959,
+ "p90": 2.9859413957733403,
+ "holdout_groups": [
+  [
+   "tpch",
+   "tpch-16"
+  ],
+  [
+   "tpch10",
+   "1 month"
+  ],
+  [
+   "tpch10",
+   "11 months"
+  ],
+  [
+   "tpch10",
+   "13 months"
+  ],
+  [
+   "tpch10",
+   "15 months"
+  ],
+  [
+   "tpch10",
+   "2 months"
+  ],
+  [
+   "tpch10",
+   "3 months"
+  ],
+  [
+   "tpch10",
+   "5 months"
+  ],
+  [
+   "tpch10",
+   "7 months"
+  ],
+  [
+   "tpch10",
+   "9 months"
+  ]
+ ]
+}

@@ -1,0 +1,79 @@
+# 本地 WSL2 环境的配置
+#
+# 这个文件的唯一职责：告诉程序"我在哪、周围是什么"。
+# 为什么单独成文件：方案要求固定环境。同一份代码在两台机器上跑，
+# 只有这个文件不同——这样"结果不同"就不会被误认为是代码有问题。
+
+environment:
+  label: "wsl2-rtx5060ti"
+  notes: >
+    WSL2 + RTX 5060 Ti 8GB。GPU 执行可用但比 CPU 慢 3.5-4.6 倍
+    （统一内存无预取、GPUDirect 不可用、强制串行），
+    因此本机的 GPU 计时不能用于任何加速比结论。
+
+# 性能锚点：实验 01/02 用的"CPU 和 GPU 各要多久"。
+#
+# 为什么必须放在配置里而不是写死在代码中：
+#   这些数字随机器变化巨大。本机 GPU 慢 5 倍，服务器上的 4090 预期快数倍。
+#   写死在代码里，换机器就会得到完全错误的结论，而且代码不会提醒你。
+#
+# 数据来源与可信度必须如实标注，否则后人无法判断能否引用。
+anchors:
+  query: "TPC-H q3"
+  cpu_ms: 324.9
+  # cpu_ms 的来历：第 0 课实测。q3 在 8 种连接算法组合中，
+  # 最优组合（仅开 hashjoin）为 324.9 ms，故取此值作为 CPU 基准。
+  cpu_source: "measured"
+
+  gpu_ms: 1657.0
+  # gpu_ms 的来历：**推算值，不是实测**。
+  # 324.9 × 5.1，其中 5.1 是 TPC-H q6 上实测的 GPU/CPU 耗时比。
+  # 缺陷：把 q3 的 CPU 时间乘以 q6 的惩罚比，混用了两个查询。
+  # q6 是纯扫描、q3 是三表连接，GPU 惩罚并不相同，因此此值偏乐观或偏悲观均有可能。
+  # 正确做法：在同一条查询上分别实测 CPU 与 GPU。见下方 TODO。
+  gpu_source: "derived: cpu_ms x 5.1 (ratio measured on q6) -- PROVISIONAL"
+
+  # TODO(实验 05)：对 q3 分别实测 CPU/GPU 耗时，替换上面的推算值。
+  # 命令：SET pg_strom.enabled=off/on; EXPLAIN (ANALYZE, TIMING OFF) <q3>
+  provisional: true
+
+postgres:
+  pg_version: 17
+  pg_config: "/usr/lib/postgresql/17/bin/pg_config"
+  superuser: "postgres"
+  run_as: "postgres"        # 系统实例归 postgres 所有，peer 认证要求同身份
+  host: ""                  # 空 = 走 unix socket
+  port: 5432
+  databases:
+    tpch: "tpch"
+    tpcds: "tpcds"
+    job: "job"
+
+paths:
+  tpch_queries: "/opt/pg-strom-6.1/test/tpch/queries"
+  tpcds_queries: "/opt/tpcds/queries-sf1"
+  job_queries: "/opt/job/queries"
+  results: "results"
+  python: "/opt/pgstrom-lab/venv/bin/python"
+
+modes:
+  cpu:
+    sql: "SET pg_strom.enabled=off;"
+  native:
+    sql: "SET pg_strom.enabled=on;"
+  gpu_ser:
+    sql: >-
+      SET pg_strom.enabled=on; SET max_parallel_workers_per_gather=0;
+      SET pg_strom.gpu_setup_cost=0; SET pg_strom.gpu_tuple_cost=0;
+      SET pg_strom.gpu_operator_cost=0;
+
+execution:
+  reps: 5
+  statement_timeout_s: 900
+  warmup: true
+
+capabilities:
+  gpu_usable: true
+  gpu_timing_trustworthy: false   # 本机的核心限制
+  gpu_parallel: false             # 多 worker GPU 查询会 SIGSEGV
+  pgstrom_chunk_patched: true     # 本机把 PGSTROM_CHUNK_SIZE 改成了 512MB

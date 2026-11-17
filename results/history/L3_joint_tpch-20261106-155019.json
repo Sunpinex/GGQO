@@ -1,0 +1,403 @@
+{
+  "level": "L3",
+  "bench": "tpch",
+  "platform_source": "L4 拟合参数 (L4_fit-20261106-153354.json；方向准确率 3/7→4/7)",
+  "steps": 300,
+  "results": [
+    {
+      "query": "q01",
+      "device_map": "",
+      "n_ops": 1,
+      "n_cpu": -1,
+      "n_cross": -1,
+      "q": null,
+      "cost": {
+        "total": 0.0010001965565606952,
+        "isolation": 0.0010001965565606952,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 100.61,
+      "status": "OK",
+      "cv_pct": 5.906555884704
+    },
+    {
+      "query": "q02",
+      "device_map": "scan:1=cpu; scan:2=cpu; join:2,3=cpu; scan:4=cpu; scan:5=cpu; join:4,5=gpu; join:2,3,4,5=gpu; scan:3=gpu; preagg:2,3,4,5=gpu; join:1,2,3,4,5=gpu",
+      "n_ops": 10,
+      "n_cpu": 5,
+      "n_cross": 1,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        0.996665894985199,
+        0.9935246109962463,
+        1.0
+      ],
+      "cost": {
+        "total": 0.022812306880950928,
+        "isolation": 0.022780656814575195,
+        "rescan": 0.0,
+        "boundary": 1.6518498568984796e-08,
+        "upload": 3.1633324397262186e-05
+      },
+      "ms": 49275.525,
+      "status": "OK",
+      "cv_pct": 0.3863190641337076
+    },
+    {
+      "query": "q03",
+      "device_map": "scan:1=gpu; join:1,2=gpu; preagg:1,2,3=gpu",
+      "n_ops": 3,
+      "n_cpu": 0,
+      "n_cross": 0,
+      "q": [
+        1.0,
+        1.0,
+        0.9976228475570679
+      ],
+      "cost": {
+        "total": 0.007284006103873253,
+        "isolation": 0.006309624761343002,
+        "rescan": 0.0,
+        "boundary": 1.7994757399719674e-06,
+        "upload": 0.0009725820273160934
+      },
+      "ms": 178.746,
+      "status": "OK",
+      "cv_pct": 3.706691094742023
+    },
+    {
+      "query": "q04",
+      "device_map": "scan:1=gpu; join:1=gpu; preagg:1=gpu",
+      "n_ops": 3,
+      "n_cpu": 0,
+      "n_cross": 0,
+      "q": [
+        0.9977432489395142,
+        1.0,
+        1.0
+      ],
+      "cost": {
+        "total": 0.08454211801290512,
+        "isolation": 0.08432336896657944,
+        "rescan": 0.0,
+        "boundary": 4.49067592001029e-08,
+        "upload": 0.0002187020145356655
+      },
+      "ms": 564.059,
+      "status": "OK",
+      "cv_pct": 1.572848204191739
+    },
+    {
+      "query": "q05",
+      "device_map": "scan:5=cpu; scan:6=cpu; join:1,5,6=cpu; join:1,2,5,6=cpu; scan:4=cpu; join:1,2,3,4,5,6=gpu; preagg:1,2,3,4,5,6=gpu",
+      "n_ops": 7,
+      "n_cpu": 5,
+      "n_cross": 1,
+      "q": [
+        0.15899108350276947,
+        0.2104066014289856,
+        0.19832660257816315,
+        0.21072188019752502,
+        0.2194826900959015,
+        1.0,
+        0.9971052408218384
+      ],
+      "cost": {
+        "total": 0.007361606694757938,
+        "isolation": 0.007330813445150852,
+        "rescan": 0.0,
+        "boundary": 2.259370603496791e-06,
+        "upload": 2.853365549526643e-05
+      },
+      "ms": 231.533,
+      "status": "OK",
+      "cv_pct": 3.510999194405498
+    },
+    {
+      "query": "q06",
+      "device_map": "",
+      "n_ops": 1,
+      "n_cpu": -1,
+      "n_cross": -1,
+      "q": null,
+      "cost": {
+        "total": 0.00100003182888031,
+        "isolation": 0.00100003182888031,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 79.297,
+      "status": "OK",
+      "cv_pct": 3.471352933585022
+    },
+    {
+      "query": "q07",
+      "device_map": "scan:8=cpu; join:6,8=cpu; join:5,6,8=cpu; join:4,5,6,8=cpu; scan:7=cpu; join:7=cpu; join:4,5,6,7,8=gpu; preagg:4,5,6,7,8=gpu",
+      "n_ops": 8,
+      "n_cpu": 6,
+      "n_cross": 1,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.9985203146934509
+      ],
+      "cost": {
+        "total": 0.008488680236041546,
+        "isolation": 0.008486112579703331,
+        "rescan": 0.0,
+        "boundary": 8.571026341996912e-07,
+        "upload": 1.7104061953432392e-06
+      },
+      "ms": 178.869,
+      "status": "OK",
+      "cv_pct": 2.204020857326503
+    },
+    {
+      "query": "q08",
+      "device_map": "scan:8=gpu; scan:7=gpu; scan:9=gpu; join:6,7,9=gpu; join:5,6,7,9=gpu; join:4,5,6,7,9=gpu; join:3,4,5,6,7,9=gpu; join:3,4,5,6,7,8,9=gpu; preagg:3,4,5,6,7,8,9=gpu",
+      "n_ops": 9,
+      "n_cpu": 0,
+      "n_cross": 0,
+      "q": [
+        1.0,
+        0.9983620047569275,
+        0.5685908198356628,
+        0.5918009281158447,
+        0.5796617865562439,
+        0.5765582323074341,
+        0.9987664222717285,
+        0.9975687861442566,
+        1.0
+      ],
+      "cost": {
+        "total": 0.009061846882104874,
+        "isolation": 0.009050223045051098,
+        "rescan": 0.0,
+        "boundary": 1.9414756025071256e-07,
+        "upload": 1.1430310223659035e-05
+      },
+      "ms": 197.73,
+      "status": "OK",
+      "cv_pct": 3.68615536542113
+    },
+    {
+      "query": "q09",
+      "device_map": "join:5=cpu; join:4,5=gpu; join:4,5,6=gpu; scan:7=gpu; join:3,4,5,6,7=gpu; preagg:3,4,5,6,7=gpu",
+      "n_ops": 6,
+      "n_cpu": 1,
+      "n_cross": 1,
+      "q": [
+        0.29500195384025574,
+        1.0,
+        0.9836234450340271,
+        0.985215425491333,
+        0.9897453188896179,
+        0.9829457998275757
+      ],
+      "cost": {
+        "total": 0.0067628733813762665,
+        "isolation": 0.006703449413180351,
+        "rescan": 0.0,
+        "boundary": 4.067598524670757e-07,
+        "upload": 5.901696931687184e-05
+      },
+      "ms": 793.45,
+      "status": "OK",
+      "cv_pct": 1.5932251874288286
+    },
+    {
+      "query": "q10",
+      "device_map": "scan:2=gpu; join:2,3=gpu; scan:4=cpu; preagg:1,2,3,4=cpu",
+      "n_ops": 4,
+      "n_cpu": 2,
+      "n_cross": 1,
+      "q": [
+        0.9986382722854614,
+        1.0,
+        0.27361467480659485,
+        0.29022476077079773
+      ],
+      "cost": {
+        "total": 0.008664512075483799,
+        "isolation": 0.007820280268788338,
+        "rescan": 0.0,
+        "boundary": 8.939072358771227e-06,
+        "upload": 0.000835292914416641
+      },
+      "ms": 355.089,
+      "status": "OK",
+      "cv_pct": 1.297212000711544
+    },
+    {
+      "query": "q11",
+      "device_map": "",
+      "n_ops": 4,
+      "n_cpu": -1,
+      "n_cross": -1,
+      "q": null,
+      "cost": {
+        "total": 0.004378430545330048,
+        "isolation": 0.004365779925137758,
+        "rescan": 0.0,
+        "boundary": 3.224053912731506e-09,
+        "upload": 1.2647267794818617e-05
+      },
+      "ms": 118.078,
+      "status": "OK",
+      "cv_pct": 3.5203948569745838
+    },
+    {
+      "query": "q12",
+      "device_map": "scan:2=gpu; preagg:1,2=gpu",
+      "n_ops": 2,
+      "n_cpu": 0,
+      "n_cross": 0,
+      "q": [
+        1.0,
+        1.0
+      ],
+      "cost": {
+        "total": 0.0036375534255057573,
+        "isolation": 0.0034373770467936993,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0002001762914005667
+      },
+      "ms": 119.403,
+      "status": "OK",
+      "cv_pct": 2.7820455983949115
+    },
+    {
+      "query": "q13",
+      "device_map": "",
+      "n_ops": 1,
+      "n_cpu": -1,
+      "n_cross": -1,
+      "q": null,
+      "cost": {
+        "total": 0.003069925820454955,
+        "isolation": 0.0028056881856173277,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0002642376348376274
+      },
+      "ms": 840.065,
+      "status": "OK",
+      "cv_pct": 2.3893738042216093
+    },
+    {
+      "query": "q14",
+      "device_map": "scan:1=gpu; preagg:1,2=gpu",
+      "n_ops": 2,
+      "n_cpu": 0,
+      "n_cross": 0,
+      "q": [
+        0.9995700716972351,
+        1.0
+      ],
+      "cost": {
+        "total": 0.007361189462244511,
+        "isolation": 0.0068887947127223015,
+        "rescan": 0.0,
+        "boundary": 2.5245161863751697e-12,
+        "upload": 0.00047239463310688734
+      },
+      "ms": 112.529,
+      "status": "OK",
+      "cv_pct": 1.9426830252949483
+    },
+    {
+      "query": "q15",
+      "device_map": "",
+      "n_ops": 1,
+      "n_cpu": -1,
+      "n_cross": -1,
+      "q": null,
+      "cost": {
+        "total": 0.0012681877706199884,
+        "isolation": 0.0012152979616075754,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 5.288980173645541e-05
+      },
+      "ms": 105.767,
+      "status": "OK",
+      "cv_pct": 2.601823171198735
+    },
+    {
+      "query": "q16",
+      "device_map": "scan:1=gpu; scan:2=gpu; join:1,2=gpu; preagg:1,2=gpu",
+      "n_ops": 4,
+      "n_cpu": 0,
+      "n_cross": 0,
+      "q": [
+        0.9963440895080566,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "cost": {
+        "total": 0.020285552367568016,
+        "isolation": 0.018900536000728607,
+        "rescan": 0.0,
+        "boundary": 6.299368351392332e-07,
+        "upload": 0.001384385977871716
+      },
+      "ms": 166.3,
+      "status": "OK",
+      "cv_pct": 4.25933780893595
+    },
+    {
+      "query": "q19",
+      "device_map": "scan:2=gpu; preagg:1,2=gpu",
+      "n_ops": 2,
+      "n_cpu": 0,
+      "n_cross": 0,
+      "q": [
+        1.0,
+        1.0
+      ],
+      "cost": {
+        "total": 0.002021578373387456,
+        "isolation": 0.0020193438977003098,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 2.2344227090798086e-06
+      },
+      "ms": 100.924,
+      "status": "OK",
+      "cv_pct": 1.1954607461126232
+    },
+    {
+      "query": "q22",
+      "status": "无法翻译",
+      "ms": null
+    }
+  ],
+  "_meta": {
+    "environment": "server-4x4090",
+    "config": "configs/server.yaml",
+    "timestamp_utc": "2026-11-06T07:50:19.051579+00:00",
+    "gpu_timing_trustworthy": true,
+    "system_load": {
+      "load1": 1.43,
+      "load5": 0.85,
+      "ncpu": 32,
+      "util_pct": 4.5
+    }
+  }
+}

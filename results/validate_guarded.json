@@ -1,0 +1,63 @@
+{
+ "rows": [
+  {
+   "query": "H01",
+   "max_est": 223624.0,
+   "used": false,
+   "native": 504.39,
+   "system": 504.39,
+   "ratio": 1.0
+  },
+  {
+   "query": "H02",
+   "max_est": 448126.0,
+   "used": true,
+   "native": 792.645,
+   "system": 780.458,
+   "ratio": 0.9846248951295977
+  },
+  {
+   "query": "H03",
+   "max_est": 673296.0,
+   "used": true,
+   "native": 1248.395,
+   "system": 828.776,
+   "ratio": 0.6638732132057562
+  },
+  {
+   "query": "H04",
+   "max_est": 916043.0,
+   "used": true,
+   "native": 1818.683,
+   "system": 833.438,
+   "ratio": 0.458264579368697
+  },
+  {
+   "query": "H05",
+   "max_est": 298732.0,
+   "used": false,
+   "native": 524.005,
+   "system": 524.005,
+   "ratio": 1.0
+  },
+  {
+   "query": "H06",
+   "max_est": 593882.0,
+   "used": true,
+   "native": 881.31,
+   "system": 708.471,
+   "ratio": 0.803883990877217
+  },
+  {
+   "query": "H07",
+   "max_est": 684698.0,
+   "used": true,
+   "native": 1061.379,
+   "system": 762.784,
+   "ratio": 0.7186725948035528
+  }
+ ],
+ "gate": 400000,
+ "fallback_rate": 0.0,
+ "passed": true
+}

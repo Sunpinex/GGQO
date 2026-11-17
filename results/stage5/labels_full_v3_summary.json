@@ -1,0 +1,85 @@
+{
+ "run_id": "r20261117T010926Z",
+ "records": 306,
+ "reps": 5,
+ "elapsed_s": 310.6,
+ "schema_errors": [],
+ "problems": [],
+ "medians": {
+  "tpch_q5": {
+   "native": 199.7,
+   "cpu": 444.1,
+   "gpu": 281.3,
+   "order_fwd": 290.1,
+   "order_rev": 3800.8,
+   "order_rot": 3732.9,
+   "fusion_off": 199.6,
+   "par_off": 207.8,
+   "gpucache_off": 206.5,
+   "scan_cpu": 203.2,
+   "pinned": 233.5
+  },
+  "tpch_q7": {
+   "native": 224.7,
+   "cpu": 409.0,
+   "gpu": 246.3,
+   "order_fwd": 372.2,
+   "order_rev": 511.6,
+   "order_rot": 373.6,
+   "fusion_off": 222.9,
+   "par_off": 227.9,
+   "gpucache_off": 224.7,
+   "scan_cpu": 226.6
+  },
+  "tpch_q8": {
+   "native": 232.4,
+   "cpu": 472.7,
+   "gpu": 214.2,
+   "order_fwd": 489.7,
+   "order_rev": 470.9,
+   "order_rot": 425.0,
+   "fusion_off": 242.9,
+   "par_off": 230.8,
+   "gpucache_off": 238.3,
+   "scan_cpu": 237.7
+  },
+  "tpch_q9": {
+   "native": 950.7,
+   "cpu": 1055.9,
+   "gpu": 966.6,
+   "order_fwd": 1026.8,
+   "order_rev": 885.9,
+   "order_rot": 561.5,
+   "fusion_off": 928.8,
+   "par_off": 804.2,
+   "gpucache_off": 935.6,
+   "scan_cpu": 944.0,
+   "pinned": 947.9
+  },
+  "tpch_q10": {
+   "native": 593.8,
+   "cpu": 489.1,
+   "gpu": 608.2,
+   "order_fwd": 359.8,
+   "order_rev": 319.8,
+   "order_rot": 340.3,
+   "fusion_off": 398.4,
+   "par_off": 585.8,
+   "gpucache_off": 599.4,
+   "scan_cpu": 399.6,
+   "pinned": 569.3
+  },
+  "tpch_q16": {
+   "native": 205.9,
+   "cpu": 201.4,
+   "gpu": 215.4,
+   "order_fwd": 206.0,
+   "order_rev": 211.0,
+   "order_rot": 218.2,
+   "fusion_off": 214.4,
+   "par_off": 414.9,
+   "gpucache_off": 214.6,
+   "scan_cpu": 216.7
+  }
+ }
+}

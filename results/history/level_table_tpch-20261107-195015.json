@@ -1,0 +1,405 @@
+{
+  "level": "L1-L4",
+  "bench": "tpch",
+  "platform_source": "default (uncalibrated)（L4 验证未通过）",
+  "reps": 3,
+  "steps": 300,
+  "totals": {
+    "L1": 41818.307,
+    "L2": 42427.986,
+    "L3": 42394.367,
+    "L4": 42989.039
+  },
+  "rows": [
+    {
+      "query": "q01",
+      "n_ops": 1,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 113.551,
+        "L2": 105.476,
+        "L3": 115.876,
+        "L4": 120.134
+      },
+      "maps": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      },
+      "guard": {
+        "L2": "计划里只有单个算子，没有决策依据 → 用原生",
+        "L3": "计划里只有单个算子，没有决策依据 → 用原生",
+        "L4": "计划里只有单个算子，没有决策依据 → 用原生"
+      }
+    },
+    {
+      "query": "q02",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 37241.946,
+        "L2": 37931.092,
+        "L3": 37748.604,
+        "L4": 38323.645
+      },
+      "maps": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      },
+      "guard": {
+        "L2": "跨设备 2 处 > 1，碎片化过度 → 用原生",
+        "L3": "跨设备 4 处 > 1，碎片化过度 → 用原生",
+        "L4": "跨设备 4 处 > 1，碎片化过度 → 用原生"
+      }
+    },
+    {
+      "query": "q03",
+      "n_ops": 3,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 203.169,
+        "L2": 190.305,
+        "L3": 254.552,
+        "L4": 269.722
+      },
+      "maps": {
+        "L2": "scan:1=gpu; join:1,2=gpu; preagg:1,2,3=gpu",
+        "L3": "scan:1=gpu; join:1,2=cpu; preagg:1,2,3=cpu",
+        "L4": "scan:1=gpu; join:1,2=cpu; preagg:1,2,3=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q04",
+      "n_ops": 3,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 591.346,
+        "L2": 582.061,
+        "L3": 580.355,
+        "L4": 607.713
+      },
+      "maps": {
+        "L2": "scan:1=gpu; join:1=gpu; preagg:1=gpu",
+        "L3": "scan:1=gpu; join:1=gpu; preagg:1=gpu",
+        "L4": "scan:1=gpu; join:1=gpu; preagg:1=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q05",
+      "n_ops": 7,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 166.963,
+        "L2": 173.526,
+        "L3": 235.552,
+        "L4": 234.705
+      },
+      "maps": {
+        "L2": "scan:5=gpu; scan:6=gpu; join:1,5,6=gpu; join:1,2,5,6=gpu; scan:4=gpu; join:1,2,3,4,5,6=gpu; preagg:1,2,3,4,5,6=gpu",
+        "L3": "scan:5=cpu; scan:6=cpu; join:1,5,6=cpu; join:1,2,5,6=cpu; scan:4=cpu; join:1,2,3,4,5,6=gpu; preagg:1,2,3,4,5,6=gpu",
+        "L4": "scan:5=cpu; scan:6=cpu; join:1,5,6=cpu; join:1,2,5,6=cpu; scan:4=cpu; join:1,2,3,4,5,6=gpu; preagg:1,2,3,4,5,6=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q06",
+      "n_ops": 1,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 91.956,
+        "L2": 90.851,
+        "L3": 95.404,
+        "L4": 88.375
+      },
+      "maps": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      },
+      "guard": {
+        "L2": "计划里只有单个算子，没有决策依据 → 用原生",
+        "L3": "计划里只有单个算子，没有决策依据 → 用原生",
+        "L4": "计划里只有单个算子，没有决策依据 → 用原生"
+      }
+    },
+    {
+      "query": "q07",
+      "n_ops": 8,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 177.883,
+        "L2": 176.192,
+        "L3": 174.437,
+        "L4": 176.114
+      },
+      "maps": {
+        "L2": "",
+        "L3": "scan:8=cpu; join:6,8=cpu; join:5,6,8=cpu; join:4,5,6,8=cpu; scan:7=cpu; join:7=cpu; join:4,5,6,7,8=gpu; preagg:4,5,6,7,8=gpu",
+        "L4": "scan:8=cpu; join:6,8=cpu; join:5,6,8=cpu; join:4,5,6,8=cpu; scan:7=cpu; join:7=cpu; join:4,5,6,7,8=gpu; preagg:4,5,6,7,8=gpu"
+      },
+      "guard": {
+        "L2": "跨设备 4 处 > 1，碎片化过度 → 用原生",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q08",
+      "n_ops": 9,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 186.118,
+        "L2": 189.426,
+        "L3": 159.224,
+        "L4": 162.53
+      },
+      "maps": {
+        "L2": "scan:8=gpu; scan:7=gpu; scan:9=gpu; join:6,7,9=gpu; join:5,6,7,9=gpu; join:4,5,6,7,9=gpu; join:3,4,5,6,7,9=gpu; join:3,4,5,6,7,8,9=gpu; preagg:3,4,5,6,7,8,9=gpu",
+        "L3": "scan:8=cpu; scan:7=cpu; scan:9=cpu; join:6,7,9=cpu; join:5,6,7,9=cpu; join:4,5,6,7,9=cpu; join:3,4,5,6,7,9=cpu; join:3,4,5,6,7,8,9=gpu; preagg:3,4,5,6,7,8,9=gpu",
+        "L4": "scan:8=cpu; scan:7=cpu; scan:9=cpu; join:6,7,9=cpu; join:5,6,7,9=cpu; join:4,5,6,7,9=cpu; join:3,4,5,6,7,9=cpu; join:3,4,5,6,7,8,9=gpu; preagg:3,4,5,6,7,8,9=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q09",
+      "n_ops": 6,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 825.735,
+        "L2": 822.843,
+        "L3": 844.223,
+        "L4": 814.422
+      },
+      "maps": {
+        "L2": "join:5=gpu; join:4,5=gpu; join:4,5,6=gpu; scan:7=gpu; join:3,4,5,6,7=gpu; preagg:3,4,5,6,7=gpu",
+        "L3": "",
+        "L4": ""
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 2 处 > 1，碎片化过度 → 用原生",
+        "L4": "跨设备 2 处 > 1，碎片化过度 → 用原生"
+      }
+    },
+    {
+      "query": "q10",
+      "n_ops": 4,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 387.697,
+        "L2": 350.21,
+        "L3": 359.408,
+        "L4": 370.249
+      },
+      "maps": {
+        "L2": "scan:2=gpu; join:2,3=gpu; scan:4=gpu; preagg:1,2,3,4=cpu",
+        "L3": "scan:2=gpu; join:2,3=gpu; scan:4=cpu; preagg:1,2,3,4=cpu",
+        "L4": "scan:2=gpu; join:2,3=gpu; scan:4=cpu; preagg:1,2,3,4=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q11",
+      "n_ops": 4,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 128.059,
+        "L2": 113.977,
+        "L3": 120.087,
+        "L4": 123.898
+      },
+      "maps": {
+        "L2": "scan:2=gpu; scan:3=gpu; preagg:1,2,3=gpu; join:1,2,3=gpu",
+        "L3": "",
+        "L4": ""
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 2 处 > 1，碎片化过度 → 用原生",
+        "L4": "跨设备 2 处 > 1，碎片化过度 → 用原生"
+      }
+    },
+    {
+      "query": "q12",
+      "n_ops": 2,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 131.431,
+        "L2": 131.687,
+        "L3": 141.275,
+        "L4": 129.545
+      },
+      "maps": {
+        "L2": "scan:2=gpu; preagg:1,2=gpu",
+        "L3": "scan:2=gpu; preagg:1,2=gpu",
+        "L4": "scan:2=gpu; preagg:1,2=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q13",
+      "n_ops": 1,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 831.773,
+        "L2": 848.134,
+        "L3": 840.702,
+        "L4": 844.791
+      },
+      "maps": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      },
+      "guard": {
+        "L2": "计划里只有单个算子，没有决策依据 → 用原生",
+        "L3": "计划里只有单个算子，没有决策依据 → 用原生",
+        "L4": "计划里只有单个算子，没有决策依据 → 用原生"
+      }
+    },
+    {
+      "query": "q14",
+      "n_ops": 2,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 124.815,
+        "L2": 119.236,
+        "L3": 120.922,
+        "L4": 129.907
+      },
+      "maps": {
+        "L2": "scan:1=gpu; preagg:1,2=gpu",
+        "L3": "scan:1=gpu; preagg:1,2=gpu",
+        "L4": "scan:1=gpu; preagg:1,2=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q15",
+      "n_ops": 1,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 122.331,
+        "L2": 120.159,
+        "L3": 124.473,
+        "L4": 114.389
+      },
+      "maps": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      },
+      "guard": {
+        "L2": "计划里只有单个算子，没有决策依据 → 用原生",
+        "L3": "计划里只有单个算子，没有决策依据 → 用原生",
+        "L4": "计划里只有单个算子，没有决策依据 → 用原生"
+      }
+    },
+    {
+      "query": "q16",
+      "n_ops": 4,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 188.005,
+        "L2": 185.455,
+        "L3": 185.99,
+        "L4": 179.214
+      },
+      "maps": {
+        "L2": "scan:1=gpu; scan:2=gpu; join:1,2=gpu; preagg:1,2=gpu",
+        "L3": "scan:1=gpu; scan:2=gpu; join:1,2=gpu; preagg:1,2=gpu",
+        "L4": "scan:1=gpu; scan:2=gpu; join:1,2=gpu; preagg:1,2=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q19",
+      "n_ops": 2,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 113.623,
+        "L2": 106.901,
+        "L3": 104.409,
+        "L4": 108.196
+      },
+      "maps": {
+        "L2": "scan:2=gpu; preagg:1,2=gpu",
+        "L3": "scan:2=gpu; preagg:1,2=gpu",
+        "L4": "scan:2=gpu; preagg:1,2=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q22",
+      "n_ops": 7,
+      "lookup_mode": "plan-fallback",
+      "ms": {
+        "L1": 191.906,
+        "L2": 190.455,
+        "L3": 188.874,
+        "L4": 191.49
+      },
+      "maps": {
+        "L2": "scan:2=gpu; preagg:2=gpu; scan:3=gpu; scan:1=gpu; join:1,3=gpu; preagg:1,3=gpu; preagg:1,2,3=gpu",
+        "L3": "scan:2=gpu; preagg:2=gpu; scan:3=gpu; scan:1=gpu; join:1,3=gpu; preagg:1,3=cpu; preagg:1,2,3=cpu",
+        "L4": "scan:2=gpu; preagg:2=gpu; scan:3=gpu; scan:1=gpu; join:1,3=gpu; preagg:1,3=cpu; preagg:1,2,3=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    }
+  ],
+  "_meta": {
+    "environment": "server-4x4090",
+    "config": "configs/server.yaml",
+    "timestamp_utc": "2026-11-07T11:50:15.028416+00:00",
+    "gpu_timing_trustworthy": true,
+    "system_load": {
+      "load1": 14.36,
+      "load5": 19.45,
+      "ncpu": 32,
+      "util_pct": 44.9
+    }
+  }
+}

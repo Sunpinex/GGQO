@@ -1,0 +1,80 @@
+{
+ "cases": {
+  "build_part_9mb": {
+   "runs": [
+    {
+     "ms": 154.063,
+     "wall_ms": 173.1,
+     "peak_mib": 0,
+     "bytes": 9604956
+    },
+    {
+     "ms": 145.746,
+     "wall_ms": 167.9,
+     "peak_mib": 0,
+     "bytes": 9604956
+    }
+   ],
+   "ms": 149.9,
+   "peak_mib": 0,
+   "bytes": 9604956
+  },
+  "build_partsupp_43mb": {
+   "runs": [
+    {
+     "ms": 338.496,
+     "wall_ms": 352.0,
+     "peak_mib": 128,
+     "bytes": 44805652
+    },
+    {
+     "ms": 334.991,
+     "wall_ms": 351.8,
+     "peak_mib": 0,
+     "bytes": 44805652
+    }
+   ],
+   "ms": 336.7,
+   "peak_mib": 128,
+   "bytes": 44805652
+  },
+  "build_orders_80mb": {
+   "runs": [
+    {
+     "ms": 507.79,
+     "wall_ms": 542.6,
+     "peak_mib": 128,
+     "bytes": 84001423
+    },
+    {
+     "ms": 505.452,
+     "wall_ms": 530.0,
+     "peak_mib": 0,
+     "bytes": 84001423
+    }
+   ],
+   "ms": 506.6,
+   "peak_mib": 128,
+   "bytes": 84001423
+  },
+  "build_lineitem_big": {
+   "runs": [
+    {
+     "ms": 496.451,
+     "wall_ms": 517.9,
+     "peak_mib": 128,
+     "bytes": 84001423
+    },
+    {
+     "ms": 497.25,
+     "wall_ms": 520.4,
+     "peak_mib": 0,
+     "bytes": 84001423
+    }
+   ],
+   "ms": 496.9,
+   "peak_mib": 128,
+   "bytes": 84001423
+  }
+ }
+}

@@ -1,0 +1,74 @@
+[
+ {
+  "months": "4 months",
+  "native": 472.51199999999994,
+  "system": 472.51199999999994,
+  "oracle": 472.51199999999994,
+  "pick_par": false,
+  "sys_over_nat": 1.0,
+  "sys_over_orc": 1.0
+ },
+ {
+  "months": "6 months",
+  "native": 687.9525000000001,
+  "system": 687.9525000000001,
+  "oracle": 687.9525000000001,
+  "pick_par": false,
+  "sys_over_nat": 1.0,
+  "sys_over_orc": 1.0
+ },
+ {
+  "months": "8 months",
+  "native": 854.29,
+  "system": 854.29,
+  "oracle": 854.29,
+  "pick_par": false,
+  "sys_over_nat": 1.0,
+  "sys_over_orc": 1.0
+ },
+ {
+  "months": "10 months",
+  "native": 1090.8600000000001,
+  "system": 1090.8600000000001,
+  "oracle": 1047.998,
+  "pick_par": false,
+  "sys_over_nat": 1.0,
+  "sys_over_orc": 1.040898933013231
+ },
+ {
+  "months": "11 months",
+  "native": 1423.6715,
+  "system": 1197.3809999999999,
+  "oracle": 1197.3809999999999,
+  "pick_par": true,
+  "sys_over_nat": 0.8410514644705608,
+  "sys_over_orc": 1.0
+ },
+ {
+  "months": "12 months",
+  "native": 1564.944,
+  "system": 1287.061,
+  "oracle": 1287.061,
+  "pick_par": true,
+  "sys_over_nat": 0.8224326237871771,
+  "sys_over_orc": 1.0
+ },
+ {
+  "months": "13 months",
+  "native": 1703.5185000000001,
+  "system": 1413.8935000000001,
+  "oracle": 1413.8935000000001,
+  "pick_par": true,
+  "sys_over_nat": 0.8299842355689122,
+  "sys_over_orc": 1.0
+ },
+ {
+  "months": "15 months",
+  "native": 1921.7285000000002,
+  "system": 1078.607,
+  "oracle": 1078.607,
+  "pick_par": true,
+  "sys_over_nat": 0.5612691907311568,
+  "sys_over_orc": 1.0
+ }
+]

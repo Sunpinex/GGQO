@@ -1,0 +1,7 @@
+query,native_ms,search_ms,ratio
+tpcds-50,75,48,0.638
+tpcds-52,102,115,1.125
+tpcds-55,134,102,0.764
+tpcds-58,190,554,2.911
+tpcds-62,211,208,0.987
+tpcds-69,389,386,0.994

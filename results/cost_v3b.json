@@ -1,0 +1,32 @@
+{
+ "n": 53,
+ "names": [
+  "seq_bytes",
+  "idx_probes",
+  "nl_outer",
+  "build_bytes",
+  "probe_rows",
+  "agg_rows",
+  "gpu",
+  "par",
+  "bias"
+ ],
+ "weights": {
+  "seq_bytes": 0.5435026283858814,
+  "idx_probes": 0.2343116183936868,
+  "nl_outer": 0.9796346317371744,
+  "build_bytes": -0.1776682602620012,
+  "probe_rows": -0.416499881075174,
+  "agg_rows": 0.1340387774708974,
+  "gpu": -2.725841902772883,
+  "par": 0.1951411548738181
+ },
+ "loocv": {
+  "cte": {
+   "median": 0.9774081639472152
+  },
+  "tpcds": {
+   "median": 0.8227185191306557
+  }
+ }
+}

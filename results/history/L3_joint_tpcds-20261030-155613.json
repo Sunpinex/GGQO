@@ -1,0 +1,2217 @@
+{
+  "level": "L3",
+  "bench": "tpcds",
+  "platform_source": "L4 拟合参数 (L4_fit-20261030-150536.json；Spearman 0.12→0.26)",
+  "steps": 300,
+  "results": [
+    {
+      "query": "q02",
+      "device_map": "preagg:11=cpu; join:11=cpu; join:3,11=cpu",
+      "n_ops": 3,
+      "n_cpu": 3,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.003402525559067726,
+        "isolation": 0.003402525559067726,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 831.414,
+      "status": "OK",
+      "cv_pct": 4.58015183343298
+    },
+    {
+      "query": "q03",
+      "device_map": "scan:3=cpu; scan:2=cpu; join:2,3=cpu; scan:1=cpu; join:1,2,3=cpu; preagg:1,2,3=cpu",
+      "n_ops": 6,
+      "n_cpu": 6,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.0061042578890919685,
+        "isolation": 0.0061042578890919685,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 13.668,
+      "status": "OK",
+      "cv_pct": 11.80019675193292
+    },
+    {
+      "query": "q07",
+      "device_map": "scan:3=cpu; join:1,3=cpu; scan:2=cpu; join:1,2,3=cpu; scan:4=cpu; join:1,2,3,4=cpu; preagg:1,2,3,4,5=cpu",
+      "n_ops": 7,
+      "n_cpu": 7,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.007216139696538448,
+        "isolation": 0.007216139696538448,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 716.015,
+      "status": "OK",
+      "cv_pct": 8.440716239136972
+    },
+    {
+      "query": "q08",
+      "device_map": "scan:2=cpu; join:1,2=cpu; scan:3=cpu; join:3=cpu; join:1,2,3=cpu; preagg:1,2,3=cpu",
+      "n_ops": 6,
+      "n_cpu": 6,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.006162432953715324,
+        "isolation": 0.006162432953715324,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 288.705,
+      "status": "OK",
+      "cv_pct": 9.669390454535552
+    },
+    {
+      "query": "q09",
+      "device_map": "preagg:1=cpu; scan:1=cpu",
+      "n_ops": 2,
+      "n_cpu": 2,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.0020000641234219074,
+        "isolation": 0.0020000641234219074,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 910.225,
+      "status": "OK",
+      "cv_pct": 0.41035233792578835
+    },
+    {
+      "query": "q10",
+      "device_map": "scan:3=cpu; scan:1=cpu; join:1=cpu; scan:2=cpu; join:1,2=cpu; join:1,2,3=cpu; preagg:1,2,3=cpu",
+      "n_ops": 7,
+      "n_cpu": 7,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.12784315645694733,
+        "isolation": 0.12784315645694733,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 4148.899,
+      "status": "OK",
+      "cv_pct": 0.31397663486997746
+    },
+    {
+      "query": "q12",
+      "device_map": "scan:3=cpu; join:1,3=cpu; scan:2=cpu; join:1,2,3=cpu; preagg:1,2,3=cpu",
+      "n_ops": 5,
+      "n_cpu": 5,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.005007633473724127,
+        "isolation": 0.005007633473724127,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 102.64,
+      "status": "OK",
+      "cv_pct": 1.8530839010465348
+    },
+    {
+      "query": "q13",
+      "device_map": "scan:6=cpu; join:1,6=cpu; scan:4=cpu; join:1,4,6=cpu; scan:5=cpu; join:1,4,5,6=cpu; scan:3=cpu; join:1,3,4,5,6=cpu; join:1,2,3,4,5,6=cpu; preagg:1,2,3,4,5,6=cpu",
+      "n_ops": 10,
+      "n_cpu": 10,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.010019125416874886,
+        "isolation": 0.010019125416874886,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 67.787,
+      "status": "OK",
+      "cv_pct": 3.6029367142661863
+    },
+    {
+      "query": "q14",
+      "status": "崩溃",
+      "ms": null
+    },
+    {
+      "query": "q15",
+      "device_map": "scan:4=cpu; join:1,4=cpu; scan:2=cpu; join:1,2,4=cpu; scan:3=cpu; join:1,2,3,4=cpu; preagg:1,2,3,4=cpu",
+      "n_ops": 7,
+      "n_cpu": 7,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.007056441158056259,
+        "isolation": 0.007056441158056259,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 287.447,
+      "status": "OK",
+      "cv_pct": 18.636543906276685
+    },
+    {
+      "query": "q16",
+      "device_map": "scan:2=cpu; scan:4=cpu; join:1,2,4=cpu; scan:3=cpu; join:1,2,3,4=cpu; scan:1=cpu; preagg:1,2,3,4=cpu",
+      "n_ops": 7,
+      "n_cpu": 7,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.007004667539149523,
+        "isolation": 0.007004667539149523,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 502.795,
+      "status": "OK",
+      "cv_pct": 1.482076956484532
+    },
+    {
+      "query": "q17",
+      "device_map": "scan:5=cpu; join:2,5=cpu; scan:1=cpu; join:1,2,5=cpu; scan:7=cpu; join:1,2,5,7=cpu; scan:8=cpu; join:1,2,5,7,8=cpu; scan:3=cpu; join:1,2,3,5,7,8=cpu; scan:4=cpu; join:1,2,3,4,5,7,8=cpu; scan:6=cpu; join:1,2,3,4,5,6,7,8=cpu; preagg:1,2,3,4,5,6,7,8=cpu",
+      "n_ops": 15,
+      "n_cpu": 15,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.015022983774542809,
+        "isolation": 0.015022983774542809,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 1984.569,
+      "status": "OK",
+      "cv_pct": 1.2530261513013032
+    },
+    {
+      "query": "q18",
+      "device_map": "scan:6=cpu; join:1,6=cpu; scan:2=cpu; join:1,2,6=cpu; scan:4=cpu; join:1,2,4,6=cpu; scan:5=cpu; join:1,2,4,5,6=cpu; scan:3=cpu; join:1,2,3,4,5,6=cpu; scan:7=cpu; join:1,2,3,4,5,6,7=cpu; preagg:1,2,3,4,5,6,7=cpu",
+      "n_ops": 13,
+      "n_cpu": 13,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.013128774240612984,
+        "isolation": 0.013128774240612984,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 125.644,
+      "status": "OK",
+      "cv_pct": 4.8064700298089
+    },
+    {
+      "query": "q19",
+      "device_map": "scan:1=cpu; join:1,2=cpu; scan:3=cpu; join:1,2,3=cpu; scan:4=cpu; join:1,2,3,4=cpu; scan:6=cpu; join:1,2,3,4,6=cpu; scan:5=cpu; join:1,2,3,4,5,6=cpu; preagg:1,2,3,4,5,6=cpu",
+      "n_ops": 11,
+      "n_cpu": 11,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.01101762242615223,
+        "isolation": 0.01101762242615223,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 67.905,
+      "status": "OK",
+      "cv_pct": 2.6379354980665646
+    },
+    {
+      "query": "q20",
+      "device_map": "scan:3=cpu; join:1,3=cpu; scan:2=cpu; join:1,2,3=cpu; preagg:1,2,3=cpu",
+      "n_ops": 5,
+      "n_cpu": 5,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.005014433525502682,
+        "isolation": 0.005014433525502682,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 134.529,
+      "status": "OK",
+      "cv_pct": 9.069426776158663
+    },
+    {
+      "query": "q21",
+      "device_map": "scan:6=cpu; scan:5=cpu; scan:4=cpu; join:4,5,6=cpu; preagg:4,5,6=cpu",
+      "n_ops": 5,
+      "n_cpu": 5,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.005049150437116623,
+        "isolation": 0.005049150437116623,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 80.079,
+      "status": "OK",
+      "cv_pct": 3.123566098106449
+    },
+    {
+      "query": "q22",
+      "device_map": "scan:2=cpu; join:1,2=cpu; scan:3=cpu; join:1,2,3=cpu; preagg:1,2,3=cpu",
+      "n_ops": 5,
+      "n_cpu": 5,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.01154758594930172,
+        "isolation": 0.01154758594930172,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 4469.719,
+      "status": "OK",
+      "cv_pct": 0.4135795689262988
+    },
+    {
+      "query": "q23",
+      "device_map": "scan:2=cpu; join:1,2=cpu; scan:3=cpu; join:1,2,3=cpu; preagg:1,2,3=cpu; preagg:1,2=cpu; preagg:1=cpu; join:2=cpu; preagg:2=cpu",
+      "n_ops": 9,
+      "n_cpu": 9,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.02037646807730198,
+        "isolation": 0.02037646807730198,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 2762.006,
+      "status": "OK",
+      "cv_pct": 1.0731287586455045
+    },
+    {
+      "query": "q24",
+      "device_map": "scan:3=cpu; join:1,3=cpu; join:1,2,3=cpu; scan:5=cpu; join:1,2,3,5=cpu; scan:6=cpu; join:1,2,3,5,6=cpu; scan:4=cpu; join:1,2,3,4,5,6=cpu; preagg:1,2,3,4,5,6=cpu",
+      "n_ops": 10,
+      "n_cpu": 10,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.011267109774053097,
+        "isolation": 0.011267109774053097,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 68.283,
+      "status": "OK",
+      "cv_pct": 9.980989511444216
+    },
+    {
+      "query": "q25",
+      "device_map": "scan:5=cpu; join:2,5=cpu; scan:1=cpu; join:1,2,5=cpu; scan:7=cpu; join:1,2,5,7=cpu; scan:8=cpu; join:1,2,5,7,8=cpu; scan:3=cpu; join:1,2,3,5,7,8=cpu; scan:4=cpu; join:1,2,3,4,5,7,8=cpu; scan:6=cpu; join:1,2,3,4,5,6,7,8=cpu; preagg:1,2,3,4,5,6,7,8=cpu",
+      "n_ops": 15,
+      "n_cpu": 15,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.015018224716186523,
+        "isolation": 0.015018224716186523,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 1442.312,
+      "status": "OK",
+      "cv_pct": 1.6397906004414078
+    },
+    {
+      "query": "q26",
+      "device_map": "scan:3=cpu; join:1,3=cpu; scan:2=cpu; join:1,2,3=cpu; scan:4=cpu; join:1,2,3,4=cpu; preagg:1,2,3,4,5=cpu",
+      "n_ops": 7,
+      "n_cpu": 7,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.007116006687283516,
+        "isolation": 0.007116006687283516,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 440.357,
+      "status": "OK",
+      "cv_pct": 2.291199829600081
+    },
+    {
+      "query": "q27",
+      "device_map": "scan:3=cpu; scan:4=cpu; join:1,3,4=cpu; scan:2=cpu; join:1,2,3,4=cpu; scan:5=cpu; join:1,2,3,4,5=cpu; preagg:1,2,3,4,5=cpu",
+      "n_ops": 8,
+      "n_cpu": 8,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.008040381595492363,
+        "isolation": 0.008040381595492363,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 657.375,
+      "status": "OK",
+      "cv_pct": 11.254881682448897
+    },
+    {
+      "query": "q28",
+      "status": "无法翻译",
+      "ms": null
+    },
+    {
+      "query": "q29",
+      "device_map": "scan:5=cpu; join:2,5=cpu; scan:1=cpu; join:1,2,5=cpu; scan:7=cpu; join:1,2,5,7=cpu; scan:8=cpu; join:1,2,5,7,8=cpu; scan:3=cpu; join:1,2,3,5,7,8=cpu; scan:4=cpu; join:1,2,3,4,5,7,8=cpu; scan:6=cpu; join:1,2,3,4,5,6,7,8=cpu; preagg:1,2,3,4,5,6,7,8=cpu",
+      "n_ops": 15,
+      "n_cpu": 15,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.015010597184300423,
+        "isolation": 0.015010597184300423,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 1226.358,
+      "status": "OK",
+      "cv_pct": 1.4163915283622812
+    },
+    {
+      "query": "q30",
+      "device_map": "scan:2=cpu; join:1,2=cpu; scan:3=cpu; join:1,2,3=cpu; preagg:1,2,3=cpu; join:3=cpu",
+      "n_ops": 6,
+      "n_cpu": 6,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.006030248943716288,
+        "isolation": 0.006030248943716288,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 9135.277,
+      "status": "OK",
+      "cv_pct": 0.013324263430180066
+    },
+    {
+      "query": "q31",
+      "device_map": "scan:2=cpu; scan:3=cpu; preagg:1,2,3=cpu; preagg:2,3=cpu; join:1,2,3=cpu",
+      "n_ops": 5,
+      "n_cpu": 5,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.14894065260887146,
+        "isolation": 0.14894065260887146,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 4649.09,
+      "status": "OK",
+      "cv_pct": 0.16497010403013337
+    },
+    {
+      "query": "q32",
+      "device_map": "scan:3=cpu; join:1,3=cpu; scan:2=cpu; scan:1=cpu; preagg:1,3=cpu; join:1,2,3=cpu; preagg:1,2,3=cpu",
+      "n_ops": 7,
+      "n_cpu": 7,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.0070319268852472305,
+        "isolation": 0.0070319268852472305,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 76.519,
+      "status": "OK",
+      "cv_pct": 0.4191364026596796
+    },
+    {
+      "query": "q34",
+      "device_map": "scan:3=cpu; scan:4=cpu; join:3,4=cpu; preagg:3,4,5=cpu; join:3,4,5=cpu",
+      "n_ops": 5,
+      "n_cpu": 5,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.005033860914409161,
+        "isolation": 0.005033860914409161,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 65.31,
+      "status": "OK",
+      "cv_pct": 10.294400595591664
+    },
+    {
+      "query": "q35",
+      "device_map": "scan:2=cpu; scan:1=cpu; join:1=cpu; scan:3=cpu; join:1,3=cpu; join:1,2,3=cpu; preagg:1,2,3=cpu",
+      "n_ops": 7,
+      "n_cpu": 7,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.009309588000178337,
+        "isolation": 0.009309588000178337,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 451.65,
+      "status": "OK",
+      "cv_pct": 1.3667754296004422
+    },
+    {
+      "query": "q36",
+      "device_map": "scan:2=cpu; scan:4=cpu; join:1,2,4=cpu; scan:3=cpu; join:1,2,3,4=cpu; preagg:1,2,3,4=cpu",
+      "n_ops": 6,
+      "n_cpu": 6,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.006114690564572811,
+        "isolation": 0.006114690564572811,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 971.558,
+      "status": "OK",
+      "cv_pct": 0.5917705631867389
+    },
+    {
+      "query": "q37",
+      "device_map": "scan:1=cpu; scan:3=cpu; scan:2=cpu; join:2,3=cpu; join:1,2,3=cpu; scan:4=cpu; join:1,2,3,4=cpu",
+      "n_ops": 7,
+      "n_cpu": 7,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.0070098452270030975,
+        "isolation": 0.0070098452270030975,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 12.957,
+      "status": "OK",
+      "cv_pct": 19.790350301732392
+    },
+    {
+      "query": "q38",
+      "device_map": "scan:3=cpu; join:3=cpu; scan:4=cpu; join:3,4=cpu; preagg:3,4=cpu",
+      "n_ops": 5,
+      "n_cpu": 5,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.005112567916512489,
+        "isolation": 0.005112567916512489,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 1383.884,
+      "status": "OK",
+      "cv_pct": 2.6781775149013898
+    },
+    {
+      "query": "q39",
+      "status": "崩溃",
+      "ms": null
+    },
+    {
+      "query": "q40",
+      "device_map": "scan:5=cpu; join:1,5=cpu; scan:4=cpu; join:1,4,5=cpu; scan:2=cpu; join:1,2,4,5=cpu; preagg:1,2,3,4,5=cpu",
+      "n_ops": 7,
+      "n_cpu": 7,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.0070218658074736595,
+        "isolation": 0.0070218658074736595,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 82.705,
+      "status": "OK",
+      "cv_pct": 95.3367765579031
+    },
+    {
+      "query": "q41",
+      "device_map": "scan:1=cpu; preagg:1=cpu",
+      "n_ops": 2,
+      "n_cpu": 2,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.0020000634249299765,
+        "isolation": 0.0020000634249299765,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 689.61,
+      "status": "OK",
+      "cv_pct": 1.4188060313112614
+    },
+    {
+      "query": "q42",
+      "device_map": "scan:1=cpu; join:1,2=cpu; scan:3=cpu; join:1,2,3=cpu; preagg:1,2,3=cpu",
+      "n_ops": 5,
+      "n_cpu": 5,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.005016627721488476,
+        "isolation": 0.005016627721488476,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 57.393,
+      "status": "OK",
+      "cv_pct": 23.79564503845301
+    },
+    {
+      "query": "q43",
+      "device_map": "scan:1=cpu; scan:3=cpu; preagg:1,2,3=cpu",
+      "n_ops": 3,
+      "n_cpu": 3,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.0030119058210402727,
+        "isolation": 0.0030119058210402727,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 847.784,
+      "status": "OK",
+      "cv_pct": 0.43019041802283725
+    },
+    {
+      "query": "q44",
+      "status": "无法翻译",
+      "ms": null
+    },
+    {
+      "query": "q45",
+      "device_map": "scan:4=cpu; join:1,4=cpu; scan:2=cpu; join:1,2,4=cpu; scan:3=cpu; join:1,2,3,4=cpu; scan:5=cpu; join:1,2,3,4,5=cpu; preagg:1,2,3,4,5=cpu",
+      "n_ops": 9,
+      "n_cpu": 9,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.009068724699318409,
+        "isolation": 0.009068724699318409,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 61.024,
+      "status": "OK",
+      "cv_pct": 3.1059355394559183
+    },
+    {
+      "query": "q46",
+      "device_map": "scan:5=cpu; scan:6=cpu; scan:7=cpu; join:5,6,7=cpu; scan:8=cpu; join:5,6,7,8=cpu; preagg:5,6,7,8=cpu",
+      "n_ops": 7,
+      "n_cpu": 7,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.007057172246277332,
+        "isolation": 0.007057172246277332,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 185.76,
+      "status": "OK",
+      "cv_pct": 9.318171454954554
+    },
+    {
+      "query": "q47",
+      "device_map": "scan:3=cpu; join:2,3=cpu; scan:4=cpu; join:2,3,4=cpu; join:1,2,3,4=cpu; preagg:1,2,3,4=cpu",
+      "n_ops": 6,
+      "n_cpu": 6,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.007138527929782867,
+        "isolation": 0.007138527929782867,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 1333.75,
+      "status": "OK",
+      "cv_pct": 6.7999261616098465
+    },
+    {
+      "query": "q48",
+      "device_map": "scan:5=cpu; join:1,5=cpu; scan:4=cpu; join:1,4,5=cpu; scan:3=cpu; join:1,3,4,5=cpu; join:1,2,3,4,5=cpu; preagg:1,2,3,4,5=cpu",
+      "n_ops": 8,
+      "n_cpu": 8,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.008037700317800045,
+        "isolation": 0.008037700317800045,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 161.723,
+      "status": "OK",
+      "cv_pct": 10.373007184083963
+    },
+    {
+      "query": "q49",
+      "status": "无法翻译",
+      "ms": null
+    },
+    {
+      "query": "q50",
+      "device_map": "scan:5=cpu; join:2,5=cpu; scan:1=cpu; join:1,2,5=cpu; scan:3=cpu; join:1,2,3,5=cpu; scan:4=cpu; join:1,2,3,4,5=cpu; preagg:1,2,3,4,5=cpu",
+      "n_ops": 9,
+      "n_cpu": 9,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.009002766571938992,
+        "isolation": 0.009002766571938992,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 29.45,
+      "status": "OK",
+      "cv_pct": 9.550312651081024
+    },
+    {
+      "query": "q51",
+      "device_map": "scan:2=cpu; join:1,2=cpu; preagg:1,2=cpu; join:2=cpu; preagg:2=cpu",
+      "n_ops": 5,
+      "n_cpu": 5,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.005558081902563572,
+        "isolation": 0.005558081902563572,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 1030.758,
+      "status": "OK",
+      "cv_pct": 0.23292211782277034
+    },
+    {
+      "query": "q52",
+      "device_map": "scan:1=cpu; join:1,2=cpu; scan:3=cpu; join:1,2,3=cpu; preagg:1,2,3=cpu",
+      "n_ops": 5,
+      "n_cpu": 5,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.005016627721488476,
+        "isolation": 0.005016627721488476,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 52.753,
+      "status": "OK",
+      "cv_pct": 5.113812338373425
+    },
+    {
+      "query": "q53",
+      "device_map": "scan:3=cpu; join:3=cpu; scan:4=cpu; join:3,4=cpu; scan:5=cpu; join:3,4,5=cpu; preagg:3,4,5=cpu",
+      "n_ops": 7,
+      "n_cpu": 7,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.007165797520428896,
+        "isolation": 0.007165797520428896,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 334.523,
+      "status": "OK",
+      "cv_pct": 1.0670231350258674
+    },
+    {
+      "query": "q54",
+      "device_map": "scan:6=cpu; join:6=cpu; scan:5=cpu; join:5=cpu; join:5,6=cpu; scan:7=cpu; join:5,6,7=cpu; preagg:5,6,7=cpu",
+      "n_ops": 8,
+      "n_cpu": 8,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.008329290896654129,
+        "isolation": 0.008329290896654129,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 50.411,
+      "status": "OK",
+      "cv_pct": 0.9398388874478754
+    },
+    {
+      "query": "q55",
+      "device_map": "scan:1=cpu; join:1,2=cpu; scan:3=cpu; join:1,2,3=cpu; preagg:1,2,3=cpu",
+      "n_ops": 5,
+      "n_cpu": 5,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.00501669105142355,
+        "isolation": 0.00501669105142355,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 65.878,
+      "status": "OK",
+      "cv_pct": 3.8513311432539163
+    },
+    {
+      "query": "q57",
+      "device_map": "scan:3=cpu; join:2,3=cpu; scan:4=cpu; join:2,3,4=cpu; join:1,2,3,4=cpu; preagg:1,2,3,4=cpu",
+      "n_ops": 6,
+      "n_cpu": 6,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.006585642695426941,
+        "isolation": 0.006585642695426941,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 847.247,
+      "status": "OK",
+      "cv_pct": 1.0182560325986918
+    },
+    {
+      "query": "q58",
+      "device_map": "scan:3=cpu; join:3=cpu; join:1,3=cpu; scan:2=cpu; join:1,2,3=cpu; preagg:1,2,3=cpu; join:2,3=cpu; preagg:2,3=cpu",
+      "n_ops": 8,
+      "n_cpu": 8,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.008014324121177197,
+        "isolation": 0.008014324121177197,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 180.535,
+      "status": "OK",
+      "cv_pct": 3.663805466643683
+    },
+    {
+      "query": "q59",
+      "device_map": "scan:2=cpu; preagg:1,2=cpu; join:2=cpu",
+      "n_ops": 3,
+      "n_cpu": 3,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.00827865768224001,
+        "isolation": 0.00827865768224001,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 1072.57,
+      "status": "OK",
+      "cv_pct": 3.4245758437624
+    },
+    {
+      "query": "q61",
+      "device_map": "scan:3=cpu; scan:1=cpu; join:1,3=cpu; scan:6=cpu; join:1,3,6=cpu; scan:4=cpu; join:1,3,4,6=cpu; scan:5=cpu; join:1,3,4,5,6=cpu; join:1,2,3,4,5,6=cpu; preagg:1,2,3,4,5,6=cpu; join:3=cpu; preagg:1,3,4,5,6=cpu",
+      "n_ops": 13,
+      "n_cpu": 13,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.013016643933951855,
+        "isolation": 0.013016643933951855,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 210.07,
+      "status": "OK",
+      "cv_pct": 0.6281747796481262
+    },
+    {
+      "query": "q62",
+      "device_map": "scan:5=cpu; join:1,5=cpu; scan:2=cpu; join:1,2,5=cpu; scan:3=cpu; join:1,2,3,5=cpu; scan:4=cpu; join:1,2,3,4,5=cpu; preagg:1,2,3,4,5=cpu",
+      "n_ops": 9,
+      "n_cpu": 9,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.00928906537592411,
+        "isolation": 0.00928906537592411,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 158.519,
+      "status": "OK",
+      "cv_pct": 17.5417751821149
+    },
+    {
+      "query": "q63",
+      "device_map": "scan:3=cpu; join:3=cpu; scan:4=cpu; join:3,4=cpu; scan:5=cpu; join:3,4,5=cpu; preagg:3,4,5=cpu",
+      "n_ops": 7,
+      "n_cpu": 7,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.007165797520428896,
+        "isolation": 0.007165797520428896,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 333.988,
+      "status": "OK",
+      "cv_pct": 1.3709759295208348
+    },
+    {
+      "query": "q65",
+      "device_map": "scan:6=cpu; join:6=cpu; preagg:6=cpu; scan:1=cpu; join:1,6=cpu; scan:2=cpu; join:1,2,6=cpu",
+      "n_ops": 7,
+      "n_cpu": 7,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.007442028261721134,
+        "isolation": 0.007442028261721134,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 604.283,
+      "status": "OK",
+      "cv_pct": 1.6051609851212396
+    },
+    {
+      "query": "q66",
+      "device_map": "scan:36=cpu; join:36=cpu; scan:34=cpu; join:34,36=cpu; scan:35=cpu; join:34,35,36=cpu; preagg:33,34,35,36=cpu",
+      "n_ops": 7,
+      "n_cpu": 7,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.007235229946672916,
+        "isolation": 0.007235229946672916,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 181.529,
+      "status": "OK",
+      "cv_pct": 6.855996806710163
+    },
+    {
+      "query": "q67",
+      "status": "无法翻译",
+      "ms": null
+    },
+    {
+      "query": "q68",
+      "device_map": "scan:6=cpu; scan:7=cpu; join:6,7=cpu; scan:9=cpu; join:6,7,9=cpu; preagg:6,7,8,9=cpu; join:6,7,8,9=cpu",
+      "n_ops": 7,
+      "n_cpu": 7,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.007007712032645941,
+        "isolation": 0.007007712032645941,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 204.299,
+      "status": "OK",
+      "cv_pct": 9.457407499905878
+    },
+    {
+      "query": "q69",
+      "device_map": "scan:2=cpu; join:1,2=cpu; scan:3=cpu; join:1,2,3=cpu; preagg:1,2,3=cpu",
+      "n_ops": 5,
+      "n_cpu": 5,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.005383157171308994,
+        "isolation": 0.005383157171308994,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 367.287,
+      "status": "OK",
+      "cv_pct": 1.8826135743003414
+    },
+    {
+      "query": "q70",
+      "device_map": "scan:2=cpu; join:1,2=cpu; scan:3=cpu; join:1,2,3=cpu; preagg:1,2,3=cpu",
+      "n_ops": 5,
+      "n_cpu": 5,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.005415701307356358,
+        "isolation": 0.005415701307356358,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 585.305,
+      "status": "OK",
+      "cv_pct": 2.762790261388587
+    },
+    {
+      "query": "q71",
+      "device_map": "scan:5=cpu; join:5=cpu; scan:1=cpu; join:1,5=cpu; preagg:1,5=cpu",
+      "n_ops": 5,
+      "n_cpu": 5,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.0050269984640181065,
+        "isolation": 0.0050269984640181065,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 178.559,
+      "status": "OK",
+      "cv_pct": 2.630783246562205
+    },
+    {
+      "query": "q72",
+      "device_map": "scan:7=cpu; scan:6=cpu; join:1,6,7=cpu; scan:5=cpu; join:1,5,6,7=cpu; join:1,5,6,7,8=cpu; scan:2=cpu; join:1,2,5,6,7,8=cpu; scan:3=cpu; join:1,2,3,5,6,7,8=cpu; scan:4=cpu; join:1,2,3,4,5,6,7,8=cpu; scan:9=cpu; join:1,2,3,4,5,6,7,8,9=cpu; scan:10=cpu; join:1,2,3,4,5,6,7,8,9,10=cpu; preagg:1,2,3,4,5,6,7,8,9,10=cpu",
+      "n_ops": 17,
+      "n_cpu": 17,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.017094111070036888,
+        "isolation": 0.017094111070036888,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 343.746,
+      "status": "OK",
+      "cv_pct": 0.8551085432227401
+    },
+    {
+      "query": "q73",
+      "device_map": "scan:3=cpu; scan:4=cpu; join:3,4=cpu; preagg:3,4,5=cpu; join:3,4,5=cpu",
+      "n_ops": 5,
+      "n_cpu": 5,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.005006452091038227,
+        "isolation": 0.005006452091038227,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 116.812,
+      "status": "OK",
+      "cv_pct": 10.709061158572243
+    },
+    {
+      "query": "q75",
+      "device_map": "scan:9=cpu; join:9=cpu; scan:10=cpu; join:9,10=cpu; join:9,10,11=cpu; preagg:9,10,11=cpu",
+      "n_ops": 6,
+      "n_cpu": 6,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.01937561109662056,
+        "isolation": 0.01937561109662056,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 443.859,
+      "status": "OK",
+      "cv_pct": 0.6585273534676385
+    },
+    {
+      "query": "q76",
+      "device_map": "join:7=cpu; join:6,7=cpu; scan:6=cpu; join:6=cpu; scan:7=cpu; preagg:6,7=cpu",
+      "n_ops": 6,
+      "n_cpu": 6,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.009597173891961575,
+        "isolation": 0.009597173891961575,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 115.519,
+      "status": "OK",
+      "cv_pct": 4.398224686450953
+    },
+    {
+      "query": "q77",
+      "device_map": "scan:2=cpu; join:1,2=cpu; scan:3=cpu; join:1,2,3=cpu; preagg:1,2,3=cpu; join:2,3=cpu; preagg:2,3=cpu; join:2=cpu; preagg:2=cpu",
+      "n_ops": 9,
+      "n_cpu": 9,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.009048966690897942,
+        "isolation": 0.009048966690897942,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 566.442,
+      "status": "OK",
+      "cv_pct": 0.89593683529775
+    },
+    {
+      "query": "q78",
+      "device_map": "scan:3=cpu; join:3=cpu; preagg:3=cpu; join:1,3=cpu; scan:2=cpu; join:1,2,3=cpu; preagg:1,2,3=cpu",
+      "n_ops": 7,
+      "n_cpu": 7,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.00734086986631155,
+        "isolation": 0.00734086986631155,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 2223.566,
+      "status": "OK",
+      "cv_pct": 5.509379311523007
+    },
+    {
+      "query": "q79",
+      "device_map": "scan:5=cpu; scan:6=cpu; join:5,6=cpu; preagg:5,6,7=cpu; join:5,6,7=cpu",
+      "n_ops": 5,
+      "n_cpu": 5,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.005007748957723379,
+        "isolation": 0.005007748957723379,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 184.446,
+      "status": "OK",
+      "cv_pct": 0.17419308778935097
+    },
+    {
+      "query": "q80",
+      "device_map": "scan:3=cpu; join:1,3=cpu; scan:5=cpu; join:1,3,5=cpu; scan:4=cpu; join:1,3,4,5=cpu; scan:2=cpu; join:1,2,3,4,5=cpu; preagg:1,2,3,4,5,6=cpu; join:3=cpu; join:3,5=cpu; preagg:3,5,6=cpu",
+      "n_ops": 12,
+      "n_cpu": 12,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.012030213139951229,
+        "isolation": 0.012030213139951229,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 144.93,
+      "status": "OK",
+      "cv_pct": 2.044688550622957
+    },
+    {
+      "query": "q81",
+      "device_map": "scan:2=cpu; join:1,2=cpu; scan:3=cpu; join:1,2,3=cpu; preagg:1,2,3=cpu; join:3=cpu",
+      "n_ops": 6,
+      "n_cpu": 6,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.006051911041140556,
+        "isolation": 0.006051911041140556,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 7457.7,
+      "status": "OK",
+      "cv_pct": 0.14999106285631528
+    },
+    {
+      "query": "q82",
+      "device_map": "scan:1=cpu; scan:3=cpu; scan:2=cpu; join:2,3=cpu; join:1,2,3=cpu; scan:4=cpu; join:1,2,3,4=cpu",
+      "n_ops": 7,
+      "n_cpu": 7,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.007015324663370848,
+        "isolation": 0.007015324663370848,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 19.194,
+      "status": "OK",
+      "cv_pct": 2.01902120800866
+    },
+    {
+      "query": "q83",
+      "device_map": "scan:3=cpu; join:3=cpu; join:1,3=cpu; scan:2=cpu; join:1,2,3=cpu; preagg:1,2,3=cpu; join:2,3=cpu; preagg:2,3=cpu",
+      "n_ops": 8,
+      "n_cpu": 8,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.010055921971797943,
+        "isolation": 0.010055921971797943,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 119.058,
+      "status": "OK",
+      "cv_pct": 1.3691591101427238
+    },
+    {
+      "query": "q84",
+      "device_map": "scan:2=cpu; join:1,2=cpu; scan:4=cpu; join:1,2,4=cpu; scan:5=cpu; join:1,2,4,5=cpu; scan:3=cpu; join:1,2,3,4,5=cpu; join:1,2,3,4,5,6=cpu",
+      "n_ops": 9,
+      "n_cpu": 9,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.00904879905283451,
+        "isolation": 0.00904879905283451,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 48.07,
+      "status": "OK",
+      "cv_pct": 4.254481437703631
+    },
+    {
+      "query": "q85",
+      "device_map": "scan:7=cpu; join:1,7=cpu; scan:2=cpu; join:1,2,7=cpu; scan:8=cpu; join:1,2,7,8=cpu; scan:3=cpu; join:1,2,3,7,8=cpu; scan:5=cpu; join:1,2,3,5,7,8=cpu; scan:4=cpu; join:1,2,3,4,5,7,8=cpu; scan:6=cpu; join:1,2,3,4,5,6,7,8=cpu; preagg:1,2,3,4,5,6,7,8=cpu",
+      "n_ops": 15,
+      "n_cpu": 15,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.015016242861747742,
+        "isolation": 0.015016242861747742,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 44.67,
+      "status": "OK",
+      "cv_pct": 12.14119812045911
+    },
+    {
+      "query": "q86",
+      "device_map": "scan:2=cpu; join:1,2=cpu; scan:3=cpu; join:1,2,3=cpu; preagg:1,2,3=cpu",
+      "n_ops": 5,
+      "n_cpu": 5,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.005156923085451126,
+        "isolation": 0.005156923085451126,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 190.472,
+      "status": "OK",
+      "cv_pct": 11.185296943258836
+    },
+    {
+      "query": "q87",
+      "device_map": "scan:3=cpu; join:3=cpu; join:3,4=cpu; scan:4=cpu; preagg:3,4=cpu",
+      "n_ops": 5,
+      "n_cpu": 5,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.005500343162566423,
+        "isolation": 0.005500343162566423,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 1278.796,
+      "status": "OK",
+      "cv_pct": 9.042403429613852
+    },
+    {
+      "query": "q88",
+      "device_map": "scan:2=cpu; scan:3=cpu; join:2,3=cpu; preagg:1,2,3=cpu; join:1,2,3=cpu",
+      "n_ops": 5,
+      "n_cpu": 5,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.005078811198472977,
+        "isolation": 0.005078811198472977,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 422.128,
+      "status": "OK",
+      "cv_pct": 4.807104997413052
+    },
+    {
+      "query": "q89",
+      "device_map": "scan:12=cpu; scan:13=cpu; join:11,12,13=cpu; preagg:11,12,13=cpu",
+      "n_ops": 4,
+      "n_cpu": 4,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.004020805470645428,
+        "isolation": 0.004020805470645428,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 146.47,
+      "status": "OK",
+      "cv_pct": 6.082425917293961
+    },
+    {
+      "query": "q90",
+      "device_map": "scan:3=cpu; scan:1=cpu; join:1,3=cpu; scan:2=cpu; join:1,2,3=cpu; preagg:1,2,3=cpu",
+      "n_ops": 6,
+      "n_cpu": 6,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.006048466078937054,
+        "isolation": 0.006048466078937054,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 72.406,
+      "status": "OK",
+      "cv_pct": 1.3624363748847876
+    },
+    {
+      "query": "q91",
+      "device_map": "scan:3=cpu; join:2,3=cpu; scan:4=cpu; join:2,3,4=cpu; scan:7=cpu; join:2,3,4,7=cpu; scan:5=cpu; join:2,3,4,5,7=cpu; scan:6=cpu; join:2,3,4,5,6,7=cpu; scan:1=cpu; join:1,2,3,4,5,6,7=cpu; preagg:1,2,3,4,5,6,7=cpu",
+      "n_ops": 13,
+      "n_cpu": 13,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.013003623113036156,
+        "isolation": 0.013003623113036156,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 28.764,
+      "status": "OK",
+      "cv_pct": 11.491542043648979
+    },
+    {
+      "query": "q92",
+      "device_map": "scan:3=cpu; join:1,3=cpu; scan:2=cpu; scan:1=cpu; preagg:1,3=cpu; join:1,2,3=cpu; preagg:1,2,3=cpu",
+      "n_ops": 7,
+      "n_cpu": 7,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.0070181116461753845,
+        "isolation": 0.0070181116461753845,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 42.026,
+      "status": "OK",
+      "cv_pct": 2.280582814076524
+    },
+    {
+      "query": "q93",
+      "device_map": "scan:5=cpu; join:4,5=cpu; preagg:4,5=cpu",
+      "n_ops": 3,
+      "n_cpu": 3,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.003023304045200348,
+        "isolation": 0.003023304045200348,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 50.72,
+      "status": "OK",
+      "cv_pct": 25.901447851775032
+    },
+    {
+      "query": "q94",
+      "device_map": "scan:4=cpu; join:1,4=cpu; scan:2=cpu; join:1,2,4=cpu; scan:3=cpu; join:1,2,3,4=cpu; scan:1=cpu; preagg:1,2,3,4=cpu",
+      "n_ops": 8,
+      "n_cpu": 8,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.008266236633062363,
+        "isolation": 0.008266236633062363,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 83.112,
+      "status": "OK",
+      "cv_pct": 6.466985712787365
+    },
+    {
+      "query": "q95",
+      "device_map": "scan:2=cpu; join:2=cpu; join:1=cpu; preagg:1=cpu",
+      "n_ops": 4,
+      "n_cpu": 4,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.4968056082725525,
+        "isolation": 0.4968056082725525,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 283.09,
+      "status": "OK",
+      "cv_pct": 1.72817612921877
+    },
+    {
+      "query": "q96",
+      "device_map": "scan:4=cpu; scan:2=cpu; join:1,2,4=cpu; scan:3=cpu; join:1,2,3,4=cpu; preagg:1,2,3,4=cpu",
+      "n_ops": 6,
+      "n_cpu": 6,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.00610592495650053,
+        "isolation": 0.00610592495650053,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 100.583,
+      "status": "OK",
+      "cv_pct": 1.8854575067084343
+    },
+    {
+      "query": "q97",
+      "device_map": "scan:2=cpu; join:1,2=cpu; join:2=cpu; preagg:1,2=cpu",
+      "n_ops": 4,
+      "n_cpu": 4,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.0043494063429534435,
+        "isolation": 0.0043494063429534435,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 410.272,
+      "status": "OK",
+      "cv_pct": 0.7635552601380354
+    },
+    {
+      "query": "q98",
+      "device_map": "scan:3=cpu; join:1,3=cpu; scan:2=cpu; join:1,2,3=cpu; preagg:1,2,3=cpu",
+      "n_ops": 5,
+      "n_cpu": 5,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.005028518848121166,
+        "isolation": 0.005028518848121166,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 186.674,
+      "status": "OK",
+      "cv_pct": 0.9679341930556572
+    },
+    {
+      "query": "q99",
+      "device_map": "scan:5=cpu; join:1,5=cpu; scan:3=cpu; join:1,3,5=cpu; scan:4=cpu; join:1,3,4,5=cpu; scan:2=cpu; join:1,2,3,4,5=cpu; preagg:1,2,3,4,5=cpu",
+      "n_ops": 9,
+      "n_cpu": 9,
+      "n_cross": 0,
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cost": {
+        "total": 0.009538081474602222,
+        "isolation": 0.009538081474602222,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 402.415,
+      "status": "OK",
+      "cv_pct": 0.7258055485635341
+    }
+  ],
+  "_meta": {
+    "environment": "server-4x4090",
+    "config": "configs/server.yaml",
+    "timestamp_utc": "2026-10-30T07:56:13.242199+00:00",
+    "gpu_timing_trustworthy": true,
+    "system_load": {
+      "load1": 2.89,
+      "load5": 2.38,
+      "ncpu": 32,
+      "util_pct": 9.0
+    }
+  }
+}

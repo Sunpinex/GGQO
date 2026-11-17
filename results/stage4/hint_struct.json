@@ -1,0 +1,55 @@
+{
+ "q5": {
+  "tables": [
+   "customer",
+   "orders",
+   "lineitem",
+   "supplier",
+   "nation",
+   "region"
+  ],
+  "costs": {
+   "original": {
+    "cost": 178093.12,
+    "ms": null,
+    "plan": "c0cfa7303619"
+   },
+   "reversed": {
+    "cost": 171378.42,
+    "ms": null,
+    "plan": "c6f644249ad9"
+   },
+   "rotated": {
+    "cost": 220464.49,
+    "ms": null,
+    "plan": "ff122b02e4ae"
+   }
+  },
+  "cheapest": "reversed",
+  "costliest": "rotated",
+  "cheapest_exec": {
+   "cost": 171378.42,
+   "ms": 1322.182,
+   "plan": "c6f644249ad9"
+  },
+  "costliest_exec": {
+   "cost": 220464.49,
+   "ms": 1683.994,
+   "plan": "ff122b02e4ae"
+  },
+  "native": {
+   "cost": 170603.23,
+   "ms": 770.443,
+   "plan": "12b86f2f8230"
+  },
+  "cost_amplification": 1.286,
+  "time_amplification": 1.274,
+  "best_over_native": -0.7161
+ },
+ "q8": {
+  "error": "parse_failed"
+ },
+ "q9": {
+  "error": "parse_failed"
+ }
+}

@@ -1,0 +1,440 @@
+{
+  "level": "L3",
+  "bench": "tpch",
+  "platform_source": "psi + eff (fully calibrated)",
+  "steps": 300,
+  "results": [
+    {
+      "query": "q01",
+      "device_map": "",
+      "n_ops": 1,
+      "n_cpu": -1,
+      "n_cross": -1,
+      "q": null,
+      "cost": {
+        "total": 0.0010001915507018566,
+        "isolation": 0.00100017711520195,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 1.445619179918367e-08
+      },
+      "ms": 108.272,
+      "status": "OK",
+      "cv_pct": 5.5515873379216165,
+      "lookup_mode": "sql",
+      "map_effective": null
+    },
+    {
+      "query": "q02",
+      "device_map": "",
+      "n_ops": 10,
+      "n_cpu": -1,
+      "n_cross": -1,
+      "q": null,
+      "cost": {
+        "total": 0.02397431991994381,
+        "isolation": 0.023964671418070793,
+        "rescan": 0.0,
+        "boundary": 4.967810127709527e-07,
+        "upload": 9.151558515441138e-06
+      },
+      "ms": 33896.113,
+      "status": "OK",
+      "cv_pct": 0.8147701836052391,
+      "lookup_mode": "sql",
+      "map_effective": null
+    },
+    {
+      "query": "q03",
+      "device_map": "scan:1=gpu; join:1,2=gpu; preagg:1,2,3=gpu",
+      "n_ops": 3,
+      "n_cpu": 0,
+      "n_cross": 0,
+      "q": [
+        1.0,
+        0.9994621872901917,
+        1.0
+      ],
+      "cost": {
+        "total": 0.006936660967767239,
+        "isolation": 0.00666974950581789,
+        "rescan": 0.0,
+        "boundary": 1.3305820800724177e-07,
+        "upload": 0.00026677819550968707
+      },
+      "ms": 185.234,
+      "status": "OK",
+      "cv_pct": 2.175780835867597,
+      "lookup_mode": "sql",
+      "map_effective": null
+    },
+    {
+      "query": "q04",
+      "device_map": "scan:1=gpu; join:1=gpu; preagg:1=gpu",
+      "n_ops": 3,
+      "n_cpu": 0,
+      "n_cross": 0,
+      "q": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "cost": {
+        "total": 0.0918852910399437,
+        "isolation": 0.09182528406381607,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 6.000689245411195e-05
+      },
+      "ms": 419.011,
+      "status": "OK",
+      "cv_pct": 12.34513857175991,
+      "lookup_mode": "sql",
+      "map_effective": null
+    },
+    {
+      "query": "q05",
+      "device_map": "scan:5=gpu; scan:6=gpu; join:1,5,6=gpu; join:1,2,5,6=gpu; scan:4=gpu; join:1,2,3,4,5,6=gpu; preagg:1,2,3,4,5,6=gpu",
+      "n_ops": 7,
+      "n_cpu": 0,
+      "n_cross": 0,
+      "q": [
+        1.0,
+        1.0,
+        1.0,
+        0.9981229901313782,
+        0.9992781281471252,
+        1.0,
+        1.0
+      ],
+      "cost": {
+        "total": 0.007328420411795378,
+        "isolation": 0.007295359391719103,
+        "rescan": 0.0,
+        "boundary": 3.687263117058137e-08,
+        "upload": 3.30244583892636e-05
+      },
+      "ms": 159.529,
+      "status": "OK",
+      "cv_pct": 92.51965735736024,
+      "lookup_mode": "sql",
+      "map_effective": null
+    },
+    {
+      "query": "q06",
+      "device_map": "",
+      "n_ops": 1,
+      "n_cpu": -1,
+      "n_cross": -1,
+      "q": null,
+      "cost": {
+        "total": 0.00100003182888031,
+        "isolation": 0.00100003182888031,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0
+      },
+      "ms": 85.866,
+      "status": "OK",
+      "cv_pct": 3.994313313146668,
+      "lookup_mode": "sql",
+      "map_effective": null
+    },
+    {
+      "query": "q07",
+      "device_map": "",
+      "n_ops": 8,
+      "n_cpu": -1,
+      "n_cross": -1,
+      "q": null,
+      "cost": {
+        "total": 0.008476930670440197,
+        "isolation": 0.008413206785917282,
+        "rescan": 0.0,
+        "boundary": 3.2222494610323338e-06,
+        "upload": 6.050186129868962e-05
+      },
+      "ms": 180.407,
+      "status": "OK",
+      "cv_pct": 0.6896293851707633,
+      "lookup_mode": "sql",
+      "map_effective": null
+    },
+    {
+      "query": "q08",
+      "device_map": "scan:8=gpu; scan:7=gpu; scan:9=gpu; join:6,7,9=gpu; join:5,6,7,9=gpu; join:4,5,6,7,9=gpu; join:3,4,5,6,7,9=gpu; join:3,4,5,6,7,8,9=gpu; preagg:3,4,5,6,7,8,9=gpu",
+      "n_ops": 9,
+      "n_cpu": 0,
+      "n_cross": 0,
+      "q": [
+        1.0,
+        1.0,
+        1.0,
+        0.9986340999603271,
+        0.9975672960281372,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "cost": {
+        "total": 0.00905334111303091,
+        "isolation": 0.009048200212419033,
+        "rescan": 0.0,
+        "boundary": 1.0015176243882706e-08,
+        "upload": 5.130409590492491e-06
+      },
+      "ms": 190.047,
+      "status": "OK",
+      "cv_pct": 1.7886573144011333,
+      "lookup_mode": "sql",
+      "map_effective": null
+    },
+    {
+      "query": "q09",
+      "device_map": "join:5=gpu; join:4,5=gpu; join:4,5,6=gpu; scan:7=gpu; join:3,4,5,6,7=gpu; preagg:3,4,5,6,7=gpu",
+      "n_ops": 6,
+      "n_cpu": 0,
+      "n_cross": 0,
+      "q": [
+        0.9997413158416748,
+        1.0,
+        0.9954832792282104,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "cost": {
+        "total": 0.0067268549464643,
+        "isolation": 0.006675621960312128,
+        "rescan": 0.0,
+        "boundary": 2.9739135598561006e-09,
+        "upload": 5.123013033880852e-05
+      },
+      "ms": 807.304,
+      "status": "OK",
+      "cv_pct": 1.8402729489697005,
+      "lookup_mode": "sql",
+      "map_effective": null
+    },
+    {
+      "query": "q10",
+      "device_map": "scan:2=gpu; join:2,3=gpu; scan:4=gpu; preagg:1,2,3,4=gpu",
+      "n_ops": 4,
+      "n_cpu": 0,
+      "n_cross": 0,
+      "q": [
+        1.0,
+        1.0,
+        1.0,
+        0.9971466064453125
+      ],
+      "cost": {
+        "total": 0.008298909291625023,
+        "isolation": 0.007976171560585499,
+        "rescan": 0.0,
+        "boundary": 3.765142935208132e-07,
+        "upload": 0.0003223614767193794
+      },
+      "ms": 359.989,
+      "status": "OK",
+      "cv_pct": 0.6189093930874032,
+      "lookup_mode": "sql",
+      "map_effective": null
+    },
+    {
+      "query": "q11",
+      "device_map": "",
+      "n_ops": 4,
+      "n_cpu": -1,
+      "n_cross": -1,
+      "q": null,
+      "cost": {
+        "total": 0.004404366482049227,
+        "isolation": 0.00440090149641037,
+        "rescan": 0.0,
+        "boundary": 8.842232501748981e-10,
+        "upload": 3.464258270469145e-06
+      },
+      "ms": 122.867,
+      "status": "OK",
+      "cv_pct": 2.2711188828770283,
+      "lookup_mode": "sql",
+      "map_effective": null
+    },
+    {
+      "query": "q12",
+      "device_map": "scan:2=gpu; preagg:1,2=gpu",
+      "n_ops": 2,
+      "n_cpu": 0,
+      "n_cross": 0,
+      "q": [
+        1.0,
+        1.0
+      ],
+      "cost": {
+        "total": 0.003648042678833008,
+        "isolation": 0.003593231551349163,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 5.4811167501611635e-05
+      },
+      "ms": 124.082,
+      "status": "OK",
+      "cv_pct": 3.5856728656049954,
+      "lookup_mode": "sql",
+      "map_effective": null
+    },
+    {
+      "query": "q13",
+      "device_map": "",
+      "n_ops": 1,
+      "n_cpu": -1,
+      "n_cross": -1,
+      "q": null,
+      "cost": {
+        "total": 0.003076770342886448,
+        "isolation": 0.003004418220371008,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 7.235208613565192e-05
+      },
+      "ms": 819.881,
+      "status": "OK",
+      "cv_pct": 1.7042729206139104,
+      "lookup_mode": "sql",
+      "map_effective": null
+    },
+    {
+      "query": "q14",
+      "device_map": "scan:1=gpu; preagg:1,2=gpu",
+      "n_ops": 2,
+      "n_cpu": 0,
+      "n_cross": 0,
+      "q": [
+        0.999366044998169,
+        1.0
+      ],
+      "cost": {
+        "total": 0.007549320347607136,
+        "isolation": 0.007419998291879892,
+        "rescan": 0.0,
+        "boundary": 1.0192881694931488e-12,
+        "upload": 0.00012932208483107388
+      },
+      "ms": 117.857,
+      "status": "OK",
+      "cv_pct": 5.8626504961476265,
+      "lookup_mode": "sql",
+      "map_effective": null
+    },
+    {
+      "query": "q15",
+      "device_map": "",
+      "n_ops": 1,
+      "n_cpu": -1,
+      "n_cross": -1,
+      "q": null,
+      "cost": {
+        "total": 0.0012511523673310876,
+        "isolation": 0.0012366704177111387,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 1.4481994185189251e-05
+      },
+      "ms": 110.962,
+      "status": "OK",
+      "cv_pct": 3.3630696883551123,
+      "lookup_mode": "sql",
+      "map_effective": null
+    },
+    {
+      "query": "q16",
+      "device_map": "scan:1=gpu; scan:2=gpu; join:1,2=gpu; preagg:1,2=gpu",
+      "n_ops": 4,
+      "n_cpu": 0,
+      "n_cross": 0,
+      "q": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "cost": {
+        "total": 0.02080315724015236,
+        "isolation": 0.02042311243712902,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 0.0003800446284003556
+      },
+      "ms": 169.929,
+      "status": "OK",
+      "cv_pct": 2.676671248101998,
+      "lookup_mode": "sql",
+      "map_effective": null
+    },
+    {
+      "query": "q19",
+      "device_map": "scan:2=gpu; preagg:1,2=gpu",
+      "n_ops": 2,
+      "n_cpu": 0,
+      "n_cross": 0,
+      "q": [
+        1.0,
+        1.0
+      ],
+      "cost": {
+        "total": 0.0020217164419591427,
+        "isolation": 0.0020211045630276203,
+        "rescan": 0.0,
+        "boundary": 0.0,
+        "upload": 6.118173132563243e-07
+      },
+      "ms": 111.782,
+      "status": "OK",
+      "cv_pct": 8.846232191293058,
+      "lookup_mode": "sql",
+      "map_effective": null
+    },
+    {
+      "query": "q22",
+      "device_map": "scan:2=gpu; preagg:2=gpu; scan:3=gpu; scan:1=gpu; join:1,3=gpu; preagg:1,3=gpu; preagg:1,2,3=gpu",
+      "n_ops": 7,
+      "n_cpu": 0,
+      "n_cross": 0,
+      "q": [
+        1.0,
+        1.0,
+        1.0,
+        0.9990092515945435,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "cost": {
+        "total": 0.05966271832585335,
+        "isolation": 0.058848679065704346,
+        "rescan": 0.0,
+        "boundary": 2.620082817372804e-09,
+        "upload": 0.000814033963251859
+      },
+      "ms": 190.46,
+      "status": "OK",
+      "cv_pct": 1.796342953641437,
+      "lookup_mode": "plan-fallback",
+      "map_effective": false
+    }
+  ],
+  "_meta": {
+    "environment": "server-4x4090",
+    "config": "configs/server.yaml",
+    "timestamp_utc": "2026-11-06T08:14:03.469363+00:00",
+    "gpu_timing_trustworthy": true,
+    "system_load": {
+      "load1": 12.69,
+      "load5": 7.28,
+      "ncpu": 32,
+      "util_pct": 39.7
+    }
+  }
+}

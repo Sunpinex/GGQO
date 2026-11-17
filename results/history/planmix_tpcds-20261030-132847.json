@@ -1,0 +1,481 @@
+{
+  "level": "diagnostic",
+  "description": "原生优化器在每类算子上选 GPU/CPU 的分布",
+  "bench": "tpcds",
+  "records": [
+    {
+      "query": "q64",
+      "plan_class": "error",
+      "status": "崩溃",
+      "error": "server closed the connection unexpectedly\n\tThis probably means the server terminated abnormally\n\tbefore or while processing the request.\nconnection to server was lost"
+    },
+    {
+      "query": "q65",
+      "plan_class": "mixed-same-class",
+      "gpu": {
+        "scan": 2,
+        "join": 2,
+        "agg": 0
+      },
+      "cpu": {
+        "scan": 2,
+        "join": 3,
+        "agg": 3
+      }
+    },
+    {
+      "query": "q66",
+      "plan_class": "mixed-same-class",
+      "gpu": {
+        "scan": 0,
+        "join": 2,
+        "agg": 2
+      },
+      "cpu": {
+        "scan": 6,
+        "join": 4,
+        "agg": 1
+      }
+    },
+    {
+      "query": "q67",
+      "plan_class": "mixed-same-class",
+      "gpu": {
+        "scan": 1,
+        "join": 2,
+        "agg": 0
+      },
+      "cpu": {
+        "scan": 1,
+        "join": 1,
+        "agg": 1
+      }
+    },
+    {
+      "query": "q68",
+      "plan_class": "mixed-same-class",
+      "gpu": {
+        "scan": 1,
+        "join": 1,
+        "agg": 1
+      },
+      "cpu": {
+        "scan": 4,
+        "join": 3,
+        "agg": 0
+      }
+    },
+    {
+      "query": "q69",
+      "plan_class": "mixed-same-class",
+      "gpu": {
+        "scan": 4,
+        "join": 4,
+        "agg": 0
+      },
+      "cpu": {
+        "scan": 1,
+        "join": 3,
+        "agg": 1
+      }
+    },
+    {
+      "query": "q70",
+      "plan_class": "mixed-same-class",
+      "gpu": {
+        "scan": 2,
+        "join": 2,
+        "agg": 0
+      },
+      "cpu": {
+        "scan": 2,
+        "join": 3,
+        "agg": 3
+      }
+    },
+    {
+      "query": "q71",
+      "plan_class": "mixed-same-class",
+      "gpu": {
+        "scan": 4,
+        "join": 3,
+        "agg": 0
+      },
+      "cpu": {
+        "scan": 1,
+        "join": 2,
+        "agg": 2
+      }
+    },
+    {
+      "query": "q72",
+      "plan_class": "mixed-same-class",
+      "gpu": {
+        "scan": 1,
+        "join": 2,
+        "agg": 0
+      },
+      "cpu": {
+        "scan": 7,
+        "join": 6,
+        "agg": 1
+      }
+    },
+    {
+      "query": "q73",
+      "plan_class": "mixed-same-class",
+      "gpu": {
+        "scan": 1,
+        "join": 1,
+        "agg": 1
+      },
+      "cpu": {
+        "scan": 2,
+        "join": 1,
+        "agg": 0
+      }
+    },
+    {
+      "query": "q74",
+      "plan_class": "mixed-same-class",
+      "gpu": {
+        "scan": 2,
+        "join": 2,
+        "agg": 2
+      },
+      "cpu": {
+        "scan": 0,
+        "join": 3,
+        "agg": 0
+      }
+    },
+    {
+      "query": "q75",
+      "plan_class": "mixed-same-class",
+      "gpu": {
+        "scan": 3,
+        "join": 6,
+        "agg": 0
+      },
+      "cpu": {
+        "scan": 3,
+        "join": 4,
+        "agg": 1
+      }
+    },
+    {
+      "query": "q76",
+      "plan_class": "mixed-same-class",
+      "gpu": {
+        "scan": 2,
+        "join": 4,
+        "agg": 0
+      },
+      "cpu": {
+        "scan": 3,
+        "join": 2,
+        "agg": 2
+      }
+    },
+    {
+      "query": "q77",
+      "plan_class": "mixed-same-class",
+      "gpu": {
+        "scan": 6,
+        "join": 6,
+        "agg": 0
+      },
+      "cpu": {
+        "scan": 4,
+        "join": 2,
+        "agg": 10
+      }
+    },
+    {
+      "query": "q78",
+      "plan_class": "mixed-same-class",
+      "gpu": {
+        "scan": 3,
+        "join": 3,
+        "agg": 0
+      },
+      "cpu": {
+        "scan": 3,
+        "join": 3,
+        "agg": 4
+      }
+    },
+    {
+      "query": "q79",
+      "plan_class": "mixed-same-class",
+      "gpu": {
+        "scan": 1,
+        "join": 1,
+        "agg": 1
+      },
+      "cpu": {
+        "scan": 2,
+        "join": 1,
+        "agg": 0
+      }
+    },
+    {
+      "query": "q80",
+      "plan_class": "mixed-same-class",
+      "gpu": {
+        "scan": 3,
+        "join": 3,
+        "agg": 3
+      },
+      "cpu": {
+        "scan": 9,
+        "join": 9,
+        "agg": 1
+      }
+    },
+    {
+      "query": "q81",
+      "plan_class": "mixed-same-class",
+      "gpu": {
+        "scan": 1,
+        "join": 1,
+        "agg": 0
+      },
+      "cpu": {
+        "scan": 3,
+        "join": 3,
+        "agg": 2
+      }
+    },
+    {
+      "query": "q82",
+      "plan_class": "mixed-same-class",
+      "gpu": {
+        "scan": 2,
+        "join": 0,
+        "agg": 0
+      },
+      "cpu": {
+        "scan": 2,
+        "join": 3,
+        "agg": 0
+      }
+    },
+    {
+      "query": "q83",
+      "plan_class": "mixed-same-class",
+      "gpu": {
+        "scan": 3,
+        "join": 3,
+        "agg": 0
+      },
+      "cpu": {
+        "scan": 9,
+        "join": 5,
+        "agg": 6
+      }
+    },
+    {
+      "query": "q84",
+      "plan_class": "mixed-same-class",
+      "gpu": {
+        "scan": 1,
+        "join": 2,
+        "agg": 0
+      },
+      "cpu": {
+        "scan": 3,
+        "join": 3,
+        "agg": 0
+      }
+    },
+    {
+      "query": "q85",
+      "plan_class": "mixed-same-class",
+      "gpu": {
+        "scan": 1,
+        "join": 1,
+        "agg": 0
+      },
+      "cpu": {
+        "scan": 6,
+        "join": 6,
+        "agg": 1
+      }
+    },
+    {
+      "query": "q86",
+      "plan_class": "mixed-same-class",
+      "gpu": {
+        "scan": 1,
+        "join": 1,
+        "agg": 0
+      },
+      "cpu": {
+        "scan": 1,
+        "join": 1,
+        "agg": 1
+      }
+    },
+    {
+      "query": "q87",
+      "plan_class": "mixed-same-class",
+      "gpu": {
+        "scan": 3,
+        "join": 4,
+        "agg": 0
+      },
+      "cpu": {
+        "scan": 2,
+        "join": 2,
+        "agg": 0
+      }
+    },
+    {
+      "query": "q88",
+      "plan_class": "mixed-same-class",
+      "gpu": {
+        "scan": 8,
+        "join": 8,
+        "agg": 8
+      },
+      "cpu": {
+        "scan": 8,
+        "join": 7,
+        "agg": 0
+      }
+    },
+    {
+      "query": "q89",
+      "plan_class": "mixed-same-class",
+      "gpu": {
+        "scan": 2,
+        "join": 1,
+        "agg": 0
+      },
+      "cpu": {
+        "scan": 1,
+        "join": 0,
+        "agg": 1
+      }
+    },
+    {
+      "query": "q90",
+      "plan_class": "mixed-same-class",
+      "gpu": {
+        "scan": 0,
+        "join": 2,
+        "agg": 0
+      },
+      "cpu": {
+        "scan": 6,
+        "join": 3,
+        "agg": 0
+      }
+    },
+    {
+      "query": "q91",
+      "plan_class": "mixed-same-class",
+      "gpu": {
+        "scan": 1,
+        "join": 1,
+        "agg": 0
+      },
+      "cpu": {
+        "scan": 5,
+        "join": 5,
+        "agg": 1
+      }
+    },
+    {
+      "query": "q92",
+      "plan_class": "mixed-same-class",
+      "gpu": {
+        "scan": 2,
+        "join": 1,
+        "agg": 0
+      },
+      "cpu": {
+        "scan": 3,
+        "join": 2,
+        "agg": 0
+      }
+    },
+    {
+      "query": "q93",
+      "plan_class": "mixed-same-class",
+      "gpu": {
+        "scan": 0,
+        "join": 1,
+        "agg": 0
+      },
+      "cpu": {
+        "scan": 2,
+        "join": 1,
+        "agg": 1
+      }
+    },
+    {
+      "query": "q94",
+      "plan_class": "mixed-same-class",
+      "gpu": {
+        "scan": 0,
+        "join": 1,
+        "agg": 0
+      },
+      "cpu": {
+        "scan": 5,
+        "join": 4,
+        "agg": 0
+      }
+    }
+  ],
+  "summary": {
+    "error": 1,
+    "mixed-same-class": 30
+  },
+  "mixed_queries": [
+    "q65",
+    "q66",
+    "q67",
+    "q68",
+    "q69",
+    "q70",
+    "q71",
+    "q72",
+    "q73",
+    "q74",
+    "q75",
+    "q76",
+    "q77",
+    "q78",
+    "q79",
+    "q80",
+    "q81",
+    "q82",
+    "q83",
+    "q84",
+    "q85",
+    "q86",
+    "q87",
+    "q88",
+    "q89",
+    "q90",
+    "q91",
+    "q92",
+    "q93",
+    "q94"
+  ],
+  "_meta": {
+    "environment": "server-4x4090",
+    "config": "configs/server.yaml",
+    "timestamp_utc": "2026-10-30T05:28:47.832729+00:00",
+    "gpu_timing_trustworthy": true,
+    "system_load": {
+      "load1": 2.91,
+      "load5": 2.11,
+      "ncpu": 32,
+      "util_pct": 9.1
+    }
+  }
+}

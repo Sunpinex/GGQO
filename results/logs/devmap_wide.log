@@ -1,0 +1,7 @@
+  q17: native=   4492  best=   2457 (order2+dev)  0.547
+  q19: native=    284  best=    284 (native)  1.000
+  q52: native=    167  best=    167 (native)  1.000
+  q48: native=    393  best=    393 (native)  1.000
+  q07: native=   1399  best=    232 (order3+dev)  0.166
+  q25: native=   5077  best=   1000 (order5+dev)  0.197
+  -> results/devmap_wide.json

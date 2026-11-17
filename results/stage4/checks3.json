@@ -1,0 +1,19 @@
+{
+ "q5": {
+  "n_items": 6,
+  "times": {
+   "original": 334.7645,
+   "reversed": 1239.306,
+   "rotated": 373.7865
+  },
+  "amplification": 3.702,
+  "native_ms": 289.9375,
+  "best_over_native": -0.1546
+ },
+ "q8": {
+  "error": "parse_failed"
+ },
+ "q9": {
+  "error": "parse_failed"
+ }
+}

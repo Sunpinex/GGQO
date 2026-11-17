@@ -1,0 +1,73 @@
+{
+  "platform": {
+    "T_cpu": 15780212.989744937,
+    "T_gpu": 23396549.707602337,
+    "BW_gpu": 918539813131.6213,
+    "BW_pcie": 23603418098.67511
+  },
+  "psi_source": "03_psi",
+  "results": [
+    {
+      "name": "小扫描",
+      "why": "数据量小，传输开销占比高",
+      "n_op": 2,
+      "gpu_count": 2,
+      "device": [
+        "GPU",
+        "GPU"
+      ],
+      "cost_initial": 0.002292727353051305,
+      "cost_final": 0.002266401657834649,
+      "q": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "大扫描",
+      "why": "数据量大，摊薄传输开销",
+      "n_op": 2,
+      "gpu_count": 2,
+      "device": [
+        "GPU",
+        "GPU"
+      ],
+      "cost_initial": 0.6371467709541321,
+      "cost_final": 0.5618242621421814,
+      "q": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "三表连接",
+      "why": "中间结果要跨设备往返",
+      "n_op": 5,
+      "gpu_count": 5,
+      "device": [
+        "GPU",
+        "GPU",
+        "GPU",
+        "GPU",
+        "GPU"
+      ],
+      "cost_initial": 0.7408688068389893,
+      "cost_final": 0.6533687710762024,
+      "q": [
+        1.0,
+        1.0,
+        0.9986675381660461,
+        1.0,
+        0.9988777041435242
+      ]
+    }
+  ],
+  "distinct_gpu_fractions": 0,
+  "platform_source": "03_psi",
+  "_meta": {
+    "environment": "server-4x4090",
+    "config": "configs/server.yaml",
+    "timestamp_utc": "2026-10-29T10:24:53.677049+00:00",
+    "gpu_timing_trustworthy": true
+  }
+}

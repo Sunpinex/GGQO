@@ -1,0 +1,14 @@
+
+  === SF1 ===
+  查询       native       搜索    守卫       最终
+
+  === SF10 ===
+  查询       native       搜索    守卫       最终
+Traceback (most recent call last):
+  File "/home/xsy/GGQO/repo/experiments/policy_tpch.py", line 121, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/xsy/GGQO/repo/experiments/policy_tpch.py", line 112, in main
+    f"（降 {(1-tf/tn)*100:+.1f}%），执行 {ex} 次")
+               ~~^~~
+ZeroDivisionError: division by zero

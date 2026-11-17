@@ -1,0 +1,17 @@
+ds_q77 native 474.926 base par_off 369.24249999999995 offline par_off 371.5235 gap 0.2177233926969675
+ds_q72 native 628.752 base gpu 586.36 offline force_gpu 615.558 gap 0.020984426292083302
+ds_q29 native 3177.653 base map_scan1_cpu 2100.1935000000003 offline map_scan1_cpu 1555.1799999999998 gap 0.5105884752048131
+T01 native 197.719 base gpu 175.528 offline par_off 182.69150000000002 gap 0.07600432937653934
+T02 native 318.606 base par_off 290.4565 offline stock 282.1995 gap 0.11426809287960682
+T03 native 468.831 base gpu 468.49350000000004 offline par_on 545.427 gap -0.1633765685289581
+M01 native 274.663 base par_off 270.191 offline fusion_off 238.8295 gap 0.13046351346923324
+M02 native 238.769 base par_off 236.2405 offline stock 234.7495 gap 0.016834262404248457
+dir T01 device_flip [390.956, 335.18399999999997]
+dir T01 fusion_toggle [-0.8379999999999939, 13.560000000000002]
+dir T02 device_flip [273.388, 262.537]
+dir T02 fusion_toggle [5.699000000000012, 2.9560000000000173]
+dir ds_q77 device_flip [188.78000000000003, 203.39]
+dir ds_q77 fusion_toggle [47.94, -24.437000000000012]
+tiers {'structure': {'n': 3, 'median_gap': 0.2177}, 'transfer': {'n': 3, 'median_gap': 0.076}, 'memory': {'n': 2, 'median_gap': 0.0737}}
+direction cosine 0.9854731338976784 undecidable 0.16666666666666666
+written /home/xsy/GGQO/repo/results/stage4/pilot.json

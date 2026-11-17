@@ -1,0 +1,163 @@
+{
+ "criterion": {
+  "min_gain": 0.15,
+  "min_ms": 50,
+  "source": "results/structure_permute_tpcds.json",
+  "n_scanned": 40,
+  "finalized": true
+ },
+ "targets": [
+  {
+   "query": "q07",
+   "free": 540.426,
+   "best_forced": 470.795,
+   "ratio": 0.8711553478182026,
+   "best_perm": [
+    "store_sales",
+    "promotion",
+    "item",
+    "date_dim",
+    "customer_demographics"
+   ]
+  },
+  {
+   "query": "q17",
+   "free": 1992.078,
+   "best_forced": 1045.774,
+   "ratio": 0.5249663918782296,
+   "best_perm": [
+    "store_sales",
+    "date_dim d1",
+    "catalog_sales",
+    "date_dim d2",
+    "store_returns",
+    "date_dim d3",
+    "item",
+    "store"
+   ]
+  },
+  {
+   "query": "q19",
+   "free": 119.399,
+   "best_forced": 107.765,
+   "ratio": 0.9025619980066835,
+   "best_perm": [
+    "date_dim",
+    "store_sales",
+    "item",
+    "customer",
+    "customer_address",
+    "store"
+   ]
+  },
+  {
+   "query": "q25",
+   "free": 1470.83,
+   "best_forced": 1440.688,
+   "ratio": 0.9795068090805873,
+   "best_perm": [
+    "catalog_sales",
+    "store",
+    "date_dim d2",
+    "store_returns",
+    "item",
+    "date_dim d3",
+    "date_dim d1",
+    "store_sales"
+   ]
+  },
+  {
+   "query": "q26",
+   "free": 467.308,
+   "best_forced": 452.389,
+   "ratio": 0.9680745889220814,
+   "best_perm": [
+    "promotion",
+    "customer_demographics",
+    "catalog_sales",
+    "item",
+    "date_dim"
+   ]
+  },
+  {
+   "query": "q27",
+   "free": 451.228,
+   "best_forced": 441.612,
+   "ratio": 0.9786892657370554,
+   "best_perm": [
+    "date_dim",
+    "store",
+    "customer_demographics",
+    "item",
+    "store_sales"
+   ]
+  },
+  {
+   "query": "q29",
+   "free": 1243.556,
+   "best_forced": 340.525,
+   "ratio": 0.2738316569579496,
+   "best_perm": [
+    "store",
+    "store_returns",
+    "date_dim             d2",
+    "date_dim             d1",
+    "item",
+    "catalog_sales",
+    "store_sales",
+    "date_dim             d3"
+   ]
+  },
+  {
+   "query": "q32",
+   "free": 84.265,
+   "best_forced": 71.457,
+   "ratio": 0.8480033228505309,
+   "best_perm": [
+    "item",
+    "date_dim",
+    "catalog_sales"
+   ]
+  },
+  {
+   "query": "q48",
+   "free": 190.184,
+   "best_forced": 145.111,
+   "ratio": 0.7630031969040507,
+   "best_perm": [
+    "date_dim",
+    "customer_address",
+    "customer_demographics",
+    "store",
+    "store_sales"
+   ]
+  },
+  {
+   "query": "q52",
+   "free": 139.746,
+   "best_forced": 102.987,
+   "ratio": 0.7369584818170107,
+   "best_perm": [
+    "item",
+    "date_dim dt",
+    "store_sales"
+   ]
+  },
+  {
+   "query": "q85",
+   "free": 63.605,
+   "best_forced": 46.795,
+   "ratio": 0.7357126012105967,
+   "best_perm": [
+    "web_sales",
+    "web_returns",
+    "web_page",
+    "customer_demographics cd1",
+    "customer_demographics cd2",
+    "customer_address",
+    "date_dim",
+    "reason"
+   ]
+  }
+ ]
+}

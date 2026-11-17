@@ -1,0 +1,52 @@
+{
+  "cases": [
+    {
+      "case": "低选择率",
+      "modes": {
+        "auto": {
+          "gpu_in_plan": true,
+          "ms": null,
+          "jitter_pct": 0.0
+        },
+        "cpu": {
+          "gpu_in_plan": false,
+          "ms": null,
+          "jitter_pct": 0.0
+        },
+        "gpu": {
+          "gpu_in_plan": false,
+          "ms": null,
+          "jitter_pct": 0.0
+        }
+      }
+    },
+    {
+      "case": "高选择率",
+      "modes": {
+        "auto": {
+          "gpu_in_plan": false,
+          "ms": null,
+          "jitter_pct": 0.0
+        },
+        "cpu": {
+          "gpu_in_plan": false,
+          "ms": null,
+          "jitter_pct": 0.0
+        },
+        "gpu": {
+          "gpu_in_plan": false,
+          "ms": null,
+          "jitter_pct": 0.0
+        }
+      }
+    }
+  ],
+  "injection_works": false,
+  "note": "coarse-grained control via pg_strom.force_device",
+  "_meta": {
+    "environment": "wsl2-rtx5060ti",
+    "config": "/mnt/c/Users/Administrator/Documents/26.10/experiments/../configs/local.yaml",
+    "timestamp_utc": "2026-10-28T04:12:48.137933+00:00",
+    "gpu_timing_trustworthy": false
+  }
+}

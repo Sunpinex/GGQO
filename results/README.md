@@ -1,0 +1,34 @@
+# 结果索引
+
+按实施阶段存放。根目录下的早期实验文件已移到 `_legacy/`。
+
+## 阶段目录
+
+| 目录 | 内容 |
+| --- | --- |
+| `stage1_env/` | 环境等价性检查 |
+| `stage2/` | 计划记录与格式检查 |
+| `stage3/` | 注入测试与交付物 |
+| `stage4/` | 先导、连接顺序与调优基线 |
+| `stage5/` | 标签 v3、覆盖、融合映射、并发与验证集预演 |
+| `stage6/` | 微基准、传输、并行、显存、并发、求解、残差、留出、缓存、Pinned |
+
+## 阶段 6 关键文件
+
+| 文件 | 内容 |
+| --- | --- |
+| `microbench.json` | 扫描与启动开销 |
+| `transfer.json` | 设备边界传输 |
+| `parallel.json`、`parallel_fit.json` | 并行度 |
+| `memory.json`、`peak_memory.json`、`peak_sampled.json` | 显存与峰值 |
+| `concurrency_model.json` | 并发干扰 |
+| `solver.json` | 并发求解与回退 |
+| `residual.json` | 残差与数值检查 |
+| `holdout.json` | 留出与方向 |
+| `scaling.json` | 规模外推 |
+| `cache.json` | 缓存折减 |
+| `pinned_verify.json`、`pinned_onegpu.json` | Pinned 正确性与耗时 |
+
+## 归档
+
+`_legacy/` 保存早期探索性结果（策略搜索、设备映射、结构实验等），不参与阶段 6 验收。

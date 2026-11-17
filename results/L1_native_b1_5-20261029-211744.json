@@ -1,0 +1,66 @@
+{
+  "level": "L1",
+  "description": "PG-Strom 原生（auto）",
+  "queries": [
+    {
+      "query": "q01",
+      "ms": 100.961,
+      "jitter_pct": 2.4114399714885946,
+      "cv_pct": 2.4114399714885946,
+      "n": 3,
+      "usable": true,
+      "status": "OK"
+    },
+    {
+      "query": "q02",
+      "ms": 33380.096,
+      "jitter_pct": 0.8945592843522994,
+      "cv_pct": 0.8945592843522994,
+      "n": 3,
+      "usable": true,
+      "status": "OK"
+    },
+    {
+      "query": "q03",
+      "ms": 169.073,
+      "jitter_pct": 5.644733997834581,
+      "cv_pct": 5.644733997834581,
+      "n": 3,
+      "usable": true,
+      "status": "OK"
+    },
+    {
+      "query": "q04",
+      "ms": 543.615,
+      "jitter_pct": 16.17158625646547,
+      "cv_pct": 16.17158625646547,
+      "n": 3,
+      "usable": false,
+      "status": "抖动超限"
+    },
+    {
+      "query": "q05",
+      "ms": 165.454,
+      "jitter_pct": 5.580101467251224,
+      "cv_pct": 5.580101467251224,
+      "n": 3,
+      "usable": true,
+      "status": "OK"
+    }
+  ],
+  "n_ok": 4,
+  "total_ms_usable": 33815.583999999995,
+  "session_preamble": "SET pg_strom.enabled=on; SET statement_timeout = '120s';",
+  "_meta": {
+    "environment": "server-4x4090",
+    "config": "configs/server.yaml",
+    "timestamp_utc": "2026-10-29T13:17:44.354167+00:00",
+    "gpu_timing_trustworthy": true,
+    "system_load": {
+      "load1": 4.71,
+      "load5": 3.5,
+      "ncpu": 32,
+      "util_pct": 14.7
+    }
+  }
+}

@@ -1,0 +1,187 @@
+{
+ "queries": [
+  {
+   "query": "3t_ss_dd_item",
+   "native_ms": 255.925,
+   "cpu_ms": 402.0005,
+   "best": {
+    "map": "join:1,2=cpu",
+    "tag": "join12",
+    "ms": 147.09199999999998,
+    "vs_native": 0.5747465077659469
+   },
+   "rows": [
+    {
+     "map": "join:1,2=cpu",
+     "tag": "join12",
+     "ms": 147.09199999999998,
+     "vs_native": 0.5747465077659469
+    },
+    {
+     "map": "join:1,3=cpu",
+     "tag": "join13",
+     "ms": 220.7695,
+     "vs_native": 0.8626335840578294
+    },
+    {
+     "map": "",
+     "tag": "native",
+     "ms": 230.0745,
+     "vs_native": 0.898991892155905
+    },
+    {
+     "map": "preagg:1,2,3=cpu",
+     "tag": "preagg-all",
+     "ms": 234.38400000000001,
+     "vs_native": 0.9158308098075608
+    },
+    {
+     "map": "join:2,3=cpu",
+     "tag": "join23",
+     "ms": 238.598,
+     "vs_native": 0.9322965712611117
+    },
+    {
+     "map": "scan:2=cpu",
+     "tag": "scan2",
+     "ms": 261.465,
+     "vs_native": 1.0216469668848294
+    },
+    {
+     "map": "scan:3=cpu",
+     "tag": "scan3",
+     "ms": 308.221,
+     "vs_native": 1.2043411155611996
+    },
+    {
+     "map": "join:1,2,3=cpu",
+     "tag": "join-all",
+     "ms": 310.06100000000004,
+     "vs_native": 1.211530721891179
+    },
+    {
+     "map": "scan:1=cpu",
+     "tag": "scan1",
+     "ms": 424.304,
+     "vs_native": 1.6579232196932694
+    }
+   ]
+  },
+  {
+   "query": "2t_ss_dd",
+   "native_ms": 147.5625,
+   "cpu_ms": 366.7525,
+   "best": {
+    "map": "scan:2=cpu",
+    "tag": "scan2",
+    "ms": 109.065,
+    "vs_native": 0.7391105463786531
+   },
+   "rows": [
+    {
+     "map": "scan:2=cpu",
+     "tag": "scan2",
+     "ms": 109.065,
+     "vs_native": 0.7391105463786531
+    },
+    {
+     "map": "",
+     "tag": "native",
+     "ms": 152.89,
+     "vs_native": 1.0361033460398135
+    },
+    {
+     "map": "preagg:1,2=cpu",
+     "tag": "preagg-all",
+     "ms": 184.204,
+     "vs_native": 1.248311732316815
+    },
+    {
+     "map": "join:1,2=cpu",
+     "tag": "join-all",
+     "ms": 348.1345,
+     "vs_native": 2.3592342227869545
+    },
+    {
+     "map": "scan:1=cpu",
+     "tag": "scan1",
+     "ms": 352.005,
+     "vs_native": 2.385463786531131
+    },
+    {
+     "map": "join:1,2=cpu",
+     "tag": "join12",
+     "ms": 375.2825,
+     "vs_native": 2.543210504023719
+    }
+   ]
+  },
+  {
+   "query": "3t_cs_dd_item",
+   "native_ms": 190.8825,
+   "cpu_ms": 226.9515,
+   "best": {
+    "map": "join:1,2=cpu",
+    "tag": "join12",
+    "ms": 153.619,
+    "vs_native": 0.8047830471625215
+   },
+   "rows": [
+    {
+     "map": "join:1,2=cpu",
+     "tag": "join12",
+     "ms": 153.619,
+     "vs_native": 0.8047830471625215
+    },
+    {
+     "map": "scan:2=cpu",
+     "tag": "scan2",
+     "ms": 187.182,
+     "vs_native": 0.9806137283407331
+    },
+    {
+     "map": "",
+     "tag": "native",
+     "ms": 208.3145,
+     "vs_native": 1.0913231962070908
+    },
+    {
+     "map": "join:1,3=cpu",
+     "tag": "join13",
+     "ms": 223.15050000000002,
+     "vs_native": 1.1690464028918315
+    },
+    {
+     "map": "join:2,3=cpu",
+     "tag": "join23",
+     "ms": 235.17849999999999,
+     "vs_native": 1.2320589891687295
+    },
+    {
+     "map": "join:1,2,3=cpu",
+     "tag": "join-all",
+     "ms": 243.2945,
+     "vs_native": 1.274577292313334
+    },
+    {
+     "map": "preagg:1,2,3=cpu",
+     "tag": "preagg-all",
+     "ms": 247.078,
+     "vs_native": 1.294398386441921
+    },
+    {
+     "map": "scan:1=cpu",
+     "tag": "scan1",
+     "ms": 261.981,
+     "vs_native": 1.3724725943970768
+    },
+    {
+     "map": "scan:3=cpu",
+     "tag": "scan3",
+     "ms": 310.714,
+     "vs_native": 1.6277762497871728
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "native": {
+  "digest": 2722004881590514,
+  "n": 20
+ },
+ "pinned_1MB": {
+  "digest": 0,
+  "n": 0,
+  "equal": false,
+  "ms": 192.4
+ },
+ "pinned_64MB": {
+  "digest": 2722004881590514,
+  "n": 20,
+  "equal": true,
+  "ms": 612.1
+ }
+}

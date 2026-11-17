@@ -1,0 +1,46 @@
+{
+ "rows": [
+  {
+   "db": "SF1",
+   "query": "q2",
+   "native_ms": 47492,
+   "search_ms": null,
+   "allow": false,
+   "final_ms": 47492
+  },
+  {
+   "db": "SF1",
+   "query": "q3",
+   "native_ms": 173,
+   "search_ms": 181,
+   "allow": true,
+   "final_ms": 173
+  },
+  {
+   "db": "SF1",
+   "query": "q5",
+   "native_ms": 143,
+   "search_ms": 134,
+   "allow": true,
+   "final_ms": 134
+  },
+  {
+   "db": "SF1",
+   "query": "q10",
+   "native_ms": 362,
+   "search_ms": 354,
+   "allow": true,
+   "final_ms": 354
+  },
+  {
+   "db": "SF1",
+   "query": "q11",
+   "native_ms": 115,
+   "search_ms": 160,
+   "allow": true,
+   "final_ms": 115
+  }
+ ],
+ "reduction_pct": 0.0352076214145125,
+ "executions": 4
+}

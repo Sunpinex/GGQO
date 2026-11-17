@@ -1,0 +1,28 @@
+{
+ "tpch_q10": {
+  "n_orders": 24,
+  "native_ms": 603.3,
+  "best_ms": 289.0,
+  "worst_ms": 624.6,
+  "median_ms": 339.8,
+  "best_order": "2,3,4,1",
+  "worst_order": "2,3,1,4",
+  "gap_vs_native": 0.521,
+  "probe_best_ms": 289.0,
+  "probe_gap_vs_exhaustive": 0.0,
+  "adaptive_ms": 368.964
+ },
+ "tpch_q16": {
+  "n_orders": 24,
+  "native_ms": 213.5,
+  "best_ms": 190.0,
+  "worst_ms": 215.9,
+  "median_ms": 200.9,
+  "best_order": "2,4,1,3",
+  "worst_order": "1,2,4,3",
+  "gap_vs_native": 0.1099,
+  "probe_best_ms": 192.9,
+  "probe_gap_vs_exhaustive": -0.0153,
+  "adaptive_ms": 230.288
+ }
+}

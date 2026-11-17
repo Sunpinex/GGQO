@@ -1,0 +1,2400 @@
+{
+  "level": "L1-L4",
+  "bench": "job",
+  "platform_source": "default (uncalibrated) + L4_fit-20261106-153354.json",
+  "reps": 3,
+  "steps": 300,
+  "totals": {
+    "L1": 133123.431,
+    "L2": 133331.057,
+    "L3": 133304.212,
+    "L4": 133553.249
+  },
+  "rows": [
+    {
+      "query": "q001",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 40.304,
+        "L2": 40.168,
+        "L3": 40.483,
+        "L4": 40.336
+      },
+      "maps": {
+        "L2": "scan:4=gpu; scan:2=gpu; join:2,4=gpu; scan:3=gpu; join:2,3,4=gpu; scan:1=gpu; join:1,2,3,4=gpu; scan:5=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=gpu",
+        "L3": "",
+        "L4": "scan:4=gpu; scan:2=gpu; join:2,4=gpu; scan:3=gpu; join:2,3,4=gpu; scan:1=gpu; join:1,2,3,4=gpu; scan:5=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 3 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q002",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 37.988,
+        "L2": 37.576,
+        "L3": 38.441,
+        "L4": 36.647
+      },
+      "maps": {
+        "L2": "scan:4=gpu; scan:2=gpu; join:2,4=gpu; scan:5=gpu; join:2,4,5=gpu; scan:3=gpu; join:2,3,4,5=gpu; scan:1=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=gpu",
+        "L3": "scan:4=gpu; scan:2=gpu; join:2,4=gpu; scan:5=gpu; join:2,4,5=gpu; scan:3=gpu; join:2,3,4,5=gpu; scan:1=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=gpu",
+        "L4": "scan:4=gpu; scan:2=gpu; join:2,4=gpu; scan:5=gpu; join:2,4,5=gpu; scan:3=gpu; join:2,3,4,5=gpu; scan:1=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q003",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 38.966,
+        "L2": 39.065,
+        "L3": 39.376,
+        "L4": 39.104
+      },
+      "maps": {
+        "L2": "scan:4=gpu; scan:2=gpu; join:2,4=gpu; scan:3=gpu; join:2,3,4=gpu; scan:1=gpu; join:1,2,3,4=gpu; scan:5=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=gpu",
+        "L3": "",
+        "L4": "scan:4=gpu; scan:2=gpu; join:2,4=gpu; scan:3=gpu; join:2,3,4=gpu; scan:1=gpu; join:1,2,3,4=gpu; scan:5=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 3 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q004",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 40.317,
+        "L2": 37.519,
+        "L3": 36.639,
+        "L4": 38.054
+      },
+      "maps": {
+        "L2": "scan:4=gpu; scan:2=gpu; join:2,4=gpu; scan:5=gpu; join:2,4,5=gpu; scan:3=gpu; join:2,3,4,5=gpu; scan:1=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=gpu",
+        "L3": "scan:4=gpu; scan:2=gpu; join:2,4=gpu; scan:5=gpu; join:2,4,5=gpu; scan:3=gpu; join:2,3,4,5=gpu; scan:1=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=gpu",
+        "L4": "scan:4=gpu; scan:2=gpu; join:2,4=gpu; scan:5=gpu; join:2,4,5=gpu; scan:3=gpu; join:2,3,4,5=gpu; scan:1=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q005",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 377.133,
+        "L2": 378.623,
+        "L3": 380.945,
+        "L4": 377.387
+      },
+      "maps": {
+        "L2": "scan:2=gpu; scan:4=gpu; join:2,4=gpu; scan:3=gpu; join:2,3,4=gpu; scan:1=gpu; join:1,2,3,4=gpu; scan:5=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=gpu",
+        "L3": "",
+        "L4": "scan:2=gpu; scan:4=gpu; join:2,4=gpu; scan:3=gpu; join:2,3,4=gpu; scan:1=gpu; join:1,2,3,4=gpu; scan:5=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 3 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q006",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 371.009,
+        "L2": 369.989,
+        "L3": 371.989,
+        "L4": 369.871
+      },
+      "maps": {
+        "L2": "scan:2=gpu; scan:4=gpu; join:2,4=gpu; scan:3=gpu; join:2,3,4=gpu; scan:1=gpu; join:1,2,3,4=gpu; scan:5=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=gpu",
+        "L3": "",
+        "L4": "scan:2=gpu; scan:4=gpu; join:2,4=gpu; scan:3=gpu; join:2,3,4=gpu; scan:1=gpu; join:1,2,3,4=gpu; scan:5=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 3 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q007",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 347.562,
+        "L2": 347.192,
+        "L3": 350.024,
+        "L4": 347.957
+      },
+      "maps": {
+        "L2": "scan:2=gpu; scan:4=gpu; join:2,4=gpu; scan:3=gpu; join:2,3,4=gpu; scan:1=gpu; join:1,2,3,4=gpu; scan:5=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=gpu",
+        "L3": "",
+        "L4": "scan:2=gpu; scan:4=gpu; join:2,4=gpu; scan:3=gpu; join:2,3,4=gpu; scan:1=gpu; join:1,2,3,4=gpu; scan:5=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 3 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q008",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 489.497,
+        "L2": 481.386,
+        "L3": 489.346,
+        "L4": 480.944
+      },
+      "maps": {
+        "L2": "scan:2=gpu; scan:4=gpu; join:2,4=gpu; scan:5=gpu; join:2,4,5=gpu; scan:3=gpu; join:2,3,4,5=gpu; scan:1=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=gpu",
+        "L3": "",
+        "L4": "scan:2=gpu; scan:4=gpu; join:2,4=gpu; scan:5=gpu; join:2,4,5=gpu; scan:3=gpu; join:2,3,4,5=gpu; scan:1=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 2 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q009",
+      "n_ops": 8,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 142.683,
+        "L2": 139.672,
+        "L3": 139.041,
+        "L4": 139.7
+      },
+      "maps": {
+        "L2": "scan:1=gpu; scan:3=gpu; join:1,3=gpu; scan:4=gpu; join:1,3,4=gpu; scan:2=gpu; join:1,2,3,4=gpu; preagg:1,2,3,4=gpu",
+        "L3": "scan:1=gpu; scan:3=gpu; join:1,3=gpu; scan:4=gpu; join:1,3,4=gpu; scan:2=gpu; join:1,2,3,4=gpu; preagg:1,2,3,4=gpu",
+        "L4": "scan:1=gpu; scan:3=gpu; join:1,3=gpu; scan:4=gpu; join:1,3,4=gpu; scan:2=gpu; join:1,2,3,4=gpu; preagg:1,2,3,4=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q010",
+      "n_ops": 8,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 90.067,
+        "L2": 91.509,
+        "L3": 92.044,
+        "L4": 89.769
+      },
+      "maps": {
+        "L2": "scan:1=gpu; scan:3=gpu; join:1,3=gpu; scan:4=gpu; join:1,3,4=gpu; scan:2=gpu; join:1,2,3,4=gpu; preagg:1,2,3,4=gpu",
+        "L3": "scan:1=gpu; scan:3=gpu; join:1,3=gpu; scan:4=gpu; join:1,3,4=gpu; scan:2=gpu; join:1,2,3,4=gpu; preagg:1,2,3,4=cpu",
+        "L4": "scan:1=gpu; scan:3=gpu; join:1,3=gpu; scan:4=gpu; join:1,3,4=gpu; scan:2=gpu; join:1,2,3,4=gpu; preagg:1,2,3,4=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q011",
+      "n_ops": 8,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 250.403,
+        "L2": 253.836,
+        "L3": 249.028,
+        "L4": 249.769
+      },
+      "maps": {
+        "L2": "scan:1=gpu; scan:3=gpu; join:1,3=gpu; scan:4=gpu; join:1,3,4=gpu; scan:2=gpu; join:1,2,3,4=gpu; preagg:1,2,3,4=gpu",
+        "L3": "scan:1=gpu; scan:3=gpu; join:1,3=gpu; scan:4=gpu; join:1,3,4=gpu; scan:2=gpu; join:1,2,3,4=gpu; preagg:1,2,3,4=gpu",
+        "L4": "scan:1=gpu; scan:3=gpu; join:1,3=gpu; scan:4=gpu; join:1,3,4=gpu; scan:2=gpu; join:1,2,3,4=gpu; preagg:1,2,3,4=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q012",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 87.303,
+        "L2": 88.634,
+        "L3": 88.784,
+        "L4": 88.857
+      },
+      "maps": {
+        "L2": "scan:1=gpu; scan:2=gpu; scan:4=gpu; join:2,4=gpu; scan:3=gpu; join:2,3,4=gpu; join:1,2,3,4=gpu; scan:5=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=gpu",
+        "L3": "scan:1=gpu; scan:2=gpu; scan:4=gpu; join:2,4=gpu; scan:3=gpu; join:2,3,4=gpu; join:1,2,3,4=gpu; scan:5=gpu; join:1,2,3,4,5=cpu; preagg:1,2,3,4,5=cpu",
+        "L4": "scan:1=gpu; scan:2=gpu; scan:4=gpu; join:2,4=gpu; scan:3=gpu; join:2,3,4=gpu; join:1,2,3,4=gpu; scan:5=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q013",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 46.869,
+        "L2": 48.697,
+        "L3": 49.47,
+        "L4": 49.402
+      },
+      "maps": {
+        "L2": "scan:1=gpu; scan:3=gpu; join:1,3=gpu; scan:5=gpu; join:1,3,5=gpu; scan:4=gpu; join:1,3,4,5=gpu; scan:2=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=gpu",
+        "L3": "scan:1=gpu; scan:3=gpu; join:1,3=gpu; scan:5=gpu; join:1,3,5=gpu; scan:4=gpu; join:1,3,4,5=gpu; scan:2=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=cpu",
+        "L4": "scan:1=gpu; scan:3=gpu; join:1,3=gpu; scan:5=gpu; join:1,3,5=gpu; scan:4=gpu; join:1,3,4,5=gpu; scan:2=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q014",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 94.354,
+        "L2": 98.08,
+        "L3": 97.4,
+        "L4": 97.089
+      },
+      "maps": {
+        "L2": "scan:1=gpu; scan:2=gpu; scan:4=gpu; join:2,4=gpu; scan:3=gpu; join:2,3,4=gpu; join:1,2,3,4=gpu; scan:5=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=gpu",
+        "L3": "scan:1=gpu; scan:2=gpu; scan:4=gpu; join:2,4=gpu; scan:3=gpu; join:2,3,4=gpu; join:1,2,3,4=gpu; scan:5=gpu; join:1,2,3,4,5=cpu; preagg:1,2,3,4,5=cpu",
+        "L4": "scan:1=gpu; scan:2=gpu; scan:4=gpu; join:2,4=gpu; scan:3=gpu; join:2,3,4=gpu; join:1,2,3,4=gpu; scan:5=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q015",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 84.479,
+        "L2": 84.841,
+        "L3": 83.441,
+        "L4": 86.015
+      },
+      "maps": {
+        "L2": "scan:3=gpu; scan:1=gpu; join:1,3=gpu; scan:5=gpu; join:1,3,5=gpu; scan:4=gpu; join:1,3,4,5=gpu; scan:2=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=gpu",
+        "L3": "scan:3=gpu; scan:1=gpu; join:1,3=gpu; scan:5=gpu; join:1,3,5=gpu; scan:4=gpu; join:1,3,4,5=gpu; scan:2=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=cpu",
+        "L4": "scan:3=gpu; scan:1=gpu; join:1,3=gpu; scan:5=gpu; join:1,3,5=gpu; scan:4=gpu; join:1,3,4,5=gpu; scan:2=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q016",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 79.987,
+        "L2": 81.647,
+        "L3": 80.144,
+        "L4": 80.279
+      },
+      "maps": {
+        "L2": "scan:1=gpu; scan:3=gpu; join:1,3=gpu; scan:5=gpu; join:1,3,5=gpu; scan:4=gpu; join:1,3,4,5=gpu; scan:2=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=gpu",
+        "L3": "",
+        "L4": "scan:1=gpu; scan:3=gpu; join:1,3=gpu; scan:5=gpu; join:1,3,5=gpu; scan:4=gpu; join:1,3,4,5=gpu; scan:2=gpu; join:1,2,3,4,5=cpu; preagg:1,2,3,4,5=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 8 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q017",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 105.657,
+        "L2": 106.528,
+        "L3": 106.936,
+        "L4": 106.205
+      },
+      "maps": {
+        "L2": "scan:3=gpu; scan:1=gpu; join:1,3=gpu; scan:5=gpu; join:1,3,5=gpu; scan:4=gpu; join:1,3,4,5=gpu; scan:2=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=gpu",
+        "L3": "scan:3=gpu; scan:1=gpu; join:1,3=gpu; scan:5=gpu; join:1,3,5=gpu; scan:4=gpu; join:1,3,4,5=gpu; scan:2=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=gpu",
+        "L4": "scan:3=gpu; scan:1=gpu; join:1,3=gpu; scan:5=gpu; join:1,3,5=gpu; scan:4=gpu; join:1,3,4,5=gpu; scan:2=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q018",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 9.811,
+        "L2": 9.844,
+        "L3": 9.885,
+        "L4": 9.778
+      },
+      "maps": {
+        "L2": "scan:2=gpu; scan:3=gpu; join:2,3=gpu; scan:5=gpu; join:2,3,5=gpu; scan:1=gpu; join:1,2,3,5=gpu; scan:4=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=gpu",
+        "L3": "scan:2=gpu; scan:3=gpu; join:2,3=gpu; scan:5=gpu; join:2,3,5=gpu; scan:1=gpu; join:1,2,3,5=gpu; scan:4=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=cpu",
+        "L4": "scan:2=gpu; scan:3=gpu; join:2,3=gpu; scan:5=gpu; join:2,3,5=gpu; scan:1=gpu; join:1,2,3,5=gpu; scan:4=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q019",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 200.191,
+        "L2": 199.343,
+        "L3": 200.179,
+        "L4": 197.773
+      },
+      "maps": {
+        "L2": "scan:2=gpu; scan:3=gpu; join:2,3=gpu; scan:5=gpu; join:2,3,5=gpu; scan:1=gpu; join:1,2,3,5=gpu; scan:4=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=gpu",
+        "L3": "",
+        "L4": "scan:2=gpu; scan:3=gpu; join:2,3=gpu; scan:5=gpu; join:2,3,5=gpu; scan:1=gpu; join:1,2,3,5=gpu; scan:4=gpu; join:1,2,3,4,5=cpu; preagg:1,2,3,4,5=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 3 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q020",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 6.074,
+        "L2": 6.047,
+        "L3": 6.085,
+        "L4": 6.17
+      },
+      "maps": {
+        "L2": "scan:2=gpu; scan:3=gpu; join:2,3=gpu; scan:5=gpu; join:2,3,5=gpu; scan:1=gpu; join:1,2,3,5=gpu; scan:4=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=gpu",
+        "L3": "",
+        "L4": "scan:2=gpu; scan:3=gpu; join:2,3=gpu; scan:5=gpu; join:2,3,5=gpu; scan:1=gpu; join:1,2,3,5=gpu; scan:4=gpu; join:1,2,3,4,5=cpu; preagg:1,2,3,4,5=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 3 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q021",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 5255.246,
+        "L2": 5280.133,
+        "L3": 5279.825,
+        "L4": 5246.234
+      },
+      "maps": {
+        "L2": "",
+        "L3": "scan:2=gpu; scan:3=gpu; join:2,3=gpu; scan:5=gpu; join:2,3,5=gpu; scan:1=gpu; join:1,2,3,5=gpu; scan:4=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=cpu",
+        "L4": "scan:2=gpu; scan:3=gpu; join:2,3=gpu; scan:5=gpu; join:2,3,5=gpu; scan:1=gpu; join:1,2,3,5=gpu; scan:4=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=cpu"
+      },
+      "guard": {
+        "L2": "跨设备 2 处 > 1，碎片化过度 → 用原生",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q022",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 10.492,
+        "L2": 10.457,
+        "L3": 10.504,
+        "L4": 10.564
+      },
+      "maps": {
+        "L2": "scan:2=gpu; scan:3=gpu; join:2,3=gpu; scan:5=gpu; join:2,3,5=gpu; scan:1=gpu; join:1,2,3,5=gpu; scan:4=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=gpu",
+        "L3": "scan:2=gpu; scan:3=gpu; join:2,3=gpu; scan:5=gpu; join:2,3,5=gpu; scan:1=gpu; join:1,2,3,5=gpu; scan:4=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=cpu",
+        "L4": "scan:2=gpu; scan:3=gpu; join:2,3=gpu; scan:5=gpu; join:2,3,5=gpu; scan:1=gpu; join:1,2,3,5=gpu; scan:4=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q023",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 5245.738,
+        "L2": 5248.11,
+        "L3": 5206.257,
+        "L4": 5245.344
+      },
+      "maps": {
+        "L2": "",
+        "L3": "scan:2=gpu; scan:3=gpu; join:2,3=gpu; scan:5=gpu; join:2,3,5=gpu; scan:1=gpu; join:1,2,3,5=gpu; scan:4=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=gpu",
+        "L4": "scan:2=gpu; scan:3=gpu; join:2,3=gpu; scan:5=gpu; join:2,3,5=gpu; scan:1=gpu; join:1,2,3,5=gpu; scan:4=gpu; join:1,2,3,4,5=gpu; preagg:1,2,3,4,5=gpu"
+      },
+      "guard": {
+        "L2": "跨设备 2 处 > 1，碎片化过度 → 用原生",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q024",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 730.858,
+        "L2": 728.358,
+        "L3": 718.07,
+        "L4": 721.052
+      },
+      "maps": {
+        "L2": "",
+        "L3": "",
+        "L4": "scan:4=gpu; scan:5=gpu; join:4,5=gpu; scan:8=gpu; join:4,5,8=gpu; scan:2=gpu; join:2,4,5,8=gpu; scan:6=gpu; join:2,4,5,6,8=gpu; scan:7=gpu; join:2,4,5,6,7,8=gpu; scan:1=gpu; join:1,2,4,5,6,7,8=gpu; scan:3=gpu; join:1,2,3,4,5,6,7,8=cpu; preagg:1,2,3,4,5,6,7,8=cpu"
+      },
+      "guard": {
+        "L2": "跨设备 2 处 > 1，碎片化过度 → 用原生",
+        "L3": "跨设备 3 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q025",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 189.296,
+        "L2": 188.247,
+        "L3": 188.088,
+        "L4": 189.207
+      },
+      "maps": {
+        "L2": "scan:4=gpu; scan:5=gpu; join:4,5=gpu; scan:8=gpu; join:4,5,8=gpu; scan:2=gpu; join:2,4,5,8=gpu; scan:6=gpu; join:2,4,5,6,8=gpu; scan:7=gpu; join:2,4,5,6,7,8=gpu; scan:1=gpu; join:1,2,4,5,6,7,8=gpu; scan:3=gpu; join:1,2,3,4,5,6,7,8=gpu; preagg:1,2,3,4,5,6,7,8=gpu",
+        "L3": "",
+        "L4": "scan:4=gpu; scan:5=gpu; join:4,5=gpu; scan:8=gpu; join:4,5,8=gpu; scan:2=gpu; join:2,4,5,8=gpu; scan:6=gpu; join:2,4,5,6,8=gpu; scan:7=gpu; join:2,4,5,6,7,8=gpu; scan:1=gpu; join:1,2,4,5,6,7,8=gpu; scan:3=gpu; join:1,2,3,4,5,6,7,8=cpu; preagg:1,2,3,4,5,6,7,8=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 5 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q026",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 1986.028,
+        "L2": 1981.954,
+        "L3": 1983.557,
+        "L4": 1982.174
+      },
+      "maps": {
+        "L2": "scan:3=gpu; scan:7=gpu; join:3,7=gpu; scan:1=gpu; join:1,3,7=gpu; scan:6=gpu; join:1,3,6,7=gpu; scan:2=gpu; join:1,2,3,6,7=gpu; scan:5=gpu; join:1,2,3,5,6,7=gpu; scan:4=gpu; join:1,2,3,4,5,6,7=gpu; scan:8=gpu; join:1,2,3,4,5,6,7,8=gpu; preagg:1,2,3,4,5,6,7,8=gpu",
+        "L3": "",
+        "L4": "scan:3=gpu; scan:7=gpu; join:3,7=gpu; scan:1=gpu; join:1,3,7=gpu; scan:6=gpu; join:1,3,6,7=gpu; scan:2=gpu; join:1,2,3,6,7=gpu; scan:5=gpu; join:1,2,3,5,6,7=gpu; scan:4=gpu; join:1,2,3,4,5,6,7=gpu; scan:8=gpu; join:1,2,3,4,5,6,7,8=gpu; preagg:1,2,3,4,5,6,7,8=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 3 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q027",
+      "n_ops": 14,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 913.285,
+        "L2": 911.929,
+        "L3": 909.2,
+        "L4": 916.33
+      },
+      "maps": {
+        "L2": "scan:4=gpu; scan:3=gpu; join:3,4=gpu; scan:7=gpu; join:3,4,7=gpu; scan:2=gpu; join:2,3,4,7=gpu; scan:6=gpu; join:2,3,4,6,7=gpu; scan:1=gpu; join:1,2,3,4,6,7=gpu; scan:5=gpu; join:1,2,3,4,5,6,7=gpu; preagg:1,2,3,4,5,6,7=gpu",
+        "L3": "",
+        "L4": "scan:4=gpu; scan:3=gpu; join:3,4=gpu; scan:7=gpu; join:3,4,7=gpu; scan:2=gpu; join:2,3,4,7=gpu; scan:6=gpu; join:2,3,4,6,7=gpu; scan:1=gpu; join:1,2,3,4,6,7=gpu; scan:5=gpu; join:1,2,3,4,5,6,7=gpu; preagg:1,2,3,4,5,6,7=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 5 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q028",
+      "n_ops": 14,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 95.382,
+        "L2": 96.368,
+        "L3": 96.198,
+        "L4": 96.94
+      },
+      "maps": {
+        "L2": "scan:4=gpu; scan:3=gpu; join:3,4=gpu; scan:7=gpu; join:3,4,7=gpu; scan:2=gpu; join:2,3,4,7=gpu; scan:1=gpu; join:1,2,3,4,7=gpu; scan:5=gpu; join:1,2,3,4,5,7=gpu; scan:6=gpu; join:1,2,3,4,5,6,7=gpu; preagg:1,2,3,4,5,6,7=gpu",
+        "L3": "",
+        "L4": "scan:4=gpu; scan:3=gpu; join:3,4=gpu; scan:7=gpu; join:3,4,7=gpu; scan:2=gpu; join:2,3,4,7=gpu; scan:1=gpu; join:1,2,3,4,7=gpu; scan:5=gpu; join:1,2,3,4,5,7=gpu; scan:6=gpu; join:1,2,3,4,5,6,7=cpu; preagg:1,2,3,4,5,6,7=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 7 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q029",
+      "n_ops": 14,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 2126.374,
+        "L2": 2092.978,
+        "L3": 2105.514,
+        "L4": 2138.795
+      },
+      "maps": {
+        "L2": "scan:1=gpu; scan:7=gpu; scan:4=gpu; scan:3=gpu; join:3,4=gpu; join:3,4,7=gpu; scan:6=gpu; scan:2=gpu; join:2,6=gpu; join:2,3,4,6,7=gpu; scan:5=gpu; join:2,3,4,5,6,7=gpu; join:1,2,3,4,5,6,7=gpu; preagg:1,2,3,4,5,6,7=gpu",
+        "L3": "scan:1=gpu; scan:7=gpu; scan:4=gpu; scan:3=gpu; join:3,4=gpu; join:3,4,7=gpu; scan:6=gpu; scan:2=gpu; join:2,6=gpu; join:2,3,4,6,7=gpu; scan:5=gpu; join:2,3,4,5,6,7=gpu; join:1,2,3,4,5,6,7=gpu; preagg:1,2,3,4,5,6,7=gpu",
+        "L4": "scan:1=gpu; scan:7=gpu; scan:4=gpu; scan:3=gpu; join:3,4=gpu; join:3,4,7=gpu; scan:6=gpu; scan:2=gpu; join:2,6=gpu; join:2,3,4,6,7=gpu; scan:5=gpu; join:2,3,4,5,6,7=gpu; join:1,2,3,4,5,6,7=gpu; preagg:1,2,3,4,5,6,7=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q030",
+      "n_ops": 14,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 730.579,
+        "L2": 732.381,
+        "L3": 731.038,
+        "L4": 739.511
+      },
+      "maps": {
+        "L2": "scan:1=gpu; scan:7=gpu; scan:4=gpu; scan:3=gpu; join:3,4=gpu; join:3,4,7=gpu; scan:6=gpu; scan:2=gpu; join:2,6=gpu; join:2,3,4,6,7=gpu; scan:5=gpu; join:2,3,4,5,6,7=gpu; join:1,2,3,4,5,6,7=gpu; preagg:1,2,3,4,5,6,7=gpu",
+        "L3": "scan:1=gpu; scan:7=gpu; scan:4=gpu; scan:3=gpu; join:3,4=gpu; join:3,4,7=gpu; scan:6=gpu; scan:2=gpu; join:2,6=gpu; join:2,3,4,6,7=gpu; scan:5=gpu; join:2,3,4,5,6,7=gpu; join:1,2,3,4,5,6,7=gpu; preagg:1,2,3,4,5,6,7=gpu",
+        "L4": "scan:1=gpu; scan:7=gpu; scan:4=gpu; scan:3=gpu; join:3,4=gpu; join:3,4,7=gpu; scan:6=gpu; scan:2=gpu; join:2,6=gpu; join:2,3,4,6,7=gpu; scan:5=gpu; join:2,3,4,5,6,7=gpu; join:1,2,3,4,5,6,7=gpu; preagg:1,2,3,4,5,6,7=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q031",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 164.715,
+        "L2": 166.304,
+        "L3": 164.692,
+        "L4": 165.036
+      },
+      "maps": {
+        "L2": "scan:6=gpu; scan:1=gpu; join:1,6=gpu; scan:3=gpu; join:1,3,6=gpu; scan:7=gpu; join:1,3,6,7=gpu; scan:8=gpu; join:1,3,6,7,8=gpu; scan:2=gpu; join:1,2,3,6,7,8=gpu; scan:5=gpu; join:1,2,3,5,6,7,8=gpu; scan:4=gpu; join:1,2,3,4,5,6,7,8=gpu; preagg:1,2,3,4,5,6,7,8=gpu",
+        "L3": "",
+        "L4": "scan:6=gpu; scan:1=gpu; join:1,6=gpu; scan:3=gpu; join:1,3,6=gpu; scan:7=gpu; join:1,3,6,7=gpu; scan:8=gpu; join:1,3,6,7,8=gpu; scan:2=gpu; join:1,2,3,6,7,8=gpu; scan:5=gpu; join:1,2,3,5,6,7,8=gpu; scan:4=gpu; join:1,2,3,4,5,6,7,8=cpu; preagg:1,2,3,4,5,6,7,8=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 9 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q032",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 162.479,
+        "L2": 160.456,
+        "L3": 162.515,
+        "L4": 161.944
+      },
+      "maps": {
+        "L2": "scan:6=gpu; scan:1=gpu; join:1,6=gpu; scan:3=gpu; join:1,3,6=gpu; scan:7=gpu; join:1,3,6,7=gpu; scan:5=gpu; join:1,3,5,6,7=gpu; scan:2=gpu; join:1,2,3,5,6,7=gpu; scan:4=gpu; join:1,2,3,4,5,6,7=gpu; scan:8=gpu; join:1,2,3,4,5,6,7,8=gpu; preagg:1,2,3,4,5,6,7,8=gpu",
+        "L3": "",
+        "L4": "scan:6=gpu; scan:1=gpu; join:1,6=gpu; scan:3=gpu; join:1,3,6=gpu; scan:7=gpu; join:1,3,6,7=gpu; scan:5=gpu; join:1,3,5,6,7=gpu; scan:2=gpu; join:1,2,3,5,6,7=gpu; scan:4=gpu; join:1,2,3,4,5,6,7=gpu; scan:8=gpu; join:1,2,3,4,5,6,7,8=cpu; preagg:1,2,3,4,5,6,7,8=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 9 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q033",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 259.593,
+        "L2": 259.156,
+        "L3": 259.444,
+        "L4": 257.785
+      },
+      "maps": {
+        "L2": "scan:1=gpu; scan:6=gpu; join:1,6=gpu; scan:3=gpu; join:1,3,6=gpu; scan:7=gpu; join:1,3,6,7=gpu; scan:2=gpu; join:1,2,3,6,7=gpu; scan:5=gpu; join:1,2,3,5,6,7=gpu; scan:4=gpu; join:1,2,3,4,5,6,7=gpu; scan:8=gpu; join:1,2,3,4,5,6,7,8=gpu; preagg:1,2,3,4,5,6,7,8=gpu",
+        "L3": "scan:1=gpu; scan:6=gpu; join:1,6=gpu; scan:3=gpu; join:1,3,6=gpu; scan:7=gpu; join:1,3,6,7=gpu; scan:2=gpu; join:1,2,3,6,7=gpu; scan:5=gpu; join:1,2,3,5,6,7=gpu; scan:4=gpu; join:1,2,3,4,5,6,7=gpu; scan:8=gpu; join:1,2,3,4,5,6,7,8=gpu; preagg:1,2,3,4,5,6,7,8=gpu",
+        "L4": "scan:1=gpu; scan:6=gpu; join:1,6=gpu; scan:3=gpu; join:1,3,6=gpu; scan:7=gpu; join:1,3,6,7=gpu; scan:2=gpu; join:1,2,3,6,7=gpu; scan:5=gpu; join:1,2,3,5,6,7=gpu; scan:4=gpu; join:1,2,3,4,5,6,7=gpu; scan:8=gpu; join:1,2,3,4,5,6,7,8=gpu; preagg:1,2,3,4,5,6,7,8=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q034",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 2448.967,
+        "L2": 2442.428,
+        "L3": 2447.54,
+        "L4": 2443.032
+      },
+      "maps": {
+        "L2": "scan:7=gpu; scan:3=gpu; join:3,7=gpu; scan:2=gpu; join:2,3,7=gpu; scan:6=gpu; join:2,3,6,7=gpu; scan:5=gpu; join:2,3,5,6,7=gpu; scan:4=gpu; join:2,3,4,5,6,7=gpu; scan:8=gpu; join:2,3,4,5,6,7,8=gpu; scan:1=gpu; join:1,2,3,4,5,6,7,8=gpu; preagg:1,2,3,4,5,6,7,8=gpu",
+        "L3": "scan:7=gpu; scan:3=gpu; join:3,7=gpu; scan:2=gpu; join:2,3,7=gpu; scan:6=gpu; join:2,3,6,7=gpu; scan:5=gpu; join:2,3,5,6,7=gpu; scan:4=gpu; join:2,3,4,5,6,7=gpu; scan:8=gpu; join:2,3,4,5,6,7,8=gpu; scan:1=gpu; join:1,2,3,4,5,6,7,8=gpu; preagg:1,2,3,4,5,6,7,8=gpu",
+        "L4": "scan:7=gpu; scan:3=gpu; join:3,7=gpu; scan:2=gpu; join:2,3,7=gpu; scan:6=gpu; join:2,3,6,7=gpu; scan:5=gpu; join:2,3,5,6,7=gpu; scan:4=gpu; join:2,3,4,5,6,7=gpu; scan:8=gpu; join:2,3,4,5,6,7,8=gpu; scan:1=gpu; join:1,2,3,4,5,6,7,8=gpu; preagg:1,2,3,4,5,6,7,8=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q035",
+      "n_ops": 14,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 258.397,
+        "L2": 258.941,
+        "L3": 258.759,
+        "L4": 257.389
+      },
+      "maps": {
+        "L2": "scan:5=gpu; scan:3=gpu; join:3,5=gpu; scan:7=gpu; join:3,5,7=gpu; scan:2=gpu; join:2,3,5,7=gpu; scan:6=gpu; join:2,3,5,6,7=gpu; scan:1=gpu; join:1,2,3,5,6,7=gpu; scan:4=gpu; join:1,2,3,4,5,6,7=gpu; preagg:1,2,3,4,5,6,7=gpu",
+        "L3": "",
+        "L4": "scan:5=gpu; scan:3=gpu; join:3,5=gpu; scan:7=gpu; join:3,5,7=gpu; scan:2=gpu; join:2,3,5,7=gpu; scan:6=gpu; join:2,3,5,6,7=gpu; scan:1=gpu; join:1,2,3,5,6,7=gpu; scan:4=gpu; join:1,2,3,4,5,6,7=gpu; preagg:1,2,3,4,5,6,7=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 3 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q036",
+      "n_ops": 14,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 143.846,
+        "L2": 143.072,
+        "L3": 142.741,
+        "L4": 144.53
+      },
+      "maps": {
+        "L2": "scan:5=gpu; scan:3=gpu; join:3,5=gpu; scan:7=gpu; join:3,5,7=gpu; scan:2=gpu; join:2,3,5,7=gpu; scan:6=gpu; join:2,3,5,6,7=gpu; scan:1=gpu; join:1,2,3,5,6,7=gpu; scan:4=gpu; join:1,2,3,4,5,6,7=gpu; preagg:1,2,3,4,5,6,7=gpu",
+        "L3": "",
+        "L4": "scan:5=gpu; scan:3=gpu; join:3,5=gpu; scan:7=gpu; join:3,5,7=gpu; scan:2=gpu; join:2,3,5,7=gpu; scan:6=gpu; join:2,3,5,6,7=gpu; scan:1=gpu; join:1,2,3,5,6,7=gpu; scan:4=gpu; join:1,2,3,4,5,6,7=gpu; preagg:1,2,3,4,5,6,7=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 2 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q037",
+      "n_ops": 14,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 1298.446,
+        "L2": 1296.445,
+        "L3": 1294.244,
+        "L4": 1298.385
+      },
+      "maps": {
+        "L2": "scan:5=gpu; scan:3=gpu; join:3,5=gpu; scan:2=gpu; scan:7=gpu; join:2,7=gpu; scan:1=gpu; join:1,2,7=gpu; join:1,2,3,5,7=gpu; scan:4=gpu; join:1,2,3,4,5,7=gpu; scan:6=gpu; join:1,2,3,4,5,6,7=gpu; preagg:1,2,3,4,5,6,7=gpu",
+        "L3": "scan:5=gpu; scan:3=gpu; join:3,5=gpu; scan:2=gpu; scan:7=gpu; join:2,7=gpu; scan:1=gpu; join:1,2,7=gpu; join:1,2,3,5,7=gpu; scan:4=gpu; join:1,2,3,4,5,7=gpu; scan:6=gpu; join:1,2,3,4,5,6,7=gpu; preagg:1,2,3,4,5,6,7=gpu",
+        "L4": "scan:5=gpu; scan:3=gpu; join:3,5=gpu; scan:2=gpu; scan:7=gpu; join:2,7=gpu; scan:1=gpu; join:1,2,7=gpu; join:1,2,3,5,7=gpu; scan:4=gpu; join:1,2,3,4,5,7=gpu; scan:6=gpu; join:1,2,3,4,5,6,7=gpu; preagg:1,2,3,4,5,6,7=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q038",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 32.259,
+        "L2": 32.274,
+        "L3": 32.334,
+        "L4": 32.246
+      },
+      "maps": {
+        "L2": "scan:4=gpu; scan:3=gpu; scan:6=gpu; join:3,6=gpu; scan:7=gpu; join:3,6,7=gpu; join:3,4,6,7=gpu; scan:8=gpu; join:3,4,6,7,8=gpu; scan:5=gpu; join:3,4,5,6,7,8=gpu; scan:1=gpu; join:1,3,4,5,6,7,8=gpu; scan:2=gpu; join:1,2,3,4,5,6,7,8=gpu; preagg:1,2,3,4,5,6,7,8=gpu",
+        "L3": "",
+        "L4": "scan:4=gpu; scan:3=gpu; scan:6=gpu; join:3,6=gpu; scan:7=gpu; join:3,6,7=gpu; join:3,4,6,7=gpu; scan:8=gpu; join:3,4,6,7,8=gpu; scan:5=gpu; join:3,4,5,6,7,8=gpu; scan:1=gpu; join:1,3,4,5,6,7,8=gpu; scan:2=gpu; join:1,2,3,4,5,6,7,8=cpu; preagg:1,2,3,4,5,6,7,8=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 8 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q039",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 17.028,
+        "L2": 16.918,
+        "L3": 16.927,
+        "L4": 16.89
+      },
+      "maps": {
+        "L2": "scan:4=gpu; scan:3=gpu; scan:6=gpu; join:3,6=gpu; scan:7=gpu; join:3,6,7=gpu; join:3,4,6,7=gpu; scan:8=gpu; join:3,4,6,7,8=gpu; scan:5=gpu; join:3,4,5,6,7,8=gpu; scan:1=gpu; join:1,3,4,5,6,7,8=gpu; scan:2=gpu; join:1,2,3,4,5,6,7,8=gpu; preagg:1,2,3,4,5,6,7,8=gpu",
+        "L3": "",
+        "L4": "scan:4=gpu; scan:3=gpu; scan:6=gpu; join:3,6=gpu; scan:7=gpu; join:3,6,7=gpu; join:3,4,6,7=gpu; scan:8=gpu; join:3,4,6,7,8=gpu; scan:5=gpu; join:3,4,5,6,7,8=gpu; scan:1=gpu; join:1,3,4,5,6,7,8=gpu; scan:2=gpu; join:1,2,3,4,5,6,7,8=cpu; preagg:1,2,3,4,5,6,7,8=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 8 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q040",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 131.78,
+        "L2": 129.805,
+        "L3": 127.094,
+        "L4": 120.324
+      },
+      "maps": {
+        "L2": "scan:6=gpu; scan:3=gpu; join:3,6=gpu; scan:7=gpu; join:3,6,7=gpu; scan:5=gpu; join:3,5,6,7=gpu; scan:2=gpu; join:2,3,5,6,7=gpu; scan:1=gpu; join:1,2,3,5,6,7=gpu; scan:4=gpu; join:1,2,3,4,5,6,7=gpu; scan:8=gpu; join:1,2,3,4,5,6,7,8=gpu; preagg:1,2,3,4,5,6,7,8=gpu",
+        "L3": "",
+        "L4": "scan:6=gpu; scan:3=gpu; join:3,6=gpu; scan:7=gpu; join:3,6,7=gpu; scan:5=gpu; join:3,5,6,7=gpu; scan:2=gpu; join:2,3,5,6,7=gpu; scan:1=gpu; join:1,2,3,5,6,7=gpu; scan:4=gpu; join:1,2,3,4,5,6,7=gpu; scan:8=gpu; join:1,2,3,4,5,6,7,8=cpu; preagg:1,2,3,4,5,6,7,8=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 5 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q041",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 113.19,
+        "L2": 123.631,
+        "L3": 117.131,
+        "L4": 121.079
+      },
+      "maps": {
+        "L2": "scan:6=gpu; scan:3=gpu; join:3,6=gpu; scan:7=gpu; join:3,6,7=gpu; scan:8=gpu; join:3,6,7,8=gpu; scan:5=gpu; join:3,5,6,7,8=gpu; scan:2=gpu; join:2,3,5,6,7,8=gpu; scan:1=gpu; join:1,2,3,5,6,7,8=gpu; scan:4=gpu; join:1,2,3,4,5,6,7,8=gpu; preagg:1,2,3,4,5,6,7,8=gpu",
+        "L3": "",
+        "L4": "scan:6=gpu; scan:3=gpu; join:3,6=gpu; scan:7=gpu; join:3,6,7=gpu; scan:8=gpu; join:3,6,7,8=gpu; scan:5=gpu; join:3,5,6,7,8=gpu; scan:2=gpu; join:2,3,5,6,7,8=gpu; scan:1=gpu; join:1,2,3,5,6,7,8=gpu; scan:4=gpu; join:1,2,3,4,5,6,7,8=gpu; preagg:1,2,3,4,5,6,7,8=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 6 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q042",
+      "n_ops": 14,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 262.272,
+        "L2": 264.646,
+        "L3": 263.641,
+        "L4": 262.022
+      },
+      "maps": {
+        "L2": "scan:4=gpu; scan:7=gpu; join:4,7=gpu; scan:5=gpu; join:4,5,7=gpu; scan:2=gpu; join:2,4,5,7=gpu; scan:8=gpu; join:2,4,5,7,8=gpu; scan:1=gpu; join:1,2,4,5,7,8=gpu; scan:6=gpu; join:1,2,4,5,6,7,8=gpu; preagg:1,2,4,5,6,7,8=gpu",
+        "L3": "scan:4=gpu; scan:7=gpu; join:4,7=gpu; scan:5=gpu; join:4,5,7=gpu; scan:2=gpu; join:2,4,5,7=gpu; scan:8=gpu; join:2,4,5,7,8=gpu; scan:1=gpu; join:1,2,4,5,7,8=gpu; scan:6=gpu; join:1,2,4,5,6,7,8=cpu; preagg:1,2,4,5,6,7,8=cpu",
+        "L4": "scan:4=gpu; scan:7=gpu; join:4,7=gpu; scan:5=gpu; join:4,5,7=gpu; scan:2=gpu; join:2,4,5,7=gpu; scan:8=gpu; join:2,4,5,7,8=gpu; scan:1=gpu; join:1,2,4,5,7,8=gpu; scan:6=gpu; join:1,2,4,5,6,7,8=gpu; preagg:1,2,4,5,6,7,8=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q043",
+      "n_ops": 14,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 38.868,
+        "L2": 38.519,
+        "L3": 37.239,
+        "L4": 40.69
+      },
+      "maps": {
+        "L2": "scan:7=gpu; scan:4=gpu; join:4,7=gpu; scan:8=gpu; join:4,7,8=gpu; scan:6=gpu; join:4,6,7,8=gpu; scan:5=gpu; join:4,5,6,7,8=gpu; scan:1=gpu; join:1,4,5,6,7,8=gpu; scan:2=gpu; join:1,2,4,5,6,7,8=gpu; preagg:1,2,4,5,6,7,8=gpu",
+        "L3": "",
+        "L4": "scan:7=gpu; scan:4=gpu; join:4,7=gpu; scan:8=gpu; join:4,7,8=gpu; scan:6=gpu; join:4,6,7,8=gpu; scan:5=gpu; join:4,5,6,7,8=gpu; scan:1=gpu; join:1,4,5,6,7,8=gpu; scan:2=gpu; join:1,2,4,5,6,7,8=cpu; preagg:1,2,4,5,6,7,8=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 3 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q044",
+      "n_ops": 14,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 388.391,
+        "L2": 388.461,
+        "L3": 390.743,
+        "L4": 391.589
+      },
+      "maps": {
+        "L2": "scan:7=gpu; scan:4=gpu; join:4,7=gpu; scan:8=gpu; join:4,7,8=gpu; scan:6=gpu; join:4,6,7,8=gpu; scan:5=gpu; join:4,5,6,7,8=gpu; scan:2=gpu; join:2,4,5,6,7,8=gpu; scan:1=gpu; join:1,2,4,5,6,7,8=gpu; preagg:1,2,4,5,6,7,8=gpu",
+        "L3": "",
+        "L4": "scan:7=gpu; scan:4=gpu; join:4,7=gpu; scan:8=gpu; join:4,7,8=gpu; scan:6=gpu; join:4,6,7,8=gpu; scan:5=gpu; join:4,5,6,7,8=gpu; scan:2=gpu; join:2,4,5,6,7,8=gpu; scan:1=gpu; join:1,2,4,5,6,7,8=gpu; preagg:1,2,4,5,6,7,8=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 3 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q045",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 757.046,
+        "L2": 760.395,
+        "L3": 757.044,
+        "L4": 762.246
+      },
+      "maps": {
+        "L2": "",
+        "L3": "scan:8=gpu; scan:4=gpu; join:4,8=gpu; scan:9=gpu; join:4,8,9=gpu; scan:5=gpu; join:4,5,8,9=gpu; scan:6=gpu; join:4,5,6,8,9=gpu; scan:2=gpu; join:2,4,5,6,8,9=gpu; scan:1=gpu; join:1,2,4,5,6,8,9=gpu; scan:7=gpu; join:1,2,4,5,6,7,8,9=gpu; preagg:1,2,4,5,6,7,8,9=cpu",
+        "L4": "scan:8=gpu; scan:4=gpu; join:4,8=gpu; scan:9=gpu; join:4,8,9=gpu; scan:5=gpu; join:4,5,8,9=gpu; scan:6=gpu; join:4,5,6,8,9=gpu; scan:2=gpu; join:2,4,5,6,8,9=gpu; scan:1=gpu; join:1,2,4,5,6,8,9=gpu; scan:7=gpu; join:1,2,4,5,6,7,8,9=gpu; preagg:1,2,4,5,6,7,8,9=gpu"
+      },
+      "guard": {
+        "L2": "跨设备 2 处 > 1，碎片化过度 → 用原生",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q046",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 364.284,
+        "L2": 363.213,
+        "L3": 361.125,
+        "L4": 361.325
+      },
+      "maps": {
+        "L2": "scan:8=gpu; scan:4=gpu; join:4,8=gpu; scan:9=gpu; join:4,8,9=gpu; scan:5=gpu; join:4,5,8,9=gpu; scan:6=gpu; join:4,5,6,8,9=gpu; scan:2=gpu; join:2,4,5,6,8,9=gpu; scan:1=gpu; join:1,2,4,5,6,8,9=gpu; scan:7=gpu; join:1,2,4,5,6,7,8,9=gpu; preagg:1,2,4,5,6,7,8,9=gpu",
+        "L3": "",
+        "L4": "scan:8=gpu; scan:4=gpu; join:4,8=gpu; scan:9=gpu; join:4,8,9=gpu; scan:5=gpu; join:4,5,8,9=gpu; scan:6=gpu; join:4,5,6,8,9=gpu; scan:2=gpu; join:2,4,5,6,8,9=gpu; scan:1=gpu; join:1,2,4,5,6,8,9=gpu; scan:7=gpu; join:1,2,4,5,6,7,8,9=gpu; preagg:1,2,4,5,6,7,8,9=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 5 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q047",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 349.159,
+        "L2": 350.557,
+        "L3": 348.81,
+        "L4": 349.735
+      },
+      "maps": {
+        "L2": "scan:8=gpu; scan:4=gpu; join:4,8=gpu; scan:9=gpu; join:4,8,9=gpu; scan:5=gpu; join:4,5,8,9=gpu; scan:6=gpu; join:4,5,6,8,9=gpu; scan:2=gpu; join:2,4,5,6,8,9=gpu; scan:1=gpu; join:1,2,4,5,6,8,9=gpu; scan:7=gpu; join:1,2,4,5,6,7,8,9=gpu; preagg:1,2,4,5,6,7,8,9=gpu",
+        "L3": "",
+        "L4": "scan:8=gpu; scan:4=gpu; join:4,8=gpu; scan:9=gpu; join:4,8,9=gpu; scan:5=gpu; join:4,5,8,9=gpu; scan:6=gpu; join:4,5,6,8,9=gpu; scan:2=gpu; join:2,4,5,6,8,9=gpu; scan:1=gpu; join:1,2,4,5,6,8,9=gpu; scan:7=gpu; join:1,2,4,5,6,7,8,9=gpu; preagg:1,2,4,5,6,7,8,9=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 5 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q048",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 2413.206,
+        "L2": 2393.085,
+        "L3": 2408.516,
+        "L4": 2400.548
+      },
+      "maps": {
+        "L2": "",
+        "L3": "scan:8=gpu; scan:4=gpu; join:4,8=gpu; scan:9=gpu; join:4,8,9=gpu; scan:5=gpu; join:4,5,8,9=gpu; scan:7=gpu; join:4,5,7,8,9=gpu; scan:6=gpu; join:4,5,6,7,8,9=gpu; scan:2=gpu; join:2,4,5,6,7,8,9=gpu; scan:1=gpu; join:1,2,4,5,6,7,8,9=gpu; preagg:1,2,4,5,6,7,8,9=gpu",
+        "L4": "scan:8=gpu; scan:4=gpu; join:4,8=gpu; scan:9=gpu; join:4,8,9=gpu; scan:5=gpu; join:4,5,8,9=gpu; scan:7=gpu; join:4,5,7,8,9=gpu; scan:6=gpu; join:4,5,6,7,8,9=gpu; scan:2=gpu; join:2,4,5,6,7,8,9=gpu; scan:1=gpu; join:1,2,4,5,6,7,8,9=gpu; preagg:1,2,4,5,6,7,8,9=gpu"
+      },
+      "guard": {
+        "L2": "跨设备 2 处 > 1，碎片化过度 → 用原生",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q049",
+      "n_ops": 14,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 293.263,
+        "L2": 293.651,
+        "L3": 294.081,
+        "L4": 293.033
+      },
+      "maps": {
+        "L2": "scan:2=gpu; scan:4=gpu; scan:3=gpu; scan:7=gpu; join:3,7=gpu; scan:8=gpu; join:3,7,8=gpu; join:3,4,7,8=gpu; scan:6=gpu; join:3,4,6,7,8=gpu; join:2,3,4,6,7,8=gpu; scan:5=gpu; join:2,3,4,5,6,7,8=gpu; preagg:2,3,4,5,6,7,8=gpu",
+        "L3": "",
+        "L4": "scan:2=gpu; scan:4=gpu; scan:3=gpu; scan:7=gpu; join:3,7=gpu; scan:8=gpu; join:3,7,8=gpu; join:3,4,7,8=gpu; scan:6=gpu; join:3,4,6,7,8=gpu; join:2,3,4,6,7,8=gpu; scan:5=gpu; join:2,3,4,5,6,7,8=gpu; preagg:2,3,4,5,6,7,8=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 7 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q050",
+      "n_ops": 14,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 127.855,
+        "L2": 125.831,
+        "L3": 127.001,
+        "L4": 127.07
+      },
+      "maps": {
+        "L2": "scan:3=gpu; scan:7=gpu; join:3,7=gpu; scan:8=gpu; join:3,7,8=gpu; scan:5=gpu; join:3,5,7,8=gpu; scan:2=gpu; join:2,3,5,7,8=gpu; scan:6=gpu; join:2,3,5,6,7,8=gpu; scan:4=gpu; join:2,3,4,5,6,7,8=gpu; preagg:2,3,4,5,6,7,8=gpu",
+        "L3": "",
+        "L4": "scan:3=gpu; scan:7=gpu; join:3,7=gpu; scan:8=gpu; join:3,7,8=gpu; scan:5=gpu; join:3,5,7,8=gpu; scan:2=gpu; join:2,3,5,7,8=gpu; scan:6=gpu; join:2,3,5,6,7,8=gpu; scan:4=gpu; join:2,3,4,5,6,7,8=cpu; preagg:2,3,4,5,6,7,8=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 5 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q051",
+      "n_ops": 14,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 533.705,
+        "L2": 531.601,
+        "L3": 538.488,
+        "L4": 532.16
+      },
+      "maps": {
+        "L2": "scan:2=gpu; scan:3=gpu; scan:7=gpu; join:3,7=gpu; scan:8=gpu; join:3,7,8=gpu; scan:4=gpu; join:3,4,7,8=gpu; scan:6=gpu; join:3,4,6,7,8=gpu; join:2,3,4,6,7,8=gpu; scan:5=gpu; join:2,3,4,5,6,7,8=gpu; preagg:2,3,4,5,6,7,8=gpu",
+        "L3": "",
+        "L4": "scan:2=gpu; scan:3=gpu; scan:7=gpu; join:3,7=gpu; scan:8=gpu; join:3,7,8=gpu; scan:4=gpu; join:3,4,7,8=gpu; scan:6=gpu; join:3,4,6,7,8=gpu; join:2,3,4,6,7,8=gpu; scan:5=gpu; join:2,3,4,5,6,7,8=gpu; preagg:2,3,4,5,6,7,8=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 5 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q052",
+      "n_ops": 18,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 190.453,
+        "L2": 189.824,
+        "L3": 189.955,
+        "L4": 190.072
+      },
+      "maps": {
+        "L2": "scan:6=gpu; scan:2=gpu; join:2,6=gpu; scan:1=gpu; join:1,2,6=gpu; scan:9=gpu; join:1,2,6,9=gpu; scan:7=gpu; join:1,2,6,7,9=gpu; scan:3=gpu; join:1,2,3,6,7,9=gpu; scan:4=gpu; join:1,2,3,4,6,7,9=gpu; scan:8=gpu; join:1,2,3,4,6,7,8,9=gpu; scan:5=gpu; join:1,2,3,4,5,6,7,8,9=gpu; preagg:1,2,3,4,5,6,7,8,9=gpu",
+        "L3": "",
+        "L4": "scan:6=gpu; scan:2=gpu; join:2,6=gpu; scan:1=gpu; join:1,2,6=gpu; scan:9=gpu; join:1,2,6,9=gpu; scan:7=gpu; join:1,2,6,7,9=gpu; scan:3=gpu; join:1,2,3,6,7,9=gpu; scan:4=gpu; join:1,2,3,4,6,7,9=gpu; scan:8=gpu; join:1,2,3,4,6,7,8,9=gpu; scan:5=gpu; join:1,2,3,4,5,6,7,8,9=gpu; preagg:1,2,3,4,5,6,7,8,9=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 5 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q053",
+      "n_ops": 18,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 18.395,
+        "L2": 18.533,
+        "L3": 20.243,
+        "L4": 18.438
+      },
+      "maps": {
+        "L2": "scan:2=gpu; scan:6=gpu; join:2,6=gpu; scan:1=gpu; join:1,2,6=gpu; scan:3=gpu; join:1,2,3,6=gpu; scan:9=gpu; join:1,2,3,6,9=gpu; scan:7=gpu; join:1,2,3,6,7,9=gpu; scan:4=gpu; join:1,2,3,4,6,7,9=gpu; scan:8=gpu; join:1,2,3,4,6,7,8,9=gpu; scan:5=gpu; join:1,2,3,4,5,6,7,8,9=gpu; preagg:1,2,3,4,5,6,7,8,9=gpu",
+        "L3": "",
+        "L4": "scan:2=gpu; scan:6=gpu; join:2,6=gpu; scan:1=gpu; join:1,2,6=gpu; scan:3=gpu; join:1,2,3,6=gpu; scan:9=gpu; join:1,2,3,6,9=gpu; scan:7=gpu; join:1,2,3,6,7,9=gpu; scan:4=gpu; join:1,2,3,4,6,7,9=gpu; scan:8=gpu; join:1,2,3,4,6,7,8,9=gpu; scan:5=gpu; join:1,2,3,4,5,6,7,8,9=gpu; preagg:1,2,3,4,5,6,7,8,9=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 11 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q054",
+      "n_ops": 18,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 298.652,
+        "L2": 298.38,
+        "L3": 299.24,
+        "L4": 298.375
+      },
+      "maps": {
+        "L2": "scan:7=gpu; scan:4=gpu; join:4,7=gpu; scan:1=gpu; join:1,4,7=gpu; scan:9=gpu; join:1,4,7,9=gpu; scan:6=gpu; join:1,4,6,7,9=gpu; scan:2=gpu; join:1,2,4,6,7,9=gpu; scan:3=gpu; join:1,2,3,4,6,7,9=gpu; scan:8=gpu; join:1,2,3,4,6,7,8,9=gpu; scan:5=gpu; join:1,2,3,4,5,6,7,8,9=gpu; preagg:1,2,3,4,5,6,7,8,9=gpu",
+        "L3": "",
+        "L4": "scan:7=gpu; scan:4=gpu; join:4,7=gpu; scan:1=gpu; join:1,4,7=gpu; scan:9=gpu; join:1,4,7,9=gpu; scan:6=gpu; join:1,4,6,7,9=gpu; scan:2=gpu; join:1,2,4,6,7,9=gpu; scan:3=gpu; join:1,2,3,4,6,7,9=gpu; scan:8=gpu; join:1,2,3,4,6,7,8,9=gpu; scan:5=gpu; join:1,2,3,4,5,6,7,8,9=gpu; preagg:1,2,3,4,5,6,7,8,9=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 8 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q055",
+      "n_ops": 18,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 383.305,
+        "L2": 380.718,
+        "L3": 381.961,
+        "L4": 384.992
+      },
+      "maps": {
+        "L2": "scan:7=gpu; scan:4=gpu; join:4,7=gpu; scan:9=gpu; join:4,7,9=gpu; scan:6=gpu; join:4,6,7,9=gpu; scan:2=gpu; join:2,4,6,7,9=gpu; scan:3=gpu; join:2,3,4,6,7,9=gpu; scan:8=gpu; join:2,3,4,6,7,8,9=gpu; scan:5=gpu; join:2,3,4,5,6,7,8,9=gpu; scan:1=gpu; join:1,2,3,4,5,6,7,8,9=gpu; preagg:1,2,3,4,5,6,7,8,9=gpu",
+        "L3": "",
+        "L4": "scan:7=gpu; scan:4=gpu; join:4,7=gpu; scan:9=gpu; join:4,7,9=gpu; scan:6=gpu; join:4,6,7,9=gpu; scan:2=gpu; join:2,4,6,7,9=gpu; scan:3=gpu; join:2,3,4,6,7,9=gpu; scan:8=gpu; join:2,3,4,6,7,8,9=gpu; scan:5=gpu; join:2,3,4,5,6,7,8,9=gpu; scan:1=gpu; join:1,2,3,4,5,6,7,8,9=gpu; preagg:1,2,3,4,5,6,7,8,9=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 4 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q056",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 188.431,
+        "L2": 186.696,
+        "L3": 187.23,
+        "L4": 188.374
+      },
+      "maps": {
+        "L2": "scan:4=gpu; scan:6=gpu; join:4,6=gpu; scan:8=gpu; join:4,6,8=gpu; scan:5=gpu; join:4,5,6,8=gpu; scan:3=gpu; join:3,4,5,6,8=gpu; scan:2=gpu; join:2,3,4,5,6,8=gpu; scan:7=gpu; join:2,3,4,5,6,7,8=gpu; scan:1=gpu; join:1,2,3,4,5,6,7,8=gpu; preagg:1,2,3,4,5,6,7,8=gpu",
+        "L3": "",
+        "L4": "scan:4=gpu; scan:6=gpu; join:4,6=gpu; scan:8=gpu; join:4,6,8=gpu; scan:5=gpu; join:4,5,6,8=gpu; scan:3=gpu; join:3,4,5,6,8=gpu; scan:2=gpu; join:2,3,4,5,6,8=gpu; scan:7=gpu; join:2,3,4,5,6,7,8=gpu; scan:1=gpu; join:1,2,3,4,5,6,7,8=gpu; preagg:1,2,3,4,5,6,7,8=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 12 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q057",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 11945.11,
+        "L2": 11965.544,
+        "L3": 12097.831,
+        "L4": 12227.518
+      },
+      "maps": {
+        "L2": "scan:4=gpu; scan:6=gpu; join:4,6=gpu; scan:8=gpu; join:4,6,8=gpu; scan:5=gpu; join:4,5,6,8=gpu; scan:3=gpu; join:3,4,5,6,8=gpu; scan:2=gpu; join:2,3,4,5,6,8=gpu; scan:7=gpu; join:2,3,4,5,6,7,8=gpu; scan:1=gpu; join:1,2,3,4,5,6,7,8=gpu; preagg:1,2,3,4,5,6,7,8=gpu",
+        "L3": "",
+        "L4": "scan:4=gpu; scan:6=gpu; join:4,6=gpu; scan:8=gpu; join:4,6,8=gpu; scan:5=gpu; join:4,5,6,8=gpu; scan:3=gpu; join:3,4,5,6,8=gpu; scan:2=gpu; join:2,3,4,5,6,8=gpu; scan:7=gpu; join:2,3,4,5,6,7,8=gpu; scan:1=gpu; join:1,2,3,4,5,6,7,8=gpu; preagg:1,2,3,4,5,6,7,8=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 2 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q058",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 1081.557,
+        "L2": 1073.361,
+        "L3": 1073.771,
+        "L4": 1080.395
+      },
+      "maps": {
+        "L2": "scan:4=gpu; scan:6=gpu; join:4,6=gpu; scan:8=gpu; join:4,6,8=gpu; scan:5=gpu; join:4,5,6,8=gpu; scan:3=gpu; join:3,4,5,6,8=gpu; scan:2=gpu; join:2,3,4,5,6,8=gpu; scan:7=gpu; join:2,3,4,5,6,7,8=gpu; scan:1=gpu; join:1,2,3,4,5,6,7,8=gpu; preagg:1,2,3,4,5,6,7,8=gpu",
+        "L3": "",
+        "L4": "scan:4=gpu; scan:6=gpu; join:4,6=gpu; scan:8=gpu; join:4,6,8=gpu; scan:5=gpu; join:4,5,6,8=gpu; scan:3=gpu; join:3,4,5,6,8=gpu; scan:2=gpu; join:2,3,4,5,6,8=gpu; scan:7=gpu; join:2,3,4,5,6,7,8=gpu; scan:1=gpu; join:1,2,3,4,5,6,7,8=gpu; preagg:1,2,3,4,5,6,7,8=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 4 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q059",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 882.36,
+        "L2": 882.694,
+        "L3": 883.762,
+        "L4": 882.688
+      },
+      "maps": {
+        "L2": "scan:4=gpu; scan:6=gpu; join:4,6=gpu; scan:8=gpu; join:4,6,8=gpu; scan:5=gpu; join:4,5,6,8=gpu; scan:3=gpu; join:3,4,5,6,8=gpu; scan:2=gpu; join:2,3,4,5,6,8=gpu; scan:7=gpu; join:2,3,4,5,6,7,8=gpu; scan:1=gpu; join:1,2,3,4,5,6,7,8=gpu; preagg:1,2,3,4,5,6,7,8=gpu",
+        "L3": "",
+        "L4": "scan:4=gpu; scan:6=gpu; join:4,6=gpu; scan:8=gpu; join:4,6,8=gpu; scan:5=gpu; join:4,5,6,8=gpu; scan:3=gpu; join:3,4,5,6,8=gpu; scan:2=gpu; join:2,3,4,5,6,8=gpu; scan:7=gpu; join:2,3,4,5,6,7,8=gpu; scan:1=gpu; join:1,2,3,4,5,6,7,8=gpu; preagg:1,2,3,4,5,6,7,8=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 4 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q060",
+      "n_ops": 14,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 8679.183,
+        "L2": 8723.167,
+        "L3": 8656.758,
+        "L4": 8747.181
+      },
+      "maps": {
+        "L2": "scan:3=gpu; scan:5=gpu; join:3,5=gpu; scan:7=gpu; join:3,5,7=gpu; scan:4=gpu; join:3,4,5,7=gpu; scan:2=gpu; join:2,3,4,5,7=gpu; scan:1=gpu; join:1,2,3,4,5,7=gpu; scan:6=gpu; join:1,2,3,4,5,6,7=gpu; preagg:1,2,3,4,5,6,7=gpu",
+        "L3": "",
+        "L4": "scan:3=gpu; scan:5=gpu; join:3,5=gpu; scan:7=gpu; join:3,5,7=gpu; scan:4=gpu; join:3,4,5,7=gpu; scan:2=gpu; join:2,3,4,5,7=gpu; scan:1=gpu; join:1,2,3,4,5,7=gpu; scan:6=gpu; join:1,2,3,4,5,6,7=gpu; preagg:1,2,3,4,5,6,7=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 4 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q061",
+      "n_ops": 14,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 6883.958,
+        "L2": 6869.601,
+        "L3": 6867.491,
+        "L4": 6886.027
+      },
+      "maps": {
+        "L2": "scan:3=gpu; scan:5=gpu; join:3,5=gpu; scan:1=gpu; join:1,3,5=gpu; scan:6=gpu; join:1,3,5,6=gpu; scan:7=gpu; join:1,3,5,6,7=gpu; scan:4=gpu; join:1,3,4,5,6,7=gpu; scan:2=gpu; join:1,2,3,4,5,6,7=gpu; preagg:1,2,3,4,5,6,7=gpu",
+        "L3": "",
+        "L4": "scan:3=gpu; scan:5=gpu; join:3,5=gpu; scan:1=gpu; join:1,3,5=gpu; scan:6=gpu; join:1,3,5,6=gpu; scan:7=gpu; join:1,3,5,6,7=gpu; scan:4=gpu; join:1,3,4,5,6,7=gpu; scan:2=gpu; join:1,2,3,4,5,6,7=gpu; preagg:1,2,3,4,5,6,7=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 5 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q062",
+      "n_ops": 14,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 6679.618,
+        "L2": 6695.109,
+        "L3": 6707.452,
+        "L4": 6681.344
+      },
+      "maps": {
+        "L2": "scan:3=gpu; scan:5=gpu; join:3,5=gpu; scan:1=gpu; join:1,3,5=gpu; scan:6=gpu; join:1,3,5,6=gpu; scan:4=gpu; join:1,3,4,5,6=gpu; scan:2=gpu; join:1,2,3,4,5,6=gpu; scan:7=gpu; join:1,2,3,4,5,6,7=gpu; preagg:1,2,3,4,5,6,7=gpu",
+        "L3": "",
+        "L4": "scan:3=gpu; scan:5=gpu; join:3,5=gpu; scan:1=gpu; join:1,3,5=gpu; scan:6=gpu; join:1,3,5,6=gpu; scan:4=gpu; join:1,3,4,5,6=gpu; scan:2=gpu; join:1,2,3,4,5,6=gpu; scan:7=gpu; join:1,2,3,4,5,6,7=cpu; preagg:1,2,3,4,5,6,7=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 5 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q063",
+      "n_ops": 14,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 6911.724,
+        "L2": 6938.454,
+        "L3": 6907.927,
+        "L4": 6844.349
+      },
+      "maps": {
+        "L2": "scan:3=gpu; scan:5=gpu; join:3,5=gpu; scan:1=gpu; join:1,3,5=gpu; scan:6=gpu; join:1,3,5,6=gpu; scan:4=gpu; join:1,3,4,5,6=gpu; scan:2=gpu; join:1,2,3,4,5,6=gpu; scan:7=gpu; join:1,2,3,4,5,6,7=gpu; preagg:1,2,3,4,5,6,7=gpu",
+        "L3": "",
+        "L4": "scan:3=gpu; scan:5=gpu; join:3,5=gpu; scan:1=gpu; join:1,3,5=gpu; scan:6=gpu; join:1,3,5,6=gpu; scan:4=gpu; join:1,3,4,5,6=gpu; scan:2=gpu; join:1,2,3,4,5,6=gpu; scan:7=gpu; join:1,2,3,4,5,6,7=cpu; preagg:1,2,3,4,5,6,7=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 5 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q064",
+      "n_ops": 14,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 8578.514,
+        "L2": 8659.457,
+        "L3": 8660.234,
+        "L4": 8656.08
+      },
+      "maps": {
+        "L2": "scan:3=gpu; scan:5=gpu; join:3,5=gpu; scan:7=gpu; join:3,5,7=gpu; scan:4=gpu; join:3,4,5,7=gpu; scan:2=gpu; join:2,3,4,5,7=gpu; scan:1=gpu; join:1,2,3,4,5,7=gpu; scan:6=gpu; join:1,2,3,4,5,6,7=gpu; preagg:1,2,3,4,5,6,7=gpu",
+        "L3": "",
+        "L4": "scan:3=gpu; scan:5=gpu; join:3,5=gpu; scan:7=gpu; join:3,5,7=gpu; scan:4=gpu; join:3,4,5,7=gpu; scan:2=gpu; join:2,3,4,5,7=gpu; scan:1=gpu; join:1,2,3,4,5,7=gpu; scan:6=gpu; join:1,2,3,4,5,6,7=gpu; preagg:1,2,3,4,5,6,7=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 4 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q065",
+      "n_ops": 14,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 8323.9,
+        "L2": 8236.387,
+        "L3": 8319.865,
+        "L4": 8273.214
+      },
+      "maps": {
+        "L2": "scan:3=gpu; scan:5=gpu; join:3,5=gpu; scan:7=gpu; join:3,5,7=gpu; scan:1=gpu; join:1,3,5,7=gpu; scan:6=gpu; join:1,3,5,6,7=gpu; scan:4=gpu; join:1,3,4,5,6,7=gpu; scan:2=gpu; join:1,2,3,4,5,6,7=gpu; preagg:1,2,3,4,5,6,7=gpu",
+        "L3": "scan:3=gpu; scan:5=gpu; join:3,5=gpu; scan:7=gpu; join:3,5,7=gpu; scan:1=gpu; join:1,3,5,7=gpu; scan:6=gpu; join:1,3,5,6,7=gpu; scan:4=gpu; join:1,3,4,5,6,7=gpu; scan:2=gpu; join:1,2,3,4,5,6,7=gpu; preagg:1,2,3,4,5,6,7=gpu",
+        "L4": "scan:3=gpu; scan:5=gpu; join:3,5=gpu; scan:7=gpu; join:3,5,7=gpu; scan:1=gpu; join:1,3,5,7=gpu; scan:6=gpu; join:1,3,5,6,7=gpu; scan:4=gpu; join:1,3,4,5,6,7=gpu; scan:2=gpu; join:1,2,3,4,5,6,7=gpu; preagg:1,2,3,4,5,6,7=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q066",
+      "n_ops": 12,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 2775.064,
+        "L2": 2794.366,
+        "L3": 2789.406,
+        "L4": 2801.908
+      },
+      "maps": {
+        "L2": "",
+        "L3": "scan:5=gpu; scan:3=gpu; join:3,5=gpu; scan:4=gpu; join:3,4,5=gpu; scan:1=gpu; join:1,3,4,5=gpu; scan:6=gpu; join:1,3,4,5,6=gpu; scan:7=gpu; join:1,3,4,5,6,7=cpu; preagg:1,3,4,5,6,7=cpu",
+        "L4": "scan:5=gpu; scan:3=gpu; join:3,5=gpu; scan:4=gpu; join:3,4,5=gpu; scan:1=gpu; join:1,3,4,5=gpu; scan:6=gpu; join:1,3,4,5,6=gpu; scan:7=gpu; join:1,3,4,5,6,7=gpu; preagg:1,3,4,5,6,7=gpu"
+      },
+      "guard": {
+        "L2": "跨设备 2 处 > 1，碎片化过度 → 用原生",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q067",
+      "n_ops": 12,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 130.091,
+        "L2": 131.237,
+        "L3": 130.865,
+        "L4": 130.593
+      },
+      "maps": {
+        "L2": "scan:5=gpu; scan:3=gpu; join:3,5=gpu; scan:7=gpu; join:3,5,7=gpu; scan:4=gpu; join:3,4,5,7=gpu; scan:1=gpu; join:1,3,4,5,7=gpu; scan:6=gpu; join:1,3,4,5,6,7=gpu; preagg:1,3,4,5,6,7=gpu",
+        "L3": "",
+        "L4": "scan:5=gpu; scan:3=gpu; join:3,5=gpu; scan:7=gpu; join:3,5,7=gpu; scan:4=gpu; join:3,4,5,7=gpu; scan:1=gpu; join:1,3,4,5,7=gpu; scan:6=gpu; join:1,3,4,5,6,7=cpu; preagg:1,3,4,5,6,7=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 3 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q068",
+      "n_ops": 12,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 3725.373,
+        "L2": 3721.432,
+        "L3": 3721.243,
+        "L4": 3713.996
+      },
+      "maps": {
+        "L2": "scan:5=gpu; scan:3=gpu; join:3,5=gpu; scan:4=gpu; join:3,4,5=gpu; scan:7=gpu; join:3,4,5,7=gpu; scan:1=gpu; join:1,3,4,5,7=gpu; scan:6=gpu; join:1,3,4,5,6,7=gpu; preagg:1,3,4,5,6,7=gpu",
+        "L3": "",
+        "L4": "scan:5=gpu; scan:3=gpu; join:3,5=gpu; scan:4=gpu; join:3,4,5=gpu; scan:7=gpu; join:3,4,5,7=gpu; scan:1=gpu; join:1,3,4,5,7=gpu; scan:6=gpu; join:1,3,4,5,6,7=gpu; preagg:1,3,4,5,6,7=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 5 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q069",
+      "n_ops": 20,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 166.7,
+        "L2": 166.061,
+        "L3": 165.176,
+        "L4": 165.919
+      },
+      "maps": {
+        "L2": "scan:8=gpu; scan:1=gpu; join:1,8=gpu; scan:3=gpu; join:1,3,8=gpu; scan:9=gpu; join:1,3,8,9=gpu; scan:2=gpu; join:1,2,3,8,9=gpu; scan:10=gpu; join:1,2,3,8,9,10=gpu; scan:6=gpu; join:1,2,3,6,8,9,10=gpu; scan:4=gpu; join:1,2,3,4,6,8,9,10=gpu; scan:7=gpu; join:1,2,3,4,6,7,8,9,10=gpu; scan:5=gpu; join:1,2,3,4,5,6,7,8,9,10=gpu; preagg:1,2,3,4,5,6,7,8,9,10=gpu",
+        "L3": "",
+        "L4": "scan:8=gpu; scan:1=gpu; join:1,8=gpu; scan:3=gpu; join:1,3,8=gpu; scan:9=gpu; join:1,3,8,9=gpu; scan:2=gpu; join:1,2,3,8,9=gpu; scan:10=gpu; join:1,2,3,8,9,10=gpu; scan:6=gpu; join:1,2,3,6,8,9,10=gpu; scan:4=gpu; join:1,2,3,4,6,8,9,10=gpu; scan:7=gpu; join:1,2,3,4,6,7,8,9,10=gpu; scan:5=gpu; join:1,2,3,4,5,6,7,8,9,10=cpu; preagg:1,2,3,4,5,6,7,8,9,10=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 13 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q070",
+      "n_ops": 20,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 72.703,
+        "L2": 72.927,
+        "L3": 73.135,
+        "L4": 71.97
+      },
+      "maps": {
+        "L2": "scan:10=gpu; scan:6=gpu; join:6,10=gpu; scan:3=gpu; join:3,6,10=gpu; scan:1=gpu; join:1,3,6,10=gpu; scan:9=gpu; join:1,3,6,9,10=gpu; scan:2=gpu; join:1,2,3,6,9,10=gpu; scan:4=gpu; join:1,2,3,4,6,9,10=gpu; scan:7=gpu; join:1,2,3,4,6,7,9,10=gpu; scan:5=gpu; join:1,2,3,4,5,6,7,9,10=gpu; scan:8=gpu; join:1,2,3,4,5,6,7,8,9,10=gpu; preagg:1,2,3,4,5,6,7,8,9,10=gpu",
+        "L3": "",
+        "L4": "scan:10=gpu; scan:6=gpu; join:6,10=gpu; scan:3=gpu; join:3,6,10=gpu; scan:1=gpu; join:1,3,6,10=gpu; scan:9=gpu; join:1,3,6,9,10=gpu; scan:2=gpu; join:1,2,3,6,9,10=gpu; scan:4=gpu; join:1,2,3,4,6,9,10=gpu; scan:7=gpu; join:1,2,3,4,6,7,9,10=gpu; scan:5=gpu; join:1,2,3,4,5,6,7,9,10=gpu; scan:8=gpu; join:1,2,3,4,5,6,7,8,9,10=cpu; preagg:1,2,3,4,5,6,7,8,9,10=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 15 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q071",
+      "n_ops": 20,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 1281.508,
+        "L2": 1281.592,
+        "L3": 1278.544,
+        "L4": 1282.791
+      },
+      "maps": {
+        "L2": "scan:5=gpu; scan:9=gpu; scan:3=gpu; join:3,9=gpu; scan:2=gpu; join:2,3,9=gpu; scan:8=gpu; join:2,3,8,9=gpu; scan:10=gpu; join:2,3,8,9,10=gpu; scan:7=gpu; join:2,3,7,8,9,10=gpu; join:2,3,5,7,8,9,10=gpu; scan:6=gpu; join:2,3,5,6,7,8,9,10=gpu; scan:4=gpu; join:2,3,4,5,6,7,8,9,10=gpu; scan:1=gpu; join:1,2,3,4,5,6,7,8,9,10=gpu; preagg:1,2,3,4,5,6,7,8,9,10=gpu",
+        "L3": "",
+        "L4": "scan:5=gpu; scan:9=gpu; scan:3=gpu; join:3,9=gpu; scan:2=gpu; join:2,3,9=gpu; scan:8=gpu; join:2,3,8,9=gpu; scan:10=gpu; join:2,3,8,9,10=gpu; scan:7=gpu; join:2,3,7,8,9,10=gpu; join:2,3,5,7,8,9,10=gpu; scan:6=gpu; join:2,3,5,6,7,8,9,10=gpu; scan:4=gpu; join:2,3,4,5,6,7,8,9,10=gpu; scan:1=gpu; join:1,2,3,4,5,6,7,8,9,10=gpu; preagg:1,2,3,4,5,6,7,8,9,10=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 7 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q072",
+      "n_ops": 20,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 3578.747,
+        "L2": 3646.747,
+        "L3": 3573.764,
+        "L4": 3676.519
+      },
+      "maps": {
+        "L2": "",
+        "L3": "scan:10=gpu; scan:9=gpu; scan:3=gpu; join:3,9=gpu; join:3,9,10=gpu; scan:2=gpu; join:2,3,9,10=gpu; scan:8=gpu; join:2,3,8,9,10=gpu; scan:7=gpu; join:2,3,7,8,9,10=gpu; scan:5=gpu; join:2,3,5,7,8,9,10=gpu; scan:6=gpu; join:2,3,5,6,7,8,9,10=gpu; scan:4=gpu; join:2,3,4,5,6,7,8,9,10=gpu; scan:1=gpu; join:1,2,3,4,5,6,7,8,9,10=gpu; preagg:1,2,3,4,5,6,7,8,9,10=gpu",
+        "L4": "scan:10=gpu; scan:9=gpu; scan:3=gpu; join:3,9=gpu; join:3,9,10=gpu; scan:2=gpu; join:2,3,9,10=gpu; scan:8=gpu; join:2,3,8,9,10=gpu; scan:7=gpu; join:2,3,7,8,9,10=gpu; scan:5=gpu; join:2,3,5,7,8,9,10=gpu; scan:6=gpu; join:2,3,5,6,7,8,9,10=gpu; scan:4=gpu; join:2,3,4,5,6,7,8,9,10=gpu; scan:1=gpu; join:1,2,3,4,5,6,7,8,9,10=gpu; preagg:1,2,3,4,5,6,7,8,9,10=gpu"
+      },
+      "guard": {
+        "L2": "跨设备 2 处 > 1，碎片化过度 → 用原生",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q073",
+      "n_ops": 18,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 2548.022,
+        "L2": 2547.425,
+        "L3": 2549.418,
+        "L4": 2523.899
+      },
+      "maps": {
+        "L2": "scan:7=gpu; scan:3=gpu; scan:6=gpu; scan:8=gpu; join:6,8=gpu; scan:1=gpu; join:1,6,8=gpu; join:1,3,6,8=gpu; scan:10=gpu; join:1,3,6,8,10=gpu; join:1,3,6,7,8,10=gpu; scan:5=gpu; join:1,3,5,6,7,8,10=gpu; scan:4=gpu; join:1,3,4,5,6,7,8,10=gpu; scan:9=gpu; join:1,3,4,5,6,7,8,9,10=gpu; preagg:1,3,4,5,6,7,8,9,10=gpu",
+        "L3": "",
+        "L4": "scan:7=gpu; scan:3=gpu; scan:6=gpu; scan:8=gpu; join:6,8=gpu; scan:1=gpu; join:1,6,8=gpu; join:1,3,6,8=gpu; scan:10=gpu; join:1,3,6,8,10=gpu; join:1,3,6,7,8,10=gpu; scan:5=gpu; join:1,3,5,6,7,8,10=gpu; scan:4=gpu; join:1,3,4,5,6,7,8,10=gpu; scan:9=gpu; join:1,3,4,5,6,7,8,9,10=cpu; preagg:1,3,4,5,6,7,8,9,10=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 8 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q074",
+      "n_ops": 18,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 2005.085,
+        "L2": 1997.087,
+        "L3": 2009.155,
+        "L4": 1997.633
+      },
+      "maps": {
+        "L2": "scan:3=gpu; scan:7=gpu; scan:6=gpu; scan:8=gpu; join:6,8=gpu; scan:10=gpu; join:6,8,10=gpu; join:6,7,8,10=gpu; scan:1=gpu; join:1,6,7,8,10=gpu; join:1,3,6,7,8,10=gpu; scan:5=gpu; join:1,3,5,6,7,8,10=gpu; scan:9=gpu; join:1,3,5,6,7,8,9,10=gpu; scan:4=gpu; join:1,3,4,5,6,7,8,9,10=gpu; preagg:1,3,4,5,6,7,8,9,10=gpu",
+        "L3": "",
+        "L4": "scan:3=gpu; scan:7=gpu; scan:6=gpu; scan:8=gpu; join:6,8=gpu; scan:10=gpu; join:6,8,10=gpu; join:6,7,8,10=gpu; scan:1=gpu; join:1,6,7,8,10=gpu; join:1,3,6,7,8,10=gpu; scan:5=gpu; join:1,3,5,6,7,8,10=gpu; scan:9=gpu; join:1,3,5,6,7,8,9,10=gpu; scan:4=gpu; join:1,3,4,5,6,7,8,9,10=cpu; preagg:1,3,4,5,6,7,8,9,10=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 8 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q075",
+      "n_ops": 18,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 1089.955,
+        "L2": 1116.437,
+        "L3": 1098.305,
+        "L4": 1098.794
+      },
+      "maps": {
+        "L2": "scan:3=gpu; scan:7=gpu; scan:6=gpu; scan:8=gpu; join:6,8=gpu; scan:10=gpu; join:6,8,10=gpu; join:6,7,8,10=gpu; scan:1=gpu; join:1,6,7,8,10=gpu; join:1,3,6,7,8,10=gpu; scan:5=gpu; join:1,3,5,6,7,8,10=gpu; scan:4=gpu; join:1,3,4,5,6,7,8,10=gpu; scan:9=gpu; join:1,3,4,5,6,7,8,9,10=gpu; preagg:1,3,4,5,6,7,8,9,10=gpu",
+        "L3": "",
+        "L4": "scan:3=gpu; scan:7=gpu; scan:6=gpu; scan:8=gpu; join:6,8=gpu; scan:10=gpu; join:6,8,10=gpu; join:6,7,8,10=gpu; scan:1=gpu; join:1,6,7,8,10=gpu; join:1,3,6,7,8,10=gpu; scan:5=gpu; join:1,3,5,6,7,8,10=gpu; scan:4=gpu; join:1,3,4,5,6,7,8,10=gpu; scan:9=gpu; join:1,3,4,5,6,7,8,9,10=cpu; preagg:1,3,4,5,6,7,8,9,10=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 8 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q076",
+      "n_ops": 18,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 44.383,
+        "L2": 44.254,
+        "L3": 44.66,
+        "L4": 44.105
+      },
+      "maps": {
+        "L2": "scan:4=gpu; scan:3=gpu; scan:7=gpu; join:3,7=gpu; scan:8=gpu; join:3,7,8=gpu; join:3,4,7,8=gpu; scan:6=gpu; join:3,4,6,7,8=gpu; scan:5=gpu; join:3,4,5,6,7,8=gpu; scan:1=gpu; join:1,3,4,5,6,7,8=gpu; scan:2=gpu; join:1,2,3,4,5,6,7,8=gpu; scan:9=gpu; join:1,2,3,4,5,6,7,8,9=gpu; preagg:1,2,3,4,5,6,7,8,9=gpu",
+        "L3": "",
+        "L4": "scan:4=gpu; scan:3=gpu; scan:7=gpu; join:3,7=gpu; scan:8=gpu; join:3,7,8=gpu; join:3,4,7,8=gpu; scan:6=gpu; join:3,4,6,7,8=gpu; scan:5=gpu; join:3,4,5,6,7,8=gpu; scan:1=gpu; join:1,3,4,5,6,7,8=gpu; scan:2=gpu; join:1,2,3,4,5,6,7,8=gpu; scan:9=gpu; join:1,2,3,4,5,6,7,8,9=cpu; preagg:1,2,3,4,5,6,7,8,9=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 10 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q077",
+      "n_ops": 18,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 36.096,
+        "L2": 36.11,
+        "L3": 36.216,
+        "L4": 36.218
+      },
+      "maps": {
+        "L2": "scan:4=gpu; scan:3=gpu; scan:7=gpu; join:3,7=gpu; scan:8=gpu; join:3,7,8=gpu; join:3,4,7,8=gpu; scan:6=gpu; join:3,4,6,7,8=gpu; scan:5=gpu; join:3,4,5,6,7,8=gpu; scan:1=gpu; join:1,3,4,5,6,7,8=gpu; scan:2=gpu; join:1,2,3,4,5,6,7,8=gpu; scan:9=gpu; join:1,2,3,4,5,6,7,8,9=gpu; preagg:1,2,3,4,5,6,7,8,9=gpu",
+        "L3": "",
+        "L4": "scan:4=gpu; scan:3=gpu; scan:7=gpu; join:3,7=gpu; scan:8=gpu; join:3,7,8=gpu; join:3,4,7,8=gpu; scan:6=gpu; join:3,4,6,7,8=gpu; scan:5=gpu; join:3,4,5,6,7,8=gpu; scan:1=gpu; join:1,3,4,5,6,7,8=gpu; scan:2=gpu; join:1,2,3,4,5,6,7,8=gpu; scan:9=gpu; join:1,2,3,4,5,6,7,8,9=cpu; preagg:1,2,3,4,5,6,7,8,9=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 10 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q078",
+      "n_ops": 18,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 37.532,
+        "L2": 37.652,
+        "L3": 37.602,
+        "L4": 37.486
+      },
+      "maps": {
+        "L2": "scan:4=gpu; scan:3=gpu; scan:7=gpu; join:3,7=gpu; scan:8=gpu; join:3,7,8=gpu; join:3,4,7,8=gpu; scan:9=gpu; join:3,4,7,8,9=gpu; scan:5=gpu; join:3,4,5,7,8,9=gpu; scan:1=gpu; join:1,3,4,5,7,8,9=gpu; scan:2=gpu; join:1,2,3,4,5,7,8,9=gpu; scan:6=gpu; join:1,2,3,4,5,6,7,8,9=gpu; preagg:1,2,3,4,5,6,7,8,9=gpu",
+        "L3": "",
+        "L4": "scan:4=gpu; scan:3=gpu; scan:7=gpu; join:3,7=gpu; scan:8=gpu; join:3,7,8=gpu; join:3,4,7,8=gpu; scan:9=gpu; join:3,4,7,8,9=gpu; scan:5=gpu; join:3,4,5,7,8,9=gpu; scan:1=gpu; join:1,3,4,5,7,8,9=gpu; scan:2=gpu; join:1,2,3,4,5,7,8,9=gpu; scan:6=gpu; join:1,2,3,4,5,6,7,8,9=gpu; preagg:1,2,3,4,5,6,7,8,9=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 10 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q079",
+      "n_ops": 20,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 384.423,
+        "L2": 381.685,
+        "L3": 376.888,
+        "L4": 380.515
+      },
+      "maps": {
+        "L2": "scan:4=gpu; scan:5=gpu; scan:10=gpu; join:5,10=gpu; scan:11=gpu; join:5,10,11=gpu; scan:6=gpu; join:5,6,10,11=gpu; scan:9=gpu; join:5,6,9,10,11=gpu; join:4,5,6,9,10,11=gpu; scan:7=gpu; join:4,5,6,7,9,10,11=gpu; scan:1=gpu; join:1,4,5,6,7,9,10,11=gpu; scan:2=gpu; join:1,2,4,5,6,7,9,10,11=gpu; scan:8=gpu; join:1,2,4,5,6,7,8,9,10,11=gpu; preagg:1,2,4,5,6,7,8,9,10,11=gpu",
+        "L3": "",
+        "L4": "scan:4=gpu; scan:5=gpu; scan:10=gpu; join:5,10=gpu; scan:11=gpu; join:5,10,11=gpu; scan:6=gpu; join:5,6,10,11=gpu; scan:9=gpu; join:5,6,9,10,11=gpu; join:4,5,6,9,10,11=gpu; scan:7=gpu; join:4,5,6,7,9,10,11=gpu; scan:1=gpu; join:1,4,5,6,7,9,10,11=gpu; scan:2=gpu; join:1,2,4,5,6,7,9,10,11=gpu; scan:8=gpu; join:1,2,4,5,6,7,8,9,10,11=gpu; preagg:1,2,4,5,6,7,8,9,10,11=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 9 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q080",
+      "n_ops": 20,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 260.46,
+        "L2": 265.133,
+        "L3": 266.408,
+        "L4": 265.572
+      },
+      "maps": {
+        "L2": "scan:4=gpu; scan:5=gpu; scan:10=gpu; join:5,10=gpu; scan:11=gpu; join:5,10,11=gpu; scan:6=gpu; join:5,6,10,11=gpu; scan:9=gpu; join:5,6,9,10,11=gpu; join:4,5,6,9,10,11=gpu; scan:7=gpu; join:4,5,6,7,9,10,11=gpu; scan:1=gpu; join:1,4,5,6,7,9,10,11=gpu; scan:2=gpu; join:1,2,4,5,6,7,9,10,11=gpu; scan:8=gpu; join:1,2,4,5,6,7,8,9,10,11=gpu; preagg:1,2,4,5,6,7,8,9,10,11=gpu",
+        "L3": "",
+        "L4": "scan:4=gpu; scan:5=gpu; scan:10=gpu; join:5,10=gpu; scan:11=gpu; join:5,10,11=gpu; scan:6=gpu; join:5,6,10,11=gpu; scan:9=gpu; join:5,6,9,10,11=gpu; join:4,5,6,9,10,11=gpu; scan:7=gpu; join:4,5,6,7,9,10,11=gpu; scan:1=gpu; join:1,4,5,6,7,9,10,11=gpu; scan:2=gpu; join:1,2,4,5,6,7,9,10,11=gpu; scan:8=gpu; join:1,2,4,5,6,7,8,9,10,11=gpu; preagg:1,2,4,5,6,7,8,9,10,11=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 9 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q081",
+      "n_ops": 20,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 1187.053,
+        "L2": 1187.493,
+        "L3": 1177.083,
+        "L4": 1188.923
+      },
+      "maps": {
+        "L2": "scan:4=gpu; scan:5=gpu; scan:10=gpu; join:5,10=gpu; scan:11=gpu; join:5,10,11=gpu; scan:6=gpu; join:5,6,10,11=gpu; scan:9=gpu; join:5,6,9,10,11=gpu; join:4,5,6,9,10,11=gpu; scan:7=gpu; join:4,5,6,7,9,10,11=gpu; scan:1=gpu; join:1,4,5,6,7,9,10,11=gpu; scan:2=gpu; join:1,2,4,5,6,7,9,10,11=gpu; scan:8=gpu; join:1,2,4,5,6,7,8,9,10,11=gpu; preagg:1,2,4,5,6,7,8,9,10,11=gpu",
+        "L3": "",
+        "L4": "scan:4=gpu; scan:5=gpu; scan:10=gpu; join:5,10=gpu; scan:11=gpu; join:5,10,11=gpu; scan:6=gpu; join:5,6,10,11=gpu; scan:9=gpu; join:5,6,9,10,11=gpu; join:4,5,6,9,10,11=gpu; scan:7=gpu; join:4,5,6,7,9,10,11=gpu; scan:1=gpu; join:1,4,5,6,7,9,10,11=gpu; scan:2=gpu; join:1,2,4,5,6,7,9,10,11=gpu; scan:8=gpu; join:1,2,4,5,6,7,8,9,10,11=gpu; preagg:1,2,4,5,6,7,8,9,10,11=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 9 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q082",
+      "n_ops": 20,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 727.38,
+        "L2": 726.766,
+        "L3": 725.525,
+        "L4": 732.536
+      },
+      "maps": {
+        "L2": "scan:4=gpu; scan:5=gpu; scan:10=gpu; join:5,10=gpu; scan:11=gpu; join:5,10,11=gpu; scan:6=gpu; join:5,6,10,11=gpu; scan:9=gpu; join:5,6,9,10,11=gpu; join:4,5,6,9,10,11=gpu; scan:8=gpu; join:4,5,6,8,9,10,11=gpu; scan:7=gpu; join:4,5,6,7,8,9,10,11=gpu; scan:1=gpu; join:1,4,5,6,7,8,9,10,11=gpu; scan:2=gpu; join:1,2,4,5,6,7,8,9,10,11=gpu; preagg:1,2,4,5,6,7,8,9,10,11=gpu",
+        "L3": "",
+        "L4": "scan:4=gpu; scan:5=gpu; scan:10=gpu; join:5,10=gpu; scan:11=gpu; join:5,10,11=gpu; scan:6=gpu; join:5,6,10,11=gpu; scan:9=gpu; join:5,6,9,10,11=gpu; join:4,5,6,9,10,11=gpu; scan:8=gpu; join:4,5,6,8,9,10,11=gpu; scan:7=gpu; join:4,5,6,7,8,9,10,11=gpu; scan:1=gpu; join:1,4,5,6,7,8,9,10,11=gpu; scan:2=gpu; join:1,2,4,5,6,7,8,9,10,11=gpu; preagg:1,2,4,5,6,7,8,9,10,11=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 9 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q083",
+      "n_ops": 22,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 223.184,
+        "L2": 221.359,
+        "L3": 224.987,
+        "L4": 223.624
+      },
+      "maps": {
+        "L2": "scan:7=gpu; scan:11=gpu; join:7,11=gpu; scan:1=gpu; scan:2=gpu; join:1,2=gpu; join:1,2,7,11=gpu; scan:9=gpu; join:1,2,7,9,11=gpu; scan:5=gpu; join:1,2,5,7,9,11=gpu; scan:10=gpu; join:1,2,5,7,9,10,11=gpu; scan:8=gpu; join:1,2,5,7,8,9,10,11=gpu; scan:3=gpu; join:1,2,3,5,7,8,9,10,11=gpu; scan:4=gpu; join:1,2,3,4,5,7,8,9,10,11=gpu; scan:6=gpu; join:1,2,3,4,5,6,7,8,9,10,11=gpu; preagg:1,2,3,4,5,6,7,8,9,10,11=gpu",
+        "L3": "",
+        "L4": "scan:7=gpu; scan:11=gpu; join:7,11=gpu; scan:1=gpu; scan:2=gpu; join:1,2=gpu; join:1,2,7,11=gpu; scan:9=gpu; join:1,2,7,9,11=gpu; scan:5=gpu; join:1,2,5,7,9,11=gpu; scan:10=gpu; join:1,2,5,7,9,10,11=gpu; scan:8=gpu; join:1,2,5,7,8,9,10,11=gpu; scan:3=gpu; join:1,2,3,5,7,8,9,10,11=gpu; scan:4=gpu; join:1,2,3,4,5,7,8,9,10,11=gpu; scan:6=gpu; join:1,2,3,4,5,6,7,8,9,10,11=cpu; preagg:1,2,3,4,5,6,7,8,9,10,11=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 7 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q084",
+      "n_ops": 22,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 27.44,
+        "L2": 27.363,
+        "L3": 27.428,
+        "L4": 27.371
+      },
+      "maps": {
+        "L2": "scan:2=gpu; scan:7=gpu; scan:6=gpu; scan:10=gpu; join:6,10=gpu; scan:11=gpu; join:6,10,11=gpu; join:6,7,10,11=gpu; scan:1=gpu; join:1,6,7,10,11=gpu; join:1,2,6,7,10,11=gpu; scan:8=gpu; join:1,2,6,7,8,10,11=gpu; scan:3=gpu; join:1,2,3,6,7,8,10,11=gpu; scan:4=gpu; join:1,2,3,4,6,7,8,10,11=gpu; scan:9=gpu; join:1,2,3,4,6,7,8,9,10,11=gpu; scan:5=gpu; join:1,2,3,4,5,6,7,8,9,10,11=gpu; preagg:1,2,3,4,5,6,7,8,9,10,11=gpu",
+        "L3": "",
+        "L4": "scan:2=gpu; scan:7=gpu; scan:6=gpu; scan:10=gpu; join:6,10=gpu; scan:11=gpu; join:6,10,11=gpu; join:6,7,10,11=gpu; scan:1=gpu; join:1,6,7,10,11=gpu; join:1,2,6,7,10,11=gpu; scan:8=gpu; join:1,2,6,7,8,10,11=gpu; scan:3=gpu; join:1,2,3,6,7,8,10,11=gpu; scan:4=gpu; join:1,2,3,4,6,7,8,10,11=gpu; scan:9=gpu; join:1,2,3,4,6,7,8,9,10,11=gpu; scan:5=gpu; join:1,2,3,4,5,6,7,8,9,10,11=cpu; preagg:1,2,3,4,5,6,7,8,9,10,11=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 10 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q085",
+      "n_ops": 22,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 209.911,
+        "L2": 210.969,
+        "L3": 210.605,
+        "L4": 210.018
+      },
+      "maps": {
+        "L2": "scan:11=gpu; scan:1=gpu; scan:2=gpu; join:1,2=gpu; join:1,2,11=gpu; scan:7=gpu; join:1,2,7,11=gpu; scan:9=gpu; join:1,2,7,9,11=gpu; scan:5=gpu; join:1,2,5,7,9,11=gpu; scan:8=gpu; join:1,2,5,7,8,9,11=gpu; scan:3=gpu; join:1,2,3,5,7,8,9,11=gpu; scan:4=gpu; join:1,2,3,4,5,7,8,9,11=gpu; scan:10=gpu; join:1,2,3,4,5,7,8,9,10,11=gpu; scan:6=gpu; join:1,2,3,4,5,6,7,8,9,10,11=gpu; preagg:1,2,3,4,5,6,7,8,9,10,11=gpu",
+        "L3": "",
+        "L4": "scan:11=gpu; scan:1=gpu; scan:2=gpu; join:1,2=gpu; join:1,2,11=gpu; scan:7=gpu; join:1,2,7,11=gpu; scan:9=gpu; join:1,2,7,9,11=gpu; scan:5=gpu; join:1,2,5,7,9,11=gpu; scan:8=gpu; join:1,2,5,7,8,9,11=gpu; scan:3=gpu; join:1,2,3,5,7,8,9,11=gpu; scan:4=gpu; join:1,2,3,4,5,7,8,9,11=gpu; scan:10=gpu; join:1,2,3,4,5,7,8,9,10,11=gpu; scan:6=gpu; join:1,2,3,4,5,6,7,8,9,10,11=gpu; preagg:1,2,3,4,5,6,7,8,9,10,11=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 7 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q086",
+      "n_ops": 24,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 404.167,
+        "L2": 404.603,
+        "L3": 401.066,
+        "L4": 407.139
+      },
+      "maps": {
+        "L2": "scan:5=gpu; scan:6=gpu; scan:9=gpu; join:6,9=gpu; scan:12=gpu; join:6,9,12=gpu; scan:7=gpu; join:6,7,9,12=gpu; scan:4=gpu; join:4,6,7,9,12=gpu; scan:8=gpu; join:4,6,7,8,9,12=gpu; join:4,5,6,7,8,9,12=gpu; scan:3=gpu; join:3,4,5,6,7,8,9,12=gpu; scan:2=gpu; join:2,3,4,5,6,7,8,9,12=gpu; scan:10=gpu; join:2,3,4,5,6,7,8,9,10,12=gpu; scan:1=gpu; join:1,2,3,4,5,6,7,8,9,10,12=gpu; scan:11=gpu; join:1,2,3,4,5,6,7,8,9,10,11,12=gpu; preagg:1,2,3,4,5,6,7,8,9,10,11,12=gpu",
+        "L3": "",
+        "L4": "scan:5=gpu; scan:6=gpu; scan:9=gpu; join:6,9=gpu; scan:12=gpu; join:6,9,12=gpu; scan:7=gpu; join:6,7,9,12=gpu; scan:4=gpu; join:4,6,7,9,12=gpu; scan:8=gpu; join:4,6,7,8,9,12=gpu; join:4,5,6,7,8,9,12=gpu; scan:3=gpu; join:3,4,5,6,7,8,9,12=gpu; scan:2=gpu; join:2,3,4,5,6,7,8,9,12=gpu; scan:10=gpu; join:2,3,4,5,6,7,8,9,10,12=gpu; scan:1=gpu; join:1,2,3,4,5,6,7,8,9,10,12=gpu; scan:11=gpu; join:1,2,3,4,5,6,7,8,9,10,11,12=cpu; preagg:1,2,3,4,5,6,7,8,9,10,11,12=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 13 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q087",
+      "n_ops": 24,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 19.727,
+        "L2": 17.963,
+        "L3": 17.568,
+        "L4": 18.359
+      },
+      "maps": {
+        "L2": "scan:4=gpu; scan:7=gpu; join:4,7=gpu; scan:12=gpu; join:4,7,12=gpu; scan:9=gpu; join:4,7,9,12=gpu; scan:6=gpu; join:4,6,7,9,12=gpu; scan:3=gpu; join:3,4,6,7,9,12=gpu; scan:10=gpu; join:3,4,6,7,9,10,12=gpu; scan:2=gpu; join:2,3,4,6,7,9,10,12=gpu; scan:11=gpu; join:2,3,4,6,7,9,10,11,12=gpu; scan:1=gpu; join:1,2,3,4,6,7,9,10,11,12=gpu; scan:8=gpu; join:1,2,3,4,6,7,8,9,10,11,12=gpu; scan:5=gpu; join:1,2,3,4,5,6,7,8,9,10,11,12=gpu; preagg:1,2,3,4,5,6,7,8,9,10,11,12=gpu",
+        "L3": "",
+        "L4": "scan:4=gpu; scan:7=gpu; join:4,7=gpu; scan:12=gpu; join:4,7,12=gpu; scan:9=gpu; join:4,7,9,12=gpu; scan:6=gpu; join:4,6,7,9,12=gpu; scan:3=gpu; join:3,4,6,7,9,12=gpu; scan:10=gpu; join:3,4,6,7,9,10,12=gpu; scan:2=gpu; join:2,3,4,6,7,9,10,12=gpu; scan:11=gpu; join:2,3,4,6,7,9,10,11,12=gpu; scan:1=gpu; join:1,2,3,4,6,7,9,10,11,12=gpu; scan:8=gpu; join:1,2,3,4,6,7,8,9,10,11,12=gpu; scan:5=gpu; join:1,2,3,4,5,6,7,8,9,10,11,12=cpu; preagg:1,2,3,4,5,6,7,8,9,10,11,12=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 13 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q088",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 1843.351,
+        "L2": 1843.332,
+        "L3": 1828.212,
+        "L4": 1842.833
+      },
+      "maps": {
+        "L2": "scan:4=gpu; scan:7=gpu; join:4,7=gpu; scan:6=gpu; join:4,6,7=gpu; scan:3=gpu; join:3,4,6,7=gpu; scan:5=gpu; join:3,4,5,6,7=gpu; scan:1=gpu; join:1,3,4,5,6,7=gpu; scan:8=gpu; join:1,3,4,5,6,7,8=gpu; scan:9=gpu; join:1,3,4,5,6,7,8,9=gpu; preagg:1,3,4,5,6,7,8,9=gpu",
+        "L3": "",
+        "L4": "scan:4=gpu; scan:7=gpu; join:4,7=gpu; scan:6=gpu; join:4,6,7=gpu; scan:3=gpu; join:3,4,6,7=gpu; scan:5=gpu; join:3,4,5,6,7=gpu; scan:1=gpu; join:1,3,4,5,6,7=gpu; scan:8=gpu; join:1,3,4,5,6,7,8=gpu; scan:9=gpu; join:1,3,4,5,6,7,8,9=cpu; preagg:1,3,4,5,6,7,8,9=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 7 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q089",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 167.197,
+        "L2": 166.14,
+        "L3": 167.739,
+        "L4": 163.094
+      },
+      "maps": {
+        "L2": "scan:4=gpu; scan:7=gpu; join:4,7=gpu; scan:9=gpu; join:4,7,9=gpu; scan:1=gpu; join:1,4,7,9=gpu; scan:5=gpu; join:1,4,5,7,9=gpu; scan:3=gpu; join:1,3,4,5,7,9=gpu; scan:6=gpu; join:1,3,4,5,6,7,9=gpu; scan:8=gpu; join:1,3,4,5,6,7,8,9=gpu; preagg:1,3,4,5,6,7,8,9=gpu",
+        "L3": "",
+        "L4": "scan:4=gpu; scan:7=gpu; join:4,7=gpu; scan:9=gpu; join:4,7,9=gpu; scan:1=gpu; join:1,4,7,9=gpu; scan:5=gpu; join:1,4,5,7,9=gpu; scan:3=gpu; join:1,3,4,5,7,9=gpu; scan:6=gpu; join:1,3,4,5,6,7,9=gpu; scan:8=gpu; join:1,3,4,5,6,7,8,9=cpu; preagg:1,3,4,5,6,7,8,9=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 9 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q090",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 6503.783,
+        "L2": 6507.268,
+        "L3": 6505.247,
+        "L4": 6499.185
+      },
+      "maps": {
+        "L2": "scan:4=gpu; scan:7=gpu; join:4,7=gpu; scan:6=gpu; join:4,6,7=gpu; scan:3=gpu; join:3,4,6,7=gpu; scan:5=gpu; join:3,4,5,6,7=gpu; scan:1=gpu; join:1,3,4,5,6,7=gpu; scan:8=gpu; join:1,3,4,5,6,7,8=gpu; scan:9=gpu; join:1,3,4,5,6,7,8,9=gpu; preagg:1,3,4,5,6,7,8,9=gpu",
+        "L3": "",
+        "L4": "scan:4=gpu; scan:7=gpu; join:4,7=gpu; scan:6=gpu; join:4,6,7=gpu; scan:3=gpu; join:3,4,6,7=gpu; scan:5=gpu; join:3,4,5,6,7=gpu; scan:1=gpu; join:1,3,4,5,6,7=gpu; scan:8=gpu; join:1,3,4,5,6,7,8=gpu; scan:9=gpu; join:1,3,4,5,6,7,8,9=cpu; preagg:1,3,4,5,6,7,8,9=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 7 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q091",
+      "n_ops": 22,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 1374.504,
+        "L2": 1382.815,
+        "L3": 1384.214,
+        "L4": 1397.451
+      },
+      "maps": {
+        "L2": "scan:8=gpu; scan:6=gpu; scan:1=gpu; scan:3=gpu; join:1,3=gpu; scan:9=gpu; join:1,3,9=gpu; join:1,3,6,9=gpu; scan:12=gpu; join:1,3,6,9,12=gpu; join:1,3,6,8,9,12=gpu; scan:5=gpu; join:1,3,5,6,8,9,12=gpu; scan:11=gpu; join:1,3,5,6,8,9,11,12=gpu; scan:4=gpu; join:1,3,4,5,6,8,9,11,12=gpu; scan:10=gpu; join:1,3,4,5,6,8,9,10,11,12=gpu; scan:7=gpu; join:1,3,4,5,6,7,8,9,10,11,12=gpu; preagg:1,3,4,5,6,7,8,9,10,11,12=gpu",
+        "L3": "",
+        "L4": "scan:8=gpu; scan:6=gpu; scan:1=gpu; scan:3=gpu; join:1,3=gpu; scan:9=gpu; join:1,3,9=gpu; join:1,3,6,9=gpu; scan:12=gpu; join:1,3,6,9,12=gpu; join:1,3,6,8,9,12=gpu; scan:5=gpu; join:1,3,5,6,8,9,12=gpu; scan:11=gpu; join:1,3,5,6,8,9,11,12=gpu; scan:4=gpu; join:1,3,4,5,6,8,9,11,12=gpu; scan:10=gpu; join:1,3,4,5,6,8,9,10,11,12=gpu; scan:7=gpu; join:1,3,4,5,6,7,8,9,10,11,12=gpu; preagg:1,3,4,5,6,7,8,9,10,11,12=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 8 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q092",
+      "n_ops": 22,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 157.12,
+        "L2": 157.309,
+        "L3": 158.306,
+        "L4": 157.328
+      },
+      "maps": {
+        "L2": "scan:3=gpu; scan:8=gpu; scan:6=gpu; scan:7=gpu; scan:10=gpu; join:7,10=gpu; scan:9=gpu; join:7,9,10=gpu; join:6,7,9,10=gpu; scan:12=gpu; join:6,7,9,10,12=gpu; join:6,7,8,9,10,12=gpu; scan:5=gpu; join:5,6,7,8,9,10,12=gpu; scan:4=gpu; join:4,5,6,7,8,9,10,12=gpu; scan:11=gpu; join:4,5,6,7,8,9,10,11,12=gpu; scan:1=gpu; join:1,4,5,6,7,8,9,10,11,12=gpu; join:1,3,4,5,6,7,8,9,10,11,12=gpu; preagg:1,3,4,5,6,7,8,9,10,11,12=gpu",
+        "L3": "",
+        "L4": "scan:3=gpu; scan:8=gpu; scan:6=gpu; scan:7=gpu; scan:10=gpu; join:7,10=gpu; scan:9=gpu; join:7,9,10=gpu; join:6,7,9,10=gpu; scan:12=gpu; join:6,7,9,10,12=gpu; join:6,7,8,9,10,12=gpu; scan:5=gpu; join:5,6,7,8,9,10,12=gpu; scan:4=gpu; join:4,5,6,7,8,9,10,12=gpu; scan:11=gpu; join:4,5,6,7,8,9,10,11,12=gpu; scan:1=gpu; join:1,4,5,6,7,8,9,10,11,12=gpu; join:1,3,4,5,6,7,8,9,10,11,12=cpu; preagg:1,3,4,5,6,7,8,9,10,11,12=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 12 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q093",
+      "n_ops": 22,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 1856.95,
+        "L2": 1859.005,
+        "L3": 1849.666,
+        "L4": 1854.86
+      },
+      "maps": {
+        "L2": "scan:8=gpu; scan:1=gpu; scan:3=gpu; join:1,3=gpu; scan:9=gpu; join:1,3,9=gpu; scan:6=gpu; join:1,3,6,9=gpu; scan:12=gpu; join:1,3,6,9,12=gpu; join:1,3,6,8,9,12=gpu; scan:10=gpu; join:1,3,6,8,9,10,12=gpu; scan:7=gpu; join:1,3,6,7,8,9,10,12=gpu; scan:5=gpu; join:1,3,5,6,7,8,9,10,12=gpu; scan:11=gpu; join:1,3,5,6,7,8,9,10,11,12=gpu; scan:4=gpu; join:1,3,4,5,6,7,8,9,10,11,12=gpu; preagg:1,3,4,5,6,7,8,9,10,11,12=gpu",
+        "L3": "",
+        "L4": "scan:8=gpu; scan:1=gpu; scan:3=gpu; join:1,3=gpu; scan:9=gpu; join:1,3,9=gpu; scan:6=gpu; join:1,3,6,9=gpu; scan:12=gpu; join:1,3,6,9,12=gpu; join:1,3,6,8,9,12=gpu; scan:10=gpu; join:1,3,6,8,9,10,12=gpu; scan:7=gpu; join:1,3,6,7,8,9,10,12=gpu; scan:5=gpu; join:1,3,5,6,7,8,9,10,12=gpu; scan:11=gpu; join:1,3,5,6,7,8,9,10,11,12=gpu; scan:4=gpu; join:1,3,4,5,6,7,8,9,10,11,12=gpu; preagg:1,3,4,5,6,7,8,9,10,11,12=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 5 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q094",
+      "n_ops": 22,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 12.502,
+        "L2": 12.489,
+        "L3": 12.484,
+        "L4": 12.418
+      },
+      "maps": {
+        "L2": "scan:1=gpu; scan:7=gpu; scan:11=gpu; join:7,11=gpu; join:1,7,11=gpu; scan:3=gpu; join:1,3,7,11=gpu; scan:12=gpu; join:1,3,7,11,12=gpu; scan:8=gpu; join:1,3,7,8,11,12=gpu; scan:5=gpu; join:1,3,5,7,8,11,12=gpu; scan:4=gpu; join:1,3,4,5,7,8,11,12=gpu; scan:9=gpu; join:1,3,4,5,7,8,9,11,12=gpu; scan:10=gpu; join:1,3,4,5,7,8,9,10,11,12=gpu; scan:6=gpu; join:1,3,4,5,6,7,8,9,10,11,12=gpu; preagg:1,3,4,5,6,7,8,9,10,11,12=gpu",
+        "L3": "scan:1=gpu; scan:7=gpu; scan:11=gpu; join:7,11=gpu; join:1,7,11=gpu; scan:3=gpu; join:1,3,7,11=gpu; scan:12=gpu; join:1,3,7,11,12=gpu; scan:8=gpu; join:1,3,7,8,11,12=gpu; scan:5=gpu; join:1,3,5,7,8,11,12=gpu; scan:4=gpu; join:1,3,4,5,7,8,11,12=gpu; scan:9=gpu; join:1,3,4,5,7,8,9,11,12=gpu; scan:10=gpu; join:1,3,4,5,7,8,9,10,11,12=gpu; scan:6=gpu; join:1,3,4,5,6,7,8,9,10,11,12=gpu; preagg:1,3,4,5,6,7,8,9,10,11,12=cpu",
+        "L4": "scan:1=gpu; scan:7=gpu; scan:11=gpu; join:7,11=gpu; join:1,7,11=gpu; scan:3=gpu; join:1,3,7,11=gpu; scan:12=gpu; join:1,3,7,11,12=gpu; scan:8=gpu; join:1,3,7,8,11,12=gpu; scan:5=gpu; join:1,3,5,7,8,11,12=gpu; scan:4=gpu; join:1,3,4,5,7,8,11,12=gpu; scan:9=gpu; join:1,3,4,5,7,8,9,11,12=gpu; scan:10=gpu; join:1,3,4,5,7,8,9,10,11,12=gpu; scan:6=gpu; join:1,3,4,5,6,7,8,9,10,11,12=gpu; preagg:1,3,4,5,6,7,8,9,10,11,12=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q095",
+      "n_ops": 22,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 5.557,
+        "L2": 5.605,
+        "L3": 5.556,
+        "L4": 5.563
+      },
+      "maps": {
+        "L2": "scan:1=gpu; scan:7=gpu; scan:11=gpu; join:7,11=gpu; join:1,7,11=gpu; scan:3=gpu; join:1,3,7,11=gpu; scan:12=gpu; join:1,3,7,11,12=gpu; scan:8=gpu; join:1,3,7,8,11,12=gpu; scan:5=gpu; join:1,3,5,7,8,11,12=gpu; scan:4=gpu; join:1,3,4,5,7,8,11,12=gpu; scan:9=gpu; join:1,3,4,5,7,8,9,11,12=gpu; scan:10=gpu; join:1,3,4,5,7,8,9,10,11,12=gpu; scan:6=gpu; join:1,3,4,5,6,7,8,9,10,11,12=gpu; preagg:1,3,4,5,6,7,8,9,10,11,12=gpu",
+        "L3": "",
+        "L4": "scan:1=gpu; scan:7=gpu; scan:11=gpu; join:7,11=gpu; join:1,7,11=gpu; scan:3=gpu; join:1,3,7,11=gpu; scan:12=gpu; join:1,3,7,11,12=gpu; scan:8=gpu; join:1,3,7,8,11,12=gpu; scan:5=gpu; join:1,3,5,7,8,11,12=gpu; scan:4=gpu; join:1,3,4,5,7,8,11,12=gpu; scan:9=gpu; join:1,3,4,5,7,8,9,11,12=gpu; scan:10=gpu; join:1,3,4,5,7,8,9,10,11,12=gpu; scan:6=gpu; join:1,3,4,5,6,7,8,9,10,11,12=gpu; preagg:1,3,4,5,6,7,8,9,10,11,12=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 5 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q096",
+      "n_ops": 22,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 18.338,
+        "L2": 18.243,
+        "L3": 18.232,
+        "L4": 18.299
+      },
+      "maps": {
+        "L2": "",
+        "L3": "scan:1=gpu; scan:7=gpu; scan:11=gpu; join:7,11=gpu; join:1,7,11=gpu; scan:3=gpu; join:1,3,7,11=gpu; scan:12=gpu; join:1,3,7,11,12=gpu; scan:8=gpu; join:1,3,7,8,11,12=gpu; scan:5=gpu; join:1,3,5,7,8,11,12=gpu; scan:4=gpu; join:1,3,4,5,7,8,11,12=gpu; scan:9=gpu; join:1,3,4,5,7,8,9,11,12=gpu; scan:10=gpu; join:1,3,4,5,7,8,9,10,11,12=gpu; scan:6=gpu; join:1,3,4,5,6,7,8,9,10,11,12=gpu; preagg:1,3,4,5,6,7,8,9,10,11,12=cpu",
+        "L4": "scan:1=gpu; scan:7=gpu; scan:11=gpu; join:7,11=gpu; join:1,7,11=gpu; scan:3=gpu; join:1,3,7,11=gpu; scan:12=gpu; join:1,3,7,11,12=gpu; scan:8=gpu; join:1,3,7,8,11,12=gpu; scan:5=gpu; join:1,3,5,7,8,11,12=gpu; scan:4=gpu; join:1,3,4,5,7,8,11,12=gpu; scan:9=gpu; join:1,3,4,5,7,8,9,11,12=gpu; scan:10=gpu; join:1,3,4,5,7,8,9,10,11,12=gpu; scan:6=gpu; join:1,3,4,5,6,7,8,9,10,11,12=gpu; preagg:1,3,4,5,6,7,8,9,10,11,12=cpu"
+      },
+      "guard": {
+        "L2": "跨设备 2 处 > 1，碎片化过度 → 用原生",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q097",
+      "n_ops": 24,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 559.052,
+        "L2": 556.729,
+        "L3": 552.384,
+        "L4": 554.605
+      },
+      "maps": {
+        "L2": "scan:7=gpu; scan:3=gpu; scan:9=gpu; scan:8=gpu; scan:13=gpu; join:8,13=gpu; scan:12=gpu; join:8,12,13=gpu; join:7,8,12,13=gpu; scan:14=gpu; join:7,8,12,13,14=gpu; join:7,8,9,12,13,14=gpu; scan:1=gpu; join:1,7,8,9,12,13,14=gpu; join:1,3,7,8,9,12,13,14=gpu; scan:10=gpu; join:1,3,7,8,9,10,12,13,14=gpu; scan:4=gpu; join:1,3,4,7,8,9,10,12,13,14=gpu; scan:5=gpu; join:1,3,4,5,7,8,9,10,12,13,14=gpu; scan:11=gpu; join:1,3,4,5,7,8,9,10,11,12,13,14=gpu; preagg:1,3,4,5,7,8,9,10,11,12,13,14=gpu",
+        "L3": "",
+        "L4": "scan:7=gpu; scan:3=gpu; scan:9=gpu; scan:8=gpu; scan:13=gpu; join:8,13=gpu; scan:12=gpu; join:8,12,13=gpu; join:7,8,12,13=gpu; scan:14=gpu; join:7,8,12,13,14=gpu; join:7,8,9,12,13,14=gpu; scan:1=gpu; join:1,7,8,9,12,13,14=gpu; join:1,3,7,8,9,12,13,14=gpu; scan:10=gpu; join:1,3,7,8,9,10,12,13,14=gpu; scan:4=gpu; join:1,3,4,7,8,9,10,12,13,14=gpu; scan:5=gpu; join:1,3,4,5,7,8,9,10,12,13,14=gpu; scan:11=gpu; join:1,3,4,5,7,8,9,10,11,12,13,14=gpu; preagg:1,3,4,5,7,8,9,10,11,12,13,14=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 11 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q098",
+      "n_ops": 24,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 754.406,
+        "L2": 755.678,
+        "L3": 754.135,
+        "L4": 753.309
+      },
+      "maps": {
+        "L2": "scan:3=gpu; scan:7=gpu; scan:8=gpu; scan:13=gpu; join:8,13=gpu; scan:12=gpu; join:8,12,13=gpu; join:7,8,12,13=gpu; scan:14=gpu; join:7,8,12,13,14=gpu; scan:9=gpu; join:7,8,9,12,13,14=gpu; scan:10=gpu; join:7,8,9,10,12,13,14=gpu; scan:4=gpu; join:4,7,8,9,10,12,13,14=gpu; scan:5=gpu; join:4,5,7,8,9,10,12,13,14=gpu; scan:11=gpu; join:4,5,7,8,9,10,11,12,13,14=gpu; scan:1=gpu; join:1,4,5,7,8,9,10,11,12,13,14=gpu; join:1,3,4,5,7,8,9,10,11,12,13,14=gpu; preagg:1,3,4,5,7,8,9,10,11,12,13,14=gpu",
+        "L3": "",
+        "L4": "scan:3=gpu; scan:7=gpu; scan:8=gpu; scan:13=gpu; join:8,13=gpu; scan:12=gpu; join:8,12,13=gpu; join:7,8,12,13=gpu; scan:14=gpu; join:7,8,12,13,14=gpu; scan:9=gpu; join:7,8,9,12,13,14=gpu; scan:10=gpu; join:7,8,9,10,12,13,14=gpu; scan:4=gpu; join:4,7,8,9,10,12,13,14=gpu; scan:5=gpu; join:4,5,7,8,9,10,12,13,14=gpu; scan:11=gpu; join:4,5,7,8,9,10,11,12,13,14=gpu; scan:1=gpu; join:1,4,5,7,8,9,10,11,12,13,14=gpu; join:1,3,4,5,7,8,9,10,11,12,13,14=gpu; preagg:1,3,4,5,7,8,9,10,11,12,13,14=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 10 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q099",
+      "n_ops": 24,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 878.167,
+        "L2": 876.691,
+        "L3": 877.51,
+        "L4": 882.196
+      },
+      "maps": {
+        "L2": "scan:8=gpu; scan:13=gpu; join:8,13=gpu; scan:14=gpu; join:8,13,14=gpu; scan:9=gpu; join:8,9,13,14=gpu; scan:1=gpu; join:1,8,9,13,14=gpu; scan:10=gpu; join:1,8,9,10,13,14=gpu; scan:4=gpu; join:1,4,8,9,10,13,14=gpu; scan:3=gpu; join:1,3,4,8,9,10,13,14=gpu; scan:11=gpu; join:1,3,4,8,9,10,11,13,14=gpu; scan:5=gpu; join:1,3,4,5,8,9,10,11,13,14=gpu; scan:7=gpu; join:1,3,4,5,7,8,9,10,11,13,14=gpu; scan:12=gpu; join:1,3,4,5,7,8,9,10,11,12,13,14=gpu; preagg:1,3,4,5,7,8,9,10,11,12,13,14=gpu",
+        "L3": "",
+        "L4": "scan:8=gpu; scan:13=gpu; join:8,13=gpu; scan:14=gpu; join:8,13,14=gpu; scan:9=gpu; join:8,9,13,14=gpu; scan:1=gpu; join:1,8,9,13,14=gpu; scan:10=gpu; join:1,8,9,10,13,14=gpu; scan:4=gpu; join:1,4,8,9,10,13,14=gpu; scan:3=gpu; join:1,3,4,8,9,10,13,14=gpu; scan:11=gpu; join:1,3,4,8,9,10,11,13,14=gpu; scan:5=gpu; join:1,3,4,5,8,9,10,11,13,14=gpu; scan:7=gpu; join:1,3,4,5,7,8,9,10,11,13,14=gpu; scan:12=gpu; join:1,3,4,5,7,8,9,10,11,12,13,14=gpu; preagg:1,3,4,5,7,8,9,10,11,12,13,14=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 13 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q100",
+      "n_ops": 30,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 61.567,
+        "L2": 61.629,
+        "L3": 61.513,
+        "L4": 61.49
+      },
+      "maps": {
+        "L2": "scan:9=gpu; scan:4=gpu; scan:10=gpu; scan:13=gpu; join:10,13=gpu; scan:17=gpu; join:10,13,17=gpu; scan:6=gpu; join:6,10,13,17=gpu; scan:14=gpu; join:6,10,13,14,17=gpu; scan:2=gpu; join:2,6,10,13,14,17=gpu; join:2,4,6,10,13,14,17=gpu; scan:1=gpu; join:1,2,4,6,10,13,14,17=gpu; scan:11=gpu; join:1,2,4,6,10,11,13,14,17=gpu; scan:7=gpu; join:1,2,4,6,7,10,11,13,14,17=gpu; scan:15=gpu; join:1,2,4,6,7,10,11,13,14,15,17=gpu; join:1,2,4,6,7,9,10,11,13,14,15,17=gpu; scan:5=gpu; join:1,2,4,5,6,7,9,10,11,13,14,15,17=gpu; scan:12=gpu; join:1,2,4,5,6,7,9,10,11,12,13,14,15,17=gpu; scan:16=gpu; join:1,2,4,5,6,7,9,10,11,12,13,14,15,16,17=gpu; preagg:1,2,4,5,6,7,9,10,11,12,13,14,15,16,17=gpu",
+        "L3": "",
+        "L4": "scan:9=gpu; scan:4=gpu; scan:10=gpu; scan:13=gpu; join:10,13=gpu; scan:17=gpu; join:10,13,17=gpu; scan:6=gpu; join:6,10,13,17=gpu; scan:14=gpu; join:6,10,13,14,17=gpu; scan:2=gpu; join:2,6,10,13,14,17=gpu; join:2,4,6,10,13,14,17=gpu; scan:1=gpu; join:1,2,4,6,10,13,14,17=gpu; scan:11=gpu; join:1,2,4,6,10,11,13,14,17=gpu; scan:7=gpu; join:1,2,4,6,7,10,11,13,14,17=gpu; scan:15=gpu; join:1,2,4,6,7,10,11,13,14,15,17=gpu; join:1,2,4,6,7,9,10,11,13,14,15,17=gpu; scan:5=gpu; join:1,2,4,5,6,7,9,10,11,13,14,15,17=gpu; scan:12=gpu; join:1,2,4,5,6,7,9,10,11,12,13,14,15,17=gpu; scan:16=gpu; join:1,2,4,5,6,7,9,10,11,12,13,14,15,16,17=cpu; preagg:1,2,4,5,6,7,9,10,11,12,13,14,15,16,17=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 21 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q101",
+      "n_ops": 30,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 9.179,
+        "L2": 9.281,
+        "L3": 9.243,
+        "L4": 9.138
+      },
+      "maps": {
+        "L2": "scan:9=gpu; scan:4=gpu; scan:10=gpu; scan:13=gpu; join:10,13=gpu; scan:17=gpu; join:10,13,17=gpu; scan:6=gpu; join:6,10,13,17=gpu; scan:14=gpu; join:6,10,13,14,17=gpu; scan:11=gpu; join:6,10,11,13,14,17=gpu; scan:7=gpu; join:6,7,10,11,13,14,17=gpu; scan:2=gpu; join:2,6,7,10,11,13,14,17=gpu; join:2,4,6,7,10,11,13,14,17=gpu; scan:16=gpu; join:2,4,6,7,10,11,13,14,16,17=gpu; scan:12=gpu; join:2,4,6,7,10,11,12,13,14,16,17=gpu; scan:15=gpu; join:2,4,6,7,10,11,12,13,14,15,16,17=gpu; join:2,4,6,7,9,10,11,12,13,14,15,16,17=gpu; scan:1=gpu; join:1,2,4,6,7,9,10,11,12,13,14,15,16,17=gpu; scan:5=gpu; join:1,2,4,5,6,7,9,10,11,12,13,14,15,16,17=gpu; preagg:1,2,4,5,6,7,9,10,11,12,13,14,15,16,17=gpu",
+        "L3": "",
+        "L4": "scan:9=gpu; scan:4=gpu; scan:10=gpu; scan:13=gpu; join:10,13=gpu; scan:17=gpu; join:10,13,17=gpu; scan:6=gpu; join:6,10,13,17=gpu; scan:14=gpu; join:6,10,13,14,17=gpu; scan:11=gpu; join:6,10,11,13,14,17=gpu; scan:7=gpu; join:6,7,10,11,13,14,17=gpu; scan:2=gpu; join:2,6,7,10,11,13,14,17=gpu; join:2,4,6,7,10,11,13,14,17=gpu; scan:16=gpu; join:2,4,6,7,10,11,13,14,16,17=gpu; scan:12=gpu; join:2,4,6,7,10,11,12,13,14,16,17=gpu; scan:15=gpu; join:2,4,6,7,10,11,12,13,14,15,16,17=gpu; join:2,4,6,7,9,10,11,12,13,14,15,16,17=gpu; scan:1=gpu; join:1,2,4,6,7,9,10,11,12,13,14,15,16,17=gpu; scan:5=gpu; join:1,2,4,5,6,7,9,10,11,12,13,14,15,16,17=cpu; preagg:1,2,4,5,6,7,9,10,11,12,13,14,15,16,17=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 21 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q102",
+      "n_ops": 30,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 355.784,
+        "L2": 356.322,
+        "L3": 355.845,
+        "L4": 355.333
+      },
+      "maps": {
+        "L2": "scan:9=gpu; scan:4=gpu; scan:10=gpu; scan:13=gpu; join:10,13=gpu; scan:17=gpu; join:10,13,17=gpu; scan:11=gpu; join:10,11,13,17=gpu; scan:2=gpu; join:2,10,11,13,17=gpu; join:2,4,10,11,13,17=gpu; scan:12=gpu; join:2,4,10,11,12,13,17=gpu; join:2,4,9,10,11,12,13,17=gpu; scan:6=gpu; join:2,4,6,9,10,11,12,13,17=gpu; scan:5=gpu; join:2,4,5,6,9,10,11,12,13,17=gpu; scan:1=gpu; join:1,2,4,5,6,9,10,11,12,13,17=gpu; scan:14=gpu; join:1,2,4,5,6,9,10,11,12,13,14,17=gpu; scan:16=gpu; join:1,2,4,5,6,9,10,11,12,13,14,16,17=gpu; scan:15=gpu; join:1,2,4,5,6,9,10,11,12,13,14,15,16,17=gpu; scan:7=gpu; join:1,2,4,5,6,7,9,10,11,12,13,14,15,16,17=gpu; preagg:1,2,4,5,6,7,9,10,11,12,13,14,15,16,17=gpu",
+        "L3": "",
+        "L4": "scan:9=gpu; scan:4=gpu; scan:10=gpu; scan:13=gpu; join:10,13=gpu; scan:17=gpu; join:10,13,17=gpu; scan:11=gpu; join:10,11,13,17=gpu; scan:2=gpu; join:2,10,11,13,17=gpu; join:2,4,10,11,13,17=gpu; scan:12=gpu; join:2,4,10,11,12,13,17=gpu; join:2,4,9,10,11,12,13,17=gpu; scan:6=gpu; join:2,4,6,9,10,11,12,13,17=gpu; scan:5=gpu; join:2,4,5,6,9,10,11,12,13,17=gpu; scan:1=gpu; join:1,2,4,5,6,9,10,11,12,13,17=gpu; scan:14=gpu; join:1,2,4,5,6,9,10,11,12,13,14,17=gpu; scan:16=gpu; join:1,2,4,5,6,9,10,11,12,13,14,16,17=gpu; scan:15=gpu; join:1,2,4,5,6,9,10,11,12,13,14,15,16,17=gpu; scan:7=gpu; join:1,2,4,5,6,7,9,10,11,12,13,14,15,16,17=cpu; preagg:1,2,4,5,6,7,9,10,11,12,13,14,15,16,17=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 21 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q103",
+      "n_ops": 20,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 803.886,
+        "L2": 814.33,
+        "L3": 811.65,
+        "L4": 806.871
+      },
+      "maps": {
+        "L2": "scan:7=gpu; scan:10=gpu; join:7,10=gpu; scan:12=gpu; join:7,10,12=gpu; scan:1=gpu; join:1,7,10,12=gpu; scan:3=gpu; join:1,3,7,10,12=gpu; scan:9=gpu; join:1,3,7,9,10,12=gpu; scan:6=gpu; join:1,3,6,7,9,10,12=gpu; scan:4=gpu; join:1,3,4,6,7,9,10,12=gpu; scan:11=gpu; join:1,3,4,6,7,9,10,11,12=gpu; scan:8=gpu; join:1,3,4,6,7,8,9,10,11,12=gpu; preagg:1,3,4,6,7,8,9,10,11,12=gpu",
+        "L3": "",
+        "L4": "scan:7=gpu; scan:10=gpu; join:7,10=gpu; scan:12=gpu; join:7,10,12=gpu; scan:1=gpu; join:1,7,10,12=gpu; scan:3=gpu; join:1,3,7,10,12=gpu; scan:9=gpu; join:1,3,7,9,10,12=gpu; scan:6=gpu; join:1,3,6,7,9,10,12=gpu; scan:4=gpu; join:1,3,4,6,7,9,10,12=gpu; scan:11=gpu; join:1,3,4,6,7,9,10,11,12=gpu; scan:8=gpu; join:1,3,4,6,7,8,9,10,11,12=cpu; preagg:1,3,4,6,7,8,9,10,11,12=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 11 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q104",
+      "n_ops": 20,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 222.415,
+        "L2": 220.361,
+        "L3": 221.426,
+        "L4": 220.531
+      },
+      "maps": {
+        "L2": "scan:7=gpu; scan:10=gpu; join:7,10=gpu; scan:12=gpu; join:7,10,12=gpu; scan:1=gpu; join:1,7,10,12=gpu; scan:3=gpu; join:1,3,7,10,12=gpu; scan:4=gpu; join:1,3,4,7,10,12=gpu; scan:11=gpu; join:1,3,4,7,10,11,12=gpu; scan:8=gpu; join:1,3,4,7,8,10,11,12=gpu; scan:6=gpu; join:1,3,4,6,7,8,10,11,12=gpu; scan:9=gpu; join:1,3,4,6,7,8,9,10,11,12=gpu; preagg:1,3,4,6,7,8,9,10,11,12=gpu",
+        "L3": "",
+        "L4": "scan:7=gpu; scan:10=gpu; join:7,10=gpu; scan:12=gpu; join:7,10,12=gpu; scan:1=gpu; join:1,7,10,12=gpu; scan:3=gpu; join:1,3,7,10,12=gpu; scan:4=gpu; join:1,3,4,7,10,12=gpu; scan:11=gpu; join:1,3,4,7,10,11,12=gpu; scan:8=gpu; join:1,3,4,7,8,10,11,12=gpu; scan:6=gpu; join:1,3,4,6,7,8,10,11,12=gpu; scan:9=gpu; join:1,3,4,6,7,8,9,10,11,12=gpu; preagg:1,3,4,6,7,8,9,10,11,12=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 11 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q105",
+      "n_ops": 20,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 2612.124,
+        "L2": 2657.816,
+        "L3": 2646.088,
+        "L4": 2651.577
+      },
+      "maps": {
+        "L2": "scan:7=gpu; scan:10=gpu; join:7,10=gpu; scan:1=gpu; join:1,7,10=gpu; scan:3=gpu; join:1,3,7,10=gpu; scan:9=gpu; join:1,3,7,9,10=gpu; scan:6=gpu; join:1,3,6,7,9,10=gpu; scan:12=gpu; join:1,3,6,7,9,10,12=gpu; scan:8=gpu; join:1,3,6,7,8,9,10,12=gpu; scan:4=gpu; join:1,3,4,6,7,8,9,10,12=gpu; scan:11=gpu; join:1,3,4,6,7,8,9,10,11,12=gpu; preagg:1,3,4,6,7,8,9,10,11,12=gpu",
+        "L3": "",
+        "L4": "scan:7=gpu; scan:10=gpu; join:7,10=gpu; scan:1=gpu; join:1,7,10=gpu; scan:3=gpu; join:1,3,7,10=gpu; scan:9=gpu; join:1,3,7,9,10=gpu; scan:6=gpu; join:1,3,6,7,9,10=gpu; scan:12=gpu; join:1,3,6,7,9,10,12=gpu; scan:8=gpu; join:1,3,6,7,8,9,10,12=gpu; scan:4=gpu; join:1,3,4,6,7,8,9,10,12=gpu; scan:11=gpu; join:1,3,4,6,7,8,9,10,11,12=cpu; preagg:1,3,4,6,7,8,9,10,11,12=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 13 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q106",
+      "n_ops": 20,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 881.878,
+        "L2": 884.255,
+        "L3": 885.403,
+        "L4": 875.083
+      },
+      "maps": {
+        "L2": "scan:5=gpu; scan:9=gpu; join:5,9=gpu; scan:8=gpu; join:5,8,9=gpu; scan:4=gpu; join:4,5,8,9=gpu; scan:6=gpu; join:4,5,6,8,9=gpu; scan:2=gpu; join:2,4,5,6,8,9=gpu; scan:1=gpu; join:1,2,4,5,6,8,9=gpu; scan:7=gpu; join:1,2,4,5,6,7,8,9=gpu; scan:10=gpu; join:1,2,4,5,6,7,8,9,10=gpu; scan:11=gpu; join:1,2,4,5,6,7,8,9,10,11=gpu; preagg:1,2,4,5,6,7,8,9,10,11=gpu",
+        "L3": "",
+        "L4": "scan:5=gpu; scan:9=gpu; join:5,9=gpu; scan:8=gpu; join:5,8,9=gpu; scan:4=gpu; join:4,5,8,9=gpu; scan:6=gpu; join:4,5,6,8,9=gpu; scan:2=gpu; join:2,4,5,6,8,9=gpu; scan:1=gpu; join:1,2,4,5,6,8,9=gpu; scan:7=gpu; join:1,2,4,5,6,7,8,9=gpu; scan:10=gpu; join:1,2,4,5,6,7,8,9,10=gpu; scan:11=gpu; join:1,2,4,5,6,7,8,9,10,11=cpu; preagg:1,2,4,5,6,7,8,9,10,11=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 11 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q107",
+      "n_ops": 20,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 227.38,
+        "L2": 227.551,
+        "L3": 227.23,
+        "L4": 229.616
+      },
+      "maps": {
+        "L2": "scan:5=gpu; scan:9=gpu; join:5,9=gpu; scan:11=gpu; join:5,9,11=gpu; scan:1=gpu; join:1,5,9,11=gpu; scan:6=gpu; join:1,5,6,9,11=gpu; scan:2=gpu; join:1,2,5,6,9,11=gpu; scan:7=gpu; join:1,2,5,6,7,9,11=gpu; scan:4=gpu; join:1,2,4,5,6,7,9,11=gpu; scan:8=gpu; join:1,2,4,5,6,7,8,9,11=gpu; scan:10=gpu; join:1,2,4,5,6,7,8,9,10,11=gpu; preagg:1,2,4,5,6,7,8,9,10,11=gpu",
+        "L3": "",
+        "L4": "scan:5=gpu; scan:9=gpu; join:5,9=gpu; scan:11=gpu; join:5,9,11=gpu; scan:1=gpu; join:1,5,9,11=gpu; scan:6=gpu; join:1,5,6,9,11=gpu; scan:2=gpu; join:1,2,5,6,9,11=gpu; scan:7=gpu; join:1,2,5,6,7,9,11=gpu; scan:4=gpu; join:1,2,4,5,6,7,9,11=gpu; scan:8=gpu; join:1,2,4,5,6,7,8,9,11=gpu; scan:10=gpu; join:1,2,4,5,6,7,8,9,10,11=cpu; preagg:1,2,4,5,6,7,8,9,10,11=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 13 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q108",
+      "n_ops": 20,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 898.814,
+        "L2": 897.018,
+        "L3": 897.913,
+        "L4": 895.991
+      },
+      "maps": {
+        "L2": "scan:5=gpu; scan:9=gpu; join:5,9=gpu; scan:8=gpu; join:5,8,9=gpu; scan:4=gpu; join:4,5,8,9=gpu; scan:6=gpu; join:4,5,6,8,9=gpu; scan:2=gpu; join:2,4,5,6,8,9=gpu; scan:1=gpu; join:1,2,4,5,6,8,9=gpu; scan:7=gpu; join:1,2,4,5,6,7,8,9=gpu; scan:10=gpu; join:1,2,4,5,6,7,8,9,10=gpu; scan:11=gpu; join:1,2,4,5,6,7,8,9,10,11=gpu; preagg:1,2,4,5,6,7,8,9,10,11=gpu",
+        "L3": "",
+        "L4": "scan:5=gpu; scan:9=gpu; join:5,9=gpu; scan:8=gpu; join:5,8,9=gpu; scan:4=gpu; join:4,5,8,9=gpu; scan:6=gpu; join:4,5,6,8,9=gpu; scan:2=gpu; join:2,4,5,6,8,9=gpu; scan:1=gpu; join:1,2,4,5,6,8,9=gpu; scan:7=gpu; join:1,2,4,5,6,7,8,9=gpu; scan:10=gpu; join:1,2,4,5,6,7,8,9,10=gpu; scan:11=gpu; join:1,2,4,5,6,7,8,9,10,11=cpu; preagg:1,2,4,5,6,7,8,9,10,11=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 11 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q109",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 5.802,
+        "L2": 6.186,
+        "L3": 8.435,
+        "L4": 5.744
+      },
+      "maps": {
+        "L2": "scan:1=gpu; scan:3=gpu; join:1,3=gpu; scan:4=gpu; join:1,3,4=gpu; scan:2=gpu; join:1,2,3,4=gpu; scan:6=gpu; join:1,2,3,4,6=gpu; preagg:1,2,3,4,6=gpu",
+        "L3": "",
+        "L4": "scan:1=gpu; scan:3=gpu; join:1,3=gpu; scan:4=gpu; join:1,3,4=gpu; scan:2=gpu; join:1,2,3,4=gpu; scan:6=gpu; join:1,2,3,4,6=gpu; preagg:1,2,3,4,6=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 3 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q110",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 111.901,
+        "L2": 111.107,
+        "L3": 110.255,
+        "L4": 110.717
+      },
+      "maps": {
+        "L2": "scan:1=gpu; scan:3=gpu; join:1,3=gpu; scan:4=gpu; join:1,3,4=gpu; scan:2=gpu; join:1,2,3,4=gpu; scan:6=gpu; join:1,2,3,4,6=gpu; preagg:1,2,3,4,6=gpu",
+        "L3": "",
+        "L4": "scan:1=gpu; scan:3=gpu; join:1,3=gpu; scan:4=gpu; join:1,3,4=gpu; scan:2=gpu; join:1,2,3,4=gpu; scan:6=gpu; join:1,2,3,4,6=gpu; preagg:1,2,3,4,6=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 3 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q111",
+      "n_ops": 17,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 13.086,
+        "L2": 12.991,
+        "L3": 12.947,
+        "L4": 13.052
+      },
+      "maps": {
+        "L2": "scan:6=gpu; join:6=gpu; scan:4=gpu; scan:11=gpu; scan:12=gpu; scan:7=gpu; join:7,12=gpu; join:7,11,12=gpu; join:4,7,11,12=gpu; scan:9=gpu; join:4,7,9,11,12=gpu; scan:2=gpu; join:2,4,7,9,11,12=gpu; scan:14=gpu; join:2,4,7,9,11,12,14=gpu; join:2,4,6,7,9,11,12,14=gpu; preagg:2,4,6,7,9,11,12,14=gpu",
+        "L3": "",
+        "L4": "scan:6=gpu; join:6=gpu; scan:4=gpu; scan:11=gpu; scan:12=gpu; scan:7=gpu; join:7,12=gpu; join:7,11,12=gpu; join:4,7,11,12=gpu; scan:9=gpu; join:4,7,9,11,12=gpu; scan:2=gpu; join:2,4,7,9,11,12=gpu; scan:14=gpu; join:2,4,7,9,11,12,14=gpu; join:2,4,6,7,9,11,12,14=gpu; preagg:2,4,6,7,9,11,12,14=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 6 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q112",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 12.077,
+        "L2": 12.108,
+        "L3": 12.048,
+        "L4": 12.056
+      },
+      "maps": {
+        "L2": "scan:6=gpu; scan:11=gpu; scan:7=gpu; scan:12=gpu; join:7,12=gpu; join:7,11,12=gpu; scan:4=gpu; join:4,7,11,12=gpu; scan:14=gpu; join:4,7,11,12,14=gpu; scan:9=gpu; join:4,7,9,11,12,14=gpu; join:4,6,7,9,11,12,14=gpu; scan:2=gpu; join:2,4,6,7,9,11,12,14=gpu; preagg:2,4,6,7,9,11,12,14=gpu",
+        "L3": "",
+        "L4": "scan:6=gpu; scan:11=gpu; scan:7=gpu; scan:12=gpu; join:7,12=gpu; join:7,11,12=gpu; scan:4=gpu; join:4,7,11,12=gpu; scan:14=gpu; join:4,7,11,12,14=gpu; scan:9=gpu; join:4,7,9,11,12,14=gpu; join:4,6,7,9,11,12,14=gpu; scan:2=gpu; join:2,4,6,7,9,11,12,14=gpu; preagg:2,4,6,7,9,11,12,14=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 3 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q113",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "ms": {
+        "L1": 13.766,
+        "L2": 13.712,
+        "L3": 13.724,
+        "L4": 13.659
+      },
+      "maps": {
+        "L2": "scan:11=gpu; scan:12=gpu; scan:7=gpu; join:7,12=gpu; join:7,11,12=gpu; scan:4=gpu; join:4,7,11,12=gpu; scan:14=gpu; join:4,7,11,12,14=gpu; scan:6=gpu; join:4,6,7,11,12,14=gpu; scan:9=gpu; join:4,6,7,9,11,12,14=gpu; scan:2=gpu; join:2,4,6,7,9,11,12,14=gpu; preagg:2,4,6,7,9,11,12,14=gpu",
+        "L3": "",
+        "L4": "scan:11=gpu; scan:12=gpu; scan:7=gpu; join:7,12=gpu; join:7,11,12=gpu; scan:4=gpu; join:4,7,11,12=gpu; scan:14=gpu; join:4,7,11,12,14=gpu; scan:6=gpu; join:4,6,7,11,12,14=gpu; scan:9=gpu; join:4,6,7,9,11,12,14=gpu; scan:2=gpu; join:2,4,6,7,9,11,12,14=cpu; preagg:2,4,6,7,9,11,12,14=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "跨设备 5 处 > 1，碎片化过度 → 用原生",
+        "L4": ""
+      }
+    }
+  ],
+  "_meta": {
+    "environment": "server-4x4090",
+    "config": "configs/server.yaml",
+    "timestamp_utc": "2026-11-06T13:25:20.329225+00:00",
+    "gpu_timing_trustworthy": true,
+    "system_load": {
+      "load1": 1.86,
+      "load5": 1.93,
+      "ncpu": 32,
+      "util_pct": 5.8
+    }
+  }
+}

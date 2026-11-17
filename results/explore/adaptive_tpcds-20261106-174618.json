@@ -1,0 +1,45 @@
+{
+  "level": "adaptive",
+  "bench": "tpcds",
+  "passes": [
+    {
+      "pass": 1,
+      "policy_ms": 8443.719000000001,
+      "native_ms": 4190.701,
+      "oracle_ms": 3592.66,
+      "ratio": 2.0148703045146865,
+      "probed_this_pass": 10,
+      "queries": 10
+    },
+    {
+      "pass": 2,
+      "policy_ms": 3589.38,
+      "native_ms": 4190.701,
+      "oracle_ms": 3592.66,
+      "ratio": 0.8565106410598131,
+      "probed_this_pass": 0,
+      "queries": 10
+    }
+  ],
+  "policy_stats": {
+    "probed": 10,
+    "known": 10,
+    "cpu_wins": 7,
+    "gpu_wins": 3,
+    "overhead_ms": 3592.66,
+    "elapsed_ms": 12033.099000000002
+  },
+  "max_query_s": 20.0,
+  "_meta": {
+    "environment": "server-4x4090",
+    "config": "configs/server.yaml",
+    "timestamp_utc": "2026-11-06T09:46:18.411648+00:00",
+    "gpu_timing_trustworthy": true,
+    "system_load": {
+      "load1": 0.73,
+      "load5": 0.82,
+      "ncpu": 32,
+      "util_pct": 2.3
+    }
+  }
+}

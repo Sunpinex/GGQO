@@ -1,0 +1,16 @@
+{
+  "captured_at": "2026-11-16",
+  "host": "user",
+  "os": "Ubuntu 22.04.5 LTS",
+  "cpu": "Intel Xeon Platinum 8558P (32 logical cores)",
+  "ram_gb": 251,
+  "gpu": "NVIDIA GeForce RTX 4090 48GB",
+  "gpu_driver": "580.178.04",
+  "cuda": "12.1",
+  "pg_version": "17.11",
+  "pgstrom_version": "6.2.0",
+  "pgstrom_commit": "687ab7d4b2051e92c0a3326dc4c839678bfbdac4",
+  "cpu_fallback": "off",
+  "source_fingerprint": "204c9b375e64a6c8920da2f18725d0c775e0d80aaa44a10effc59a60f758e96d",
+  "run_mode": "single-gpu-open-source"
+}

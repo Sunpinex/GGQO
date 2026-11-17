@@ -1,0 +1,48 @@
+{
+  "level": "L1-L4",
+  "bench": "tpch",
+  "platform_source": "default (uncalibrated)（L4 验证未通过）",
+  "reps": 1,
+  "steps": 300,
+  "totals": {
+    "L1": 221.239,
+    "L2": 188.249,
+    "L3": 204.33,
+    "L4": 202.201
+  },
+  "rows": [
+    {
+      "query": "q22",
+      "n_ops": 5,
+      "lookup_mode": "devicelog",
+      "ms": {
+        "L1": 221.239,
+        "L2": 188.249,
+        "L3": 204.33,
+        "L4": 202.201
+      },
+      "maps": {
+        "L2": "scan@0:2=gpu; preagg@0:2=gpu; scan@0:3=gpu; join@0:2,3=gpu; preagg@0:2,3=gpu",
+        "L3": "scan@0:2=gpu; preagg@0:2=gpu; scan@0:3=gpu; join@0:2,3=gpu; preagg@0:2,3=gpu",
+        "L4": "scan@0:2=gpu; preagg@0:2=gpu; scan@0:3=gpu; join@0:2,3=gpu; preagg@0:2,3=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    }
+  ],
+  "_meta": {
+    "environment": "server-4x4090",
+    "config": "configs/server.yaml",
+    "timestamp_utc": "2026-11-07T13:22:07.509501+00:00",
+    "gpu_timing_trustworthy": true,
+    "system_load": {
+      "load1": 9.92,
+      "load5": 16.25,
+      "ncpu": 32,
+      "util_pct": 31.0
+    }
+  }
+}

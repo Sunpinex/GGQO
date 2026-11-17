@@ -1,0 +1,12 @@
+query,native_ms,decoupled_ms,ratio,ratio_holdout,best_cfg
+q07,445,370,0.831,0.831,par@orig
+q17,2076,1895,0.913,0.923,inj@orig
+q19,144,96,0.671,0.671,inj_par@orig
+q25,1535,1402,0.913,0.92,inj_par@orig
+q26,458,234,0.51,0.537,inj_par@orig
+q27,502,407,0.811,0.821,cpu@orig
+q29,1275,1193,0.936,0.937,cpu@orig
+q32,62,70,1.125,1.194,par@orig
+q48,169,135,0.799,0.808,par@orig
+q52,129,88,0.683,0.758,inj_par@orig
+q85,55,57,1.037,1.054,inj_par@orig

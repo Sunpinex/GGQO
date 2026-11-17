@@ -1,0 +1,72 @@
+{
+  "cases": [
+    {
+      "case": "单表聚合",
+      "modes": {
+        "auto": {
+          "gpu_in_plan": true,
+          "ms": 42.995,
+          "jitter_pct": 10.656018142709751
+        },
+        "cpu": {
+          "gpu_in_plan": false,
+          "ms": 89.237,
+          "jitter_pct": 7.572823964380368
+        },
+        "gpu": {
+          "gpu_in_plan": true,
+          "ms": 43.693,
+          "jitter_pct": 3.94258893674705
+        }
+      }
+    },
+    {
+      "case": "两表连接",
+      "modes": {
+        "auto": {
+          "gpu_in_plan": true,
+          "ms": 77.781,
+          "jitter_pct": 6.113361678676813
+        },
+        "cpu": {
+          "gpu_in_plan": false,
+          "ms": 134.962,
+          "jitter_pct": 16.107073198251904
+        },
+        "gpu": {
+          "gpu_in_plan": true,
+          "ms": 70.173,
+          "jitter_pct": 9.642473601201923
+        }
+      }
+    },
+    {
+      "case": "三表连接",
+      "modes": {
+        "auto": {
+          "gpu_in_plan": true,
+          "ms": 303.437,
+          "jitter_pct": 2.4408304121811395
+        },
+        "cpu": {
+          "gpu_in_plan": false,
+          "ms": 606.545,
+          "jitter_pct": 0.6939007474562287
+        },
+        "gpu": {
+          "gpu_in_plan": true,
+          "ms": 776.179,
+          "jitter_pct": 2.271185475953795
+        }
+      }
+    }
+  ],
+  "injection_works": true,
+  "note": "coarse-grained control via pg_strom.force_device",
+  "_meta": {
+    "environment": "server-4x4090",
+    "config": "configs/server.yaml",
+    "timestamp_utc": "2026-10-29T10:25:04.631715+00:00",
+    "gpu_timing_trustworthy": true
+  }
+}

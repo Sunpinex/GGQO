@@ -1,0 +1,2513 @@
+{
+  "level": "L1-L4",
+  "bench": "job",
+  "platform_source": "psi + eff (fully calibrated)（L4 验证未通过）",
+  "reps": 3,
+  "steps": 300,
+  "totals": {
+    "L1": 171918.882,
+    "L2": 175965.989,
+    "L3": 176164.286,
+    "L4": 169238.011
+  },
+  "rows": [
+    {
+      "query": "q001",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 66.053,
+        "L2": 46.939,
+        "L3": 42.363,
+        "L4": 45.563
+      },
+      "maps": {
+        "L2": "scan@0:4=gpu; scan@0:2=gpu; join@0:2,4=gpu; scan@0:3=gpu; join@0:2,3,4=gpu; scan@0:1=gpu; join@0:1,2,3,4=gpu; scan@0:5=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=gpu",
+        "L3": "scan@0:4=gpu; scan@0:2=gpu; join@0:2,4=gpu; scan@0:3=gpu; join@0:2,3,4=gpu; scan@0:1=gpu; join@0:1,2,3,4=gpu; scan@0:5=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=gpu",
+        "L4": "scan@0:4=gpu; scan@0:2=gpu; join@0:2,4=gpu; scan@0:3=gpu; join@0:2,3,4=gpu; scan@0:1=gpu; join@0:1,2,3,4=gpu; scan@0:5=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q002",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 48.371,
+        "L2": 51.312,
+        "L3": 40.539,
+        "L4": 52.908
+      },
+      "maps": {
+        "L2": "",
+        "L3": "scan@0:4=gpu; scan@0:2=gpu; join@0:2,4=gpu; scan@0:5=gpu; join@0:2,4,5=gpu; scan@0:3=gpu; join@0:2,3,4,5=gpu; scan@0:1=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=gpu",
+        "L4": "scan@0:4=gpu; scan@0:2=gpu; join@0:2,4=gpu; scan@0:5=gpu; join@0:2,4,5=gpu; scan@0:3=gpu; join@0:2,3,4,5=gpu; scan@0:1=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=gpu"
+      },
+      "guard": {
+        "L2": "跨设备 2 处 > 1，碎片化过度 → 用原生",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q003",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 39.93,
+        "L2": 48.503,
+        "L3": 41.029,
+        "L4": 45.344
+      },
+      "maps": {
+        "L2": "scan@0:4=gpu; scan@0:2=gpu; join@0:2,4=gpu; scan@0:3=gpu; join@0:2,3,4=gpu; scan@0:1=gpu; join@0:1,2,3,4=gpu; scan@0:5=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=gpu",
+        "L3": "scan@0:4=gpu; scan@0:2=gpu; join@0:2,4=gpu; scan@0:3=gpu; join@0:2,3,4=gpu; scan@0:1=gpu; join@0:1,2,3,4=gpu; scan@0:5=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=gpu",
+        "L4": "scan@0:4=gpu; scan@0:2=gpu; join@0:2,4=gpu; scan@0:3=gpu; join@0:2,3,4=gpu; scan@0:1=gpu; join@0:1,2,3,4=gpu; scan@0:5=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q004",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 37.836,
+        "L2": 39.743,
+        "L3": 55.973,
+        "L4": 52.885
+      },
+      "maps": {
+        "L2": "",
+        "L3": "scan@0:4=gpu; scan@0:2=gpu; join@0:2,4=gpu; scan@0:5=gpu; join@0:2,4,5=gpu; scan@0:3=gpu; join@0:2,3,4,5=gpu; scan@0:1=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=gpu",
+        "L4": "scan@0:4=gpu; scan@0:2=gpu; join@0:2,4=gpu; scan@0:5=gpu; join@0:2,4,5=gpu; scan@0:3=gpu; join@0:2,3,4,5=gpu; scan@0:1=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=gpu"
+      },
+      "guard": {
+        "L2": "跨设备 2 处 > 1，碎片化过度 → 用原生",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q005",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 445.384,
+        "L2": 406.882,
+        "L3": 384.297,
+        "L4": 403.65
+      },
+      "maps": {
+        "L2": "scan@0:2=gpu; scan@0:4=gpu; join@0:2,4=gpu; scan@0:3=gpu; join@0:2,3,4=gpu; scan@0:1=gpu; join@0:1,2,3,4=gpu; scan@0:5=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=gpu",
+        "L3": "scan@0:2=gpu; scan@0:4=gpu; join@0:2,4=gpu; scan@0:3=gpu; join@0:2,3,4=gpu; scan@0:1=gpu; join@0:1,2,3,4=gpu; scan@0:5=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=gpu",
+        "L4": "scan@0:2=gpu; scan@0:4=gpu; join@0:2,4=gpu; scan@0:3=gpu; join@0:2,3,4=gpu; scan@0:1=gpu; join@0:1,2,3,4=gpu; scan@0:5=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q006",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 375.858,
+        "L2": 395.464,
+        "L3": 414.844,
+        "L4": 385.828
+      },
+      "maps": {
+        "L2": "scan@0:2=gpu; scan@0:4=gpu; join@0:2,4=gpu; scan@0:3=gpu; join@0:2,3,4=gpu; scan@0:1=gpu; join@0:1,2,3,4=gpu; scan@0:5=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=gpu",
+        "L3": "scan@0:2=gpu; scan@0:4=gpu; join@0:2,4=gpu; scan@0:3=gpu; join@0:2,3,4=gpu; scan@0:1=gpu; join@0:1,2,3,4=gpu; scan@0:5=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=gpu",
+        "L4": "scan@0:2=gpu; scan@0:4=gpu; join@0:2,4=gpu; scan@0:3=gpu; join@0:2,3,4=gpu; scan@0:1=gpu; join@0:1,2,3,4=gpu; scan@0:5=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q007",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 434.815,
+        "L2": 415.232,
+        "L3": 473.678,
+        "L4": 413.513
+      },
+      "maps": {
+        "L2": "scan@0:2=gpu; scan@0:4=gpu; join@0:2,4=gpu; scan@0:3=gpu; join@0:2,3,4=gpu; scan@0:1=gpu; join@0:1,2,3,4=gpu; scan@0:5=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=gpu",
+        "L3": "scan@0:2=gpu; scan@0:4=gpu; join@0:2,4=gpu; scan@0:3=gpu; join@0:2,3,4=gpu; scan@0:1=gpu; join@0:1,2,3,4=gpu; scan@0:5=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=cpu",
+        "L4": "scan@0:2=gpu; scan@0:4=gpu; join@0:2,4=gpu; scan@0:3=gpu; join@0:2,3,4=gpu; scan@0:1=gpu; join@0:1,2,3,4=gpu; scan@0:5=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q008",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 558.523,
+        "L2": 616.378,
+        "L3": 588.948,
+        "L4": 597.253
+      },
+      "maps": {
+        "L2": "scan@0:2=gpu; scan@0:4=gpu; join@0:2,4=gpu; scan@0:5=gpu; join@0:2,4,5=gpu; scan@0:3=gpu; join@0:2,3,4,5=gpu; scan@0:1=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=gpu",
+        "L3": "scan@0:2=gpu; scan@0:4=gpu; join@0:2,4=gpu; scan@0:5=gpu; join@0:2,4,5=gpu; scan@0:3=gpu; join@0:2,3,4,5=gpu; scan@0:1=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=gpu",
+        "L4": "scan@0:2=gpu; scan@0:4=gpu; join@0:2,4=gpu; scan@0:5=gpu; join@0:2,4,5=gpu; scan@0:3=gpu; join@0:2,3,4,5=gpu; scan@0:1=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q009",
+      "n_ops": 8,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 219.454,
+        "L2": 204.527,
+        "L3": 163.134,
+        "L4": 177.934
+      },
+      "maps": {
+        "L2": "scan@0:1=gpu; scan@0:3=gpu; join@0:1,3=gpu; scan@0:4=gpu; join@0:1,3,4=gpu; scan@0:2=gpu; join@0:1,2,3,4=gpu; preagg@0:1,2,3,4=gpu",
+        "L3": "scan@0:1=gpu; scan@0:3=gpu; join@0:1,3=gpu; scan@0:4=gpu; join@0:1,3,4=gpu; scan@0:2=gpu; join@0:1,2,3,4=gpu; preagg@0:1,2,3,4=gpu",
+        "L4": "scan@0:1=gpu; scan@0:3=gpu; join@0:1,3=gpu; scan@0:4=gpu; join@0:1,3,4=gpu; scan@0:2=gpu; join@0:1,2,3,4=gpu; preagg@0:1,2,3,4=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q010",
+      "n_ops": 8,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 107.456,
+        "L2": 104.453,
+        "L3": 143.849,
+        "L4": 169.094
+      },
+      "maps": {
+        "L2": "scan@0:1=gpu; scan@0:3=gpu; join@0:1,3=gpu; scan@0:4=gpu; join@0:1,3,4=gpu; scan@0:2=gpu; join@0:1,2,3,4=gpu; preagg@0:1,2,3,4=gpu",
+        "L3": "scan@0:1=gpu; scan@0:3=gpu; join@0:1,3=gpu; scan@0:4=gpu; join@0:1,3,4=gpu; scan@0:2=gpu; join@0:1,2,3,4=gpu; preagg@0:1,2,3,4=cpu",
+        "L4": "scan@0:1=gpu; scan@0:3=gpu; join@0:1,3=gpu; scan@0:4=gpu; join@0:1,3,4=gpu; scan@0:2=gpu; join@0:1,2,3,4=gpu; preagg@0:1,2,3,4=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q011",
+      "n_ops": 8,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 344.764,
+        "L2": 328.862,
+        "L3": 387.7,
+        "L4": 353.493
+      },
+      "maps": {
+        "L2": "scan@0:1=gpu; scan@0:3=gpu; join@0:1,3=gpu; scan@0:4=gpu; join@0:1,3,4=gpu; scan@0:2=gpu; join@0:1,2,3,4=gpu; preagg@0:1,2,3,4=gpu",
+        "L3": "scan@0:1=gpu; scan@0:3=gpu; join@0:1,3=gpu; scan@0:4=gpu; join@0:1,3,4=gpu; scan@0:2=gpu; join@0:1,2,3,4=gpu; preagg@0:1,2,3,4=gpu",
+        "L4": "scan@0:1=gpu; scan@0:3=gpu; join@0:1,3=gpu; scan@0:4=gpu; join@0:1,3,4=gpu; scan@0:2=gpu; join@0:1,2,3,4=gpu; preagg@0:1,2,3,4=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q012",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 189.407,
+        "L2": 140.125,
+        "L3": 153.286,
+        "L4": 209.305
+      },
+      "maps": {
+        "L2": "scan@0:1=gpu; scan@0:2=gpu; scan@0:4=gpu; join@0:2,4=gpu; scan@0:3=gpu; join@0:2,3,4=gpu; join@0:1,2,3,4=gpu; scan@0:5=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=gpu",
+        "L3": "scan@0:1=gpu; scan@0:2=gpu; scan@0:4=gpu; join@0:2,4=gpu; scan@0:3=gpu; join@0:2,3,4=gpu; join@0:1,2,3,4=gpu; scan@0:5=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=gpu",
+        "L4": "scan@0:1=gpu; scan@0:2=gpu; scan@0:4=gpu; join@0:2,4=gpu; scan@0:3=gpu; join@0:2,3,4=gpu; join@0:1,2,3,4=gpu; scan@0:5=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q013",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 80.047,
+        "L2": 63.766,
+        "L3": 103.549,
+        "L4": 89.392
+      },
+      "maps": {
+        "L2": "scan@0:1=gpu; scan@0:3=gpu; join@0:1,3=gpu; scan@0:5=gpu; join@0:1,3,5=gpu; scan@0:4=gpu; join@0:1,3,4,5=gpu; scan@0:2=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=gpu",
+        "L3": "scan@0:1=gpu; scan@0:3=gpu; join@0:1,3=gpu; scan@0:5=gpu; join@0:1,3,5=gpu; scan@0:4=gpu; join@0:1,3,4,5=gpu; scan@0:2=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=cpu",
+        "L4": "scan@0:1=gpu; scan@0:3=gpu; join@0:1,3=gpu; scan@0:5=gpu; join@0:1,3,5=gpu; scan@0:4=gpu; join@0:1,3,4,5=gpu; scan@0:2=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q014",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 171.126,
+        "L2": 176.723,
+        "L3": 210.304,
+        "L4": 166.745
+      },
+      "maps": {
+        "L2": "scan@0:1=gpu; scan@0:2=gpu; scan@0:4=gpu; join@0:2,4=gpu; scan@0:3=gpu; join@0:2,3,4=gpu; join@0:1,2,3,4=gpu; scan@0:5=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=gpu",
+        "L3": "scan@0:1=gpu; scan@0:2=gpu; scan@0:4=gpu; join@0:2,4=gpu; scan@0:3=gpu; join@0:2,3,4=gpu; join@0:1,2,3,4=gpu; scan@0:5=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=gpu",
+        "L4": "scan@0:1=gpu; scan@0:2=gpu; scan@0:4=gpu; join@0:2,4=gpu; scan@0:3=gpu; join@0:2,3,4=gpu; join@0:1,2,3,4=gpu; scan@0:5=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q015",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 111.037,
+        "L2": 122.407,
+        "L3": 111.995,
+        "L4": 116.22
+      },
+      "maps": {
+        "L2": "scan@0:3=gpu; scan@0:1=gpu; join@0:1,3=gpu; scan@0:5=gpu; join@0:1,3,5=gpu; scan@0:4=gpu; join@0:1,3,4,5=gpu; scan@0:2=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=gpu",
+        "L3": "scan@0:3=gpu; scan@0:1=gpu; join@0:1,3=gpu; scan@0:5=gpu; join@0:1,3,5=gpu; scan@0:4=gpu; join@0:1,3,4,5=gpu; scan@0:2=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=gpu",
+        "L4": "scan@0:3=gpu; scan@0:1=gpu; join@0:1,3=gpu; scan@0:5=gpu; join@0:1,3,5=gpu; scan@0:4=gpu; join@0:1,3,4,5=gpu; scan@0:2=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q016",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 103.097,
+        "L2": 111.529,
+        "L3": 110.518,
+        "L4": 112.559
+      },
+      "maps": {
+        "L2": "scan@0:1=gpu; scan@0:3=gpu; join@0:1,3=gpu; scan@0:5=gpu; join@0:1,3,5=gpu; scan@0:4=gpu; join@0:1,3,4,5=gpu; scan@0:2=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=gpu",
+        "L3": "scan@0:1=gpu; scan@0:3=gpu; join@0:1,3=gpu; scan@0:5=gpu; join@0:1,3,5=gpu; scan@0:4=gpu; join@0:1,3,4,5=gpu; scan@0:2=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=cpu",
+        "L4": "scan@0:1=gpu; scan@0:3=gpu; join@0:1,3=gpu; scan@0:5=gpu; join@0:1,3,5=gpu; scan@0:4=gpu; join@0:1,3,4,5=gpu; scan@0:2=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q017",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 132.521,
+        "L2": 145.68,
+        "L3": 129.557,
+        "L4": 124.295
+      },
+      "maps": {
+        "L2": "scan@0:3=gpu; scan@0:1=gpu; join@0:1,3=gpu; scan@0:5=gpu; join@0:1,3,5=gpu; scan@0:4=gpu; join@0:1,3,4,5=gpu; scan@0:2=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=gpu",
+        "L3": "scan@0:3=gpu; scan@0:1=gpu; join@0:1,3=gpu; scan@0:5=gpu; join@0:1,3,5=gpu; scan@0:4=gpu; join@0:1,3,4,5=gpu; scan@0:2=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=gpu",
+        "L4": "scan@0:3=gpu; scan@0:1=gpu; join@0:1,3=gpu; scan@0:5=gpu; join@0:1,3,5=gpu; scan@0:4=gpu; join@0:1,3,4,5=gpu; scan@0:2=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q018",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 10.13,
+        "L2": 10.223,
+        "L3": 9.933,
+        "L4": 9.954
+      },
+      "maps": {
+        "L2": "",
+        "L3": "scan@0:2=gpu; scan@0:3=gpu; join@0:2,3=gpu; scan@0:5=gpu; join@0:2,3,5=gpu; scan@0:1=gpu; join@0:1,2,3,5=gpu; scan@0:4=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=cpu",
+        "L4": "scan@0:2=gpu; scan@0:3=gpu; join@0:2,3=gpu; scan@0:5=gpu; join@0:2,3,5=gpu; scan@0:1=gpu; join@0:1,2,3,5=gpu; scan@0:4=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=cpu"
+      },
+      "guard": {
+        "L2": "跨设备 2 处 > 1，碎片化过度 → 用原生",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q019",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 224.548,
+        "L2": 212.039,
+        "L3": 220.317,
+        "L4": 262.075
+      },
+      "maps": {
+        "L2": "scan@0:2=gpu; scan@0:3=gpu; join@0:2,3=gpu; scan@0:5=gpu; join@0:2,3,5=gpu; scan@0:1=gpu; join@0:1,2,3,5=gpu; scan@0:4=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=gpu",
+        "L3": "scan@0:2=gpu; scan@0:3=gpu; join@0:2,3=gpu; scan@0:5=gpu; join@0:2,3,5=gpu; scan@0:1=gpu; join@0:1,2,3,5=gpu; scan@0:4=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=cpu",
+        "L4": "scan@0:2=gpu; scan@0:3=gpu; join@0:2,3=gpu; scan@0:5=gpu; join@0:2,3,5=gpu; scan@0:1=gpu; join@0:1,2,3,5=gpu; scan@0:4=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q020",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 8.148,
+        "L2": 8.158,
+        "L3": 7.097,
+        "L4": 6.448
+      },
+      "maps": {
+        "L2": "scan@0:2=gpu; scan@0:3=gpu; join@0:2,3=gpu; scan@0:5=gpu; join@0:2,3,5=gpu; scan@0:1=gpu; join@0:1,2,3,5=gpu; scan@0:4=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=gpu",
+        "L3": "scan@0:2=gpu; scan@0:3=gpu; join@0:2,3=gpu; scan@0:5=gpu; join@0:2,3,5=gpu; scan@0:1=gpu; join@0:1,2,3,5=gpu; scan@0:4=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=cpu",
+        "L4": "scan@0:2=gpu; scan@0:3=gpu; join@0:2,3=gpu; scan@0:5=gpu; join@0:2,3,5=gpu; scan@0:1=gpu; join@0:1,2,3,5=gpu; scan@0:4=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q021",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 5498.74,
+        "L2": 5633.191,
+        "L3": 6221.12,
+        "L4": 5921.255
+      },
+      "maps": {
+        "L2": "",
+        "L3": "scan@0:2=gpu; scan@0:3=gpu; join@0:2,3=gpu; scan@0:5=gpu; join@0:2,3,5=gpu; scan@0:1=gpu; join@0:1,2,3,5=gpu; scan@0:4=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=cpu",
+        "L4": "scan@0:2=gpu; scan@0:3=gpu; join@0:2,3=gpu; scan@0:5=gpu; join@0:2,3,5=gpu; scan@0:1=gpu; join@0:1,2,3,5=gpu; scan@0:4=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=cpu"
+      },
+      "guard": {
+        "L2": "跨设备 2 处 > 1，碎片化过度 → 用原生",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q022",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 15.027,
+        "L2": 20.697,
+        "L3": 20.047,
+        "L4": 14.611
+      },
+      "maps": {
+        "L2": "",
+        "L3": "scan@0:2=gpu; scan@0:3=gpu; join@0:2,3=gpu; scan@0:5=gpu; join@0:2,3,5=gpu; scan@0:1=gpu; join@0:1,2,3,5=gpu; scan@0:4=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=cpu",
+        "L4": "scan@0:2=gpu; scan@0:3=gpu; join@0:2,3=gpu; scan@0:5=gpu; join@0:2,3,5=gpu; scan@0:1=gpu; join@0:1,2,3,5=gpu; scan@0:4=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=cpu"
+      },
+      "guard": {
+        "L2": "跨设备 2 处 > 1，碎片化过度 → 用原生",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q023",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 6703.714,
+        "L2": 6021.212,
+        "L3": 6753.747,
+        "L4": 5864.524
+      },
+      "maps": {
+        "L2": "",
+        "L3": "scan@0:2=gpu; scan@0:3=gpu; join@0:2,3=gpu; scan@0:5=gpu; join@0:2,3,5=gpu; scan@0:1=gpu; join@0:1,2,3,5=gpu; scan@0:4=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=gpu",
+        "L4": "scan@0:2=gpu; scan@0:3=gpu; join@0:2,3=gpu; scan@0:5=gpu; join@0:2,3,5=gpu; scan@0:1=gpu; join@0:1,2,3,5=gpu; scan@0:4=gpu; join@0:1,2,3,4,5=gpu; preagg@0:1,2,3,4,5=gpu"
+      },
+      "guard": {
+        "L2": "跨设备 2 处 > 1，碎片化过度 → 用原生",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q024",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 775.228,
+        "L2": 769.358,
+        "L3": 767.589,
+        "L4": 793.172
+      },
+      "maps": {
+        "L2": "",
+        "L3": "scan@0:4=gpu; scan@0:5=gpu; join@0:4,5=gpu; scan@0:8=gpu; join@0:4,5,8=gpu; scan@0:2=gpu; join@0:2,4,5,8=gpu; scan@0:6=gpu; join@0:2,4,5,6,8=gpu; scan@0:7=gpu; join@0:2,4,5,6,7,8=gpu; scan@0:1=gpu; join@0:1,2,4,5,6,7,8=gpu; scan@0:3=gpu; join@0:1,2,3,4,5,6,7,8=gpu; preagg@0:1,2,3,4,5,6,7,8=cpu",
+        "L4": "scan@0:4=gpu; scan@0:5=gpu; join@0:4,5=gpu; scan@0:8=gpu; join@0:4,5,8=gpu; scan@0:2=gpu; join@0:2,4,5,8=gpu; scan@0:6=gpu; join@0:2,4,5,6,8=gpu; scan@0:7=gpu; join@0:2,4,5,6,7,8=gpu; scan@0:1=gpu; join@0:1,2,4,5,6,7,8=gpu; scan@0:3=gpu; join@0:1,2,3,4,5,6,7,8=gpu; preagg@0:1,2,3,4,5,6,7,8=cpu"
+      },
+      "guard": {
+        "L2": "跨设备 2 处 > 1，碎片化过度 → 用原生",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q025",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 236.401,
+        "L2": 237.29,
+        "L3": 221.833,
+        "L4": 232.67
+      },
+      "maps": {
+        "L2": "",
+        "L3": "scan@0:4=gpu; scan@0:5=gpu; join@0:4,5=gpu; scan@0:8=gpu; join@0:4,5,8=gpu; scan@0:2=gpu; join@0:2,4,5,8=gpu; scan@0:6=gpu; join@0:2,4,5,6,8=gpu; scan@0:7=gpu; join@0:2,4,5,6,7,8=gpu; scan@0:1=gpu; join@0:1,2,4,5,6,7,8=gpu; scan@0:3=gpu; join@0:1,2,3,4,5,6,7,8=gpu; preagg@0:1,2,3,4,5,6,7,8=cpu",
+        "L4": "scan@0:4=gpu; scan@0:5=gpu; join@0:4,5=gpu; scan@0:8=gpu; join@0:4,5,8=gpu; scan@0:2=gpu; join@0:2,4,5,8=gpu; scan@0:6=gpu; join@0:2,4,5,6,8=gpu; scan@0:7=gpu; join@0:2,4,5,6,7,8=gpu; scan@0:1=gpu; join@0:1,2,4,5,6,7,8=gpu; scan@0:3=gpu; join@0:1,2,3,4,5,6,7,8=gpu; preagg@0:1,2,3,4,5,6,7,8=cpu"
+      },
+      "guard": {
+        "L2": "跨设备 2 处 > 1，碎片化过度 → 用原生",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q026",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 2209.785,
+        "L2": 2045.326,
+        "L3": 2040.093,
+        "L4": 2025.138
+      },
+      "maps": {
+        "L2": "",
+        "L3": "scan@0:3=gpu; scan@0:7=gpu; join@0:3,7=gpu; scan@0:1=gpu; join@0:1,3,7=gpu; scan@0:6=gpu; join@0:1,3,6,7=gpu; scan@0:2=gpu; join@0:1,2,3,6,7=gpu; scan@0:5=gpu; join@0:1,2,3,5,6,7=gpu; scan@0:4=gpu; join@0:1,2,3,4,5,6,7=gpu; scan@0:8=gpu; join@0:1,2,3,4,5,6,7,8=gpu; preagg@0:1,2,3,4,5,6,7,8=gpu",
+        "L4": "scan@0:3=gpu; scan@0:7=gpu; join@0:3,7=gpu; scan@0:1=gpu; join@0:1,3,7=gpu; scan@0:6=gpu; join@0:1,3,6,7=gpu; scan@0:2=gpu; join@0:1,2,3,6,7=gpu; scan@0:5=gpu; join@0:1,2,3,5,6,7=gpu; scan@0:4=gpu; join@0:1,2,3,4,5,6,7=gpu; scan@0:8=gpu; join@0:1,2,3,4,5,6,7,8=gpu; preagg@0:1,2,3,4,5,6,7,8=gpu"
+      },
+      "guard": {
+        "L2": "跨设备 4 处 > 1，碎片化过度 → 用原生",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q027",
+      "n_ops": 14,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 1229.395,
+        "L2": 1303.819,
+        "L3": 1721.265,
+        "L4": 1488.121
+      },
+      "maps": {
+        "L2": "scan@0:4=gpu; scan@0:3=gpu; join@0:3,4=gpu; scan@0:7=gpu; join@0:3,4,7=gpu; scan@0:2=gpu; join@0:2,3,4,7=gpu; scan@0:6=gpu; join@0:2,3,4,6,7=gpu; scan@0:1=gpu; join@0:1,2,3,4,6,7=gpu; scan@0:5=gpu; join@0:1,2,3,4,5,6,7=gpu; preagg@0:1,2,3,4,5,6,7=gpu",
+        "L3": "scan@0:4=gpu; scan@0:3=gpu; join@0:3,4=gpu; scan@0:7=gpu; join@0:3,4,7=gpu; scan@0:2=gpu; join@0:2,3,4,7=gpu; scan@0:6=gpu; join@0:2,3,4,6,7=gpu; scan@0:1=gpu; join@0:1,2,3,4,6,7=gpu; scan@0:5=gpu; join@0:1,2,3,4,5,6,7=gpu; preagg@0:1,2,3,4,5,6,7=cpu",
+        "L4": "scan@0:4=gpu; scan@0:3=gpu; join@0:3,4=gpu; scan@0:7=gpu; join@0:3,4,7=gpu; scan@0:2=gpu; join@0:2,3,4,7=gpu; scan@0:6=gpu; join@0:2,3,4,6,7=gpu; scan@0:1=gpu; join@0:1,2,3,4,6,7=gpu; scan@0:5=gpu; join@0:1,2,3,4,5,6,7=gpu; preagg@0:1,2,3,4,5,6,7=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q028",
+      "n_ops": 14,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 188.51,
+        "L2": 181.068,
+        "L3": 140.696,
+        "L4": 180.058
+      },
+      "maps": {
+        "L2": "scan@0:4=gpu; scan@0:3=gpu; join@0:3,4=gpu; scan@0:7=gpu; join@0:3,4,7=gpu; scan@0:2=gpu; join@0:2,3,4,7=gpu; scan@0:1=gpu; join@0:1,2,3,4,7=gpu; scan@0:5=gpu; join@0:1,2,3,4,5,7=gpu; scan@0:6=gpu; join@0:1,2,3,4,5,6,7=gpu; preagg@0:1,2,3,4,5,6,7=gpu",
+        "L3": "scan@0:4=gpu; scan@0:3=gpu; join@0:3,4=gpu; scan@0:7=gpu; join@0:3,4,7=gpu; scan@0:2=gpu; join@0:2,3,4,7=gpu; scan@0:1=gpu; join@0:1,2,3,4,7=gpu; scan@0:5=gpu; join@0:1,2,3,4,5,7=gpu; scan@0:6=gpu; join@0:1,2,3,4,5,6,7=gpu; preagg@0:1,2,3,4,5,6,7=cpu",
+        "L4": "scan@0:4=gpu; scan@0:3=gpu; join@0:3,4=gpu; scan@0:7=gpu; join@0:3,4,7=gpu; scan@0:2=gpu; join@0:2,3,4,7=gpu; scan@0:1=gpu; join@0:1,2,3,4,7=gpu; scan@0:5=gpu; join@0:1,2,3,4,5,7=gpu; scan@0:6=gpu; join@0:1,2,3,4,5,6,7=gpu; preagg@0:1,2,3,4,5,6,7=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q029",
+      "n_ops": 14,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 2203.546,
+        "L2": 2523.628,
+        "L3": 2454.921,
+        "L4": 2282.152
+      },
+      "maps": {
+        "L2": "scan@0:1=gpu; scan@0:7=gpu; scan@0:4=gpu; scan@0:3=gpu; join@0:3,4=gpu; join@0:3,4,7=gpu; scan@0:6=gpu; scan@0:2=gpu; join@0:2,6=gpu; join@0:2,3,4,6,7=gpu; scan@0:5=gpu; join@0:2,3,4,5,6,7=gpu; join@0:1,2,3,4,5,6,7=gpu; preagg@0:1,2,3,4,5,6,7=gpu",
+        "L3": "scan@0:1=gpu; scan@0:7=gpu; scan@0:4=gpu; scan@0:3=gpu; join@0:3,4=gpu; join@0:3,4,7=gpu; scan@0:6=gpu; scan@0:2=gpu; join@0:2,6=gpu; join@0:2,3,4,6,7=gpu; scan@0:5=gpu; join@0:2,3,4,5,6,7=gpu; join@0:1,2,3,4,5,6,7=gpu; preagg@0:1,2,3,4,5,6,7=gpu",
+        "L4": "scan@0:1=gpu; scan@0:7=gpu; scan@0:4=gpu; scan@0:3=gpu; join@0:3,4=gpu; join@0:3,4,7=gpu; scan@0:6=gpu; scan@0:2=gpu; join@0:2,6=gpu; join@0:2,3,4,6,7=gpu; scan@0:5=gpu; join@0:2,3,4,5,6,7=gpu; join@0:1,2,3,4,5,6,7=gpu; preagg@0:1,2,3,4,5,6,7=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q030",
+      "n_ops": 14,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 825.175,
+        "L2": 843.188,
+        "L3": 824.11,
+        "L4": 827.841
+      },
+      "maps": {
+        "L2": "scan@0:1=gpu; scan@0:7=gpu; scan@0:4=gpu; scan@0:3=gpu; join@0:3,4=gpu; join@0:3,4,7=gpu; scan@0:6=gpu; scan@0:2=gpu; join@0:2,6=gpu; join@0:2,3,4,6,7=gpu; scan@0:5=gpu; join@0:2,3,4,5,6,7=gpu; join@0:1,2,3,4,5,6,7=gpu; preagg@0:1,2,3,4,5,6,7=gpu",
+        "L3": "scan@0:1=gpu; scan@0:7=gpu; scan@0:4=gpu; scan@0:3=gpu; join@0:3,4=gpu; join@0:3,4,7=gpu; scan@0:6=gpu; scan@0:2=gpu; join@0:2,6=gpu; join@0:2,3,4,6,7=gpu; scan@0:5=gpu; join@0:2,3,4,5,6,7=gpu; join@0:1,2,3,4,5,6,7=gpu; preagg@0:1,2,3,4,5,6,7=gpu",
+        "L4": "scan@0:1=gpu; scan@0:7=gpu; scan@0:4=gpu; scan@0:3=gpu; join@0:3,4=gpu; join@0:3,4,7=gpu; scan@0:6=gpu; scan@0:2=gpu; join@0:2,6=gpu; join@0:2,3,4,6,7=gpu; scan@0:5=gpu; join@0:2,3,4,5,6,7=gpu; join@0:1,2,3,4,5,6,7=gpu; preagg@0:1,2,3,4,5,6,7=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q031",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 192.147,
+        "L2": 190.232,
+        "L3": 178.087,
+        "L4": 180.231
+      },
+      "maps": {
+        "L2": "scan@0:6=gpu; scan@0:1=gpu; join@0:1,6=gpu; scan@0:3=gpu; join@0:1,3,6=gpu; scan@0:7=gpu; join@0:1,3,6,7=gpu; scan@0:8=gpu; join@0:1,3,6,7,8=gpu; scan@0:2=gpu; join@0:1,2,3,6,7,8=gpu; scan@0:5=gpu; join@0:1,2,3,5,6,7,8=gpu; scan@0:4=gpu; join@0:1,2,3,4,5,6,7,8=gpu; preagg@0:1,2,3,4,5,6,7,8=gpu",
+        "L3": "scan@0:6=gpu; scan@0:1=gpu; join@0:1,6=gpu; scan@0:3=gpu; join@0:1,3,6=gpu; scan@0:7=gpu; join@0:1,3,6,7=gpu; scan@0:8=gpu; join@0:1,3,6,7,8=gpu; scan@0:2=gpu; join@0:1,2,3,6,7,8=gpu; scan@0:5=gpu; join@0:1,2,3,5,6,7,8=gpu; scan@0:4=gpu; join@0:1,2,3,4,5,6,7,8=gpu; preagg@0:1,2,3,4,5,6,7,8=cpu",
+        "L4": "scan@0:6=gpu; scan@0:1=gpu; join@0:1,6=gpu; scan@0:3=gpu; join@0:1,3,6=gpu; scan@0:7=gpu; join@0:1,3,6,7=gpu; scan@0:8=gpu; join@0:1,3,6,7,8=gpu; scan@0:2=gpu; join@0:1,2,3,6,7,8=gpu; scan@0:5=gpu; join@0:1,2,3,5,6,7,8=gpu; scan@0:4=gpu; join@0:1,2,3,4,5,6,7,8=gpu; preagg@0:1,2,3,4,5,6,7,8=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q032",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 185.336,
+        "L2": 188.42,
+        "L3": 194.283,
+        "L4": 188.616
+      },
+      "maps": {
+        "L2": "scan@0:6=gpu; scan@0:1=gpu; join@0:1,6=gpu; scan@0:3=gpu; join@0:1,3,6=gpu; scan@0:7=gpu; join@0:1,3,6,7=gpu; scan@0:5=gpu; join@0:1,3,5,6,7=gpu; scan@0:2=gpu; join@0:1,2,3,5,6,7=gpu; scan@0:4=gpu; join@0:1,2,3,4,5,6,7=gpu; scan@0:8=gpu; join@0:1,2,3,4,5,6,7,8=gpu; preagg@0:1,2,3,4,5,6,7,8=gpu",
+        "L3": "scan@0:6=gpu; scan@0:1=gpu; join@0:1,6=gpu; scan@0:3=gpu; join@0:1,3,6=gpu; scan@0:7=gpu; join@0:1,3,6,7=gpu; scan@0:5=gpu; join@0:1,3,5,6,7=gpu; scan@0:2=gpu; join@0:1,2,3,5,6,7=gpu; scan@0:4=gpu; join@0:1,2,3,4,5,6,7=gpu; scan@0:8=gpu; join@0:1,2,3,4,5,6,7,8=gpu; preagg@0:1,2,3,4,5,6,7,8=cpu",
+        "L4": "scan@0:6=gpu; scan@0:1=gpu; join@0:1,6=gpu; scan@0:3=gpu; join@0:1,3,6=gpu; scan@0:7=gpu; join@0:1,3,6,7=gpu; scan@0:5=gpu; join@0:1,3,5,6,7=gpu; scan@0:2=gpu; join@0:1,2,3,5,6,7=gpu; scan@0:4=gpu; join@0:1,2,3,4,5,6,7=gpu; scan@0:8=gpu; join@0:1,2,3,4,5,6,7,8=gpu; preagg@0:1,2,3,4,5,6,7,8=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q033",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 293.775,
+        "L2": 294.648,
+        "L3": 286.731,
+        "L4": 277.01
+      },
+      "maps": {
+        "L2": "",
+        "L3": "scan@0:1=gpu; scan@0:6=gpu; join@0:1,6=gpu; scan@0:3=gpu; join@0:1,3,6=gpu; scan@0:7=gpu; join@0:1,3,6,7=gpu; scan@0:2=gpu; join@0:1,2,3,6,7=gpu; scan@0:5=gpu; join@0:1,2,3,5,6,7=gpu; scan@0:4=gpu; join@0:1,2,3,4,5,6,7=gpu; scan@0:8=gpu; join@0:1,2,3,4,5,6,7,8=gpu; preagg@0:1,2,3,4,5,6,7,8=gpu",
+        "L4": "scan@0:1=gpu; scan@0:6=gpu; join@0:1,6=gpu; scan@0:3=gpu; join@0:1,3,6=gpu; scan@0:7=gpu; join@0:1,3,6,7=gpu; scan@0:2=gpu; join@0:1,2,3,6,7=gpu; scan@0:5=gpu; join@0:1,2,3,5,6,7=gpu; scan@0:4=gpu; join@0:1,2,3,4,5,6,7=gpu; scan@0:8=gpu; join@0:1,2,3,4,5,6,7,8=gpu; preagg@0:1,2,3,4,5,6,7,8=gpu"
+      },
+      "guard": {
+        "L2": "跨设备 2 处 > 1，碎片化过度 → 用原生",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q034",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 2481.155,
+        "L2": 2541.05,
+        "L3": 2704.635,
+        "L4": 2910.48
+      },
+      "maps": {
+        "L2": "",
+        "L3": "scan@0:7=gpu; scan@0:3=gpu; join@0:3,7=gpu; scan@0:2=gpu; join@0:2,3,7=gpu; scan@0:6=gpu; join@0:2,3,6,7=gpu; scan@0:5=gpu; join@0:2,3,5,6,7=gpu; scan@0:4=gpu; join@0:2,3,4,5,6,7=gpu; scan@0:8=gpu; join@0:2,3,4,5,6,7,8=gpu; scan@0:1=gpu; join@0:1,2,3,4,5,6,7,8=gpu; preagg@0:1,2,3,4,5,6,7,8=gpu",
+        "L4": "scan@0:7=gpu; scan@0:3=gpu; join@0:3,7=gpu; scan@0:2=gpu; join@0:2,3,7=gpu; scan@0:6=gpu; join@0:2,3,6,7=gpu; scan@0:5=gpu; join@0:2,3,5,6,7=gpu; scan@0:4=gpu; join@0:2,3,4,5,6,7=gpu; scan@0:8=gpu; join@0:2,3,4,5,6,7,8=gpu; scan@0:1=gpu; join@0:1,2,3,4,5,6,7,8=gpu; preagg@0:1,2,3,4,5,6,7,8=gpu"
+      },
+      "guard": {
+        "L2": "跨设备 4 处 > 1，碎片化过度 → 用原生",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q035",
+      "n_ops": 14,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 401.532,
+        "L2": 370.493,
+        "L3": 371.858,
+        "L4": 337.551
+      },
+      "maps": {
+        "L2": "scan@0:5=gpu; scan@0:3=gpu; join@0:3,5=gpu; scan@0:7=gpu; join@0:3,5,7=gpu; scan@0:2=gpu; join@0:2,3,5,7=gpu; scan@0:6=gpu; join@0:2,3,5,6,7=gpu; scan@0:1=gpu; join@0:1,2,3,5,6,7=gpu; scan@0:4=gpu; join@0:1,2,3,4,5,6,7=gpu; preagg@0:1,2,3,4,5,6,7=gpu",
+        "L3": "scan@0:5=gpu; scan@0:3=gpu; join@0:3,5=gpu; scan@0:7=gpu; join@0:3,5,7=gpu; scan@0:2=gpu; join@0:2,3,5,7=gpu; scan@0:6=gpu; join@0:2,3,5,6,7=gpu; scan@0:1=gpu; join@0:1,2,3,5,6,7=gpu; scan@0:4=gpu; join@0:1,2,3,4,5,6,7=gpu; preagg@0:1,2,3,4,5,6,7=gpu",
+        "L4": "scan@0:5=gpu; scan@0:3=gpu; join@0:3,5=gpu; scan@0:7=gpu; join@0:3,5,7=gpu; scan@0:2=gpu; join@0:2,3,5,7=gpu; scan@0:6=gpu; join@0:2,3,5,6,7=gpu; scan@0:1=gpu; join@0:1,2,3,5,6,7=gpu; scan@0:4=gpu; join@0:1,2,3,4,5,6,7=gpu; preagg@0:1,2,3,4,5,6,7=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q036",
+      "n_ops": 14,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 225.82,
+        "L2": 200.488,
+        "L3": 219.981,
+        "L4": 203.054
+      },
+      "maps": {
+        "L2": "scan@0:5=gpu; scan@0:3=gpu; join@0:3,5=gpu; scan@0:7=gpu; join@0:3,5,7=gpu; scan@0:2=gpu; join@0:2,3,5,7=gpu; scan@0:6=gpu; join@0:2,3,5,6,7=gpu; scan@0:1=gpu; join@0:1,2,3,5,6,7=gpu; scan@0:4=gpu; join@0:1,2,3,4,5,6,7=gpu; preagg@0:1,2,3,4,5,6,7=gpu",
+        "L3": "scan@0:5=gpu; scan@0:3=gpu; join@0:3,5=gpu; scan@0:7=gpu; join@0:3,5,7=gpu; scan@0:2=gpu; join@0:2,3,5,7=gpu; scan@0:6=gpu; join@0:2,3,5,6,7=gpu; scan@0:1=gpu; join@0:1,2,3,5,6,7=gpu; scan@0:4=gpu; join@0:1,2,3,4,5,6,7=gpu; preagg@0:1,2,3,4,5,6,7=gpu",
+        "L4": "scan@0:5=gpu; scan@0:3=gpu; join@0:3,5=gpu; scan@0:7=gpu; join@0:3,5,7=gpu; scan@0:2=gpu; join@0:2,3,5,7=gpu; scan@0:6=gpu; join@0:2,3,5,6,7=gpu; scan@0:1=gpu; join@0:1,2,3,5,6,7=gpu; scan@0:4=gpu; join@0:1,2,3,4,5,6,7=gpu; preagg@0:1,2,3,4,5,6,7=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q037",
+      "n_ops": 14,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 1986.054,
+        "L2": 2390.802,
+        "L3": 2264.187,
+        "L4": 1813.611
+      },
+      "maps": {
+        "L2": "scan@0:5=gpu; scan@0:3=gpu; join@0:3,5=gpu; scan@0:2=gpu; scan@0:7=gpu; join@0:2,7=gpu; scan@0:1=gpu; join@0:1,2,7=gpu; join@0:1,2,3,5,7=gpu; scan@0:4=gpu; join@0:1,2,3,4,5,7=gpu; scan@0:6=gpu; join@0:1,2,3,4,5,6,7=gpu; preagg@0:1,2,3,4,5,6,7=gpu",
+        "L3": "scan@0:5=gpu; scan@0:3=gpu; join@0:3,5=gpu; scan@0:2=gpu; scan@0:7=gpu; join@0:2,7=gpu; scan@0:1=gpu; join@0:1,2,7=gpu; join@0:1,2,3,5,7=gpu; scan@0:4=gpu; join@0:1,2,3,4,5,7=gpu; scan@0:6=gpu; join@0:1,2,3,4,5,6,7=gpu; preagg@0:1,2,3,4,5,6,7=gpu",
+        "L4": "scan@0:5=gpu; scan@0:3=gpu; join@0:3,5=gpu; scan@0:2=gpu; scan@0:7=gpu; join@0:2,7=gpu; scan@0:1=gpu; join@0:1,2,7=gpu; join@0:1,2,3,5,7=gpu; scan@0:4=gpu; join@0:1,2,3,4,5,7=gpu; scan@0:6=gpu; join@0:1,2,3,4,5,6,7=gpu; preagg@0:1,2,3,4,5,6,7=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q038",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 63.331,
+        "L2": 56.974,
+        "L3": 39.643,
+        "L4": 47.653
+      },
+      "maps": {
+        "L2": "scan@0:4=gpu; scan@0:3=gpu; scan@0:6=gpu; join@0:3,6=gpu; scan@0:7=gpu; join@0:3,6,7=gpu; join@0:3,4,6,7=gpu; scan@0:8=gpu; join@0:3,4,6,7,8=gpu; scan@0:5=gpu; join@0:3,4,5,6,7,8=gpu; scan@0:1=gpu; join@0:1,3,4,5,6,7,8=gpu; scan@0:2=gpu; join@0:1,2,3,4,5,6,7,8=gpu; preagg@0:1,2,3,4,5,6,7,8=gpu",
+        "L3": "scan@0:4=gpu; scan@0:3=gpu; scan@0:6=gpu; join@0:3,6=gpu; scan@0:7=gpu; join@0:3,6,7=gpu; join@0:3,4,6,7=gpu; scan@0:8=gpu; join@0:3,4,6,7,8=gpu; scan@0:5=gpu; join@0:3,4,5,6,7,8=gpu; scan@0:1=gpu; join@0:1,3,4,5,6,7,8=gpu; scan@0:2=gpu; join@0:1,2,3,4,5,6,7,8=gpu; preagg@0:1,2,3,4,5,6,7,8=cpu",
+        "L4": "scan@0:4=gpu; scan@0:3=gpu; scan@0:6=gpu; join@0:3,6=gpu; scan@0:7=gpu; join@0:3,6,7=gpu; join@0:3,4,6,7=gpu; scan@0:8=gpu; join@0:3,4,6,7,8=gpu; scan@0:5=gpu; join@0:3,4,5,6,7,8=gpu; scan@0:1=gpu; join@0:1,3,4,5,6,7,8=gpu; scan@0:2=gpu; join@0:1,2,3,4,5,6,7,8=gpu; preagg@0:1,2,3,4,5,6,7,8=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q039",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 37.48,
+        "L2": 28.105,
+        "L3": 21.959,
+        "L4": 27.675
+      },
+      "maps": {
+        "L2": "scan@0:4=gpu; scan@0:3=gpu; scan@0:6=gpu; join@0:3,6=gpu; scan@0:7=gpu; join@0:3,6,7=gpu; join@0:3,4,6,7=gpu; scan@0:8=gpu; join@0:3,4,6,7,8=gpu; scan@0:5=gpu; join@0:3,4,5,6,7,8=gpu; scan@0:1=gpu; join@0:1,3,4,5,6,7,8=gpu; scan@0:2=gpu; join@0:1,2,3,4,5,6,7,8=gpu; preagg@0:1,2,3,4,5,6,7,8=gpu",
+        "L3": "scan@0:4=gpu; scan@0:3=gpu; scan@0:6=gpu; join@0:3,6=gpu; scan@0:7=gpu; join@0:3,6,7=gpu; join@0:3,4,6,7=gpu; scan@0:8=gpu; join@0:3,4,6,7,8=gpu; scan@0:5=gpu; join@0:3,4,5,6,7,8=gpu; scan@0:1=gpu; join@0:1,3,4,5,6,7,8=gpu; scan@0:2=gpu; join@0:1,2,3,4,5,6,7,8=gpu; preagg@0:1,2,3,4,5,6,7,8=cpu",
+        "L4": "scan@0:4=gpu; scan@0:3=gpu; scan@0:6=gpu; join@0:3,6=gpu; scan@0:7=gpu; join@0:3,6,7=gpu; join@0:3,4,6,7=gpu; scan@0:8=gpu; join@0:3,4,6,7,8=gpu; scan@0:5=gpu; join@0:3,4,5,6,7,8=gpu; scan@0:1=gpu; join@0:1,3,4,5,6,7,8=gpu; scan@0:2=gpu; join@0:1,2,3,4,5,6,7,8=gpu; preagg@0:1,2,3,4,5,6,7,8=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q040",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 185.315,
+        "L2": 185.1,
+        "L3": 179.348,
+        "L4": 180.378
+      },
+      "maps": {
+        "L2": "scan@0:6=gpu; scan@0:3=gpu; join@0:3,6=gpu; scan@0:7=gpu; join@0:3,6,7=gpu; scan@0:5=gpu; join@0:3,5,6,7=gpu; scan@0:2=gpu; join@0:2,3,5,6,7=gpu; scan@0:1=gpu; join@0:1,2,3,5,6,7=gpu; scan@0:4=gpu; join@0:1,2,3,4,5,6,7=gpu; scan@0:8=gpu; join@0:1,2,3,4,5,6,7,8=gpu; preagg@0:1,2,3,4,5,6,7,8=gpu",
+        "L3": "scan@0:6=gpu; scan@0:3=gpu; join@0:3,6=gpu; scan@0:7=gpu; join@0:3,6,7=gpu; scan@0:5=gpu; join@0:3,5,6,7=gpu; scan@0:2=gpu; join@0:2,3,5,6,7=gpu; scan@0:1=gpu; join@0:1,2,3,5,6,7=gpu; scan@0:4=gpu; join@0:1,2,3,4,5,6,7=gpu; scan@0:8=gpu; join@0:1,2,3,4,5,6,7,8=gpu; preagg@0:1,2,3,4,5,6,7,8=cpu",
+        "L4": "scan@0:6=gpu; scan@0:3=gpu; join@0:3,6=gpu; scan@0:7=gpu; join@0:3,6,7=gpu; scan@0:5=gpu; join@0:3,5,6,7=gpu; scan@0:2=gpu; join@0:2,3,5,6,7=gpu; scan@0:1=gpu; join@0:1,2,3,5,6,7=gpu; scan@0:4=gpu; join@0:1,2,3,4,5,6,7=gpu; scan@0:8=gpu; join@0:1,2,3,4,5,6,7,8=gpu; preagg@0:1,2,3,4,5,6,7,8=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q041",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 156.381,
+        "L2": 187.861,
+        "L3": 161.891,
+        "L4": 160.237
+      },
+      "maps": {
+        "L2": "",
+        "L3": "scan@0:6=gpu; scan@0:3=gpu; join@0:3,6=gpu; scan@0:7=gpu; join@0:3,6,7=gpu; scan@0:8=gpu; join@0:3,6,7,8=gpu; scan@0:5=gpu; join@0:3,5,6,7,8=gpu; scan@0:2=gpu; join@0:2,3,5,6,7,8=gpu; scan@0:1=gpu; join@0:1,2,3,5,6,7,8=gpu; scan@0:4=gpu; join@0:1,2,3,4,5,6,7,8=gpu; preagg@0:1,2,3,4,5,6,7,8=gpu",
+        "L4": "scan@0:6=gpu; scan@0:3=gpu; join@0:3,6=gpu; scan@0:7=gpu; join@0:3,6,7=gpu; scan@0:8=gpu; join@0:3,6,7,8=gpu; scan@0:5=gpu; join@0:3,5,6,7,8=gpu; scan@0:2=gpu; join@0:2,3,5,6,7,8=gpu; scan@0:1=gpu; join@0:1,2,3,5,6,7,8=gpu; scan@0:4=gpu; join@0:1,2,3,4,5,6,7,8=gpu; preagg@0:1,2,3,4,5,6,7,8=gpu"
+      },
+      "guard": {
+        "L2": "跨设备 2 处 > 1，碎片化过度 → 用原生",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q042",
+      "n_ops": 14,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 326.179,
+        "L2": 286.315,
+        "L3": 369.278,
+        "L4": 316.976
+      },
+      "maps": {
+        "L2": "scan@0:4=gpu; scan@0:7=gpu; join@0:4,7=gpu; scan@0:5=gpu; join@0:4,5,7=gpu; scan@0:2=gpu; join@0:2,4,5,7=gpu; scan@0:8=gpu; join@0:2,4,5,7,8=gpu; scan@0:1=gpu; join@0:1,2,4,5,7,8=gpu; scan@0:6=gpu; join@0:1,2,4,5,6,7,8=gpu; preagg@0:1,2,4,5,6,7,8=gpu",
+        "L3": "scan@0:4=gpu; scan@0:7=gpu; join@0:4,7=gpu; scan@0:5=gpu; join@0:4,5,7=gpu; scan@0:2=gpu; join@0:2,4,5,7=gpu; scan@0:8=gpu; join@0:2,4,5,7,8=gpu; scan@0:1=gpu; join@0:1,2,4,5,7,8=gpu; scan@0:6=gpu; join@0:1,2,4,5,6,7,8=gpu; preagg@0:1,2,4,5,6,7,8=cpu",
+        "L4": "scan@0:4=gpu; scan@0:7=gpu; join@0:4,7=gpu; scan@0:5=gpu; join@0:4,5,7=gpu; scan@0:2=gpu; join@0:2,4,5,7=gpu; scan@0:8=gpu; join@0:2,4,5,7,8=gpu; scan@0:1=gpu; join@0:1,2,4,5,7,8=gpu; scan@0:6=gpu; join@0:1,2,4,5,6,7,8=gpu; preagg@0:1,2,4,5,6,7,8=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q043",
+      "n_ops": 14,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 49.815,
+        "L2": 51.566,
+        "L3": 52.881,
+        "L4": 52.386
+      },
+      "maps": {
+        "L2": "scan@0:7=gpu; scan@0:4=gpu; join@0:4,7=gpu; scan@0:8=gpu; join@0:4,7,8=gpu; scan@0:6=gpu; join@0:4,6,7,8=gpu; scan@0:5=gpu; join@0:4,5,6,7,8=gpu; scan@0:1=gpu; join@0:1,4,5,6,7,8=gpu; scan@0:2=gpu; join@0:1,2,4,5,6,7,8=gpu; preagg@0:1,2,4,5,6,7,8=gpu",
+        "L3": "scan@0:7=gpu; scan@0:4=gpu; join@0:4,7=gpu; scan@0:8=gpu; join@0:4,7,8=gpu; scan@0:6=gpu; join@0:4,6,7,8=gpu; scan@0:5=gpu; join@0:4,5,6,7,8=gpu; scan@0:1=gpu; join@0:1,4,5,6,7,8=gpu; scan@0:2=gpu; join@0:1,2,4,5,6,7,8=gpu; preagg@0:1,2,4,5,6,7,8=cpu",
+        "L4": "scan@0:7=gpu; scan@0:4=gpu; join@0:4,7=gpu; scan@0:8=gpu; join@0:4,7,8=gpu; scan@0:6=gpu; join@0:4,6,7,8=gpu; scan@0:5=gpu; join@0:4,5,6,7,8=gpu; scan@0:1=gpu; join@0:1,4,5,6,7,8=gpu; scan@0:2=gpu; join@0:1,2,4,5,6,7,8=gpu; preagg@0:1,2,4,5,6,7,8=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q044",
+      "n_ops": 14,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 543.427,
+        "L2": 515.326,
+        "L3": 494.831,
+        "L4": 561.105
+      },
+      "maps": {
+        "L2": "scan@0:7=gpu; scan@0:4=gpu; join@0:4,7=gpu; scan@0:8=gpu; join@0:4,7,8=gpu; scan@0:6=gpu; join@0:4,6,7,8=gpu; scan@0:5=gpu; join@0:4,5,6,7,8=gpu; scan@0:2=gpu; join@0:2,4,5,6,7,8=gpu; scan@0:1=gpu; join@0:1,2,4,5,6,7,8=gpu; preagg@0:1,2,4,5,6,7,8=gpu",
+        "L3": "scan@0:7=gpu; scan@0:4=gpu; join@0:4,7=gpu; scan@0:8=gpu; join@0:4,7,8=gpu; scan@0:6=gpu; join@0:4,6,7,8=gpu; scan@0:5=gpu; join@0:4,5,6,7,8=gpu; scan@0:2=gpu; join@0:2,4,5,6,7,8=gpu; scan@0:1=gpu; join@0:1,2,4,5,6,7,8=gpu; preagg@0:1,2,4,5,6,7,8=gpu",
+        "L4": "scan@0:7=gpu; scan@0:4=gpu; join@0:4,7=gpu; scan@0:8=gpu; join@0:4,7,8=gpu; scan@0:6=gpu; join@0:4,6,7,8=gpu; scan@0:5=gpu; join@0:4,5,6,7,8=gpu; scan@0:2=gpu; join@0:2,4,5,6,7,8=gpu; scan@0:1=gpu; join@0:1,2,4,5,6,7,8=gpu; preagg@0:1,2,4,5,6,7,8=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q045",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 800.52,
+        "L2": 780.609,
+        "L3": 786.516,
+        "L4": 843.778
+      },
+      "maps": {
+        "L2": "",
+        "L3": "scan@0:8=gpu; scan@0:4=gpu; join@0:4,8=gpu; scan@0:9=gpu; join@0:4,8,9=gpu; scan@0:5=gpu; join@0:4,5,8,9=gpu; scan@0:6=gpu; join@0:4,5,6,8,9=gpu; scan@0:2=gpu; join@0:2,4,5,6,8,9=gpu; scan@0:1=gpu; join@0:1,2,4,5,6,8,9=gpu; scan@0:7=gpu; join@0:1,2,4,5,6,7,8,9=gpu; preagg@0:1,2,4,5,6,7,8,9=gpu",
+        "L4": "scan@0:8=gpu; scan@0:4=gpu; join@0:4,8=gpu; scan@0:9=gpu; join@0:4,8,9=gpu; scan@0:5=gpu; join@0:4,5,8,9=gpu; scan@0:6=gpu; join@0:4,5,6,8,9=gpu; scan@0:2=gpu; join@0:2,4,5,6,8,9=gpu; scan@0:1=gpu; join@0:1,2,4,5,6,8,9=gpu; scan@0:7=gpu; join@0:1,2,4,5,6,7,8,9=gpu; preagg@0:1,2,4,5,6,7,8,9=gpu"
+      },
+      "guard": {
+        "L2": "跨设备 4 处 > 1，碎片化过度 → 用原生",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q046",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 448.066,
+        "L2": 466.45,
+        "L3": 516.879,
+        "L4": 517.051
+      },
+      "maps": {
+        "L2": "scan@0:8=gpu; scan@0:4=gpu; join@0:4,8=gpu; scan@0:9=gpu; join@0:4,8,9=gpu; scan@0:5=gpu; join@0:4,5,8,9=gpu; scan@0:6=gpu; join@0:4,5,6,8,9=gpu; scan@0:2=gpu; join@0:2,4,5,6,8,9=gpu; scan@0:1=gpu; join@0:1,2,4,5,6,8,9=gpu; scan@0:7=gpu; join@0:1,2,4,5,6,7,8,9=gpu; preagg@0:1,2,4,5,6,7,8,9=gpu",
+        "L3": "scan@0:8=gpu; scan@0:4=gpu; join@0:4,8=gpu; scan@0:9=gpu; join@0:4,8,9=gpu; scan@0:5=gpu; join@0:4,5,8,9=gpu; scan@0:6=gpu; join@0:4,5,6,8,9=gpu; scan@0:2=gpu; join@0:2,4,5,6,8,9=gpu; scan@0:1=gpu; join@0:1,2,4,5,6,8,9=gpu; scan@0:7=gpu; join@0:1,2,4,5,6,7,8,9=gpu; preagg@0:1,2,4,5,6,7,8,9=cpu",
+        "L4": "scan@0:8=gpu; scan@0:4=gpu; join@0:4,8=gpu; scan@0:9=gpu; join@0:4,8,9=gpu; scan@0:5=gpu; join@0:4,5,8,9=gpu; scan@0:6=gpu; join@0:4,5,6,8,9=gpu; scan@0:2=gpu; join@0:2,4,5,6,8,9=gpu; scan@0:1=gpu; join@0:1,2,4,5,6,8,9=gpu; scan@0:7=gpu; join@0:1,2,4,5,6,7,8,9=gpu; preagg@0:1,2,4,5,6,7,8,9=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q047",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 372.636,
+        "L2": 371.396,
+        "L3": 371.389,
+        "L4": 368.868
+      },
+      "maps": {
+        "L2": "scan@0:8=gpu; scan@0:4=gpu; join@0:4,8=gpu; scan@0:9=gpu; join@0:4,8,9=gpu; scan@0:5=gpu; join@0:4,5,8,9=gpu; scan@0:6=gpu; join@0:4,5,6,8,9=gpu; scan@0:2=gpu; join@0:2,4,5,6,8,9=gpu; scan@0:1=gpu; join@0:1,2,4,5,6,8,9=gpu; scan@0:7=gpu; join@0:1,2,4,5,6,7,8,9=gpu; preagg@0:1,2,4,5,6,7,8,9=gpu",
+        "L3": "scan@0:8=gpu; scan@0:4=gpu; join@0:4,8=gpu; scan@0:9=gpu; join@0:4,8,9=gpu; scan@0:5=gpu; join@0:4,5,8,9=gpu; scan@0:6=gpu; join@0:4,5,6,8,9=gpu; scan@0:2=gpu; join@0:2,4,5,6,8,9=gpu; scan@0:1=gpu; join@0:1,2,4,5,6,8,9=gpu; scan@0:7=gpu; join@0:1,2,4,5,6,7,8,9=gpu; preagg@0:1,2,4,5,6,7,8,9=cpu",
+        "L4": "scan@0:8=gpu; scan@0:4=gpu; join@0:4,8=gpu; scan@0:9=gpu; join@0:4,8,9=gpu; scan@0:5=gpu; join@0:4,5,8,9=gpu; scan@0:6=gpu; join@0:4,5,6,8,9=gpu; scan@0:2=gpu; join@0:2,4,5,6,8,9=gpu; scan@0:1=gpu; join@0:1,2,4,5,6,8,9=gpu; scan@0:7=gpu; join@0:1,2,4,5,6,7,8,9=gpu; preagg@0:1,2,4,5,6,7,8,9=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q048",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 3027.378,
+        "L2": 3636.121,
+        "L3": 3934.036,
+        "L4": 2935.418
+      },
+      "maps": {
+        "L2": "",
+        "L3": "scan@0:8=gpu; scan@0:4=gpu; join@0:4,8=gpu; scan@0:9=gpu; join@0:4,8,9=gpu; scan@0:5=gpu; join@0:4,5,8,9=gpu; scan@0:7=gpu; join@0:4,5,7,8,9=gpu; scan@0:6=gpu; join@0:4,5,6,7,8,9=gpu; scan@0:2=gpu; join@0:2,4,5,6,7,8,9=gpu; scan@0:1=gpu; join@0:1,2,4,5,6,7,8,9=gpu; preagg@0:1,2,4,5,6,7,8,9=gpu",
+        "L4": "scan@0:8=gpu; scan@0:4=gpu; join@0:4,8=gpu; scan@0:9=gpu; join@0:4,8,9=gpu; scan@0:5=gpu; join@0:4,5,8,9=gpu; scan@0:7=gpu; join@0:4,5,7,8,9=gpu; scan@0:6=gpu; join@0:4,5,6,7,8,9=gpu; scan@0:2=gpu; join@0:2,4,5,6,7,8,9=gpu; scan@0:1=gpu; join@0:1,2,4,5,6,7,8,9=gpu; preagg@0:1,2,4,5,6,7,8,9=gpu"
+      },
+      "guard": {
+        "L2": "跨设备 4 处 > 1，碎片化过度 → 用原生",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q049",
+      "n_ops": 14,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 318.767,
+        "L2": 315.184,
+        "L3": 422.203,
+        "L4": 337.124
+      },
+      "maps": {
+        "L2": "scan@0:2=gpu; scan@0:4=gpu; scan@0:3=gpu; scan@0:7=gpu; join@0:3,7=gpu; scan@0:8=gpu; join@0:3,7,8=gpu; join@0:3,4,7,8=gpu; scan@0:6=gpu; join@0:3,4,6,7,8=gpu; join@0:2,3,4,6,7,8=gpu; scan@0:5=gpu; join@0:2,3,4,5,6,7,8=gpu; preagg@0:2,3,4,5,6,7,8=gpu",
+        "L3": "scan@0:2=gpu; scan@0:4=gpu; scan@0:3=gpu; scan@0:7=gpu; join@0:3,7=gpu; scan@0:8=gpu; join@0:3,7,8=gpu; join@0:3,4,7,8=gpu; scan@0:6=gpu; join@0:3,4,6,7,8=gpu; join@0:2,3,4,6,7,8=gpu; scan@0:5=gpu; join@0:2,3,4,5,6,7,8=gpu; preagg@0:2,3,4,5,6,7,8=cpu",
+        "L4": "scan@0:2=gpu; scan@0:4=gpu; scan@0:3=gpu; scan@0:7=gpu; join@0:3,7=gpu; scan@0:8=gpu; join@0:3,7,8=gpu; join@0:3,4,7,8=gpu; scan@0:6=gpu; join@0:3,4,6,7,8=gpu; join@0:2,3,4,6,7,8=gpu; scan@0:5=gpu; join@0:2,3,4,5,6,7,8=gpu; preagg@0:2,3,4,5,6,7,8=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q050",
+      "n_ops": 14,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 175.688,
+        "L2": 172.67,
+        "L3": 215.914,
+        "L4": 180.293
+      },
+      "maps": {
+        "L2": "scan@0:3=gpu; scan@0:7=gpu; join@0:3,7=gpu; scan@0:8=gpu; join@0:3,7,8=gpu; scan@0:5=gpu; join@0:3,5,7,8=gpu; scan@0:2=gpu; join@0:2,3,5,7,8=gpu; scan@0:6=gpu; join@0:2,3,5,6,7,8=gpu; scan@0:4=gpu; join@0:2,3,4,5,6,7,8=gpu; preagg@0:2,3,4,5,6,7,8=gpu",
+        "L3": "scan@0:3=gpu; scan@0:7=gpu; join@0:3,7=gpu; scan@0:8=gpu; join@0:3,7,8=gpu; scan@0:5=gpu; join@0:3,5,7,8=gpu; scan@0:2=gpu; join@0:2,3,5,7,8=gpu; scan@0:6=gpu; join@0:2,3,5,6,7,8=gpu; scan@0:4=gpu; join@0:2,3,4,5,6,7,8=gpu; preagg@0:2,3,4,5,6,7,8=cpu",
+        "L4": "scan@0:3=gpu; scan@0:7=gpu; join@0:3,7=gpu; scan@0:8=gpu; join@0:3,7,8=gpu; scan@0:5=gpu; join@0:3,5,7,8=gpu; scan@0:2=gpu; join@0:2,3,5,7,8=gpu; scan@0:6=gpu; join@0:2,3,5,6,7,8=gpu; scan@0:4=gpu; join@0:2,3,4,5,6,7,8=gpu; preagg@0:2,3,4,5,6,7,8=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q051",
+      "n_ops": 14,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 673.583,
+        "L2": 682.131,
+        "L3": 596.599,
+        "L4": 643.973
+      },
+      "maps": {
+        "L2": "scan@0:2=gpu; scan@0:3=gpu; scan@0:7=gpu; join@0:3,7=gpu; scan@0:8=gpu; join@0:3,7,8=gpu; scan@0:4=gpu; join@0:3,4,7,8=gpu; scan@0:6=gpu; join@0:3,4,6,7,8=gpu; join@0:2,3,4,6,7,8=gpu; scan@0:5=gpu; join@0:2,3,4,5,6,7,8=gpu; preagg@0:2,3,4,5,6,7,8=gpu",
+        "L3": "scan@0:2=gpu; scan@0:3=gpu; scan@0:7=gpu; join@0:3,7=gpu; scan@0:8=gpu; join@0:3,7,8=gpu; scan@0:4=gpu; join@0:3,4,7,8=gpu; scan@0:6=gpu; join@0:3,4,6,7,8=gpu; join@0:2,3,4,6,7,8=gpu; scan@0:5=gpu; join@0:2,3,4,5,6,7,8=gpu; preagg@0:2,3,4,5,6,7,8=cpu",
+        "L4": "scan@0:2=gpu; scan@0:3=gpu; scan@0:7=gpu; join@0:3,7=gpu; scan@0:8=gpu; join@0:3,7,8=gpu; scan@0:4=gpu; join@0:3,4,7,8=gpu; scan@0:6=gpu; join@0:3,4,6,7,8=gpu; join@0:2,3,4,6,7,8=gpu; scan@0:5=gpu; join@0:2,3,4,5,6,7,8=gpu; preagg@0:2,3,4,5,6,7,8=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q052",
+      "n_ops": 18,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 322.359,
+        "L2": 328.581,
+        "L3": 392.752,
+        "L4": 316.171
+      },
+      "maps": {
+        "L2": "scan@0:6=gpu; scan@0:2=gpu; join@0:2,6=gpu; scan@0:1=gpu; join@0:1,2,6=gpu; scan@0:9=gpu; join@0:1,2,6,9=gpu; scan@0:7=gpu; join@0:1,2,6,7,9=gpu; scan@0:3=gpu; join@0:1,2,3,6,7,9=gpu; scan@0:4=gpu; join@0:1,2,3,4,6,7,9=gpu; scan@0:8=gpu; join@0:1,2,3,4,6,7,8,9=gpu; scan@0:5=gpu; join@0:1,2,3,4,5,6,7,8,9=gpu; preagg@0:1,2,3,4,5,6,7,8,9=gpu",
+        "L3": "scan@0:6=gpu; scan@0:2=gpu; join@0:2,6=gpu; scan@0:1=gpu; join@0:1,2,6=gpu; scan@0:9=gpu; join@0:1,2,6,9=gpu; scan@0:7=gpu; join@0:1,2,6,7,9=gpu; scan@0:3=gpu; join@0:1,2,3,6,7,9=gpu; scan@0:4=gpu; join@0:1,2,3,4,6,7,9=gpu; scan@0:8=gpu; join@0:1,2,3,4,6,7,8,9=gpu; scan@0:5=gpu; join@0:1,2,3,4,5,6,7,8,9=gpu; preagg@0:1,2,3,4,5,6,7,8,9=gpu",
+        "L4": "scan@0:6=gpu; scan@0:2=gpu; join@0:2,6=gpu; scan@0:1=gpu; join@0:1,2,6=gpu; scan@0:9=gpu; join@0:1,2,6,9=gpu; scan@0:7=gpu; join@0:1,2,6,7,9=gpu; scan@0:3=gpu; join@0:1,2,3,6,7,9=gpu; scan@0:4=gpu; join@0:1,2,3,4,6,7,9=gpu; scan@0:8=gpu; join@0:1,2,3,4,6,7,8,9=gpu; scan@0:5=gpu; join@0:1,2,3,4,5,6,7,8,9=gpu; preagg@0:1,2,3,4,5,6,7,8,9=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q053",
+      "n_ops": 18,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 30.161,
+        "L2": 26.272,
+        "L3": 35.896,
+        "L4": 36.2
+      },
+      "maps": {
+        "L2": "scan@0:2=gpu; scan@0:6=gpu; join@0:2,6=gpu; scan@0:1=gpu; join@0:1,2,6=gpu; scan@0:3=gpu; join@0:1,2,3,6=gpu; scan@0:9=gpu; join@0:1,2,3,6,9=gpu; scan@0:7=gpu; join@0:1,2,3,6,7,9=gpu; scan@0:4=gpu; join@0:1,2,3,4,6,7,9=gpu; scan@0:8=gpu; join@0:1,2,3,4,6,7,8,9=gpu; scan@0:5=gpu; join@0:1,2,3,4,5,6,7,8,9=gpu; preagg@0:1,2,3,4,5,6,7,8,9=gpu",
+        "L3": "scan@0:2=gpu; scan@0:6=gpu; join@0:2,6=gpu; scan@0:1=gpu; join@0:1,2,6=gpu; scan@0:3=gpu; join@0:1,2,3,6=gpu; scan@0:9=gpu; join@0:1,2,3,6,9=gpu; scan@0:7=gpu; join@0:1,2,3,6,7,9=gpu; scan@0:4=gpu; join@0:1,2,3,4,6,7,9=gpu; scan@0:8=gpu; join@0:1,2,3,4,6,7,8,9=gpu; scan@0:5=gpu; join@0:1,2,3,4,5,6,7,8,9=gpu; preagg@0:1,2,3,4,5,6,7,8,9=gpu",
+        "L4": "scan@0:2=gpu; scan@0:6=gpu; join@0:2,6=gpu; scan@0:1=gpu; join@0:1,2,6=gpu; scan@0:3=gpu; join@0:1,2,3,6=gpu; scan@0:9=gpu; join@0:1,2,3,6,9=gpu; scan@0:7=gpu; join@0:1,2,3,6,7,9=gpu; scan@0:4=gpu; join@0:1,2,3,4,6,7,9=gpu; scan@0:8=gpu; join@0:1,2,3,4,6,7,8,9=gpu; scan@0:5=gpu; join@0:1,2,3,4,5,6,7,8,9=gpu; preagg@0:1,2,3,4,5,6,7,8,9=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q054",
+      "n_ops": 18,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 382.86,
+        "L2": 386.429,
+        "L3": 435.51,
+        "L4": 432.258
+      },
+      "maps": {
+        "L2": "scan@0:7=gpu; scan@0:4=gpu; join@0:4,7=gpu; scan@0:1=gpu; join@0:1,4,7=gpu; scan@0:9=gpu; join@0:1,4,7,9=gpu; scan@0:6=gpu; join@0:1,4,6,7,9=gpu; scan@0:2=gpu; join@0:1,2,4,6,7,9=gpu; scan@0:3=gpu; join@0:1,2,3,4,6,7,9=gpu; scan@0:8=gpu; join@0:1,2,3,4,6,7,8,9=gpu; scan@0:5=gpu; join@0:1,2,3,4,5,6,7,8,9=gpu; preagg@0:1,2,3,4,5,6,7,8,9=gpu",
+        "L3": "scan@0:7=gpu; scan@0:4=gpu; join@0:4,7=gpu; scan@0:1=gpu; join@0:1,4,7=gpu; scan@0:9=gpu; join@0:1,4,7,9=gpu; scan@0:6=gpu; join@0:1,4,6,7,9=gpu; scan@0:2=gpu; join@0:1,2,4,6,7,9=gpu; scan@0:3=gpu; join@0:1,2,3,4,6,7,9=gpu; scan@0:8=gpu; join@0:1,2,3,4,6,7,8,9=gpu; scan@0:5=gpu; join@0:1,2,3,4,5,6,7,8,9=gpu; preagg@0:1,2,3,4,5,6,7,8,9=gpu",
+        "L4": "scan@0:7=gpu; scan@0:4=gpu; join@0:4,7=gpu; scan@0:1=gpu; join@0:1,4,7=gpu; scan@0:9=gpu; join@0:1,4,7,9=gpu; scan@0:6=gpu; join@0:1,4,6,7,9=gpu; scan@0:2=gpu; join@0:1,2,4,6,7,9=gpu; scan@0:3=gpu; join@0:1,2,3,4,6,7,9=gpu; scan@0:8=gpu; join@0:1,2,3,4,6,7,8,9=gpu; scan@0:5=gpu; join@0:1,2,3,4,5,6,7,8,9=gpu; preagg@0:1,2,3,4,5,6,7,8,9=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q055",
+      "n_ops": 18,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 473.896,
+        "L2": 504.942,
+        "L3": 490.732,
+        "L4": 471.517
+      },
+      "maps": {
+        "L2": "",
+        "L3": "scan@0:7=gpu; scan@0:4=gpu; join@0:4,7=gpu; scan@0:9=gpu; join@0:4,7,9=gpu; scan@0:6=gpu; join@0:4,6,7,9=gpu; scan@0:2=gpu; join@0:2,4,6,7,9=gpu; scan@0:3=gpu; join@0:2,3,4,6,7,9=gpu; scan@0:8=gpu; join@0:2,3,4,6,7,8,9=gpu; scan@0:5=gpu; join@0:2,3,4,5,6,7,8,9=gpu; scan@0:1=gpu; join@0:1,2,3,4,5,6,7,8,9=gpu; preagg@0:1,2,3,4,5,6,7,8,9=gpu",
+        "L4": "scan@0:7=gpu; scan@0:4=gpu; join@0:4,7=gpu; scan@0:9=gpu; join@0:4,7,9=gpu; scan@0:6=gpu; join@0:4,6,7,9=gpu; scan@0:2=gpu; join@0:2,4,6,7,9=gpu; scan@0:3=gpu; join@0:2,3,4,6,7,9=gpu; scan@0:8=gpu; join@0:2,3,4,6,7,8,9=gpu; scan@0:5=gpu; join@0:2,3,4,5,6,7,8,9=gpu; scan@0:1=gpu; join@0:1,2,3,4,5,6,7,8,9=gpu; preagg@0:1,2,3,4,5,6,7,8,9=gpu"
+      },
+      "guard": {
+        "L2": "跨设备 4 处 > 1，碎片化过度 → 用原生",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q056",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 203.471,
+        "L2": 210.85,
+        "L3": 201.297,
+        "L4": 236.089
+      },
+      "maps": {
+        "L2": "scan@0:4=gpu; scan@0:6=gpu; join@0:4,6=gpu; scan@0:8=gpu; join@0:4,6,8=gpu; scan@0:5=gpu; join@0:4,5,6,8=gpu; scan@0:3=gpu; join@0:3,4,5,6,8=gpu; scan@0:2=gpu; join@0:2,3,4,5,6,8=gpu; scan@0:7=gpu; join@0:2,3,4,5,6,7,8=gpu; scan@0:1=gpu; join@0:1,2,3,4,5,6,7,8=gpu; preagg@0:1,2,3,4,5,6,7,8=gpu",
+        "L3": "scan@0:4=gpu; scan@0:6=gpu; join@0:4,6=gpu; scan@0:8=gpu; join@0:4,6,8=gpu; scan@0:5=gpu; join@0:4,5,6,8=gpu; scan@0:3=gpu; join@0:3,4,5,6,8=gpu; scan@0:2=gpu; join@0:2,3,4,5,6,8=gpu; scan@0:7=gpu; join@0:2,3,4,5,6,7,8=gpu; scan@0:1=gpu; join@0:1,2,3,4,5,6,7,8=gpu; preagg@0:1,2,3,4,5,6,7,8=gpu",
+        "L4": "scan@0:4=gpu; scan@0:6=gpu; join@0:4,6=gpu; scan@0:8=gpu; join@0:4,6,8=gpu; scan@0:5=gpu; join@0:4,5,6,8=gpu; scan@0:3=gpu; join@0:3,4,5,6,8=gpu; scan@0:2=gpu; join@0:2,3,4,5,6,8=gpu; scan@0:7=gpu; join@0:2,3,4,5,6,7,8=gpu; scan@0:1=gpu; join@0:1,2,3,4,5,6,7,8=gpu; preagg@0:1,2,3,4,5,6,7,8=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q057",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 14606.399,
+        "L2": 13800.81,
+        "L3": 13822.561,
+        "L4": 14353.776
+      },
+      "maps": {
+        "L2": "",
+        "L3": "scan@0:4=gpu; scan@0:6=gpu; join@0:4,6=gpu; scan@0:8=gpu; join@0:4,6,8=gpu; scan@0:5=gpu; join@0:4,5,6,8=gpu; scan@0:3=gpu; join@0:3,4,5,6,8=gpu; scan@0:2=gpu; join@0:2,3,4,5,6,8=gpu; scan@0:7=gpu; join@0:2,3,4,5,6,7,8=gpu; scan@0:1=gpu; join@0:1,2,3,4,5,6,7,8=gpu; preagg@0:1,2,3,4,5,6,7,8=gpu",
+        "L4": "scan@0:4=gpu; scan@0:6=gpu; join@0:4,6=gpu; scan@0:8=gpu; join@0:4,6,8=gpu; scan@0:5=gpu; join@0:4,5,6,8=gpu; scan@0:3=gpu; join@0:3,4,5,6,8=gpu; scan@0:2=gpu; join@0:2,3,4,5,6,8=gpu; scan@0:7=gpu; join@0:2,3,4,5,6,7,8=gpu; scan@0:1=gpu; join@0:1,2,3,4,5,6,7,8=gpu; preagg@0:1,2,3,4,5,6,7,8=gpu"
+      },
+      "guard": {
+        "L2": "跨设备 4 处 > 1，碎片化过度 → 用原生",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q058",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 1330.698,
+        "L2": 1128.247,
+        "L3": 1209.257,
+        "L4": 1266.246
+      },
+      "maps": {
+        "L2": "",
+        "L3": "scan@0:4=gpu; scan@0:6=gpu; join@0:4,6=gpu; scan@0:8=gpu; join@0:4,6,8=gpu; scan@0:5=gpu; join@0:4,5,6,8=gpu; scan@0:3=gpu; join@0:3,4,5,6,8=gpu; scan@0:2=gpu; join@0:2,3,4,5,6,8=gpu; scan@0:7=gpu; join@0:2,3,4,5,6,7,8=gpu; scan@0:1=gpu; join@0:1,2,3,4,5,6,7,8=gpu; preagg@0:1,2,3,4,5,6,7,8=gpu",
+        "L4": "scan@0:4=gpu; scan@0:6=gpu; join@0:4,6=gpu; scan@0:8=gpu; join@0:4,6,8=gpu; scan@0:5=gpu; join@0:4,5,6,8=gpu; scan@0:3=gpu; join@0:3,4,5,6,8=gpu; scan@0:2=gpu; join@0:2,3,4,5,6,8=gpu; scan@0:7=gpu; join@0:2,3,4,5,6,7,8=gpu; scan@0:1=gpu; join@0:1,2,3,4,5,6,7,8=gpu; preagg@0:1,2,3,4,5,6,7,8=gpu"
+      },
+      "guard": {
+        "L2": "跨设备 2 处 > 1，碎片化过度 → 用原生",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q059",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 1107.955,
+        "L2": 1075.274,
+        "L3": 1012.799,
+        "L4": 1169.036
+      },
+      "maps": {
+        "L2": "scan@0:4=gpu; scan@0:6=gpu; join@0:4,6=gpu; scan@0:8=gpu; join@0:4,6,8=gpu; scan@0:5=gpu; join@0:4,5,6,8=gpu; scan@0:3=gpu; join@0:3,4,5,6,8=gpu; scan@0:2=gpu; join@0:2,3,4,5,6,8=gpu; scan@0:7=gpu; join@0:2,3,4,5,6,7,8=gpu; scan@0:1=gpu; join@0:1,2,3,4,5,6,7,8=gpu; preagg@0:1,2,3,4,5,6,7,8=gpu",
+        "L3": "scan@0:4=gpu; scan@0:6=gpu; join@0:4,6=gpu; scan@0:8=gpu; join@0:4,6,8=gpu; scan@0:5=gpu; join@0:4,5,6,8=gpu; scan@0:3=gpu; join@0:3,4,5,6,8=gpu; scan@0:2=gpu; join@0:2,3,4,5,6,8=gpu; scan@0:7=gpu; join@0:2,3,4,5,6,7,8=gpu; scan@0:1=gpu; join@0:1,2,3,4,5,6,7,8=gpu; preagg@0:1,2,3,4,5,6,7,8=gpu",
+        "L4": "scan@0:4=gpu; scan@0:6=gpu; join@0:4,6=gpu; scan@0:8=gpu; join@0:4,6,8=gpu; scan@0:5=gpu; join@0:4,5,6,8=gpu; scan@0:3=gpu; join@0:3,4,5,6,8=gpu; scan@0:2=gpu; join@0:2,3,4,5,6,8=gpu; scan@0:7=gpu; join@0:2,3,4,5,6,7,8=gpu; scan@0:1=gpu; join@0:1,2,3,4,5,6,7,8=gpu; preagg@0:1,2,3,4,5,6,7,8=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q060",
+      "n_ops": 14,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 9358.422,
+        "L2": 10053.971,
+        "L3": 10620.568,
+        "L4": 10645.982
+      },
+      "maps": {
+        "L2": "scan@0:3=gpu; scan@0:5=gpu; join@0:3,5=gpu; scan@0:7=gpu; join@0:3,5,7=gpu; scan@0:4=gpu; join@0:3,4,5,7=gpu; scan@0:2=gpu; join@0:2,3,4,5,7=gpu; scan@0:1=gpu; join@0:1,2,3,4,5,7=gpu; scan@0:6=gpu; join@0:1,2,3,4,5,6,7=gpu; preagg@0:1,2,3,4,5,6,7=gpu",
+        "L3": "scan@0:3=gpu; scan@0:5=gpu; join@0:3,5=gpu; scan@0:7=gpu; join@0:3,5,7=gpu; scan@0:4=gpu; join@0:3,4,5,7=gpu; scan@0:2=gpu; join@0:2,3,4,5,7=gpu; scan@0:1=gpu; join@0:1,2,3,4,5,7=gpu; scan@0:6=gpu; join@0:1,2,3,4,5,6,7=gpu; preagg@0:1,2,3,4,5,6,7=gpu",
+        "L4": "scan@0:3=gpu; scan@0:5=gpu; join@0:3,5=gpu; scan@0:7=gpu; join@0:3,5,7=gpu; scan@0:4=gpu; join@0:3,4,5,7=gpu; scan@0:2=gpu; join@0:2,3,4,5,7=gpu; scan@0:1=gpu; join@0:1,2,3,4,5,7=gpu; scan@0:6=gpu; join@0:1,2,3,4,5,6,7=gpu; preagg@0:1,2,3,4,5,6,7=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q061",
+      "n_ops": 14,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 9302.725,
+        "L2": 8917.991,
+        "L3": 10590.415,
+        "L4": 7679.235
+      },
+      "maps": {
+        "L2": "",
+        "L3": "scan@0:3=gpu; scan@0:5=gpu; join@0:3,5=gpu; scan@0:1=gpu; join@0:1,3,5=gpu; scan@0:6=gpu; join@0:1,3,5,6=gpu; scan@0:7=gpu; join@0:1,3,5,6,7=gpu; scan@0:4=gpu; join@0:1,3,4,5,6,7=gpu; scan@0:2=gpu; join@0:1,2,3,4,5,6,7=gpu; preagg@0:1,2,3,4,5,6,7=gpu",
+        "L4": "scan@0:3=gpu; scan@0:5=gpu; join@0:3,5=gpu; scan@0:1=gpu; join@0:1,3,5=gpu; scan@0:6=gpu; join@0:1,3,5,6=gpu; scan@0:7=gpu; join@0:1,3,5,6,7=gpu; scan@0:4=gpu; join@0:1,3,4,5,6,7=gpu; scan@0:2=gpu; join@0:1,2,3,4,5,6,7=gpu; preagg@0:1,2,3,4,5,6,7=gpu"
+      },
+      "guard": {
+        "L2": "跨设备 2 处 > 1，碎片化过度 → 用原生",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q062",
+      "n_ops": 14,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 7448.331,
+        "L2": 9167.171,
+        "L3": 8100.322,
+        "L4": 8540.818
+      },
+      "maps": {
+        "L2": "",
+        "L3": "scan@0:3=gpu; scan@0:5=gpu; join@0:3,5=gpu; scan@0:1=gpu; join@0:1,3,5=gpu; scan@0:6=gpu; join@0:1,3,5,6=gpu; scan@0:4=gpu; join@0:1,3,4,5,6=gpu; scan@0:2=gpu; join@0:1,2,3,4,5,6=gpu; scan@0:7=gpu; join@0:1,2,3,4,5,6,7=gpu; preagg@0:1,2,3,4,5,6,7=cpu",
+        "L4": "scan@0:3=gpu; scan@0:5=gpu; join@0:3,5=gpu; scan@0:1=gpu; join@0:1,3,5=gpu; scan@0:6=gpu; join@0:1,3,5,6=gpu; scan@0:4=gpu; join@0:1,3,4,5,6=gpu; scan@0:2=gpu; join@0:1,2,3,4,5,6=gpu; scan@0:7=gpu; join@0:1,2,3,4,5,6,7=gpu; preagg@0:1,2,3,4,5,6,7=cpu"
+      },
+      "guard": {
+        "L2": "跨设备 2 处 > 1，碎片化过度 → 用原生",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q063",
+      "n_ops": 14,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 8658.763,
+        "L2": 11696.188,
+        "L3": 10228.644,
+        "L4": 7212.905
+      },
+      "maps": {
+        "L2": "",
+        "L3": "scan@0:3=gpu; scan@0:5=gpu; join@0:3,5=gpu; scan@0:1=gpu; join@0:1,3,5=gpu; scan@0:6=gpu; join@0:1,3,5,6=gpu; scan@0:4=gpu; join@0:1,3,4,5,6=gpu; scan@0:2=gpu; join@0:1,2,3,4,5,6=gpu; scan@0:7=gpu; join@0:1,2,3,4,5,6,7=gpu; preagg@0:1,2,3,4,5,6,7=cpu",
+        "L4": "scan@0:3=gpu; scan@0:5=gpu; join@0:3,5=gpu; scan@0:1=gpu; join@0:1,3,5=gpu; scan@0:6=gpu; join@0:1,3,5,6=gpu; scan@0:4=gpu; join@0:1,3,4,5,6=gpu; scan@0:2=gpu; join@0:1,2,3,4,5,6=gpu; scan@0:7=gpu; join@0:1,2,3,4,5,6,7=gpu; preagg@0:1,2,3,4,5,6,7=cpu"
+      },
+      "guard": {
+        "L2": "跨设备 2 处 > 1，碎片化过度 → 用原生",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q064",
+      "n_ops": 14,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 10348.131,
+        "L2": 9032.172,
+        "L3": 11530.773,
+        "L4": 10962.089
+      },
+      "maps": {
+        "L2": "scan@0:3=gpu; scan@0:5=gpu; join@0:3,5=gpu; scan@0:7=gpu; join@0:3,5,7=gpu; scan@0:4=gpu; join@0:3,4,5,7=gpu; scan@0:2=gpu; join@0:2,3,4,5,7=gpu; scan@0:1=gpu; join@0:1,2,3,4,5,7=gpu; scan@0:6=gpu; join@0:1,2,3,4,5,6,7=gpu; preagg@0:1,2,3,4,5,6,7=gpu",
+        "L3": "scan@0:3=gpu; scan@0:5=gpu; join@0:3,5=gpu; scan@0:7=gpu; join@0:3,5,7=gpu; scan@0:4=gpu; join@0:3,4,5,7=gpu; scan@0:2=gpu; join@0:2,3,4,5,7=gpu; scan@0:1=gpu; join@0:1,2,3,4,5,7=gpu; scan@0:6=gpu; join@0:1,2,3,4,5,6,7=gpu; preagg@0:1,2,3,4,5,6,7=gpu",
+        "L4": "scan@0:3=gpu; scan@0:5=gpu; join@0:3,5=gpu; scan@0:7=gpu; join@0:3,5,7=gpu; scan@0:4=gpu; join@0:3,4,5,7=gpu; scan@0:2=gpu; join@0:2,3,4,5,7=gpu; scan@0:1=gpu; join@0:1,2,3,4,5,7=gpu; scan@0:6=gpu; join@0:1,2,3,4,5,6,7=gpu; preagg@0:1,2,3,4,5,6,7=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q065",
+      "n_ops": 14,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 11165.095,
+        "L2": 10317.923,
+        "L3": 10477.042,
+        "L4": 11584.453
+      },
+      "maps": {
+        "L2": "",
+        "L3": "scan@0:3=gpu; scan@0:5=gpu; join@0:3,5=gpu; scan@0:7=gpu; join@0:3,5,7=gpu; scan@0:1=gpu; join@0:1,3,5,7=gpu; scan@0:6=gpu; join@0:1,3,5,6,7=gpu; scan@0:4=gpu; join@0:1,3,4,5,6,7=gpu; scan@0:2=gpu; join@0:1,2,3,4,5,6,7=gpu; preagg@0:1,2,3,4,5,6,7=gpu",
+        "L4": "scan@0:3=gpu; scan@0:5=gpu; join@0:3,5=gpu; scan@0:7=gpu; join@0:3,5,7=gpu; scan@0:1=gpu; join@0:1,3,5,7=gpu; scan@0:6=gpu; join@0:1,3,5,6,7=gpu; scan@0:4=gpu; join@0:1,3,4,5,6,7=gpu; scan@0:2=gpu; join@0:1,2,3,4,5,6,7=gpu; preagg@0:1,2,3,4,5,6,7=gpu"
+      },
+      "guard": {
+        "L2": "跨设备 2 处 > 1，碎片化过度 → 用原生",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q066",
+      "n_ops": 12,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 5471.319,
+        "L2": 4177.023,
+        "L3": 3732.382,
+        "L4": 3736.453
+      },
+      "maps": {
+        "L2": "",
+        "L3": "scan@0:5=gpu; scan@0:3=gpu; join@0:3,5=gpu; scan@0:4=gpu; join@0:3,4,5=gpu; scan@0:1=gpu; join@0:1,3,4,5=gpu; scan@0:6=gpu; join@0:1,3,4,5,6=gpu; scan@0:7=gpu; join@0:1,3,4,5,6,7=gpu; preagg@0:1,3,4,5,6,7=gpu",
+        "L4": "scan@0:5=gpu; scan@0:3=gpu; join@0:3,5=gpu; scan@0:4=gpu; join@0:3,4,5=gpu; scan@0:1=gpu; join@0:1,3,4,5=gpu; scan@0:6=gpu; join@0:1,3,4,5,6=gpu; scan@0:7=gpu; join@0:1,3,4,5,6,7=gpu; preagg@0:1,3,4,5,6,7=gpu"
+      },
+      "guard": {
+        "L2": "跨设备 4 处 > 1，碎片化过度 → 用原生",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q067",
+      "n_ops": 12,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 159.533,
+        "L2": 197.045,
+        "L3": 174.42,
+        "L4": 169.969
+      },
+      "maps": {
+        "L2": "scan@0:5=gpu; scan@0:3=gpu; join@0:3,5=gpu; scan@0:7=gpu; join@0:3,5,7=gpu; scan@0:4=gpu; join@0:3,4,5,7=gpu; scan@0:1=gpu; join@0:1,3,4,5,7=gpu; scan@0:6=gpu; join@0:1,3,4,5,6,7=gpu; preagg@0:1,3,4,5,6,7=gpu",
+        "L3": "scan@0:5=gpu; scan@0:3=gpu; join@0:3,5=gpu; scan@0:7=gpu; join@0:3,5,7=gpu; scan@0:4=gpu; join@0:3,4,5,7=gpu; scan@0:1=gpu; join@0:1,3,4,5,7=gpu; scan@0:6=gpu; join@0:1,3,4,5,6,7=gpu; preagg@0:1,3,4,5,6,7=cpu",
+        "L4": "scan@0:5=gpu; scan@0:3=gpu; join@0:3,5=gpu; scan@0:7=gpu; join@0:3,5,7=gpu; scan@0:4=gpu; join@0:3,4,5,7=gpu; scan@0:1=gpu; join@0:1,3,4,5,7=gpu; scan@0:6=gpu; join@0:1,3,4,5,6,7=gpu; preagg@0:1,3,4,5,6,7=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q068",
+      "n_ops": 12,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 4424.076,
+        "L2": 4333.576,
+        "L3": 4662.666,
+        "L4": 4404.727
+      },
+      "maps": {
+        "L2": "scan@0:5=gpu; scan@0:3=gpu; join@0:3,5=gpu; scan@0:4=gpu; join@0:3,4,5=gpu; scan@0:7=gpu; join@0:3,4,5,7=gpu; scan@0:1=gpu; join@0:1,3,4,5,7=gpu; scan@0:6=gpu; join@0:1,3,4,5,6,7=gpu; preagg@0:1,3,4,5,6,7=gpu",
+        "L3": "scan@0:5=gpu; scan@0:3=gpu; join@0:3,5=gpu; scan@0:4=gpu; join@0:3,4,5=gpu; scan@0:7=gpu; join@0:3,4,5,7=gpu; scan@0:1=gpu; join@0:1,3,4,5,7=gpu; scan@0:6=gpu; join@0:1,3,4,5,6,7=gpu; preagg@0:1,3,4,5,6,7=gpu",
+        "L4": "scan@0:5=gpu; scan@0:3=gpu; join@0:3,5=gpu; scan@0:4=gpu; join@0:3,4,5=gpu; scan@0:7=gpu; join@0:3,4,5,7=gpu; scan@0:1=gpu; join@0:1,3,4,5,7=gpu; scan@0:6=gpu; join@0:1,3,4,5,6,7=gpu; preagg@0:1,3,4,5,6,7=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q069",
+      "n_ops": 20,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 385.062,
+        "L2": 327.762,
+        "L3": 345.574,
+        "L4": 291.154
+      },
+      "maps": {
+        "L2": "scan@0:8=gpu; scan@0:1=gpu; join@0:1,8=gpu; scan@0:3=gpu; join@0:1,3,8=gpu; scan@0:9=gpu; join@0:1,3,8,9=gpu; scan@0:2=gpu; join@0:1,2,3,8,9=gpu; scan@0:10=gpu; join@0:1,2,3,8,9,10=gpu; scan@0:6=gpu; join@0:1,2,3,6,8,9,10=gpu; scan@0:4=gpu; join@0:1,2,3,4,6,8,9,10=gpu; scan@0:7=gpu; join@0:1,2,3,4,6,7,8,9,10=gpu; scan@0:5=gpu; join@0:1,2,3,4,5,6,7,8,9,10=gpu; preagg@0:1,2,3,4,5,6,7,8,9,10=gpu",
+        "L3": "scan@0:8=gpu; scan@0:1=gpu; join@0:1,8=gpu; scan@0:3=gpu; join@0:1,3,8=gpu; scan@0:9=gpu; join@0:1,3,8,9=gpu; scan@0:2=gpu; join@0:1,2,3,8,9=gpu; scan@0:10=gpu; join@0:1,2,3,8,9,10=gpu; scan@0:6=gpu; join@0:1,2,3,6,8,9,10=gpu; scan@0:4=gpu; join@0:1,2,3,4,6,8,9,10=gpu; scan@0:7=gpu; join@0:1,2,3,4,6,7,8,9,10=gpu; scan@0:5=gpu; join@0:1,2,3,4,5,6,7,8,9,10=gpu; preagg@0:1,2,3,4,5,6,7,8,9,10=cpu",
+        "L4": "scan@0:8=gpu; scan@0:1=gpu; join@0:1,8=gpu; scan@0:3=gpu; join@0:1,3,8=gpu; scan@0:9=gpu; join@0:1,3,8,9=gpu; scan@0:2=gpu; join@0:1,2,3,8,9=gpu; scan@0:10=gpu; join@0:1,2,3,8,9,10=gpu; scan@0:6=gpu; join@0:1,2,3,6,8,9,10=gpu; scan@0:4=gpu; join@0:1,2,3,4,6,8,9,10=gpu; scan@0:7=gpu; join@0:1,2,3,4,6,7,8,9,10=gpu; scan@0:5=gpu; join@0:1,2,3,4,5,6,7,8,9,10=gpu; preagg@0:1,2,3,4,5,6,7,8,9,10=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q070",
+      "n_ops": 20,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 180.928,
+        "L2": 175.127,
+        "L3": 170.89,
+        "L4": 170.827
+      },
+      "maps": {
+        "L2": "scan@0:10=gpu; scan@0:6=gpu; join@0:6,10=gpu; scan@0:3=gpu; join@0:3,6,10=gpu; scan@0:1=gpu; join@0:1,3,6,10=gpu; scan@0:9=gpu; join@0:1,3,6,9,10=gpu; scan@0:2=gpu; join@0:1,2,3,6,9,10=gpu; scan@0:4=gpu; join@0:1,2,3,4,6,9,10=gpu; scan@0:7=gpu; join@0:1,2,3,4,6,7,9,10=gpu; scan@0:5=gpu; join@0:1,2,3,4,5,6,7,9,10=gpu; scan@0:8=gpu; join@0:1,2,3,4,5,6,7,8,9,10=gpu; preagg@0:1,2,3,4,5,6,7,8,9,10=gpu",
+        "L3": "scan@0:10=gpu; scan@0:6=gpu; join@0:6,10=gpu; scan@0:3=gpu; join@0:3,6,10=gpu; scan@0:1=gpu; join@0:1,3,6,10=gpu; scan@0:9=gpu; join@0:1,3,6,9,10=gpu; scan@0:2=gpu; join@0:1,2,3,6,9,10=gpu; scan@0:4=gpu; join@0:1,2,3,4,6,9,10=gpu; scan@0:7=gpu; join@0:1,2,3,4,6,7,9,10=gpu; scan@0:5=gpu; join@0:1,2,3,4,5,6,7,9,10=gpu; scan@0:8=gpu; join@0:1,2,3,4,5,6,7,8,9,10=gpu; preagg@0:1,2,3,4,5,6,7,8,9,10=cpu",
+        "L4": "scan@0:10=gpu; scan@0:6=gpu; join@0:6,10=gpu; scan@0:3=gpu; join@0:3,6,10=gpu; scan@0:1=gpu; join@0:1,3,6,10=gpu; scan@0:9=gpu; join@0:1,3,6,9,10=gpu; scan@0:2=gpu; join@0:1,2,3,6,9,10=gpu; scan@0:4=gpu; join@0:1,2,3,4,6,9,10=gpu; scan@0:7=gpu; join@0:1,2,3,4,6,7,9,10=gpu; scan@0:5=gpu; join@0:1,2,3,4,5,6,7,9,10=gpu; scan@0:8=gpu; join@0:1,2,3,4,5,6,7,8,9,10=gpu; preagg@0:1,2,3,4,5,6,7,8,9,10=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q071",
+      "n_ops": 20,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 2320.824,
+        "L2": 2499.856,
+        "L3": 2681.369,
+        "L4": 2542.509
+      },
+      "maps": {
+        "L2": "scan@0:5=gpu; scan@0:9=gpu; scan@0:3=gpu; join@0:3,9=gpu; scan@0:2=gpu; join@0:2,3,9=gpu; scan@0:8=gpu; join@0:2,3,8,9=gpu; scan@0:10=gpu; join@0:2,3,8,9,10=gpu; scan@0:7=gpu; join@0:2,3,7,8,9,10=gpu; join@0:2,3,5,7,8,9,10=gpu; scan@0:6=gpu; join@0:2,3,5,6,7,8,9,10=gpu; scan@0:4=gpu; join@0:2,3,4,5,6,7,8,9,10=gpu; scan@0:1=gpu; join@0:1,2,3,4,5,6,7,8,9,10=gpu; preagg@0:1,2,3,4,5,6,7,8,9,10=gpu",
+        "L3": "scan@0:5=gpu; scan@0:9=gpu; scan@0:3=gpu; join@0:3,9=gpu; scan@0:2=gpu; join@0:2,3,9=gpu; scan@0:8=gpu; join@0:2,3,8,9=gpu; scan@0:10=gpu; join@0:2,3,8,9,10=gpu; scan@0:7=gpu; join@0:2,3,7,8,9,10=gpu; join@0:2,3,5,7,8,9,10=gpu; scan@0:6=gpu; join@0:2,3,5,6,7,8,9,10=gpu; scan@0:4=gpu; join@0:2,3,4,5,6,7,8,9,10=gpu; scan@0:1=gpu; join@0:1,2,3,4,5,6,7,8,9,10=gpu; preagg@0:1,2,3,4,5,6,7,8,9,10=cpu",
+        "L4": "scan@0:5=gpu; scan@0:9=gpu; scan@0:3=gpu; join@0:3,9=gpu; scan@0:2=gpu; join@0:2,3,9=gpu; scan@0:8=gpu; join@0:2,3,8,9=gpu; scan@0:10=gpu; join@0:2,3,8,9,10=gpu; scan@0:7=gpu; join@0:2,3,7,8,9,10=gpu; join@0:2,3,5,7,8,9,10=gpu; scan@0:6=gpu; join@0:2,3,5,6,7,8,9,10=gpu; scan@0:4=gpu; join@0:2,3,4,5,6,7,8,9,10=gpu; scan@0:1=gpu; join@0:1,2,3,4,5,6,7,8,9,10=gpu; preagg@0:1,2,3,4,5,6,7,8,9,10=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q072",
+      "n_ops": 20,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 3966.147,
+        "L2": 4545.901,
+        "L3": 4895.255,
+        "L4": 4048.997
+      },
+      "maps": {
+        "L2": "",
+        "L3": "scan@0:10=gpu; scan@0:9=gpu; scan@0:3=gpu; join@0:3,9=gpu; join@0:3,9,10=gpu; scan@0:2=gpu; join@0:2,3,9,10=gpu; scan@0:8=gpu; join@0:2,3,8,9,10=gpu; scan@0:7=gpu; join@0:2,3,7,8,9,10=gpu; scan@0:5=gpu; join@0:2,3,5,7,8,9,10=gpu; scan@0:6=gpu; join@0:2,3,5,6,7,8,9,10=gpu; scan@0:4=gpu; join@0:2,3,4,5,6,7,8,9,10=gpu; scan@0:1=gpu; join@0:1,2,3,4,5,6,7,8,9,10=gpu; preagg@0:1,2,3,4,5,6,7,8,9,10=gpu",
+        "L4": "scan@0:10=gpu; scan@0:9=gpu; scan@0:3=gpu; join@0:3,9=gpu; join@0:3,9,10=gpu; scan@0:2=gpu; join@0:2,3,9,10=gpu; scan@0:8=gpu; join@0:2,3,8,9,10=gpu; scan@0:7=gpu; join@0:2,3,7,8,9,10=gpu; scan@0:5=gpu; join@0:2,3,5,7,8,9,10=gpu; scan@0:6=gpu; join@0:2,3,5,6,7,8,9,10=gpu; scan@0:4=gpu; join@0:2,3,4,5,6,7,8,9,10=gpu; scan@0:1=gpu; join@0:1,2,3,4,5,6,7,8,9,10=gpu; preagg@0:1,2,3,4,5,6,7,8,9,10=gpu"
+      },
+      "guard": {
+        "L2": "跨设备 4 处 > 1，碎片化过度 → 用原生",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q073",
+      "n_ops": 18,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 3862.785,
+        "L2": 3060.002,
+        "L3": 3188.787,
+        "L4": 3489.598
+      },
+      "maps": {
+        "L2": "scan@0:7=gpu; scan@0:3=gpu; scan@0:6=gpu; scan@0:8=gpu; join@0:6,8=gpu; scan@0:1=gpu; join@0:1,6,8=gpu; join@0:1,3,6,8=gpu; scan@0:10=gpu; join@0:1,3,6,8,10=gpu; join@0:1,3,6,7,8,10=gpu; scan@0:5=gpu; join@0:1,3,5,6,7,8,10=gpu; scan@0:4=gpu; join@0:1,3,4,5,6,7,8,10=gpu; scan@0:9=gpu; join@0:1,3,4,5,6,7,8,9,10=gpu; preagg@0:1,3,4,5,6,7,8,9,10=gpu",
+        "L3": "scan@0:7=gpu; scan@0:3=gpu; scan@0:6=gpu; scan@0:8=gpu; join@0:6,8=gpu; scan@0:1=gpu; join@0:1,6,8=gpu; join@0:1,3,6,8=gpu; scan@0:10=gpu; join@0:1,3,6,8,10=gpu; join@0:1,3,6,7,8,10=gpu; scan@0:5=gpu; join@0:1,3,5,6,7,8,10=gpu; scan@0:4=gpu; join@0:1,3,4,5,6,7,8,10=gpu; scan@0:9=gpu; join@0:1,3,4,5,6,7,8,9,10=gpu; preagg@0:1,3,4,5,6,7,8,9,10=cpu",
+        "L4": "scan@0:7=gpu; scan@0:3=gpu; scan@0:6=gpu; scan@0:8=gpu; join@0:6,8=gpu; scan@0:1=gpu; join@0:1,6,8=gpu; join@0:1,3,6,8=gpu; scan@0:10=gpu; join@0:1,3,6,8,10=gpu; join@0:1,3,6,7,8,10=gpu; scan@0:5=gpu; join@0:1,3,5,6,7,8,10=gpu; scan@0:4=gpu; join@0:1,3,4,5,6,7,8,10=gpu; scan@0:9=gpu; join@0:1,3,4,5,6,7,8,9,10=gpu; preagg@0:1,3,4,5,6,7,8,9,10=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q074",
+      "n_ops": 18,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 2361.246,
+        "L2": 2860.141,
+        "L3": 2715.083,
+        "L4": 2775.525
+      },
+      "maps": {
+        "L2": "scan@0:3=gpu; scan@0:7=gpu; scan@0:6=gpu; scan@0:8=gpu; join@0:6,8=gpu; scan@0:10=gpu; join@0:6,8,10=gpu; join@0:6,7,8,10=gpu; scan@0:1=gpu; join@0:1,6,7,8,10=gpu; join@0:1,3,6,7,8,10=gpu; scan@0:5=gpu; join@0:1,3,5,6,7,8,10=gpu; scan@0:9=gpu; join@0:1,3,5,6,7,8,9,10=gpu; scan@0:4=gpu; join@0:1,3,4,5,6,7,8,9,10=gpu; preagg@0:1,3,4,5,6,7,8,9,10=gpu",
+        "L3": "scan@0:3=gpu; scan@0:7=gpu; scan@0:6=gpu; scan@0:8=gpu; join@0:6,8=gpu; scan@0:10=gpu; join@0:6,8,10=gpu; join@0:6,7,8,10=gpu; scan@0:1=gpu; join@0:1,6,7,8,10=gpu; join@0:1,3,6,7,8,10=gpu; scan@0:5=gpu; join@0:1,3,5,6,7,8,10=gpu; scan@0:9=gpu; join@0:1,3,5,6,7,8,9,10=gpu; scan@0:4=gpu; join@0:1,3,4,5,6,7,8,9,10=gpu; preagg@0:1,3,4,5,6,7,8,9,10=cpu",
+        "L4": "scan@0:3=gpu; scan@0:7=gpu; scan@0:6=gpu; scan@0:8=gpu; join@0:6,8=gpu; scan@0:10=gpu; join@0:6,8,10=gpu; join@0:6,7,8,10=gpu; scan@0:1=gpu; join@0:1,6,7,8,10=gpu; join@0:1,3,6,7,8,10=gpu; scan@0:5=gpu; join@0:1,3,5,6,7,8,10=gpu; scan@0:9=gpu; join@0:1,3,5,6,7,8,9,10=gpu; scan@0:4=gpu; join@0:1,3,4,5,6,7,8,9,10=gpu; preagg@0:1,3,4,5,6,7,8,9,10=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q075",
+      "n_ops": 18,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 1681.675,
+        "L2": 1567.392,
+        "L3": 1342.289,
+        "L4": 1181.225
+      },
+      "maps": {
+        "L2": "scan@0:3=gpu; scan@0:7=gpu; scan@0:6=gpu; scan@0:8=gpu; join@0:6,8=gpu; scan@0:10=gpu; join@0:6,8,10=gpu; join@0:6,7,8,10=gpu; scan@0:1=gpu; join@0:1,6,7,8,10=gpu; join@0:1,3,6,7,8,10=gpu; scan@0:5=gpu; join@0:1,3,5,6,7,8,10=gpu; scan@0:4=gpu; join@0:1,3,4,5,6,7,8,10=gpu; scan@0:9=gpu; join@0:1,3,4,5,6,7,8,9,10=gpu; preagg@0:1,3,4,5,6,7,8,9,10=gpu",
+        "L3": "scan@0:3=gpu; scan@0:7=gpu; scan@0:6=gpu; scan@0:8=gpu; join@0:6,8=gpu; scan@0:10=gpu; join@0:6,8,10=gpu; join@0:6,7,8,10=gpu; scan@0:1=gpu; join@0:1,6,7,8,10=gpu; join@0:1,3,6,7,8,10=gpu; scan@0:5=gpu; join@0:1,3,5,6,7,8,10=gpu; scan@0:4=gpu; join@0:1,3,4,5,6,7,8,10=gpu; scan@0:9=gpu; join@0:1,3,4,5,6,7,8,9,10=gpu; preagg@0:1,3,4,5,6,7,8,9,10=cpu",
+        "L4": "scan@0:3=gpu; scan@0:7=gpu; scan@0:6=gpu; scan@0:8=gpu; join@0:6,8=gpu; scan@0:10=gpu; join@0:6,8,10=gpu; join@0:6,7,8,10=gpu; scan@0:1=gpu; join@0:1,6,7,8,10=gpu; join@0:1,3,6,7,8,10=gpu; scan@0:5=gpu; join@0:1,3,5,6,7,8,10=gpu; scan@0:4=gpu; join@0:1,3,4,5,6,7,8,10=gpu; scan@0:9=gpu; join@0:1,3,4,5,6,7,8,9,10=gpu; preagg@0:1,3,4,5,6,7,8,9,10=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q076",
+      "n_ops": 18,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 63.68,
+        "L2": 63.222,
+        "L3": 59.377,
+        "L4": 64.58
+      },
+      "maps": {
+        "L2": "scan@0:4=gpu; scan@0:3=gpu; scan@0:7=gpu; join@0:3,7=gpu; scan@0:8=gpu; join@0:3,7,8=gpu; join@0:3,4,7,8=gpu; scan@0:6=gpu; join@0:3,4,6,7,8=gpu; scan@0:5=gpu; join@0:3,4,5,6,7,8=gpu; scan@0:1=gpu; join@0:1,3,4,5,6,7,8=gpu; scan@0:2=gpu; join@0:1,2,3,4,5,6,7,8=gpu; scan@0:9=gpu; join@0:1,2,3,4,5,6,7,8,9=gpu; preagg@0:1,2,3,4,5,6,7,8,9=gpu",
+        "L3": "scan@0:4=gpu; scan@0:3=gpu; scan@0:7=gpu; join@0:3,7=gpu; scan@0:8=gpu; join@0:3,7,8=gpu; join@0:3,4,7,8=gpu; scan@0:6=gpu; join@0:3,4,6,7,8=gpu; scan@0:5=gpu; join@0:3,4,5,6,7,8=gpu; scan@0:1=gpu; join@0:1,3,4,5,6,7,8=gpu; scan@0:2=gpu; join@0:1,2,3,4,5,6,7,8=gpu; scan@0:9=gpu; join@0:1,2,3,4,5,6,7,8,9=gpu; preagg@0:1,2,3,4,5,6,7,8,9=cpu",
+        "L4": "scan@0:4=gpu; scan@0:3=gpu; scan@0:7=gpu; join@0:3,7=gpu; scan@0:8=gpu; join@0:3,7,8=gpu; join@0:3,4,7,8=gpu; scan@0:6=gpu; join@0:3,4,6,7,8=gpu; scan@0:5=gpu; join@0:3,4,5,6,7,8=gpu; scan@0:1=gpu; join@0:1,3,4,5,6,7,8=gpu; scan@0:2=gpu; join@0:1,2,3,4,5,6,7,8=gpu; scan@0:9=gpu; join@0:1,2,3,4,5,6,7,8,9=gpu; preagg@0:1,2,3,4,5,6,7,8,9=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q077",
+      "n_ops": 18,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 54.879,
+        "L2": 51.891,
+        "L3": 50.108,
+        "L4": 47.473
+      },
+      "maps": {
+        "L2": "scan@0:4=gpu; scan@0:3=gpu; scan@0:7=gpu; join@0:3,7=gpu; scan@0:8=gpu; join@0:3,7,8=gpu; join@0:3,4,7,8=gpu; scan@0:6=gpu; join@0:3,4,6,7,8=gpu; scan@0:5=gpu; join@0:3,4,5,6,7,8=gpu; scan@0:1=gpu; join@0:1,3,4,5,6,7,8=gpu; scan@0:2=gpu; join@0:1,2,3,4,5,6,7,8=gpu; scan@0:9=gpu; join@0:1,2,3,4,5,6,7,8,9=gpu; preagg@0:1,2,3,4,5,6,7,8,9=gpu",
+        "L3": "scan@0:4=gpu; scan@0:3=gpu; scan@0:7=gpu; join@0:3,7=gpu; scan@0:8=gpu; join@0:3,7,8=gpu; join@0:3,4,7,8=gpu; scan@0:6=gpu; join@0:3,4,6,7,8=gpu; scan@0:5=gpu; join@0:3,4,5,6,7,8=gpu; scan@0:1=gpu; join@0:1,3,4,5,6,7,8=gpu; scan@0:2=gpu; join@0:1,2,3,4,5,6,7,8=gpu; scan@0:9=gpu; join@0:1,2,3,4,5,6,7,8,9=gpu; preagg@0:1,2,3,4,5,6,7,8,9=cpu",
+        "L4": "scan@0:4=gpu; scan@0:3=gpu; scan@0:7=gpu; join@0:3,7=gpu; scan@0:8=gpu; join@0:3,7,8=gpu; join@0:3,4,7,8=gpu; scan@0:6=gpu; join@0:3,4,6,7,8=gpu; scan@0:5=gpu; join@0:3,4,5,6,7,8=gpu; scan@0:1=gpu; join@0:1,3,4,5,6,7,8=gpu; scan@0:2=gpu; join@0:1,2,3,4,5,6,7,8=gpu; scan@0:9=gpu; join@0:1,2,3,4,5,6,7,8,9=gpu; preagg@0:1,2,3,4,5,6,7,8,9=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q078",
+      "n_ops": 18,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 37.789,
+        "L2": 42.068,
+        "L3": 37.779,
+        "L4": 37.738
+      },
+      "maps": {
+        "L2": "scan@0:4=gpu; scan@0:3=gpu; scan@0:7=gpu; join@0:3,7=gpu; scan@0:8=gpu; join@0:3,7,8=gpu; join@0:3,4,7,8=gpu; scan@0:9=gpu; join@0:3,4,7,8,9=gpu; scan@0:5=gpu; join@0:3,4,5,7,8,9=gpu; scan@0:1=gpu; join@0:1,3,4,5,7,8,9=gpu; scan@0:2=gpu; join@0:1,2,3,4,5,7,8,9=gpu; scan@0:6=gpu; join@0:1,2,3,4,5,6,7,8,9=gpu; preagg@0:1,2,3,4,5,6,7,8,9=gpu",
+        "L3": "scan@0:4=gpu; scan@0:3=gpu; scan@0:7=gpu; join@0:3,7=gpu; scan@0:8=gpu; join@0:3,7,8=gpu; join@0:3,4,7,8=gpu; scan@0:9=gpu; join@0:3,4,7,8,9=gpu; scan@0:5=gpu; join@0:3,4,5,7,8,9=gpu; scan@0:1=gpu; join@0:1,3,4,5,7,8,9=gpu; scan@0:2=gpu; join@0:1,2,3,4,5,7,8,9=gpu; scan@0:6=gpu; join@0:1,2,3,4,5,6,7,8,9=gpu; preagg@0:1,2,3,4,5,6,7,8,9=cpu",
+        "L4": "scan@0:4=gpu; scan@0:3=gpu; scan@0:7=gpu; join@0:3,7=gpu; scan@0:8=gpu; join@0:3,7,8=gpu; join@0:3,4,7,8=gpu; scan@0:9=gpu; join@0:3,4,7,8,9=gpu; scan@0:5=gpu; join@0:3,4,5,7,8,9=gpu; scan@0:1=gpu; join@0:1,3,4,5,7,8,9=gpu; scan@0:2=gpu; join@0:1,2,3,4,5,7,8,9=gpu; scan@0:6=gpu; join@0:1,2,3,4,5,6,7,8,9=gpu; preagg@0:1,2,3,4,5,6,7,8,9=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q079",
+      "n_ops": 20,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 591.026,
+        "L2": 488.683,
+        "L3": 587.2,
+        "L4": 583.066
+      },
+      "maps": {
+        "L2": "scan@0:4=gpu; scan@0:5=gpu; scan@0:10=gpu; join@0:5,10=gpu; scan@0:11=gpu; join@0:5,10,11=gpu; scan@0:6=gpu; join@0:5,6,10,11=gpu; scan@0:9=gpu; join@0:5,6,9,10,11=gpu; join@0:4,5,6,9,10,11=gpu; scan@0:7=gpu; join@0:4,5,6,7,9,10,11=gpu; scan@0:1=gpu; join@0:1,4,5,6,7,9,10,11=gpu; scan@0:2=gpu; join@0:1,2,4,5,6,7,9,10,11=gpu; scan@0:8=gpu; join@0:1,2,4,5,6,7,8,9,10,11=gpu; preagg@0:1,2,4,5,6,7,8,9,10,11=gpu",
+        "L3": "scan@0:4=gpu; scan@0:5=gpu; scan@0:10=gpu; join@0:5,10=gpu; scan@0:11=gpu; join@0:5,10,11=gpu; scan@0:6=gpu; join@0:5,6,10,11=gpu; scan@0:9=gpu; join@0:5,6,9,10,11=gpu; join@0:4,5,6,9,10,11=gpu; scan@0:7=gpu; join@0:4,5,6,7,9,10,11=gpu; scan@0:1=gpu; join@0:1,4,5,6,7,9,10,11=gpu; scan@0:2=gpu; join@0:1,2,4,5,6,7,9,10,11=gpu; scan@0:8=gpu; join@0:1,2,4,5,6,7,8,9,10,11=gpu; preagg@0:1,2,4,5,6,7,8,9,10,11=cpu",
+        "L4": "scan@0:4=gpu; scan@0:5=gpu; scan@0:10=gpu; join@0:5,10=gpu; scan@0:11=gpu; join@0:5,10,11=gpu; scan@0:6=gpu; join@0:5,6,10,11=gpu; scan@0:9=gpu; join@0:5,6,9,10,11=gpu; join@0:4,5,6,9,10,11=gpu; scan@0:7=gpu; join@0:4,5,6,7,9,10,11=gpu; scan@0:1=gpu; join@0:1,4,5,6,7,9,10,11=gpu; scan@0:2=gpu; join@0:1,2,4,5,6,7,9,10,11=gpu; scan@0:8=gpu; join@0:1,2,4,5,6,7,8,9,10,11=gpu; preagg@0:1,2,4,5,6,7,8,9,10,11=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q080",
+      "n_ops": 20,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 329.852,
+        "L2": 318.8,
+        "L3": 392.144,
+        "L4": 294.646
+      },
+      "maps": {
+        "L2": "scan@0:4=gpu; scan@0:5=gpu; scan@0:10=gpu; join@0:5,10=gpu; scan@0:11=gpu; join@0:5,10,11=gpu; scan@0:6=gpu; join@0:5,6,10,11=gpu; scan@0:9=gpu; join@0:5,6,9,10,11=gpu; join@0:4,5,6,9,10,11=gpu; scan@0:7=gpu; join@0:4,5,6,7,9,10,11=gpu; scan@0:1=gpu; join@0:1,4,5,6,7,9,10,11=gpu; scan@0:2=gpu; join@0:1,2,4,5,6,7,9,10,11=gpu; scan@0:8=gpu; join@0:1,2,4,5,6,7,8,9,10,11=gpu; preagg@0:1,2,4,5,6,7,8,9,10,11=gpu",
+        "L3": "scan@0:4=gpu; scan@0:5=gpu; scan@0:10=gpu; join@0:5,10=gpu; scan@0:11=gpu; join@0:5,10,11=gpu; scan@0:6=gpu; join@0:5,6,10,11=gpu; scan@0:9=gpu; join@0:5,6,9,10,11=gpu; join@0:4,5,6,9,10,11=gpu; scan@0:7=gpu; join@0:4,5,6,7,9,10,11=gpu; scan@0:1=gpu; join@0:1,4,5,6,7,9,10,11=gpu; scan@0:2=gpu; join@0:1,2,4,5,6,7,9,10,11=gpu; scan@0:8=gpu; join@0:1,2,4,5,6,7,8,9,10,11=gpu; preagg@0:1,2,4,5,6,7,8,9,10,11=cpu",
+        "L4": "scan@0:4=gpu; scan@0:5=gpu; scan@0:10=gpu; join@0:5,10=gpu; scan@0:11=gpu; join@0:5,10,11=gpu; scan@0:6=gpu; join@0:5,6,10,11=gpu; scan@0:9=gpu; join@0:5,6,9,10,11=gpu; join@0:4,5,6,9,10,11=gpu; scan@0:7=gpu; join@0:4,5,6,7,9,10,11=gpu; scan@0:1=gpu; join@0:1,4,5,6,7,9,10,11=gpu; scan@0:2=gpu; join@0:1,2,4,5,6,7,9,10,11=gpu; scan@0:8=gpu; join@0:1,2,4,5,6,7,8,9,10,11=gpu; preagg@0:1,2,4,5,6,7,8,9,10,11=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q081",
+      "n_ops": 20,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 1368.04,
+        "L2": 1315.555,
+        "L3": 1467.961,
+        "L4": 1593.672
+      },
+      "maps": {
+        "L2": "scan@0:4=gpu; scan@0:5=gpu; scan@0:10=gpu; join@0:5,10=gpu; scan@0:11=gpu; join@0:5,10,11=gpu; scan@0:6=gpu; join@0:5,6,10,11=gpu; scan@0:9=gpu; join@0:5,6,9,10,11=gpu; join@0:4,5,6,9,10,11=gpu; scan@0:7=gpu; join@0:4,5,6,7,9,10,11=gpu; scan@0:1=gpu; join@0:1,4,5,6,7,9,10,11=gpu; scan@0:2=gpu; join@0:1,2,4,5,6,7,9,10,11=gpu; scan@0:8=gpu; join@0:1,2,4,5,6,7,8,9,10,11=gpu; preagg@0:1,2,4,5,6,7,8,9,10,11=gpu",
+        "L3": "scan@0:4=gpu; scan@0:5=gpu; scan@0:10=gpu; join@0:5,10=gpu; scan@0:11=gpu; join@0:5,10,11=gpu; scan@0:6=gpu; join@0:5,6,10,11=gpu; scan@0:9=gpu; join@0:5,6,9,10,11=gpu; join@0:4,5,6,9,10,11=gpu; scan@0:7=gpu; join@0:4,5,6,7,9,10,11=gpu; scan@0:1=gpu; join@0:1,4,5,6,7,9,10,11=gpu; scan@0:2=gpu; join@0:1,2,4,5,6,7,9,10,11=gpu; scan@0:8=gpu; join@0:1,2,4,5,6,7,8,9,10,11=gpu; preagg@0:1,2,4,5,6,7,8,9,10,11=cpu",
+        "L4": "scan@0:4=gpu; scan@0:5=gpu; scan@0:10=gpu; join@0:5,10=gpu; scan@0:11=gpu; join@0:5,10,11=gpu; scan@0:6=gpu; join@0:5,6,10,11=gpu; scan@0:9=gpu; join@0:5,6,9,10,11=gpu; join@0:4,5,6,9,10,11=gpu; scan@0:7=gpu; join@0:4,5,6,7,9,10,11=gpu; scan@0:1=gpu; join@0:1,4,5,6,7,9,10,11=gpu; scan@0:2=gpu; join@0:1,2,4,5,6,7,9,10,11=gpu; scan@0:8=gpu; join@0:1,2,4,5,6,7,8,9,10,11=gpu; preagg@0:1,2,4,5,6,7,8,9,10,11=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q082",
+      "n_ops": 20,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 898.492,
+        "L2": 1071.389,
+        "L3": 1039.237,
+        "L4": 901.669
+      },
+      "maps": {
+        "L2": "scan@0:4=gpu; scan@0:5=gpu; scan@0:10=gpu; join@0:5,10=gpu; scan@0:11=gpu; join@0:5,10,11=gpu; scan@0:6=gpu; join@0:5,6,10,11=gpu; scan@0:9=gpu; join@0:5,6,9,10,11=gpu; join@0:4,5,6,9,10,11=gpu; scan@0:8=gpu; join@0:4,5,6,8,9,10,11=gpu; scan@0:7=gpu; join@0:4,5,6,7,8,9,10,11=gpu; scan@0:1=gpu; join@0:1,4,5,6,7,8,9,10,11=gpu; scan@0:2=gpu; join@0:1,2,4,5,6,7,8,9,10,11=gpu; preagg@0:1,2,4,5,6,7,8,9,10,11=gpu",
+        "L3": "scan@0:4=gpu; scan@0:5=gpu; scan@0:10=gpu; join@0:5,10=gpu; scan@0:11=gpu; join@0:5,10,11=gpu; scan@0:6=gpu; join@0:5,6,10,11=gpu; scan@0:9=gpu; join@0:5,6,9,10,11=gpu; join@0:4,5,6,9,10,11=gpu; scan@0:8=gpu; join@0:4,5,6,8,9,10,11=gpu; scan@0:7=gpu; join@0:4,5,6,7,8,9,10,11=gpu; scan@0:1=gpu; join@0:1,4,5,6,7,8,9,10,11=gpu; scan@0:2=gpu; join@0:1,2,4,5,6,7,8,9,10,11=gpu; preagg@0:1,2,4,5,6,7,8,9,10,11=cpu",
+        "L4": "scan@0:4=gpu; scan@0:5=gpu; scan@0:10=gpu; join@0:5,10=gpu; scan@0:11=gpu; join@0:5,10,11=gpu; scan@0:6=gpu; join@0:5,6,10,11=gpu; scan@0:9=gpu; join@0:5,6,9,10,11=gpu; join@0:4,5,6,9,10,11=gpu; scan@0:8=gpu; join@0:4,5,6,8,9,10,11=gpu; scan@0:7=gpu; join@0:4,5,6,7,8,9,10,11=gpu; scan@0:1=gpu; join@0:1,4,5,6,7,8,9,10,11=gpu; scan@0:2=gpu; join@0:1,2,4,5,6,7,8,9,10,11=gpu; preagg@0:1,2,4,5,6,7,8,9,10,11=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q083",
+      "n_ops": 22,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 437.179,
+        "L2": 492.352,
+        "L3": 367.613,
+        "L4": 541.688
+      },
+      "maps": {
+        "L2": "scan@0:7=gpu; scan@0:11=gpu; join@0:7,11=gpu; scan@0:1=gpu; scan@0:2=gpu; join@0:1,2=gpu; join@0:1,2,7,11=gpu; scan@0:9=gpu; join@0:1,2,7,9,11=gpu; scan@0:5=gpu; join@0:1,2,5,7,9,11=gpu; scan@0:10=gpu; join@0:1,2,5,7,9,10,11=gpu; scan@0:8=gpu; join@0:1,2,5,7,8,9,10,11=gpu; scan@0:3=gpu; join@0:1,2,3,5,7,8,9,10,11=gpu; scan@0:4=gpu; join@0:1,2,3,4,5,7,8,9,10,11=gpu; scan@0:6=gpu; join@0:1,2,3,4,5,6,7,8,9,10,11=gpu; preagg@0:1,2,3,4,5,6,7,8,9,10,11=gpu",
+        "L3": "scan@0:7=gpu; scan@0:11=gpu; join@0:7,11=gpu; scan@0:1=gpu; scan@0:2=gpu; join@0:1,2=gpu; join@0:1,2,7,11=gpu; scan@0:9=gpu; join@0:1,2,7,9,11=gpu; scan@0:5=gpu; join@0:1,2,5,7,9,11=gpu; scan@0:10=gpu; join@0:1,2,5,7,9,10,11=gpu; scan@0:8=gpu; join@0:1,2,5,7,8,9,10,11=gpu; scan@0:3=gpu; join@0:1,2,3,5,7,8,9,10,11=gpu; scan@0:4=gpu; join@0:1,2,3,4,5,7,8,9,10,11=gpu; scan@0:6=gpu; join@0:1,2,3,4,5,6,7,8,9,10,11=gpu; preagg@0:1,2,3,4,5,6,7,8,9,10,11=cpu",
+        "L4": "scan@0:7=gpu; scan@0:11=gpu; join@0:7,11=gpu; scan@0:1=gpu; scan@0:2=gpu; join@0:1,2=gpu; join@0:1,2,7,11=gpu; scan@0:9=gpu; join@0:1,2,7,9,11=gpu; scan@0:5=gpu; join@0:1,2,5,7,9,11=gpu; scan@0:10=gpu; join@0:1,2,5,7,9,10,11=gpu; scan@0:8=gpu; join@0:1,2,5,7,8,9,10,11=gpu; scan@0:3=gpu; join@0:1,2,3,5,7,8,9,10,11=gpu; scan@0:4=gpu; join@0:1,2,3,4,5,7,8,9,10,11=gpu; scan@0:6=gpu; join@0:1,2,3,4,5,6,7,8,9,10,11=gpu; preagg@0:1,2,3,4,5,6,7,8,9,10,11=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q084",
+      "n_ops": 22,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 95.21,
+        "L2": 84.285,
+        "L3": 82.064,
+        "L4": 77.157
+      },
+      "maps": {
+        "L2": "scan@0:2=gpu; scan@0:7=gpu; scan@0:6=gpu; scan@0:10=gpu; join@0:6,10=gpu; scan@0:11=gpu; join@0:6,10,11=gpu; join@0:6,7,10,11=gpu; scan@0:1=gpu; join@0:1,6,7,10,11=gpu; join@0:1,2,6,7,10,11=gpu; scan@0:8=gpu; join@0:1,2,6,7,8,10,11=gpu; scan@0:3=gpu; join@0:1,2,3,6,7,8,10,11=gpu; scan@0:4=gpu; join@0:1,2,3,4,6,7,8,10,11=gpu; scan@0:9=gpu; join@0:1,2,3,4,6,7,8,9,10,11=gpu; scan@0:5=gpu; join@0:1,2,3,4,5,6,7,8,9,10,11=gpu; preagg@0:1,2,3,4,5,6,7,8,9,10,11=gpu",
+        "L3": "scan@0:2=gpu; scan@0:7=gpu; scan@0:6=gpu; scan@0:10=gpu; join@0:6,10=gpu; scan@0:11=gpu; join@0:6,10,11=gpu; join@0:6,7,10,11=gpu; scan@0:1=gpu; join@0:1,6,7,10,11=gpu; join@0:1,2,6,7,10,11=gpu; scan@0:8=gpu; join@0:1,2,6,7,8,10,11=gpu; scan@0:3=gpu; join@0:1,2,3,6,7,8,10,11=gpu; scan@0:4=gpu; join@0:1,2,3,4,6,7,8,10,11=gpu; scan@0:9=gpu; join@0:1,2,3,4,6,7,8,9,10,11=gpu; scan@0:5=gpu; join@0:1,2,3,4,5,6,7,8,9,10,11=gpu; preagg@0:1,2,3,4,5,6,7,8,9,10,11=cpu",
+        "L4": "scan@0:2=gpu; scan@0:7=gpu; scan@0:6=gpu; scan@0:10=gpu; join@0:6,10=gpu; scan@0:11=gpu; join@0:6,10,11=gpu; join@0:6,7,10,11=gpu; scan@0:1=gpu; join@0:1,6,7,10,11=gpu; join@0:1,2,6,7,10,11=gpu; scan@0:8=gpu; join@0:1,2,6,7,8,10,11=gpu; scan@0:3=gpu; join@0:1,2,3,6,7,8,10,11=gpu; scan@0:4=gpu; join@0:1,2,3,4,6,7,8,10,11=gpu; scan@0:9=gpu; join@0:1,2,3,4,6,7,8,9,10,11=gpu; scan@0:5=gpu; join@0:1,2,3,4,5,6,7,8,9,10,11=gpu; preagg@0:1,2,3,4,5,6,7,8,9,10,11=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q085",
+      "n_ops": 22,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 413.313,
+        "L2": 571.173,
+        "L3": 577.516,
+        "L4": 497.583
+      },
+      "maps": {
+        "L2": "scan@0:11=gpu; scan@0:1=gpu; scan@0:2=gpu; join@0:1,2=gpu; join@0:1,2,11=gpu; scan@0:7=gpu; join@0:1,2,7,11=gpu; scan@0:9=gpu; join@0:1,2,7,9,11=gpu; scan@0:5=gpu; join@0:1,2,5,7,9,11=gpu; scan@0:8=gpu; join@0:1,2,5,7,8,9,11=gpu; scan@0:3=gpu; join@0:1,2,3,5,7,8,9,11=gpu; scan@0:4=gpu; join@0:1,2,3,4,5,7,8,9,11=gpu; scan@0:10=gpu; join@0:1,2,3,4,5,7,8,9,10,11=gpu; scan@0:6=gpu; join@0:1,2,3,4,5,6,7,8,9,10,11=gpu; preagg@0:1,2,3,4,5,6,7,8,9,10,11=gpu",
+        "L3": "scan@0:11=gpu; scan@0:1=gpu; scan@0:2=gpu; join@0:1,2=gpu; join@0:1,2,11=gpu; scan@0:7=gpu; join@0:1,2,7,11=gpu; scan@0:9=gpu; join@0:1,2,7,9,11=gpu; scan@0:5=gpu; join@0:1,2,5,7,9,11=gpu; scan@0:8=gpu; join@0:1,2,5,7,8,9,11=gpu; scan@0:3=gpu; join@0:1,2,3,5,7,8,9,11=gpu; scan@0:4=gpu; join@0:1,2,3,4,5,7,8,9,11=gpu; scan@0:10=gpu; join@0:1,2,3,4,5,7,8,9,10,11=gpu; scan@0:6=gpu; join@0:1,2,3,4,5,6,7,8,9,10,11=gpu; preagg@0:1,2,3,4,5,6,7,8,9,10,11=gpu",
+        "L4": "scan@0:11=gpu; scan@0:1=gpu; scan@0:2=gpu; join@0:1,2=gpu; join@0:1,2,11=gpu; scan@0:7=gpu; join@0:1,2,7,11=gpu; scan@0:9=gpu; join@0:1,2,7,9,11=gpu; scan@0:5=gpu; join@0:1,2,5,7,9,11=gpu; scan@0:8=gpu; join@0:1,2,5,7,8,9,11=gpu; scan@0:3=gpu; join@0:1,2,3,5,7,8,9,11=gpu; scan@0:4=gpu; join@0:1,2,3,4,5,7,8,9,11=gpu; scan@0:10=gpu; join@0:1,2,3,4,5,7,8,9,10,11=gpu; scan@0:6=gpu; join@0:1,2,3,4,5,6,7,8,9,10,11=gpu; preagg@0:1,2,3,4,5,6,7,8,9,10,11=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q086",
+      "n_ops": 24,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 586.078,
+        "L2": 668.406,
+        "L3": 760.428,
+        "L4": 667.839
+      },
+      "maps": {
+        "L2": "scan@0:5=gpu; scan@0:6=gpu; scan@0:9=gpu; join@0:6,9=gpu; scan@0:12=gpu; join@0:6,9,12=gpu; scan@0:7=gpu; join@0:6,7,9,12=gpu; scan@0:4=gpu; join@0:4,6,7,9,12=gpu; scan@0:8=gpu; join@0:4,6,7,8,9,12=gpu; join@0:4,5,6,7,8,9,12=gpu; scan@0:3=gpu; join@0:3,4,5,6,7,8,9,12=gpu; scan@0:2=gpu; join@0:2,3,4,5,6,7,8,9,12=gpu; scan@0:10=gpu; join@0:2,3,4,5,6,7,8,9,10,12=gpu; scan@0:1=gpu; join@0:1,2,3,4,5,6,7,8,9,10,12=gpu; scan@0:11=gpu; join@0:1,2,3,4,5,6,7,8,9,10,11,12=gpu; preagg@0:1,2,3,4,5,6,7,8,9,10,11,12=gpu",
+        "L3": "scan@0:5=gpu; scan@0:6=gpu; scan@0:9=gpu; join@0:6,9=gpu; scan@0:12=gpu; join@0:6,9,12=gpu; scan@0:7=gpu; join@0:6,7,9,12=gpu; scan@0:4=gpu; join@0:4,6,7,9,12=gpu; scan@0:8=gpu; join@0:4,6,7,8,9,12=gpu; join@0:4,5,6,7,8,9,12=gpu; scan@0:3=gpu; join@0:3,4,5,6,7,8,9,12=gpu; scan@0:2=gpu; join@0:2,3,4,5,6,7,8,9,12=gpu; scan@0:10=gpu; join@0:2,3,4,5,6,7,8,9,10,12=gpu; scan@0:1=gpu; join@0:1,2,3,4,5,6,7,8,9,10,12=gpu; scan@0:11=gpu; join@0:1,2,3,4,5,6,7,8,9,10,11,12=gpu; preagg@0:1,2,3,4,5,6,7,8,9,10,11,12=cpu",
+        "L4": "scan@0:5=gpu; scan@0:6=gpu; scan@0:9=gpu; join@0:6,9=gpu; scan@0:12=gpu; join@0:6,9,12=gpu; scan@0:7=gpu; join@0:6,7,9,12=gpu; scan@0:4=gpu; join@0:4,6,7,9,12=gpu; scan@0:8=gpu; join@0:4,6,7,8,9,12=gpu; join@0:4,5,6,7,8,9,12=gpu; scan@0:3=gpu; join@0:3,4,5,6,7,8,9,12=gpu; scan@0:2=gpu; join@0:2,3,4,5,6,7,8,9,12=gpu; scan@0:10=gpu; join@0:2,3,4,5,6,7,8,9,10,12=gpu; scan@0:1=gpu; join@0:1,2,3,4,5,6,7,8,9,10,12=gpu; scan@0:11=gpu; join@0:1,2,3,4,5,6,7,8,9,10,11,12=gpu; preagg@0:1,2,3,4,5,6,7,8,9,10,11,12=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q087",
+      "n_ops": 24,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 25.976,
+        "L2": 21.866,
+        "L3": 24.419,
+        "L4": 23.323
+      },
+      "maps": {
+        "L2": "scan@0:4=gpu; scan@0:7=gpu; join@0:4,7=gpu; scan@0:12=gpu; join@0:4,7,12=gpu; scan@0:9=gpu; join@0:4,7,9,12=gpu; scan@0:6=gpu; join@0:4,6,7,9,12=gpu; scan@0:3=gpu; join@0:3,4,6,7,9,12=gpu; scan@0:10=gpu; join@0:3,4,6,7,9,10,12=gpu; scan@0:2=gpu; join@0:2,3,4,6,7,9,10,12=gpu; scan@0:11=gpu; join@0:2,3,4,6,7,9,10,11,12=gpu; scan@0:1=gpu; join@0:1,2,3,4,6,7,9,10,11,12=gpu; scan@0:8=gpu; join@0:1,2,3,4,6,7,8,9,10,11,12=gpu; scan@0:5=gpu; join@0:1,2,3,4,5,6,7,8,9,10,11,12=gpu; preagg@0:1,2,3,4,5,6,7,8,9,10,11,12=gpu",
+        "L3": "scan@0:4=gpu; scan@0:7=gpu; join@0:4,7=gpu; scan@0:12=gpu; join@0:4,7,12=gpu; scan@0:9=gpu; join@0:4,7,9,12=gpu; scan@0:6=gpu; join@0:4,6,7,9,12=gpu; scan@0:3=gpu; join@0:3,4,6,7,9,12=gpu; scan@0:10=gpu; join@0:3,4,6,7,9,10,12=gpu; scan@0:2=gpu; join@0:2,3,4,6,7,9,10,12=gpu; scan@0:11=gpu; join@0:2,3,4,6,7,9,10,11,12=gpu; scan@0:1=gpu; join@0:1,2,3,4,6,7,9,10,11,12=gpu; scan@0:8=gpu; join@0:1,2,3,4,6,7,8,9,10,11,12=gpu; scan@0:5=gpu; join@0:1,2,3,4,5,6,7,8,9,10,11,12=gpu; preagg@0:1,2,3,4,5,6,7,8,9,10,11,12=cpu",
+        "L4": "scan@0:4=gpu; scan@0:7=gpu; join@0:4,7=gpu; scan@0:12=gpu; join@0:4,7,12=gpu; scan@0:9=gpu; join@0:4,7,9,12=gpu; scan@0:6=gpu; join@0:4,6,7,9,12=gpu; scan@0:3=gpu; join@0:3,4,6,7,9,12=gpu; scan@0:10=gpu; join@0:3,4,6,7,9,10,12=gpu; scan@0:2=gpu; join@0:2,3,4,6,7,9,10,12=gpu; scan@0:11=gpu; join@0:2,3,4,6,7,9,10,11,12=gpu; scan@0:1=gpu; join@0:1,2,3,4,6,7,9,10,11,12=gpu; scan@0:8=gpu; join@0:1,2,3,4,6,7,8,9,10,11,12=gpu; scan@0:5=gpu; join@0:1,2,3,4,5,6,7,8,9,10,11,12=gpu; preagg@0:1,2,3,4,5,6,7,8,9,10,11,12=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q088",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 2750.271,
+        "L2": 2730.55,
+        "L3": 2279.018,
+        "L4": 2625.018
+      },
+      "maps": {
+        "L2": "scan@0:4=gpu; scan@0:7=gpu; join@0:4,7=gpu; scan@0:6=gpu; join@0:4,6,7=gpu; scan@0:3=gpu; join@0:3,4,6,7=gpu; scan@0:5=gpu; join@0:3,4,5,6,7=gpu; scan@0:1=gpu; join@0:1,3,4,5,6,7=gpu; scan@0:8=gpu; join@0:1,3,4,5,6,7,8=gpu; scan@0:9=gpu; join@0:1,3,4,5,6,7,8,9=gpu; preagg@0:1,3,4,5,6,7,8,9=gpu",
+        "L3": "scan@0:4=gpu; scan@0:7=gpu; join@0:4,7=gpu; scan@0:6=gpu; join@0:4,6,7=gpu; scan@0:3=gpu; join@0:3,4,6,7=gpu; scan@0:5=gpu; join@0:3,4,5,6,7=gpu; scan@0:1=gpu; join@0:1,3,4,5,6,7=gpu; scan@0:8=gpu; join@0:1,3,4,5,6,7,8=gpu; scan@0:9=gpu; join@0:1,3,4,5,6,7,8,9=gpu; preagg@0:1,3,4,5,6,7,8,9=cpu",
+        "L4": "scan@0:4=gpu; scan@0:7=gpu; join@0:4,7=gpu; scan@0:6=gpu; join@0:4,6,7=gpu; scan@0:3=gpu; join@0:3,4,6,7=gpu; scan@0:5=gpu; join@0:3,4,5,6,7=gpu; scan@0:1=gpu; join@0:1,3,4,5,6,7=gpu; scan@0:8=gpu; join@0:1,3,4,5,6,7,8=gpu; scan@0:9=gpu; join@0:1,3,4,5,6,7,8,9=gpu; preagg@0:1,3,4,5,6,7,8,9=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q089",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 255.024,
+        "L2": 232.44,
+        "L3": 253.257,
+        "L4": 243.642
+      },
+      "maps": {
+        "L2": "scan@0:4=gpu; scan@0:7=gpu; join@0:4,7=gpu; scan@0:9=gpu; join@0:4,7,9=gpu; scan@0:1=gpu; join@0:1,4,7,9=gpu; scan@0:5=gpu; join@0:1,4,5,7,9=gpu; scan@0:3=gpu; join@0:1,3,4,5,7,9=gpu; scan@0:6=gpu; join@0:1,3,4,5,6,7,9=gpu; scan@0:8=gpu; join@0:1,3,4,5,6,7,8,9=gpu; preagg@0:1,3,4,5,6,7,8,9=gpu",
+        "L3": "scan@0:4=gpu; scan@0:7=gpu; join@0:4,7=gpu; scan@0:9=gpu; join@0:4,7,9=gpu; scan@0:1=gpu; join@0:1,4,7,9=gpu; scan@0:5=gpu; join@0:1,4,5,7,9=gpu; scan@0:3=gpu; join@0:1,3,4,5,7,9=gpu; scan@0:6=gpu; join@0:1,3,4,5,6,7,9=gpu; scan@0:8=gpu; join@0:1,3,4,5,6,7,8,9=gpu; preagg@0:1,3,4,5,6,7,8,9=cpu",
+        "L4": "scan@0:4=gpu; scan@0:7=gpu; join@0:4,7=gpu; scan@0:9=gpu; join@0:4,7,9=gpu; scan@0:1=gpu; join@0:1,4,7,9=gpu; scan@0:5=gpu; join@0:1,4,5,7,9=gpu; scan@0:3=gpu; join@0:1,3,4,5,7,9=gpu; scan@0:6=gpu; join@0:1,3,4,5,6,7,9=gpu; scan@0:8=gpu; join@0:1,3,4,5,6,7,8,9=gpu; preagg@0:1,3,4,5,6,7,8,9=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q090",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 10660.123,
+        "L2": 13321.037,
+        "L3": 8429.976,
+        "L4": 9721.533
+      },
+      "maps": {
+        "L2": "scan@0:4=gpu; scan@0:7=gpu; join@0:4,7=gpu; scan@0:6=gpu; join@0:4,6,7=gpu; scan@0:3=gpu; join@0:3,4,6,7=gpu; scan@0:5=gpu; join@0:3,4,5,6,7=gpu; scan@0:1=gpu; join@0:1,3,4,5,6,7=gpu; scan@0:8=gpu; join@0:1,3,4,5,6,7,8=gpu; scan@0:9=gpu; join@0:1,3,4,5,6,7,8,9=gpu; preagg@0:1,3,4,5,6,7,8,9=gpu",
+        "L3": "scan@0:4=gpu; scan@0:7=gpu; join@0:4,7=gpu; scan@0:6=gpu; join@0:4,6,7=gpu; scan@0:3=gpu; join@0:3,4,6,7=gpu; scan@0:5=gpu; join@0:3,4,5,6,7=gpu; scan@0:1=gpu; join@0:1,3,4,5,6,7=gpu; scan@0:8=gpu; join@0:1,3,4,5,6,7,8=gpu; scan@0:9=gpu; join@0:1,3,4,5,6,7,8,9=gpu; preagg@0:1,3,4,5,6,7,8,9=cpu",
+        "L4": "scan@0:4=gpu; scan@0:7=gpu; join@0:4,7=gpu; scan@0:6=gpu; join@0:4,6,7=gpu; scan@0:3=gpu; join@0:3,4,6,7=gpu; scan@0:5=gpu; join@0:3,4,5,6,7=gpu; scan@0:1=gpu; join@0:1,3,4,5,6,7=gpu; scan@0:8=gpu; join@0:1,3,4,5,6,7,8=gpu; scan@0:9=gpu; join@0:1,3,4,5,6,7,8,9=gpu; preagg@0:1,3,4,5,6,7,8,9=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q091",
+      "n_ops": 22,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 2075.881,
+        "L2": 1895.237,
+        "L3": 1780.07,
+        "L4": 2101.926
+      },
+      "maps": {
+        "L2": "scan@0:8=gpu; scan@0:6=gpu; scan@0:1=gpu; scan@0:3=gpu; join@0:1,3=gpu; scan@0:9=gpu; join@0:1,3,9=gpu; join@0:1,3,6,9=gpu; scan@0:12=gpu; join@0:1,3,6,9,12=gpu; join@0:1,3,6,8,9,12=gpu; scan@0:5=gpu; join@0:1,3,5,6,8,9,12=gpu; scan@0:11=gpu; join@0:1,3,5,6,8,9,11,12=gpu; scan@0:4=gpu; join@0:1,3,4,5,6,8,9,11,12=gpu; scan@0:10=gpu; join@0:1,3,4,5,6,8,9,10,11,12=gpu; scan@0:7=gpu; join@0:1,3,4,5,6,7,8,9,10,11,12=gpu; preagg@0:1,3,4,5,6,7,8,9,10,11,12=gpu",
+        "L3": "scan@0:8=gpu; scan@0:6=gpu; scan@0:1=gpu; scan@0:3=gpu; join@0:1,3=gpu; scan@0:9=gpu; join@0:1,3,9=gpu; join@0:1,3,6,9=gpu; scan@0:12=gpu; join@0:1,3,6,9,12=gpu; join@0:1,3,6,8,9,12=gpu; scan@0:5=gpu; join@0:1,3,5,6,8,9,12=gpu; scan@0:11=gpu; join@0:1,3,5,6,8,9,11,12=gpu; scan@0:4=gpu; join@0:1,3,4,5,6,8,9,11,12=gpu; scan@0:10=gpu; join@0:1,3,4,5,6,8,9,10,11,12=gpu; scan@0:7=gpu; join@0:1,3,4,5,6,7,8,9,10,11,12=gpu; preagg@0:1,3,4,5,6,7,8,9,10,11,12=cpu",
+        "L4": "scan@0:8=gpu; scan@0:6=gpu; scan@0:1=gpu; scan@0:3=gpu; join@0:1,3=gpu; scan@0:9=gpu; join@0:1,3,9=gpu; join@0:1,3,6,9=gpu; scan@0:12=gpu; join@0:1,3,6,9,12=gpu; join@0:1,3,6,8,9,12=gpu; scan@0:5=gpu; join@0:1,3,5,6,8,9,12=gpu; scan@0:11=gpu; join@0:1,3,5,6,8,9,11,12=gpu; scan@0:4=gpu; join@0:1,3,4,5,6,8,9,11,12=gpu; scan@0:10=gpu; join@0:1,3,4,5,6,8,9,10,11,12=gpu; scan@0:7=gpu; join@0:1,3,4,5,6,7,8,9,10,11,12=gpu; preagg@0:1,3,4,5,6,7,8,9,10,11,12=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q092",
+      "n_ops": 22,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 242.16,
+        "L2": 177.861,
+        "L3": 258.513,
+        "L4": 274.478
+      },
+      "maps": {
+        "L2": "scan@0:3=gpu; scan@0:8=gpu; scan@0:6=gpu; scan@0:7=gpu; scan@0:10=gpu; join@0:7,10=gpu; scan@0:9=gpu; join@0:7,9,10=gpu; join@0:6,7,9,10=gpu; scan@0:12=gpu; join@0:6,7,9,10,12=gpu; join@0:6,7,8,9,10,12=gpu; scan@0:5=gpu; join@0:5,6,7,8,9,10,12=gpu; scan@0:4=gpu; join@0:4,5,6,7,8,9,10,12=gpu; scan@0:11=gpu; join@0:4,5,6,7,8,9,10,11,12=gpu; scan@0:1=gpu; join@0:1,4,5,6,7,8,9,10,11,12=gpu; join@0:1,3,4,5,6,7,8,9,10,11,12=gpu; preagg@0:1,3,4,5,6,7,8,9,10,11,12=gpu",
+        "L3": "scan@0:3=gpu; scan@0:8=gpu; scan@0:6=gpu; scan@0:7=gpu; scan@0:10=gpu; join@0:7,10=gpu; scan@0:9=gpu; join@0:7,9,10=gpu; join@0:6,7,9,10=gpu; scan@0:12=gpu; join@0:6,7,9,10,12=gpu; join@0:6,7,8,9,10,12=gpu; scan@0:5=gpu; join@0:5,6,7,8,9,10,12=gpu; scan@0:4=gpu; join@0:4,5,6,7,8,9,10,12=gpu; scan@0:11=gpu; join@0:4,5,6,7,8,9,10,11,12=gpu; scan@0:1=gpu; join@0:1,4,5,6,7,8,9,10,11,12=gpu; join@0:1,3,4,5,6,7,8,9,10,11,12=gpu; preagg@0:1,3,4,5,6,7,8,9,10,11,12=cpu",
+        "L4": "scan@0:3=gpu; scan@0:8=gpu; scan@0:6=gpu; scan@0:7=gpu; scan@0:10=gpu; join@0:7,10=gpu; scan@0:9=gpu; join@0:7,9,10=gpu; join@0:6,7,9,10=gpu; scan@0:12=gpu; join@0:6,7,9,10,12=gpu; join@0:6,7,8,9,10,12=gpu; scan@0:5=gpu; join@0:5,6,7,8,9,10,12=gpu; scan@0:4=gpu; join@0:4,5,6,7,8,9,10,12=gpu; scan@0:11=gpu; join@0:4,5,6,7,8,9,10,11,12=gpu; scan@0:1=gpu; join@0:1,4,5,6,7,8,9,10,11,12=gpu; join@0:1,3,4,5,6,7,8,9,10,11,12=gpu; preagg@0:1,3,4,5,6,7,8,9,10,11,12=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q093",
+      "n_ops": 22,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 2903.37,
+        "L2": 2270.874,
+        "L3": 2972.113,
+        "L4": 2607.833
+      },
+      "maps": {
+        "L2": "scan@0:8=gpu; scan@0:1=gpu; scan@0:3=gpu; join@0:1,3=gpu; scan@0:9=gpu; join@0:1,3,9=gpu; scan@0:6=gpu; join@0:1,3,6,9=gpu; scan@0:12=gpu; join@0:1,3,6,9,12=gpu; join@0:1,3,6,8,9,12=gpu; scan@0:10=gpu; join@0:1,3,6,8,9,10,12=gpu; scan@0:7=gpu; join@0:1,3,6,7,8,9,10,12=gpu; scan@0:5=gpu; join@0:1,3,5,6,7,8,9,10,12=gpu; scan@0:11=gpu; join@0:1,3,5,6,7,8,9,10,11,12=gpu; scan@0:4=gpu; join@0:1,3,4,5,6,7,8,9,10,11,12=gpu; preagg@0:1,3,4,5,6,7,8,9,10,11,12=gpu",
+        "L3": "scan@0:8=gpu; scan@0:1=gpu; scan@0:3=gpu; join@0:1,3=gpu; scan@0:9=gpu; join@0:1,3,9=gpu; scan@0:6=gpu; join@0:1,3,6,9=gpu; scan@0:12=gpu; join@0:1,3,6,9,12=gpu; join@0:1,3,6,8,9,12=gpu; scan@0:10=gpu; join@0:1,3,6,8,9,10,12=gpu; scan@0:7=gpu; join@0:1,3,6,7,8,9,10,12=gpu; scan@0:5=gpu; join@0:1,3,5,6,7,8,9,10,12=gpu; scan@0:11=gpu; join@0:1,3,5,6,7,8,9,10,11,12=gpu; scan@0:4=gpu; join@0:1,3,4,5,6,7,8,9,10,11,12=gpu; preagg@0:1,3,4,5,6,7,8,9,10,11,12=cpu",
+        "L4": "scan@0:8=gpu; scan@0:1=gpu; scan@0:3=gpu; join@0:1,3=gpu; scan@0:9=gpu; join@0:1,3,9=gpu; scan@0:6=gpu; join@0:1,3,6,9=gpu; scan@0:12=gpu; join@0:1,3,6,9,12=gpu; join@0:1,3,6,8,9,12=gpu; scan@0:10=gpu; join@0:1,3,6,8,9,10,12=gpu; scan@0:7=gpu; join@0:1,3,6,7,8,9,10,12=gpu; scan@0:5=gpu; join@0:1,3,5,6,7,8,9,10,12=gpu; scan@0:11=gpu; join@0:1,3,5,6,7,8,9,10,11,12=gpu; scan@0:4=gpu; join@0:1,3,4,5,6,7,8,9,10,11,12=gpu; preagg@0:1,3,4,5,6,7,8,9,10,11,12=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q094",
+      "n_ops": 22,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 19.141,
+        "L2": 27.509,
+        "L3": 15.538,
+        "L4": 12.423
+      },
+      "maps": {
+        "L2": "",
+        "L3": "scan@0:1=gpu; scan@0:7=gpu; scan@0:11=gpu; join@0:7,11=gpu; join@0:1,7,11=gpu; scan@0:3=gpu; join@0:1,3,7,11=gpu; scan@0:12=gpu; join@0:1,3,7,11,12=gpu; scan@0:8=gpu; join@0:1,3,7,8,11,12=gpu; scan@0:5=gpu; join@0:1,3,5,7,8,11,12=gpu; scan@0:4=gpu; join@0:1,3,4,5,7,8,11,12=gpu; scan@0:9=gpu; join@0:1,3,4,5,7,8,9,11,12=gpu; scan@0:10=gpu; join@0:1,3,4,5,7,8,9,10,11,12=gpu; scan@0:6=gpu; join@0:1,3,4,5,6,7,8,9,10,11,12=gpu; preagg@0:1,3,4,5,6,7,8,9,10,11,12=cpu",
+        "L4": "scan@0:1=gpu; scan@0:7=gpu; scan@0:11=gpu; join@0:7,11=gpu; join@0:1,7,11=gpu; scan@0:3=gpu; join@0:1,3,7,11=gpu; scan@0:12=gpu; join@0:1,3,7,11,12=gpu; scan@0:8=gpu; join@0:1,3,7,8,11,12=gpu; scan@0:5=gpu; join@0:1,3,5,7,8,11,12=gpu; scan@0:4=gpu; join@0:1,3,4,5,7,8,11,12=gpu; scan@0:9=gpu; join@0:1,3,4,5,7,8,9,11,12=gpu; scan@0:10=gpu; join@0:1,3,4,5,7,8,9,10,11,12=gpu; scan@0:6=gpu; join@0:1,3,4,5,6,7,8,9,10,11,12=gpu; preagg@0:1,3,4,5,6,7,8,9,10,11,12=cpu"
+      },
+      "guard": {
+        "L2": "跨设备 4 处 > 1，碎片化过度 → 用原生",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q095",
+      "n_ops": 22,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 11.596,
+        "L2": 16.719,
+        "L3": 11.218,
+        "L4": 9.302
+      },
+      "maps": {
+        "L2": "scan@0:1=gpu; scan@0:7=gpu; scan@0:11=gpu; join@0:7,11=gpu; join@0:1,7,11=gpu; scan@0:3=gpu; join@0:1,3,7,11=gpu; scan@0:12=gpu; join@0:1,3,7,11,12=gpu; scan@0:8=gpu; join@0:1,3,7,8,11,12=gpu; scan@0:5=gpu; join@0:1,3,5,7,8,11,12=gpu; scan@0:4=gpu; join@0:1,3,4,5,7,8,11,12=gpu; scan@0:9=gpu; join@0:1,3,4,5,7,8,9,11,12=gpu; scan@0:10=gpu; join@0:1,3,4,5,7,8,9,10,11,12=gpu; scan@0:6=gpu; join@0:1,3,4,5,6,7,8,9,10,11,12=gpu; preagg@0:1,3,4,5,6,7,8,9,10,11,12=gpu",
+        "L3": "scan@0:1=gpu; scan@0:7=gpu; scan@0:11=gpu; join@0:7,11=gpu; join@0:1,7,11=gpu; scan@0:3=gpu; join@0:1,3,7,11=gpu; scan@0:12=gpu; join@0:1,3,7,11,12=gpu; scan@0:8=gpu; join@0:1,3,7,8,11,12=gpu; scan@0:5=gpu; join@0:1,3,5,7,8,11,12=gpu; scan@0:4=gpu; join@0:1,3,4,5,7,8,11,12=gpu; scan@0:9=gpu; join@0:1,3,4,5,7,8,9,11,12=gpu; scan@0:10=gpu; join@0:1,3,4,5,7,8,9,10,11,12=gpu; scan@0:6=gpu; join@0:1,3,4,5,6,7,8,9,10,11,12=gpu; preagg@0:1,3,4,5,6,7,8,9,10,11,12=cpu",
+        "L4": "scan@0:1=gpu; scan@0:7=gpu; scan@0:11=gpu; join@0:7,11=gpu; join@0:1,7,11=gpu; scan@0:3=gpu; join@0:1,3,7,11=gpu; scan@0:12=gpu; join@0:1,3,7,11,12=gpu; scan@0:8=gpu; join@0:1,3,7,8,11,12=gpu; scan@0:5=gpu; join@0:1,3,5,7,8,11,12=gpu; scan@0:4=gpu; join@0:1,3,4,5,7,8,11,12=gpu; scan@0:9=gpu; join@0:1,3,4,5,7,8,9,11,12=gpu; scan@0:10=gpu; join@0:1,3,4,5,7,8,9,10,11,12=gpu; scan@0:6=gpu; join@0:1,3,4,5,6,7,8,9,10,11,12=gpu; preagg@0:1,3,4,5,6,7,8,9,10,11,12=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q096",
+      "n_ops": 22,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 33.515,
+        "L2": 25.095,
+        "L3": 19.712,
+        "L4": 18.426
+      },
+      "maps": {
+        "L2": "",
+        "L3": "scan@0:1=gpu; scan@0:7=gpu; scan@0:11=gpu; join@0:7,11=gpu; join@0:1,7,11=gpu; scan@0:3=gpu; join@0:1,3,7,11=gpu; scan@0:12=gpu; join@0:1,3,7,11,12=gpu; scan@0:8=gpu; join@0:1,3,7,8,11,12=gpu; scan@0:5=gpu; join@0:1,3,5,7,8,11,12=gpu; scan@0:4=gpu; join@0:1,3,4,5,7,8,11,12=gpu; scan@0:9=gpu; join@0:1,3,4,5,7,8,9,11,12=gpu; scan@0:10=gpu; join@0:1,3,4,5,7,8,9,10,11,12=gpu; scan@0:6=gpu; join@0:1,3,4,5,6,7,8,9,10,11,12=gpu; preagg@0:1,3,4,5,6,7,8,9,10,11,12=cpu",
+        "L4": "scan@0:1=gpu; scan@0:7=gpu; scan@0:11=gpu; join@0:7,11=gpu; join@0:1,7,11=gpu; scan@0:3=gpu; join@0:1,3,7,11=gpu; scan@0:12=gpu; join@0:1,3,7,11,12=gpu; scan@0:8=gpu; join@0:1,3,7,8,11,12=gpu; scan@0:5=gpu; join@0:1,3,5,7,8,11,12=gpu; scan@0:4=gpu; join@0:1,3,4,5,7,8,11,12=gpu; scan@0:9=gpu; join@0:1,3,4,5,7,8,9,11,12=gpu; scan@0:10=gpu; join@0:1,3,4,5,7,8,9,10,11,12=gpu; scan@0:6=gpu; join@0:1,3,4,5,6,7,8,9,10,11,12=gpu; preagg@0:1,3,4,5,6,7,8,9,10,11,12=cpu"
+      },
+      "guard": {
+        "L2": "跨设备 6 处 > 1，碎片化过度 → 用原生",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q097",
+      "n_ops": 24,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 883.766,
+        "L2": 856.119,
+        "L3": 990.723,
+        "L4": 843.426
+      },
+      "maps": {
+        "L2": "scan@0:7=gpu; scan@0:3=gpu; scan@0:9=gpu; scan@0:8=gpu; scan@0:13=gpu; join@0:8,13=gpu; scan@0:12=gpu; join@0:8,12,13=gpu; join@0:7,8,12,13=gpu; scan@0:14=gpu; join@0:7,8,12,13,14=gpu; join@0:7,8,9,12,13,14=gpu; scan@0:1=gpu; join@0:1,7,8,9,12,13,14=gpu; join@0:1,3,7,8,9,12,13,14=gpu; scan@0:10=gpu; join@0:1,3,7,8,9,10,12,13,14=gpu; scan@0:4=gpu; join@0:1,3,4,7,8,9,10,12,13,14=gpu; scan@0:5=gpu; join@0:1,3,4,5,7,8,9,10,12,13,14=gpu; scan@0:11=gpu; join@0:1,3,4,5,7,8,9,10,11,12,13,14=gpu; preagg@0:1,3,4,5,7,8,9,10,11,12,13,14=gpu",
+        "L3": "scan@0:7=gpu; scan@0:3=gpu; scan@0:9=gpu; scan@0:8=gpu; scan@0:13=gpu; join@0:8,13=gpu; scan@0:12=gpu; join@0:8,12,13=gpu; join@0:7,8,12,13=gpu; scan@0:14=gpu; join@0:7,8,12,13,14=gpu; join@0:7,8,9,12,13,14=gpu; scan@0:1=gpu; join@0:1,7,8,9,12,13,14=gpu; join@0:1,3,7,8,9,12,13,14=gpu; scan@0:10=gpu; join@0:1,3,7,8,9,10,12,13,14=gpu; scan@0:4=gpu; join@0:1,3,4,7,8,9,10,12,13,14=gpu; scan@0:5=gpu; join@0:1,3,4,5,7,8,9,10,12,13,14=gpu; scan@0:11=gpu; join@0:1,3,4,5,7,8,9,10,11,12,13,14=gpu; preagg@0:1,3,4,5,7,8,9,10,11,12,13,14=cpu",
+        "L4": "scan@0:7=gpu; scan@0:3=gpu; scan@0:9=gpu; scan@0:8=gpu; scan@0:13=gpu; join@0:8,13=gpu; scan@0:12=gpu; join@0:8,12,13=gpu; join@0:7,8,12,13=gpu; scan@0:14=gpu; join@0:7,8,12,13,14=gpu; join@0:7,8,9,12,13,14=gpu; scan@0:1=gpu; join@0:1,7,8,9,12,13,14=gpu; join@0:1,3,7,8,9,12,13,14=gpu; scan@0:10=gpu; join@0:1,3,7,8,9,10,12,13,14=gpu; scan@0:4=gpu; join@0:1,3,4,7,8,9,10,12,13,14=gpu; scan@0:5=gpu; join@0:1,3,4,5,7,8,9,10,12,13,14=gpu; scan@0:11=gpu; join@0:1,3,4,5,7,8,9,10,11,12,13,14=gpu; preagg@0:1,3,4,5,7,8,9,10,11,12,13,14=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q098",
+      "n_ops": 24,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 852.161,
+        "L2": 1050.894,
+        "L3": 1178.534,
+        "L4": 1059.659
+      },
+      "maps": {
+        "L2": "scan@0:3=gpu; scan@0:7=gpu; scan@0:8=gpu; scan@0:13=gpu; join@0:8,13=gpu; scan@0:12=gpu; join@0:8,12,13=gpu; join@0:7,8,12,13=gpu; scan@0:14=gpu; join@0:7,8,12,13,14=gpu; scan@0:9=gpu; join@0:7,8,9,12,13,14=gpu; scan@0:10=gpu; join@0:7,8,9,10,12,13,14=gpu; scan@0:4=gpu; join@0:4,7,8,9,10,12,13,14=gpu; scan@0:5=gpu; join@0:4,5,7,8,9,10,12,13,14=gpu; scan@0:11=gpu; join@0:4,5,7,8,9,10,11,12,13,14=gpu; scan@0:1=gpu; join@0:1,4,5,7,8,9,10,11,12,13,14=gpu; join@0:1,3,4,5,7,8,9,10,11,12,13,14=gpu; preagg@0:1,3,4,5,7,8,9,10,11,12,13,14=gpu",
+        "L3": "scan@0:3=gpu; scan@0:7=gpu; scan@0:8=gpu; scan@0:13=gpu; join@0:8,13=gpu; scan@0:12=gpu; join@0:8,12,13=gpu; join@0:7,8,12,13=gpu; scan@0:14=gpu; join@0:7,8,12,13,14=gpu; scan@0:9=gpu; join@0:7,8,9,12,13,14=gpu; scan@0:10=gpu; join@0:7,8,9,10,12,13,14=gpu; scan@0:4=gpu; join@0:4,7,8,9,10,12,13,14=gpu; scan@0:5=gpu; join@0:4,5,7,8,9,10,12,13,14=gpu; scan@0:11=gpu; join@0:4,5,7,8,9,10,11,12,13,14=gpu; scan@0:1=gpu; join@0:1,4,5,7,8,9,10,11,12,13,14=gpu; join@0:1,3,4,5,7,8,9,10,11,12,13,14=gpu; preagg@0:1,3,4,5,7,8,9,10,11,12,13,14=cpu",
+        "L4": "scan@0:3=gpu; scan@0:7=gpu; scan@0:8=gpu; scan@0:13=gpu; join@0:8,13=gpu; scan@0:12=gpu; join@0:8,12,13=gpu; join@0:7,8,12,13=gpu; scan@0:14=gpu; join@0:7,8,12,13,14=gpu; scan@0:9=gpu; join@0:7,8,9,12,13,14=gpu; scan@0:10=gpu; join@0:7,8,9,10,12,13,14=gpu; scan@0:4=gpu; join@0:4,7,8,9,10,12,13,14=gpu; scan@0:5=gpu; join@0:4,5,7,8,9,10,12,13,14=gpu; scan@0:11=gpu; join@0:4,5,7,8,9,10,11,12,13,14=gpu; scan@0:1=gpu; join@0:1,4,5,7,8,9,10,11,12,13,14=gpu; join@0:1,3,4,5,7,8,9,10,11,12,13,14=gpu; preagg@0:1,3,4,5,7,8,9,10,11,12,13,14=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q099",
+      "n_ops": 24,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 1105.309,
+        "L2": 1026.238,
+        "L3": 1239.715,
+        "L4": 1160.243
+      },
+      "maps": {
+        "L2": "scan@0:8=gpu; scan@0:13=gpu; join@0:8,13=gpu; scan@0:14=gpu; join@0:8,13,14=gpu; scan@0:9=gpu; join@0:8,9,13,14=gpu; scan@0:1=gpu; join@0:1,8,9,13,14=gpu; scan@0:10=gpu; join@0:1,8,9,10,13,14=gpu; scan@0:4=gpu; join@0:1,4,8,9,10,13,14=gpu; scan@0:3=gpu; join@0:1,3,4,8,9,10,13,14=gpu; scan@0:11=gpu; join@0:1,3,4,8,9,10,11,13,14=gpu; scan@0:5=gpu; join@0:1,3,4,5,8,9,10,11,13,14=gpu; scan@0:7=gpu; join@0:1,3,4,5,7,8,9,10,11,13,14=gpu; scan@0:12=gpu; join@0:1,3,4,5,7,8,9,10,11,12,13,14=gpu; preagg@0:1,3,4,5,7,8,9,10,11,12,13,14=gpu",
+        "L3": "scan@0:8=gpu; scan@0:13=gpu; join@0:8,13=gpu; scan@0:14=gpu; join@0:8,13,14=gpu; scan@0:9=gpu; join@0:8,9,13,14=gpu; scan@0:1=gpu; join@0:1,8,9,13,14=gpu; scan@0:10=gpu; join@0:1,8,9,10,13,14=gpu; scan@0:4=gpu; join@0:1,4,8,9,10,13,14=gpu; scan@0:3=gpu; join@0:1,3,4,8,9,10,13,14=gpu; scan@0:11=gpu; join@0:1,3,4,8,9,10,11,13,14=gpu; scan@0:5=gpu; join@0:1,3,4,5,8,9,10,11,13,14=gpu; scan@0:7=gpu; join@0:1,3,4,5,7,8,9,10,11,13,14=gpu; scan@0:12=gpu; join@0:1,3,4,5,7,8,9,10,11,12,13,14=gpu; preagg@0:1,3,4,5,7,8,9,10,11,12,13,14=cpu",
+        "L4": "scan@0:8=gpu; scan@0:13=gpu; join@0:8,13=gpu; scan@0:14=gpu; join@0:8,13,14=gpu; scan@0:9=gpu; join@0:8,9,13,14=gpu; scan@0:1=gpu; join@0:1,8,9,13,14=gpu; scan@0:10=gpu; join@0:1,8,9,10,13,14=gpu; scan@0:4=gpu; join@0:1,4,8,9,10,13,14=gpu; scan@0:3=gpu; join@0:1,3,4,8,9,10,13,14=gpu; scan@0:11=gpu; join@0:1,3,4,8,9,10,11,13,14=gpu; scan@0:5=gpu; join@0:1,3,4,5,8,9,10,11,13,14=gpu; scan@0:7=gpu; join@0:1,3,4,5,7,8,9,10,11,13,14=gpu; scan@0:12=gpu; join@0:1,3,4,5,7,8,9,10,11,12,13,14=gpu; preagg@0:1,3,4,5,7,8,9,10,11,12,13,14=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q100",
+      "n_ops": 30,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 74.961,
+        "L2": 72.618,
+        "L3": 81.451,
+        "L4": 98.423
+      },
+      "maps": {
+        "L2": "scan@0:9=gpu; scan@0:4=gpu; scan@0:10=gpu; scan@0:13=gpu; join@0:10,13=gpu; scan@0:17=gpu; join@0:10,13,17=gpu; scan@0:6=gpu; join@0:6,10,13,17=gpu; scan@0:14=gpu; join@0:6,10,13,14,17=gpu; scan@0:2=gpu; join@0:2,6,10,13,14,17=gpu; join@0:2,4,6,10,13,14,17=gpu; scan@0:1=gpu; join@0:1,2,4,6,10,13,14,17=gpu; scan@0:11=gpu; join@0:1,2,4,6,10,11,13,14,17=gpu; scan@0:7=gpu; join@0:1,2,4,6,7,10,11,13,14,17=gpu; scan@0:15=gpu; join@0:1,2,4,6,7,10,11,13,14,15,17=gpu; join@0:1,2,4,6,7,9,10,11,13,14,15,17=gpu; scan@0:5=gpu; join@0:1,2,4,5,6,7,9,10,11,13,14,15,17=gpu; scan@0:12=gpu; join@0:1,2,4,5,6,7,9,10,11,12,13,14,15,17=gpu; scan@0:16=gpu; join@0:1,2,4,5,6,7,9,10,11,12,13,14,15,16,17=gpu; preagg@0:1,2,4,5,6,7,9,10,11,12,13,14,15,16,17=gpu",
+        "L3": "scan@0:9=gpu; scan@0:4=gpu; scan@0:10=gpu; scan@0:13=gpu; join@0:10,13=gpu; scan@0:17=gpu; join@0:10,13,17=gpu; scan@0:6=gpu; join@0:6,10,13,17=gpu; scan@0:14=gpu; join@0:6,10,13,14,17=gpu; scan@0:2=gpu; join@0:2,6,10,13,14,17=gpu; join@0:2,4,6,10,13,14,17=gpu; scan@0:1=gpu; join@0:1,2,4,6,10,13,14,17=gpu; scan@0:11=gpu; join@0:1,2,4,6,10,11,13,14,17=gpu; scan@0:7=gpu; join@0:1,2,4,6,7,10,11,13,14,17=gpu; scan@0:15=gpu; join@0:1,2,4,6,7,10,11,13,14,15,17=gpu; join@0:1,2,4,6,7,9,10,11,13,14,15,17=gpu; scan@0:5=gpu; join@0:1,2,4,5,6,7,9,10,11,13,14,15,17=gpu; scan@0:12=gpu; join@0:1,2,4,5,6,7,9,10,11,12,13,14,15,17=gpu; scan@0:16=gpu; join@0:1,2,4,5,6,7,9,10,11,12,13,14,15,16,17=gpu; preagg@0:1,2,4,5,6,7,9,10,11,12,13,14,15,16,17=cpu",
+        "L4": "scan@0:9=gpu; scan@0:4=gpu; scan@0:10=gpu; scan@0:13=gpu; join@0:10,13=gpu; scan@0:17=gpu; join@0:10,13,17=gpu; scan@0:6=gpu; join@0:6,10,13,17=gpu; scan@0:14=gpu; join@0:6,10,13,14,17=gpu; scan@0:2=gpu; join@0:2,6,10,13,14,17=gpu; join@0:2,4,6,10,13,14,17=gpu; scan@0:1=gpu; join@0:1,2,4,6,10,13,14,17=gpu; scan@0:11=gpu; join@0:1,2,4,6,10,11,13,14,17=gpu; scan@0:7=gpu; join@0:1,2,4,6,7,10,11,13,14,17=gpu; scan@0:15=gpu; join@0:1,2,4,6,7,10,11,13,14,15,17=gpu; join@0:1,2,4,6,7,9,10,11,13,14,15,17=gpu; scan@0:5=gpu; join@0:1,2,4,5,6,7,9,10,11,13,14,15,17=gpu; scan@0:12=gpu; join@0:1,2,4,5,6,7,9,10,11,12,13,14,15,17=gpu; scan@0:16=gpu; join@0:1,2,4,5,6,7,9,10,11,12,13,14,15,16,17=gpu; preagg@0:1,2,4,5,6,7,9,10,11,12,13,14,15,16,17=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q101",
+      "n_ops": 30,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 16.597,
+        "L2": 9.618,
+        "L3": 9.425,
+        "L4": 16.669
+      },
+      "maps": {
+        "L2": "scan@0:9=gpu; scan@0:4=gpu; scan@0:10=gpu; scan@0:13=gpu; join@0:10,13=gpu; scan@0:17=gpu; join@0:10,13,17=gpu; scan@0:6=gpu; join@0:6,10,13,17=gpu; scan@0:14=gpu; join@0:6,10,13,14,17=gpu; scan@0:11=gpu; join@0:6,10,11,13,14,17=gpu; scan@0:7=gpu; join@0:6,7,10,11,13,14,17=gpu; scan@0:2=gpu; join@0:2,6,7,10,11,13,14,17=gpu; join@0:2,4,6,7,10,11,13,14,17=gpu; scan@0:16=gpu; join@0:2,4,6,7,10,11,13,14,16,17=gpu; scan@0:12=gpu; join@0:2,4,6,7,10,11,12,13,14,16,17=gpu; scan@0:15=gpu; join@0:2,4,6,7,10,11,12,13,14,15,16,17=gpu; join@0:2,4,6,7,9,10,11,12,13,14,15,16,17=gpu; scan@0:1=gpu; join@0:1,2,4,6,7,9,10,11,12,13,14,15,16,17=gpu; scan@0:5=gpu; join@0:1,2,4,5,6,7,9,10,11,12,13,14,15,16,17=gpu; preagg@0:1,2,4,5,6,7,9,10,11,12,13,14,15,16,17=gpu",
+        "L3": "scan@0:9=gpu; scan@0:4=gpu; scan@0:10=gpu; scan@0:13=gpu; join@0:10,13=gpu; scan@0:17=gpu; join@0:10,13,17=gpu; scan@0:6=gpu; join@0:6,10,13,17=gpu; scan@0:14=gpu; join@0:6,10,13,14,17=gpu; scan@0:11=gpu; join@0:6,10,11,13,14,17=gpu; scan@0:7=gpu; join@0:6,7,10,11,13,14,17=gpu; scan@0:2=gpu; join@0:2,6,7,10,11,13,14,17=gpu; join@0:2,4,6,7,10,11,13,14,17=gpu; scan@0:16=gpu; join@0:2,4,6,7,10,11,13,14,16,17=gpu; scan@0:12=gpu; join@0:2,4,6,7,10,11,12,13,14,16,17=gpu; scan@0:15=gpu; join@0:2,4,6,7,10,11,12,13,14,15,16,17=gpu; join@0:2,4,6,7,9,10,11,12,13,14,15,16,17=gpu; scan@0:1=gpu; join@0:1,2,4,6,7,9,10,11,12,13,14,15,16,17=gpu; scan@0:5=gpu; join@0:1,2,4,5,6,7,9,10,11,12,13,14,15,16,17=gpu; preagg@0:1,2,4,5,6,7,9,10,11,12,13,14,15,16,17=cpu",
+        "L4": "scan@0:9=gpu; scan@0:4=gpu; scan@0:10=gpu; scan@0:13=gpu; join@0:10,13=gpu; scan@0:17=gpu; join@0:10,13,17=gpu; scan@0:6=gpu; join@0:6,10,13,17=gpu; scan@0:14=gpu; join@0:6,10,13,14,17=gpu; scan@0:11=gpu; join@0:6,10,11,13,14,17=gpu; scan@0:7=gpu; join@0:6,7,10,11,13,14,17=gpu; scan@0:2=gpu; join@0:2,6,7,10,11,13,14,17=gpu; join@0:2,4,6,7,10,11,13,14,17=gpu; scan@0:16=gpu; join@0:2,4,6,7,10,11,13,14,16,17=gpu; scan@0:12=gpu; join@0:2,4,6,7,10,11,12,13,14,16,17=gpu; scan@0:15=gpu; join@0:2,4,6,7,10,11,12,13,14,15,16,17=gpu; join@0:2,4,6,7,9,10,11,12,13,14,15,16,17=gpu; scan@0:1=gpu; join@0:1,2,4,6,7,9,10,11,12,13,14,15,16,17=gpu; scan@0:5=gpu; join@0:1,2,4,5,6,7,9,10,11,12,13,14,15,16,17=gpu; preagg@0:1,2,4,5,6,7,9,10,11,12,13,14,15,16,17=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q102",
+      "n_ops": 30,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 360.135,
+        "L2": 401.528,
+        "L3": 360.856,
+        "L4": 429.896
+      },
+      "maps": {
+        "L2": "scan@0:9=gpu; scan@0:4=gpu; scan@0:10=gpu; scan@0:13=gpu; join@0:10,13=gpu; scan@0:17=gpu; join@0:10,13,17=gpu; scan@0:11=gpu; join@0:10,11,13,17=gpu; scan@0:2=gpu; join@0:2,10,11,13,17=gpu; join@0:2,4,10,11,13,17=gpu; scan@0:12=gpu; join@0:2,4,10,11,12,13,17=gpu; join@0:2,4,9,10,11,12,13,17=gpu; scan@0:6=gpu; join@0:2,4,6,9,10,11,12,13,17=gpu; scan@0:5=gpu; join@0:2,4,5,6,9,10,11,12,13,17=gpu; scan@0:1=gpu; join@0:1,2,4,5,6,9,10,11,12,13,17=gpu; scan@0:14=gpu; join@0:1,2,4,5,6,9,10,11,12,13,14,17=gpu; scan@0:16=gpu; join@0:1,2,4,5,6,9,10,11,12,13,14,16,17=gpu; scan@0:15=gpu; join@0:1,2,4,5,6,9,10,11,12,13,14,15,16,17=gpu; scan@0:7=gpu; join@0:1,2,4,5,6,7,9,10,11,12,13,14,15,16,17=gpu; preagg@0:1,2,4,5,6,7,9,10,11,12,13,14,15,16,17=gpu",
+        "L3": "scan@0:9=gpu; scan@0:4=gpu; scan@0:10=gpu; scan@0:13=gpu; join@0:10,13=gpu; scan@0:17=gpu; join@0:10,13,17=gpu; scan@0:11=gpu; join@0:10,11,13,17=gpu; scan@0:2=gpu; join@0:2,10,11,13,17=gpu; join@0:2,4,10,11,13,17=gpu; scan@0:12=gpu; join@0:2,4,10,11,12,13,17=gpu; join@0:2,4,9,10,11,12,13,17=gpu; scan@0:6=gpu; join@0:2,4,6,9,10,11,12,13,17=gpu; scan@0:5=gpu; join@0:2,4,5,6,9,10,11,12,13,17=gpu; scan@0:1=gpu; join@0:1,2,4,5,6,9,10,11,12,13,17=gpu; scan@0:14=gpu; join@0:1,2,4,5,6,9,10,11,12,13,14,17=gpu; scan@0:16=gpu; join@0:1,2,4,5,6,9,10,11,12,13,14,16,17=gpu; scan@0:15=gpu; join@0:1,2,4,5,6,9,10,11,12,13,14,15,16,17=gpu; scan@0:7=gpu; join@0:1,2,4,5,6,7,9,10,11,12,13,14,15,16,17=gpu; preagg@0:1,2,4,5,6,7,9,10,11,12,13,14,15,16,17=cpu",
+        "L4": "scan@0:9=gpu; scan@0:4=gpu; scan@0:10=gpu; scan@0:13=gpu; join@0:10,13=gpu; scan@0:17=gpu; join@0:10,13,17=gpu; scan@0:11=gpu; join@0:10,11,13,17=gpu; scan@0:2=gpu; join@0:2,10,11,13,17=gpu; join@0:2,4,10,11,13,17=gpu; scan@0:12=gpu; join@0:2,4,10,11,12,13,17=gpu; join@0:2,4,9,10,11,12,13,17=gpu; scan@0:6=gpu; join@0:2,4,6,9,10,11,12,13,17=gpu; scan@0:5=gpu; join@0:2,4,5,6,9,10,11,12,13,17=gpu; scan@0:1=gpu; join@0:1,2,4,5,6,9,10,11,12,13,17=gpu; scan@0:14=gpu; join@0:1,2,4,5,6,9,10,11,12,13,14,17=gpu; scan@0:16=gpu; join@0:1,2,4,5,6,9,10,11,12,13,14,16,17=gpu; scan@0:15=gpu; join@0:1,2,4,5,6,9,10,11,12,13,14,15,16,17=gpu; scan@0:7=gpu; join@0:1,2,4,5,6,7,9,10,11,12,13,14,15,16,17=gpu; preagg@0:1,2,4,5,6,7,9,10,11,12,13,14,15,16,17=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q103",
+      "n_ops": 20,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 1799.19,
+        "L2": 1581.877,
+        "L3": 1323.5,
+        "L4": 1853.898
+      },
+      "maps": {
+        "L2": "scan@0:7=gpu; scan@0:10=gpu; join@0:7,10=gpu; scan@0:12=gpu; join@0:7,10,12=gpu; scan@0:1=gpu; join@0:1,7,10,12=gpu; scan@0:3=gpu; join@0:1,3,7,10,12=gpu; scan@0:9=gpu; join@0:1,3,7,9,10,12=gpu; scan@0:6=gpu; join@0:1,3,6,7,9,10,12=gpu; scan@0:4=gpu; join@0:1,3,4,6,7,9,10,12=gpu; scan@0:11=gpu; join@0:1,3,4,6,7,9,10,11,12=gpu; scan@0:8=gpu; join@0:1,3,4,6,7,8,9,10,11,12=gpu; preagg@0:1,3,4,6,7,8,9,10,11,12=gpu",
+        "L3": "scan@0:7=gpu; scan@0:10=gpu; join@0:7,10=gpu; scan@0:12=gpu; join@0:7,10,12=gpu; scan@0:1=gpu; join@0:1,7,10,12=gpu; scan@0:3=gpu; join@0:1,3,7,10,12=gpu; scan@0:9=gpu; join@0:1,3,7,9,10,12=gpu; scan@0:6=gpu; join@0:1,3,6,7,9,10,12=gpu; scan@0:4=gpu; join@0:1,3,4,6,7,9,10,12=gpu; scan@0:11=gpu; join@0:1,3,4,6,7,9,10,11,12=gpu; scan@0:8=gpu; join@0:1,3,4,6,7,8,9,10,11,12=gpu; preagg@0:1,3,4,6,7,8,9,10,11,12=cpu",
+        "L4": "scan@0:7=gpu; scan@0:10=gpu; join@0:7,10=gpu; scan@0:12=gpu; join@0:7,10,12=gpu; scan@0:1=gpu; join@0:1,7,10,12=gpu; scan@0:3=gpu; join@0:1,3,7,10,12=gpu; scan@0:9=gpu; join@0:1,3,7,9,10,12=gpu; scan@0:6=gpu; join@0:1,3,6,7,9,10,12=gpu; scan@0:4=gpu; join@0:1,3,4,6,7,9,10,12=gpu; scan@0:11=gpu; join@0:1,3,4,6,7,9,10,11,12=gpu; scan@0:8=gpu; join@0:1,3,4,6,7,8,9,10,11,12=gpu; preagg@0:1,3,4,6,7,8,9,10,11,12=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q104",
+      "n_ops": 20,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 541.766,
+        "L2": 461.476,
+        "L3": 489.544,
+        "L4": 576.031
+      },
+      "maps": {
+        "L2": "scan@0:7=gpu; scan@0:10=gpu; join@0:7,10=gpu; scan@0:12=gpu; join@0:7,10,12=gpu; scan@0:1=gpu; join@0:1,7,10,12=gpu; scan@0:3=gpu; join@0:1,3,7,10,12=gpu; scan@0:4=gpu; join@0:1,3,4,7,10,12=gpu; scan@0:11=gpu; join@0:1,3,4,7,10,11,12=gpu; scan@0:8=gpu; join@0:1,3,4,7,8,10,11,12=gpu; scan@0:6=gpu; join@0:1,3,4,6,7,8,10,11,12=gpu; scan@0:9=gpu; join@0:1,3,4,6,7,8,9,10,11,12=gpu; preagg@0:1,3,4,6,7,8,9,10,11,12=gpu",
+        "L3": "scan@0:7=gpu; scan@0:10=gpu; join@0:7,10=gpu; scan@0:12=gpu; join@0:7,10,12=gpu; scan@0:1=gpu; join@0:1,7,10,12=gpu; scan@0:3=gpu; join@0:1,3,7,10,12=gpu; scan@0:4=gpu; join@0:1,3,4,7,10,12=gpu; scan@0:11=gpu; join@0:1,3,4,7,10,11,12=gpu; scan@0:8=gpu; join@0:1,3,4,7,8,10,11,12=gpu; scan@0:6=gpu; join@0:1,3,4,6,7,8,10,11,12=gpu; scan@0:9=gpu; join@0:1,3,4,6,7,8,9,10,11,12=gpu; preagg@0:1,3,4,6,7,8,9,10,11,12=cpu",
+        "L4": "scan@0:7=gpu; scan@0:10=gpu; join@0:7,10=gpu; scan@0:12=gpu; join@0:7,10,12=gpu; scan@0:1=gpu; join@0:1,7,10,12=gpu; scan@0:3=gpu; join@0:1,3,7,10,12=gpu; scan@0:4=gpu; join@0:1,3,4,7,10,12=gpu; scan@0:11=gpu; join@0:1,3,4,7,10,11,12=gpu; scan@0:8=gpu; join@0:1,3,4,7,8,10,11,12=gpu; scan@0:6=gpu; join@0:1,3,4,6,7,8,10,11,12=gpu; scan@0:9=gpu; join@0:1,3,4,6,7,8,9,10,11,12=gpu; preagg@0:1,3,4,6,7,8,9,10,11,12=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q105",
+      "n_ops": 20,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 3666.203,
+        "L2": 4318.562,
+        "L3": 3893.952,
+        "L4": 3378.274
+      },
+      "maps": {
+        "L2": "scan@0:7=gpu; scan@0:10=gpu; join@0:7,10=gpu; scan@0:1=gpu; join@0:1,7,10=gpu; scan@0:3=gpu; join@0:1,3,7,10=gpu; scan@0:9=gpu; join@0:1,3,7,9,10=gpu; scan@0:6=gpu; join@0:1,3,6,7,9,10=gpu; scan@0:12=gpu; join@0:1,3,6,7,9,10,12=gpu; scan@0:8=gpu; join@0:1,3,6,7,8,9,10,12=gpu; scan@0:4=gpu; join@0:1,3,4,6,7,8,9,10,12=gpu; scan@0:11=gpu; join@0:1,3,4,6,7,8,9,10,11,12=gpu; preagg@0:1,3,4,6,7,8,9,10,11,12=gpu",
+        "L3": "scan@0:7=gpu; scan@0:10=gpu; join@0:7,10=gpu; scan@0:1=gpu; join@0:1,7,10=gpu; scan@0:3=gpu; join@0:1,3,7,10=gpu; scan@0:9=gpu; join@0:1,3,7,9,10=gpu; scan@0:6=gpu; join@0:1,3,6,7,9,10=gpu; scan@0:12=gpu; join@0:1,3,6,7,9,10,12=gpu; scan@0:8=gpu; join@0:1,3,6,7,8,9,10,12=gpu; scan@0:4=gpu; join@0:1,3,4,6,7,8,9,10,12=gpu; scan@0:11=gpu; join@0:1,3,4,6,7,8,9,10,11,12=gpu; preagg@0:1,3,4,6,7,8,9,10,11,12=cpu",
+        "L4": "scan@0:7=gpu; scan@0:10=gpu; join@0:7,10=gpu; scan@0:1=gpu; join@0:1,7,10=gpu; scan@0:3=gpu; join@0:1,3,7,10=gpu; scan@0:9=gpu; join@0:1,3,7,9,10=gpu; scan@0:6=gpu; join@0:1,3,6,7,9,10=gpu; scan@0:12=gpu; join@0:1,3,6,7,9,10,12=gpu; scan@0:8=gpu; join@0:1,3,6,7,8,9,10,12=gpu; scan@0:4=gpu; join@0:1,3,4,6,7,8,9,10,12=gpu; scan@0:11=gpu; join@0:1,3,4,6,7,8,9,10,11,12=gpu; preagg@0:1,3,4,6,7,8,9,10,11,12=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q106",
+      "n_ops": 20,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 1015.995,
+        "L2": 1075.644,
+        "L3": 1046.455,
+        "L4": 969.22
+      },
+      "maps": {
+        "L2": "scan@0:5=gpu; scan@0:9=gpu; join@0:5,9=gpu; scan@0:8=gpu; join@0:5,8,9=gpu; scan@0:4=gpu; join@0:4,5,8,9=gpu; scan@0:6=gpu; join@0:4,5,6,8,9=gpu; scan@0:2=gpu; join@0:2,4,5,6,8,9=gpu; scan@0:1=gpu; join@0:1,2,4,5,6,8,9=gpu; scan@0:7=gpu; join@0:1,2,4,5,6,7,8,9=gpu; scan@0:10=gpu; join@0:1,2,4,5,6,7,8,9,10=gpu; scan@0:11=gpu; join@0:1,2,4,5,6,7,8,9,10,11=gpu; preagg@0:1,2,4,5,6,7,8,9,10,11=gpu",
+        "L3": "scan@0:5=gpu; scan@0:9=gpu; join@0:5,9=gpu; scan@0:8=gpu; join@0:5,8,9=gpu; scan@0:4=gpu; join@0:4,5,8,9=gpu; scan@0:6=gpu; join@0:4,5,6,8,9=gpu; scan@0:2=gpu; join@0:2,4,5,6,8,9=gpu; scan@0:1=gpu; join@0:1,2,4,5,6,8,9=gpu; scan@0:7=gpu; join@0:1,2,4,5,6,7,8,9=gpu; scan@0:10=gpu; join@0:1,2,4,5,6,7,8,9,10=gpu; scan@0:11=gpu; join@0:1,2,4,5,6,7,8,9,10,11=gpu; preagg@0:1,2,4,5,6,7,8,9,10,11=cpu",
+        "L4": "scan@0:5=gpu; scan@0:9=gpu; join@0:5,9=gpu; scan@0:8=gpu; join@0:5,8,9=gpu; scan@0:4=gpu; join@0:4,5,8,9=gpu; scan@0:6=gpu; join@0:4,5,6,8,9=gpu; scan@0:2=gpu; join@0:2,4,5,6,8,9=gpu; scan@0:1=gpu; join@0:1,2,4,5,6,8,9=gpu; scan@0:7=gpu; join@0:1,2,4,5,6,7,8,9=gpu; scan@0:10=gpu; join@0:1,2,4,5,6,7,8,9,10=gpu; scan@0:11=gpu; join@0:1,2,4,5,6,7,8,9,10,11=gpu; preagg@0:1,2,4,5,6,7,8,9,10,11=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q107",
+      "n_ops": 20,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 354.706,
+        "L2": 327.476,
+        "L3": 325.516,
+        "L4": 300.17
+      },
+      "maps": {
+        "L2": "scan@0:5=gpu; scan@0:9=gpu; join@0:5,9=gpu; scan@0:11=gpu; join@0:5,9,11=gpu; scan@0:1=gpu; join@0:1,5,9,11=gpu; scan@0:6=gpu; join@0:1,5,6,9,11=gpu; scan@0:2=gpu; join@0:1,2,5,6,9,11=gpu; scan@0:7=gpu; join@0:1,2,5,6,7,9,11=gpu; scan@0:4=gpu; join@0:1,2,4,5,6,7,9,11=gpu; scan@0:8=gpu; join@0:1,2,4,5,6,7,8,9,11=gpu; scan@0:10=gpu; join@0:1,2,4,5,6,7,8,9,10,11=gpu; preagg@0:1,2,4,5,6,7,8,9,10,11=gpu",
+        "L3": "scan@0:5=gpu; scan@0:9=gpu; join@0:5,9=gpu; scan@0:11=gpu; join@0:5,9,11=gpu; scan@0:1=gpu; join@0:1,5,9,11=gpu; scan@0:6=gpu; join@0:1,5,6,9,11=gpu; scan@0:2=gpu; join@0:1,2,5,6,9,11=gpu; scan@0:7=gpu; join@0:1,2,5,6,7,9,11=gpu; scan@0:4=gpu; join@0:1,2,4,5,6,7,9,11=gpu; scan@0:8=gpu; join@0:1,2,4,5,6,7,8,9,11=gpu; scan@0:10=gpu; join@0:1,2,4,5,6,7,8,9,10,11=gpu; preagg@0:1,2,4,5,6,7,8,9,10,11=cpu",
+        "L4": "scan@0:5=gpu; scan@0:9=gpu; join@0:5,9=gpu; scan@0:11=gpu; join@0:5,9,11=gpu; scan@0:1=gpu; join@0:1,5,9,11=gpu; scan@0:6=gpu; join@0:1,5,6,9,11=gpu; scan@0:2=gpu; join@0:1,2,5,6,9,11=gpu; scan@0:7=gpu; join@0:1,2,5,6,7,9,11=gpu; scan@0:4=gpu; join@0:1,2,4,5,6,7,9,11=gpu; scan@0:8=gpu; join@0:1,2,4,5,6,7,8,9,11=gpu; scan@0:10=gpu; join@0:1,2,4,5,6,7,8,9,10,11=gpu; preagg@0:1,2,4,5,6,7,8,9,10,11=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q108",
+      "n_ops": 20,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 1005.625,
+        "L2": 1042.892,
+        "L3": 1032.44,
+        "L4": 1067.931
+      },
+      "maps": {
+        "L2": "scan@0:5=gpu; scan@0:9=gpu; join@0:5,9=gpu; scan@0:8=gpu; join@0:5,8,9=gpu; scan@0:4=gpu; join@0:4,5,8,9=gpu; scan@0:6=gpu; join@0:4,5,6,8,9=gpu; scan@0:2=gpu; join@0:2,4,5,6,8,9=gpu; scan@0:1=gpu; join@0:1,2,4,5,6,8,9=gpu; scan@0:7=gpu; join@0:1,2,4,5,6,7,8,9=gpu; scan@0:10=gpu; join@0:1,2,4,5,6,7,8,9,10=gpu; scan@0:11=gpu; join@0:1,2,4,5,6,7,8,9,10,11=gpu; preagg@0:1,2,4,5,6,7,8,9,10,11=gpu",
+        "L3": "scan@0:5=gpu; scan@0:9=gpu; join@0:5,9=gpu; scan@0:8=gpu; join@0:5,8,9=gpu; scan@0:4=gpu; join@0:4,5,8,9=gpu; scan@0:6=gpu; join@0:4,5,6,8,9=gpu; scan@0:2=gpu; join@0:2,4,5,6,8,9=gpu; scan@0:1=gpu; join@0:1,2,4,5,6,8,9=gpu; scan@0:7=gpu; join@0:1,2,4,5,6,7,8,9=gpu; scan@0:10=gpu; join@0:1,2,4,5,6,7,8,9,10=gpu; scan@0:11=gpu; join@0:1,2,4,5,6,7,8,9,10,11=gpu; preagg@0:1,2,4,5,6,7,8,9,10,11=cpu",
+        "L4": "scan@0:5=gpu; scan@0:9=gpu; join@0:5,9=gpu; scan@0:8=gpu; join@0:5,8,9=gpu; scan@0:4=gpu; join@0:4,5,8,9=gpu; scan@0:6=gpu; join@0:4,5,6,8,9=gpu; scan@0:2=gpu; join@0:2,4,5,6,8,9=gpu; scan@0:1=gpu; join@0:1,2,4,5,6,8,9=gpu; scan@0:7=gpu; join@0:1,2,4,5,6,7,8,9=gpu; scan@0:10=gpu; join@0:1,2,4,5,6,7,8,9,10=gpu; scan@0:11=gpu; join@0:1,2,4,5,6,7,8,9,10,11=gpu; preagg@0:1,2,4,5,6,7,8,9,10,11=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q109",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 10.257,
+        "L2": 10.065,
+        "L3": 6.623,
+        "L4": 14.785
+      },
+      "maps": {
+        "L2": "scan@0:1=gpu; scan@0:3=gpu; join@0:1,3=gpu; scan@0:4=gpu; join@0:1,3,4=gpu; scan@0:2=gpu; join@0:1,2,3,4=gpu; scan@0:6=gpu; join@0:1,2,3,4,6=gpu; preagg@0:1,2,3,4,6=gpu",
+        "L3": "scan@0:1=gpu; scan@0:3=gpu; join@0:1,3=gpu; scan@0:4=gpu; join@0:1,3,4=gpu; scan@0:2=gpu; join@0:1,2,3,4=gpu; scan@0:6=gpu; join@0:1,2,3,4,6=gpu; preagg@0:1,2,3,4,6=gpu",
+        "L4": "scan@0:1=gpu; scan@0:3=gpu; join@0:1,3=gpu; scan@0:4=gpu; join@0:1,3,4=gpu; scan@0:2=gpu; join@0:1,2,3,4=gpu; scan@0:6=gpu; join@0:1,2,3,4,6=gpu; preagg@0:1,2,3,4,6=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q110",
+      "n_ops": 10,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 191.349,
+        "L2": 187.715,
+        "L3": 216.41,
+        "L4": 192.174
+      },
+      "maps": {
+        "L2": "scan@0:1=gpu; scan@0:3=gpu; join@0:1,3=gpu; scan@0:4=gpu; join@0:1,3,4=gpu; scan@0:2=gpu; join@0:1,2,3,4=gpu; scan@0:6=gpu; join@0:1,2,3,4,6=gpu; preagg@0:1,2,3,4,6=gpu",
+        "L3": "scan@0:1=gpu; scan@0:3=gpu; join@0:1,3=gpu; scan@0:4=gpu; join@0:1,3,4=gpu; scan@0:2=gpu; join@0:1,2,3,4=gpu; scan@0:6=gpu; join@0:1,2,3,4,6=gpu; preagg@0:1,2,3,4,6=gpu",
+        "L4": "scan@0:1=gpu; scan@0:3=gpu; join@0:1,3=gpu; scan@0:4=gpu; join@0:1,3,4=gpu; scan@0:2=gpu; join@0:1,2,3,4=gpu; scan@0:6=gpu; join@0:1,2,3,4,6=gpu; preagg@0:1,2,3,4,6=gpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q111",
+      "n_ops": 17,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 32.216,
+        "L2": 45.907,
+        "L3": 37.15,
+        "L4": 38.25
+      },
+      "maps": {
+        "L2": "scan@0:6=gpu; join@0:6=gpu; scan@0:4=gpu; scan@0:11=gpu; scan@0:12=gpu; scan@0:7=gpu; join@0:7,12=gpu; join@0:7,11,12=gpu; join@0:4,7,11,12=gpu; scan@0:9=gpu; join@0:4,7,9,11,12=gpu; scan@0:2=gpu; join@0:2,4,7,9,11,12=gpu; scan@0:14=gpu; join@0:2,4,7,9,11,12,14=gpu; join@0:2,4,6,7,9,11,12,14=gpu; preagg@0:2,4,6,7,9,11,12,14=gpu",
+        "L3": "scan@0:6=gpu; join@0:6=gpu; scan@0:4=gpu; scan@0:11=gpu; scan@0:12=gpu; scan@0:7=gpu; join@0:7,12=gpu; join@0:7,11,12=gpu; join@0:4,7,11,12=gpu; scan@0:9=gpu; join@0:4,7,9,11,12=gpu; scan@0:2=gpu; join@0:2,4,7,9,11,12=gpu; scan@0:14=gpu; join@0:2,4,7,9,11,12,14=gpu; join@0:2,4,6,7,9,11,12,14=gpu; preagg@0:2,4,6,7,9,11,12,14=cpu",
+        "L4": "scan@0:6=gpu; join@0:6=gpu; scan@0:4=gpu; scan@0:11=gpu; scan@0:12=gpu; scan@0:7=gpu; join@0:7,12=gpu; join@0:7,11,12=gpu; join@0:4,7,11,12=gpu; scan@0:9=gpu; join@0:4,7,9,11,12=gpu; scan@0:2=gpu; join@0:2,4,7,9,11,12=gpu; scan@0:14=gpu; join@0:2,4,7,9,11,12,14=gpu; join@0:2,4,6,7,9,11,12,14=gpu; preagg@0:2,4,6,7,9,11,12,14=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q112",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 32.692,
+        "L2": 36.13,
+        "L3": 30.154,
+        "L4": 32.115
+      },
+      "maps": {
+        "L2": "scan@0:6=gpu; scan@0:11=gpu; scan@0:7=gpu; scan@0:12=gpu; join@0:7,12=gpu; join@0:7,11,12=gpu; scan@0:4=gpu; join@0:4,7,11,12=gpu; scan@0:14=gpu; join@0:4,7,11,12,14=gpu; scan@0:9=gpu; join@0:4,7,9,11,12,14=gpu; join@0:4,6,7,9,11,12,14=gpu; scan@0:2=gpu; join@0:2,4,6,7,9,11,12,14=gpu; preagg@0:2,4,6,7,9,11,12,14=gpu",
+        "L3": "scan@0:6=gpu; scan@0:11=gpu; scan@0:7=gpu; scan@0:12=gpu; join@0:7,12=gpu; join@0:7,11,12=gpu; scan@0:4=gpu; join@0:4,7,11,12=gpu; scan@0:14=gpu; join@0:4,7,11,12,14=gpu; scan@0:9=gpu; join@0:4,7,9,11,12,14=gpu; join@0:4,6,7,9,11,12,14=gpu; scan@0:2=gpu; join@0:2,4,6,7,9,11,12,14=gpu; preagg@0:2,4,6,7,9,11,12,14=cpu",
+        "L4": "scan@0:6=gpu; scan@0:11=gpu; scan@0:7=gpu; scan@0:12=gpu; join@0:7,12=gpu; join@0:7,11,12=gpu; scan@0:4=gpu; join@0:4,7,11,12=gpu; scan@0:14=gpu; join@0:4,7,11,12,14=gpu; scan@0:9=gpu; join@0:4,7,9,11,12,14=gpu; join@0:4,6,7,9,11,12,14=gpu; scan@0:2=gpu; join@0:2,4,6,7,9,11,12,14=gpu; preagg@0:2,4,6,7,9,11,12,14=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    },
+    {
+      "query": "q113",
+      "n_ops": 16,
+      "lookup_mode": "sql",
+      "serial": false,
+      "ms": {
+        "L1": 32.087,
+        "L2": 43.909,
+        "L3": 37.834,
+        "L4": 36.605
+      },
+      "maps": {
+        "L2": "scan@0:11=gpu; scan@0:12=gpu; scan@0:7=gpu; join@0:7,12=gpu; join@0:7,11,12=gpu; scan@0:4=gpu; join@0:4,7,11,12=gpu; scan@0:14=gpu; join@0:4,7,11,12,14=gpu; scan@0:6=gpu; join@0:4,6,7,11,12,14=gpu; scan@0:9=gpu; join@0:4,6,7,9,11,12,14=gpu; scan@0:2=gpu; join@0:2,4,6,7,9,11,12,14=gpu; preagg@0:2,4,6,7,9,11,12,14=gpu",
+        "L3": "scan@0:11=gpu; scan@0:12=gpu; scan@0:7=gpu; join@0:7,12=gpu; join@0:7,11,12=gpu; scan@0:4=gpu; join@0:4,7,11,12=gpu; scan@0:14=gpu; join@0:4,7,11,12,14=gpu; scan@0:6=gpu; join@0:4,6,7,11,12,14=gpu; scan@0:9=gpu; join@0:4,6,7,9,11,12,14=gpu; scan@0:2=gpu; join@0:2,4,6,7,9,11,12,14=gpu; preagg@0:2,4,6,7,9,11,12,14=cpu",
+        "L4": "scan@0:11=gpu; scan@0:12=gpu; scan@0:7=gpu; join@0:7,12=gpu; join@0:7,11,12=gpu; scan@0:4=gpu; join@0:4,7,11,12=gpu; scan@0:14=gpu; join@0:4,7,11,12,14=gpu; scan@0:6=gpu; join@0:4,6,7,11,12,14=gpu; scan@0:9=gpu; join@0:4,6,7,9,11,12,14=gpu; scan@0:2=gpu; join@0:2,4,6,7,9,11,12,14=gpu; preagg@0:2,4,6,7,9,11,12,14=cpu"
+      },
+      "guard": {
+        "L2": "",
+        "L3": "",
+        "L4": ""
+      }
+    }
+  ],
+  "_meta": {
+    "environment": "server-4x4090",
+    "config": "configs/server.yaml",
+    "timestamp_utc": "2026-11-08T09:27:55.923875+00:00",
+    "gpu_timing_trustworthy": true,
+    "system_load": {
+      "load1": 63.4,
+      "load5": 59.96,
+      "ncpu": 32,
+      "util_pct": 198.1
+    }
+  }
+}

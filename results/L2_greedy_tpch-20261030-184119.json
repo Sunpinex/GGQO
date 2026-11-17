@@ -1,0 +1,1416 @@
+{
+  "level": "L2",
+  "bench": "tpch",
+  "platform_source": "psi + eff (fully calibrated)",
+  "T_cpu": 15780212.989744937,
+  "T_gpu": 23396549.707602337,
+  "BW_pcie": 24878342225.695152,
+  "results": [
+    {
+      "query": "q01",
+      "device_map": "",
+      "ops": [
+        {
+          "kind": "preagg",
+          "relids": [
+            1
+          ],
+          "rows": 6.0,
+          "work": 6.0,
+          "width": 236.0,
+          "node": "Custom Scan",
+          "t_cpu": 3.929272142010238e-07,
+          "t_gpu": 3.1464972088729133e-07,
+          "device": "gpu"
+        }
+      ],
+      "ms": 98.035,
+      "status": "OK",
+      "cv_pct": 1.7246729423346763,
+      "plan_has_gpu": true
+    },
+    {
+      "query": "q02",
+      "device_map": "",
+      "ops": [
+        {
+          "kind": "scan",
+          "relids": [
+            1
+          ],
+          "rows": 689.0,
+          "work": 689.0,
+          "width": 30.0,
+          "node": "Custom Scan",
+          "t_cpu": 4.3847724213779247e-05,
+          "t_gpu": 3.0302122514154406e-05,
+          "device": "gpu"
+        },
+        {
+          "kind": "scan",
+          "relids": [
+            2
+          ],
+          "rows": 5882.0,
+          "work": 5882.0,
+          "width": 144.0,
+          "node": "Seq Scan",
+          "t_cpu": 0.0003803445561991103,
+          "t_gpu": 0.00028637228909170345,
+          "device": "gpu"
+        },
+        {
+          "kind": "join",
+          "relids": [
+            2,
+            3
+          ],
+          "rows": 331906.0,
+          "work": 5882.0,
+          "width": 150.0,
+          "node": "Custom Scan",
+          "t_cpu": 0.0008194193653729567,
+          "t_gpu": 0.002404523572573478,
+          "device": "cpu"
+        },
+        {
+          "kind": "scan",
+          "relids": [
+            4
+          ],
+          "rows": 170.0,
+          "work": 170.0,
+          "width": 112.0,
+          "node": "Seq Scan",
+          "t_cpu": 1.0943810099185541e-05,
+          "t_gpu": 8.052071948563721e-06,
+          "device": "gpu"
+        },
+        {
+          "kind": "scan",
+          "relids": [
+            5
+          ],
+          "rows": 1.0,
+          "work": 1.0,
+          "width": 4.0,
+          "node": "Seq Scan",
+          "t_cpu": 6.340638840398067e-08,
+          "t_gpu": 4.290648002878857e-08,
+          "device": "gpu"
+        },
+        {
+          "kind": "join",
+          "relids": [
+            4,
+            5
+          ],
+          "rows": 1.0,
+          "work": 171.0,
+          "width": 108.0,
+          "node": "Hash Join",
+          "t_cpu": 1.083732460310395e-05,
+          "t_gpu": 1.0155528057525202e-05,
+          "device": "gpu"
+        },
+        {
+          "kind": "join",
+          "relids": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "rows": 1952.0,
+          "work": 331907.0,
+          "width": 250.0,
+          "node": "Hash Join",
+          "t_cpu": 0.021037491098163788,
+          "t_gpu": 0.01972313475831276,
+          "device": "gpu"
+        },
+        {
+          "kind": "scan",
+          "relids": [
+            3
+          ],
+          "rows": 4.0,
+          "work": 4.0,
+          "width": 10.0,
+          "node": "Custom Scan",
+          "t_cpu": 2.538408791982872e-07,
+          "t_gpu": 1.72616731021912e-07,
+          "device": "gpu"
+        },
+        {
+          "kind": "scan",
+          "relids": [
+            4
+          ],
+          "rows": 170.0,
+          "work": 170.0,
+          "width": 8.0,
+          "node": "Seq Scan",
+          "t_cpu": 1.0785186920177042e-05,
+          "t_gpu": 7.322174580585526e-06,
+          "device": "gpu"
+        },
+        {
+          "kind": "scan",
+          "relids": [
+            5
+          ],
+          "rows": 1.0,
+          "work": 1.0,
+          "width": 4.0,
+          "node": "Seq Scan",
+          "t_cpu": 6.340638840398067e-08,
+          "t_gpu": 4.290648002878857e-08,
+          "device": "gpu"
+        },
+        {
+          "kind": "join",
+          "relids": [
+            4,
+            5
+          ],
+          "rows": 1.0,
+          "work": 171.0,
+          "width": 4.0,
+          "node": "Hash Join",
+          "t_cpu": 1.083639152558037e-05,
+          "t_gpu": 1.0151234543595918e-05,
+          "device": "gpu"
+        },
+        {
+          "kind": "preagg",
+          "relids": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "rows": 1.0,
+          "work": 5.0,
+          "width": 32.0,
+          "node": "Custom Scan",
+          "t_cpu": 3.1713960481108565e-07,
+          "t_gpu": 2.148143123661646e-07,
+          "device": "gpu"
+        },
+        {
+          "kind": "preagg",
+          "relids": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "rows": 1.0,
+          "work": 1.0,
+          "width": 32.0,
+          "node": "Aggregate",
+          "t_cpu": 6.36576015834059e-08,
+          "t_gpu": 4.401972744044116e-08,
+          "device": "gpu"
+        },
+        {
+          "kind": "join",
+          "relids": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "rows": 1.0,
+          "work": 5376.0,
+          "width": 270.0,
+          "node": "Hash Join",
+          "t_cpu": 0.0003406822347508032,
+          "t_gpu": 0.00031914652170924603,
+          "device": "gpu"
+        }
+      ],
+      "ms": 33850.927,
+      "status": "OK",
+      "cv_pct": 1.7908967427518974,
+      "plan_has_gpu": true
+    },
+    {
+      "query": "q03",
+      "device_map": "scan:1=gpu; join:1,2=gpu; preagg:1,2,3=gpu",
+      "ops": [
+        {
+          "kind": "scan",
+          "relids": [
+            1
+          ],
+          "rows": 30155.0,
+          "work": 30155.0,
+          "width": 4.0,
+          "node": "Custom Scan",
+          "t_cpu": 0.0019120196423220374,
+          "t_gpu": 0.0012938449052681193,
+          "device": "gpu"
+        },
+        {
+          "kind": "join",
+          "relids": [
+            1,
+            2
+          ],
+          "rows": 62401.0,
+          "work": 30155.0,
+          "width": 16.0,
+          "node": "Custom Scan",
+          "t_cpu": 0.001919895139609421,
+          "t_gpu": 0.0018313090259088178,
+          "device": "gpu"
+        },
+        {
+          "kind": "preagg",
+          "relids": [
+            1,
+            2,
+            3
+          ],
+          "rows": 322290.0,
+          "work": 62401.0,
+          "width": 48.0,
+          "node": "Custom Scan",
+          "t_cpu": 0.004093177184733106,
+          "t_gpu": 0.003303095117765416,
+          "device": "gpu"
+        }
+      ],
+      "ms": 175.965,
+      "status": "OK",
+      "cv_pct": 6.893401551706041,
+      "plan_has_gpu": true
+    },
+    {
+      "query": "q04",
+      "device_map": "scan:1=gpu; join:1=gpu; preagg:1=gpu",
+      "ops": [
+        {
+          "kind": "scan",
+          "relids": [
+            1
+          ],
+          "rows": 56550.0,
+          "work": 56550.0,
+          "width": 24.0,
+          "node": "Custom Scan",
+          "t_cpu": 0.0035957784823140338,
+          "t_gpu": 0.0024730534096089516,
+          "device": "gpu"
+        },
+        {
+          "kind": "join",
+          "relids": [
+            1
+          ],
+          "rows": 5648.0,
+          "work": 2056758.0,
+          "width": 16.0,
+          "node": "Hash Join",
+          "t_cpu": 0.13033859527123182,
+          "t_gpu": 0.1220990126887383,
+          "device": "gpu"
+        },
+        {
+          "kind": "preagg",
+          "relids": [
+            1
+          ],
+          "rows": 5.0,
+          "work": 5648.0,
+          "width": 24.0,
+          "node": "Aggregate",
+          "t_cpu": 0.0003579176651853956,
+          "t_gpu": 0.00024116690796965523,
+          "device": "gpu"
+        },
+        {
+          "kind": "preagg",
+          "relids": [
+            1
+          ],
+          "rows": 5.0,
+          "work": 10.0,
+          "width": 24.0,
+          "node": "Aggregate",
+          "t_cpu": 6.347816359810217e-07,
+          "t_gpu": 4.319405168480972e-07,
+          "device": "gpu"
+        }
+      ],
+      "ms": 593.367,
+      "status": "OK",
+      "cv_pct": 0.8514687756190716,
+      "plan_has_gpu": true
+    },
+    {
+      "query": "q05",
+      "device_map": "",
+      "ops": [
+        {
+          "kind": "scan",
+          "relids": [
+            5
+          ],
+          "rows": 100.0,
+          "work": 100.0,
+          "width": 112.0,
+          "node": "Seq Scan",
+          "t_cpu": 6.437535352462084e-06,
+          "t_gpu": 4.736512910919836e-06,
+          "device": "gpu"
+        },
+        {
+          "kind": "scan",
+          "relids": [
+            6
+          ],
+          "rows": 1.0,
+          "work": 1.0,
+          "width": 4.0,
+          "node": "Seq Scan",
+          "t_cpu": 6.340638840398067e-08,
+          "t_gpu": 4.290648002878857e-08,
+          "device": "gpu"
+        },
+        {
+          "kind": "join",
+          "relids": [
+            1,
+            5,
+            6
+          ],
+          "rows": 368.0,
+          "work": 101.0,
+          "width": 116.0,
+          "node": "Custom Scan",
+          "t_cpu": 6.7834130173311994e-06,
+          "t_gpu": 7.757983211491824e-06,
+          "device": "cpu"
+        },
+        {
+          "kind": "join",
+          "relids": [
+            1,
+            2,
+            5,
+            6
+          ],
+          "rows": 559.0,
+          "work": 368.0,
+          "width": 120.0,
+          "node": "Custom Scan",
+          "t_cpu": 2.3922179299655254e-05,
+          "t_gpu": 2.461489275519303e-05,
+          "device": "cpu"
+        },
+        {
+          "kind": "scan",
+          "relids": [
+            4
+          ],
+          "rows": 5882.0,
+          "work": 5882.0,
+          "width": 8.0,
+          "node": "Seq Scan",
+          "t_cpu": 0.00037316746743812574,
+          "t_gpu": 0.0002533472404882592,
+          "device": "gpu"
+        },
+        {
+          "kind": "join",
+          "relids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "rows": 89.0,
+          "work": 6441.0,
+          "width": 116.0,
+          "node": "Custom Scan",
+          "t_cpu": 0.00040826202158538507,
+          "t_gpu": 0.0003827831615431441,
+          "device": "gpu"
+        },
+        {
+          "kind": "preagg",
+          "relids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "rows": 89.0,
+          "work": 89.0,
+          "width": 136.0,
+          "node": "Aggregate",
+          "t_cpu": 5.748570440521693e-06,
+          "t_gpu": 4.299878481905496e-06,
+          "device": "gpu"
+        },
+        {
+          "kind": "preagg",
+          "relids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "rows": 170.0,
+          "work": 178.0,
+          "width": 136.0,
+          "node": "Aggregate",
+          "t_cpu": 1.1487379454642863e-05,
+          "t_gpu": 8.554840202704641e-06,
+          "device": "gpu"
+        }
+      ],
+      "ms": 167.341,
+      "status": "OK",
+      "cv_pct": 2.053303181245046,
+      "plan_has_gpu": true
+    },
+    {
+      "query": "q06",
+      "device_map": "",
+      "ops": [
+        {
+          "kind": "preagg",
+          "relids": [
+            1
+          ],
+          "rows": 1.0,
+          "work": 1.0,
+          "width": 32.0,
+          "node": "Custom Scan",
+          "t_cpu": 6.36576015834059e-08,
+          "t_gpu": 4.401972744044116e-08,
+          "device": "gpu"
+        },
+        {
+          "kind": "preagg",
+          "relids": [
+            1
+          ],
+          "rows": 1.0,
+          "work": 1.0,
+          "width": 32.0,
+          "node": "Aggregate",
+          "t_cpu": 6.36576015834059e-08,
+          "t_gpu": 4.401972744044116e-08,
+          "device": "gpu"
+        }
+      ],
+      "ms": 70.669,
+      "status": "OK",
+      "cv_pct": 0.7006170532567187,
+      "plan_has_gpu": true
+    },
+    {
+      "query": "q07",
+      "device_map": "",
+      "ops": [
+        {
+          "kind": "scan",
+          "relids": [
+            8
+          ],
+          "rows": 1.0,
+          "work": 1.0,
+          "width": 108.0,
+          "node": "Seq Scan",
+          "t_cpu": 6.433946592756009e-08,
+          "t_gpu": 4.719999395807208e-08,
+          "device": "gpu"
+        },
+        {
+          "kind": "join",
+          "relids": [
+            6,
+            8
+          ],
+          "rows": 735.0,
+          "work": 1.0,
+          "width": 108.0,
+          "node": "Custom Scan",
+          "t_cpu": 7.755598644774323e-07,
+          "t_gpu": 3.3364700530979554e-06,
+          "device": "cpu"
+        },
+        {
+          "kind": "join",
+          "relids": [
+            5,
+            6,
+            8
+          ],
+          "rows": 7353.0,
+          "work": 735.0,
+          "width": 112.0,
+          "node": "Custom Scan",
+          "t_cpu": 5.3966000126340864e-05,
+          "t_gpu": 7.763047501709844e-05,
+          "device": "cpu"
+        },
+        {
+          "kind": "join",
+          "relids": [
+            4,
+            5,
+            6,
+            8
+          ],
+          "rows": 8984.0,
+          "work": 7353.0,
+          "width": 124.0,
+          "node": "Custom Scan",
+          "t_cpu": 0.00047595813176508844,
+          "t_gpu": 0.000482486784692402,
+          "device": "cpu"
+        },
+        {
+          "kind": "scan",
+          "relids": [
+            7
+          ],
+          "rows": 2.0,
+          "work": 2.0,
+          "width": 108.0,
+          "node": "Seq Scan",
+          "t_cpu": 1.2867893185512018e-07,
+          "t_gpu": 9.439998791614416e-08,
+          "device": "gpu"
+        },
+        {
+          "kind": "join",
+          "relids": [
+            7
+          ],
+          "rows": 118.0,
+          "work": 2.0,
+          "width": 108.0,
+          "node": "Custom Scan",
+          "t_cpu": 2.410788858493779e-07,
+          "t_gpu": 6.448465494818626e-07,
+          "device": "cpu"
+        },
+        {
+          "kind": "join",
+          "relids": [
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "rows": 53.0,
+          "work": 9102.0,
+          "width": 252.0,
+          "node": "Hash Join",
+          "t_cpu": 0.0005769181270311711,
+          "t_gpu": 0.000540873221098058,
+          "device": "gpu"
+        },
+        {
+          "kind": "preagg",
+          "relids": [
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "rows": 53.0,
+          "work": 53.0,
+          "width": 272.0,
+          "node": "Aggregate",
+          "t_cpu": 3.487975442573687e-06,
+          "t_gpu": 2.8581753349249804e-06,
+          "device": "gpu"
+        },
+        {
+          "kind": "preagg",
+          "relids": [
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "rows": 127.0,
+          "work": 106.0,
+          "width": 272.0,
+          "node": "Aggregate",
+          "t_cpu": 7.02719837375012e-06,
+          "t_gpu": 5.9521636656583015e-06,
+          "device": "gpu"
+        }
+      ],
+      "ms": 172.764,
+      "status": "OK",
+      "cv_pct": 1.3795048650833144,
+      "plan_has_gpu": true
+    },
+    {
+      "query": "q08",
+      "device_map": "scan:8=gpu; scan:7=gpu; scan:9=gpu; join:6,7,9=gpu; join:5,6,7,9=gpu; join:4,5,6,7,9=gpu; join:3,4,5,6,7,9=gpu; join:3,4,5,6,7,8,9=gpu; preagg:3,4,5,6,7,8,9=gpu",
+      "ops": [
+        {
+          "kind": "scan",
+          "relids": [
+            8
+          ],
+          "rows": 170.0,
+          "work": 170.0,
+          "width": 108.0,
+          "node": "Seq Scan",
+          "t_cpu": 1.0937709207685214e-05,
+          "t_gpu": 8.023998972872252e-06,
+          "device": "gpu"
+        },
+        {
+          "kind": "scan",
+          "relids": [
+            7
+          ],
+          "rows": 100.0,
+          "work": 100.0,
+          "width": 8.0,
+          "node": "Seq Scan",
+          "t_cpu": 6.344227600104143e-06,
+          "t_gpu": 4.307161517991485e-06,
+          "device": "gpu"
+        },
+        {
+          "kind": "scan",
+          "relids": [
+            9
+          ],
+          "rows": 1.0,
+          "work": 1.0,
+          "width": 4.0,
+          "node": "Seq Scan",
+          "t_cpu": 6.340638840398067e-08,
+          "t_gpu": 4.290648002878857e-08,
+          "device": "gpu"
+        },
+        {
+          "kind": "join",
+          "relids": [
+            6,
+            7,
+            9
+          ],
+          "rows": 368.0,
+          "work": 101.0,
+          "width": 4.0,
+          "node": "Custom Scan",
+          "t_cpu": 6.413627217217269e-06,
+          "t_gpu": 6.056430614286544e-06,
+          "device": "gpu"
+        },
+        {
+          "kind": "join",
+          "relids": [
+            5,
+            6,
+            7,
+            9
+          ],
+          "rows": 1107.0,
+          "work": 368.0,
+          "width": 12.0,
+          "node": "Custom Scan",
+          "t_cpu": 2.3439527006785275e-05,
+          "t_gpu": 2.239399010769557e-05,
+          "device": "gpu"
+        },
+        {
+          "kind": "join",
+          "relids": [
+            4,
+            5,
+            6,
+            7,
+            9
+          ],
+          "rows": 4429.0,
+          "work": 1107.0,
+          "width": 24.0,
+          "node": "Custom Scan",
+          "t_cpu": 7.110482139755264e-05,
+          "t_gpu": 7.010311925543574e-05,
+          "device": "gpu"
+        },
+        {
+          "kind": "join",
+          "relids": [
+            4,
+            5,
+            6,
+            7,
+            9
+          ],
+          "rows": 29.0,
+          "work": 5750.0,
+          "width": 20.0,
+          "node": "Hash Join",
+          "t_cpu": 0.00036438558334136344,
+          "t_gpu": 0.000341361073828244,
+          "device": "gpu"
+        },
+        {
+          "kind": "join",
+          "relids": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            9
+          ],
+          "rows": 70.0,
+          "work": 70.0,
+          "width": 20.0,
+          "node": "Custom Scan",
+          "t_cpu": 4.448495715455657e-06,
+          "t_gpu": 4.213205832666922e-06,
+          "device": "gpu"
+        },
+        {
+          "kind": "join",
+          "relids": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "rows": 70.0,
+          "work": 240.0,
+          "width": 148.0,
+          "node": "Hash Join",
+          "t_cpu": 1.530186907004812e-05,
+          "t_gpu": 1.4674815000637848e-05,
+          "device": "gpu"
+        },
+        {
+          "kind": "preagg",
+          "relids": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "rows": 70.0,
+          "work": 70.0,
+          "width": 64.0,
+          "node": "Aggregate",
+          "t_cpu": 4.4761291651924315e-06,
+          "t_gpu": 3.173856605461603e-06,
+          "device": "gpu"
+        }
+      ],
+      "ms": 187.024,
+      "status": "OK",
+      "cv_pct": 3.188689732640874,
+      "plan_has_gpu": true
+    },
+    {
+      "query": "q09",
+      "device_map": "join:5=gpu; join:4,5=gpu; join:4,5,6=gpu; scan:7=gpu; join:3,4,5,6,7=gpu; preagg:3,4,5,6,7=gpu",
+      "ops": [
+        {
+          "kind": "join",
+          "relids": [
+            5
+          ],
+          "rows": 16835.0,
+          "work": 10101.0,
+          "width": 18.0,
+          "node": "Custom Scan",
+          "t_cpu": 0.0006428241832850277,
+          "t_gpu": 0.0006121356770576535,
+          "device": "gpu"
+        },
+        {
+          "kind": "join",
+          "relids": [
+            4,
+            5
+          ],
+          "rows": 50.0,
+          "work": 16835.0,
+          "width": 39.0,
+          "node": "Custom Scan",
+          "t_cpu": 0.0010668598762880643,
+          "t_gpu": 0.0009994562547965137,
+          "device": "gpu"
+        },
+        {
+          "kind": "join",
+          "relids": [
+            4,
+            5,
+            6
+          ],
+          "rows": 50.0,
+          "work": 50.0,
+          "width": 35.0,
+          "node": "Custom Scan",
+          "t_cpu": 3.1842258640600734e-06,
+          "t_gpu": 3.0403955784554094e-06,
+          "device": "gpu"
+        },
+        {
+          "kind": "scan",
+          "relids": [
+            7
+          ],
+          "rows": 170.0,
+          "work": 170.0,
+          "width": 108.0,
+          "node": "Seq Scan",
+          "t_cpu": 1.0937709207685214e-05,
+          "t_gpu": 8.023998972872252e-06,
+          "device": "gpu"
+        },
+        {
+          "kind": "join",
+          "relids": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "rows": 120.0,
+          "work": 290.0,
+          "width": 159.0,
+          "node": "Custom Scan",
+          "t_cpu": 1.854862907198654e-05,
+          "t_gpu": 1.8002958579930816e-05,
+          "device": "gpu"
+        },
+        {
+          "kind": "preagg",
+          "relids": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "rows": 120.0,
+          "work": 120.0,
+          "width": 168.0,
+          "node": "Aggregate",
+          "t_cpu": 7.785333586016555e-06,
+          "t_gpu": 5.956118709448198e-06,
+          "device": "gpu"
+        }
+      ],
+      "ms": 794.305,
+      "status": "OK",
+      "cv_pct": 1.0150682477006097,
+      "plan_has_gpu": true
+    },
+    {
+      "query": "q10",
+      "device_map": "scan:2=gpu; join:2,3=gpu; scan:4=gpu; preagg:1,2,3,4=cpu",
+      "ops": [
+        {
+          "kind": "scan",
+          "relids": [
+            2
+          ],
+          "rows": 54393.0,
+          "work": 54393.0,
+          "width": 12.0,
+          "node": "Custom Scan",
+          "t_cpu": 0.0034527677525915718,
+          "t_gpu": 0.002351776560756321,
+          "device": "gpu"
+        },
+        {
+          "kind": "join",
+          "relids": [
+            2,
+            3
+          ],
+          "rows": 22062.0,
+          "work": 54393.0,
+          "width": 16.0,
+          "node": "Custom Scan",
+          "t_cpu": 0.003450078659056213,
+          "t_gpu": 0.003243503363386987,
+          "device": "gpu"
+        },
+        {
+          "kind": "scan",
+          "relids": [
+            4
+          ],
+          "rows": 100.0,
+          "work": 100.0,
+          "width": 108.0,
+          "node": "Seq Scan",
+          "t_cpu": 6.433946592756009e-06,
+          "t_gpu": 4.719999395807207e-06,
+          "device": "gpu"
+        },
+        {
+          "kind": "preagg",
+          "relids": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "rows": 52948.0,
+          "work": 22162.0,
+          "width": 280.0,
+          "node": "Custom Scan",
+          "t_cpu": 0.0015374293931250276,
+          "t_gpu": 0.0015583377165094025,
+          "device": "cpu"
+        }
+      ],
+      "ms": 340.062,
+      "status": "OK",
+      "cv_pct": 0.37949012568940743,
+      "plan_has_gpu": true
+    },
+    {
+      "query": "q11",
+      "device_map": "scan:2=gpu; scan:3=gpu; preagg:1,2,3=gpu; join:1,2,3=gpu",
+      "ops": [
+        {
+          "kind": "scan",
+          "relids": [
+            2
+          ],
+          "rows": 5882.0,
+          "work": 5882.0,
+          "width": 8.0,
+          "node": "Seq Scan",
+          "t_cpu": 0.00037316746743812574,
+          "t_gpu": 0.0002533472404882592,
+          "device": "gpu"
+        },
+        {
+          "kind": "scan",
+          "relids": [
+            3
+          ],
+          "rows": 1.0,
+          "work": 1.0,
+          "width": 4.0,
+          "node": "Seq Scan",
+          "t_cpu": 6.340638840398067e-08,
+          "t_gpu": 4.290648002878857e-08,
+          "device": "gpu"
+        },
+        {
+          "kind": "preagg",
+          "relids": [
+            1,
+            2,
+            3
+          ],
+          "rows": 1.0,
+          "work": 5883.0,
+          "width": 32.0,
+          "node": "Custom Scan",
+          "t_cpu": 0.0003728089433478865,
+          "t_gpu": 0.0002511974568607167,
+          "device": "gpu"
+        },
+        {
+          "kind": "preagg",
+          "relids": [
+            1,
+            2,
+            3
+          ],
+          "rows": 1.0,
+          "work": 1.0,
+          "width": 32.0,
+          "node": "Aggregate",
+          "t_cpu": 6.36576015834059e-08,
+          "t_gpu": 4.401972744044116e-08,
+          "device": "gpu"
+        },
+        {
+          "kind": "scan",
+          "relids": [
+            2
+          ],
+          "rows": 5882.0,
+          "work": 5882.0,
+          "width": 8.0,
+          "node": "Seq Scan",
+          "t_cpu": 0.00037316746743812574,
+          "t_gpu": 0.0002533472404882592,
+          "device": "gpu"
+        },
+        {
+          "kind": "scan",
+          "relids": [
+            3
+          ],
+          "rows": 1.0,
+          "work": 1.0,
+          "width": 4.0,
+          "node": "Seq Scan",
+          "t_cpu": 6.340638840398067e-08,
+          "t_gpu": 4.290648002878857e-08,
+          "device": "gpu"
+        },
+        {
+          "kind": "join",
+          "relids": [
+            1,
+            2,
+            3
+          ],
+          "rows": 1952.0,
+          "work": 5883.0,
+          "width": 14.0,
+          "node": "Custom Scan",
+          "t_cpu": 0.00037305384031022904,
+          "t_gpu": 0.00035036060879039367,
+          "device": "gpu"
+        },
+        {
+          "kind": "preagg",
+          "relids": [
+            1,
+            2,
+            3
+          ],
+          "rows": 1952.0,
+          "work": 1952.0,
+          "width": 36.0,
+          "node": "Aggregate",
+          "t_cpu": 0.0001243296908802709,
+          "t_gpu": 8.624885177873967e-05,
+          "device": "gpu"
+        },
+        {
+          "kind": "preagg",
+          "relids": [
+            1,
+            2,
+            3
+          ],
+          "rows": 1562.0,
+          "work": 3904.0,
+          "width": 36.0,
+          "node": "Aggregate",
+          "t_cpu": 0.0002479029429896954,
+          "t_gpu": 0.0001690169848420394,
+          "device": "gpu"
+        }
+      ],
+      "ms": 114.24,
+      "status": "OK",
+      "cv_pct": 3.987319101611069,
+      "plan_has_gpu": true
+    },
+    {
+      "query": "q12",
+      "device_map": "scan:2=gpu; preagg:1,2=gpu",
+      "ops": [
+        {
+          "kind": "scan",
+          "relids": [
+            2
+          ],
+          "rows": 29006.0,
+          "work": 29006.0,
+          "width": 19.0,
+          "node": "Custom Scan",
+          "t_cpu": 0.0018430692856971538,
+          "t_gpu": 0.0012625075229409255,
+          "device": "gpu"
+        },
+        {
+          "kind": "preagg",
+          "relids": [
+            1,
+            2
+          ],
+          "rows": 7.0,
+          "work": 29006.0,
+          "width": 75.0,
+          "node": "Custom Scan",
+          "t_cpu": 0.0018381294566526339,
+          "t_gpu": 0.0012385386065774688,
+          "device": "gpu"
+        }
+      ],
+      "ms": 117.337,
+      "status": "OK",
+      "cv_pct": 1.634204843633436,
+      "plan_has_gpu": true
+    },
+    {
+      "query": "q13",
+      "device_map": "",
+      "ops": [
+        {
+          "kind": "preagg",
+          "relids": [
+            2
+          ],
+          "rows": 150000.0,
+          "work": 62500.0,
+          "width": 12.0,
+          "node": "Custom Scan",
+          "t_cpu": 0.0039768057191098315,
+          "t_gpu": 0.0027429762074712583,
+          "device": "gpu"
+        },
+        {
+          "kind": "preagg",
+          "relids": [
+            2
+          ],
+          "rows": 200.0,
+          "work": 150000.0,
+          "width": 16.0,
+          "node": "Aggregate",
+          "t_cpu": 0.00950560383111564,
+          "t_gpu": 0.006404929042835529,
+          "device": "gpu"
+        }
+      ],
+      "ms": 837.197,
+      "status": "OK",
+      "cv_pct": 1.4445468166852586,
+      "plan_has_gpu": true
+    },
+    {
+      "query": "q14",
+      "device_map": "scan:1=gpu; preagg:1,2=gpu",
+      "ops": [
+        {
+          "kind": "scan",
+          "relids": [
+            1
+          ],
+          "rows": 80483.0,
+          "work": 80483.0,
+          "width": 16.0,
+          "node": "Custom Scan",
+          "t_cpu": 0.0051118013823402975,
+          "t_gpu": 0.0034931139492612815,
+          "device": "gpu"
+        },
+        {
+          "kind": "preagg",
+          "relids": [
+            1,
+            2
+          ],
+          "rows": 1.0,
+          "work": 80483.0,
+          "width": 64.0,
+          "node": "Custom Scan",
+          "t_cpu": 0.00510024859064489,
+          "t_gpu": 0.0034365177868066676,
+          "device": "gpu"
+        },
+        {
+          "kind": "preagg",
+          "relids": [
+            1,
+            2
+          ],
+          "rows": 1.0,
+          "work": 1.0,
+          "width": 32.0,
+          "node": "Aggregate",
+          "t_cpu": 6.36576015834059e-08,
+          "t_gpu": 4.401972744044116e-08,
+          "device": "gpu"
+        }
+      ],
+      "ms": 108.275,
+      "status": "OK",
+      "cv_pct": 3.257832753537132,
+      "plan_has_gpu": true
+    },
+    {
+      "query": "q15",
+      "device_map": "",
+      "ops": [
+        {
+          "kind": "preagg",
+          "relids": [
+            1
+          ],
+          "rows": 10008.0,
+          "work": 10008.0,
+          "width": 36.0,
+          "node": "Custom Scan",
+          "t_cpu": 0.0006374444397181103,
+          "t_gpu": 0.00044220210481640707,
+          "device": "gpu"
+        }
+      ],
+      "ms": 107.31,
+      "status": "OK",
+      "cv_pct": 0.5802581804833726,
+      "plan_has_gpu": true
+    },
+    {
+      "query": "q16",
+      "device_map": "scan:1=gpu; scan:2=gpu; join:1,2=gpu; preagg:1,2=gpu",
+      "ops": [
+        {
+          "kind": "scan",
+          "relids": [
+            1
+          ],
+          "rows": 166667.0,
+          "work": 166667.0,
+          "width": 8.0,
+          "node": "Seq Scan",
+          "t_cpu": 0.010573733814265572,
+          "t_gpu": 0.00717861688719087,
+          "device": "gpu"
+        },
+        {
+          "kind": "scan",
+          "relids": [
+            2
+          ],
+          "rows": 29344.0,
+          "work": 29344.0,
+          "width": 40.0,
+          "node": "Custom Scan",
+          "t_cpu": 0.001870074832159764,
+          "t_gpu": 0.00130265928283662,
+          "device": "gpu"
+        },
+        {
+          "kind": "join",
+          "relids": [
+            1,
+            2
+          ],
+          "rows": 24453.0,
+          "work": 196011.0,
+          "width": 40.0,
+          "node": "Hash Join",
+          "t_cpu": 0.012430090827774447,
+          "t_gpu": 0.011676177374637494,
+          "device": "gpu"
+        },
+        {
+          "kind": "preagg",
+          "relids": [
+            1,
+            2
+          ],
+          "rows": 15908.0,
+          "work": 58688.0,
+          "width": 44.0,
+          "node": "Aggregate",
+          "t_cpu": 0.003725367850190983,
+          "t_gpu": 0.0025347948198555007,
+          "device": "gpu"
+        }
+      ],
+      "ms": 170.836,
+      "status": "OK",
+      "cv_pct": 2.2532626548678807,
+      "plan_has_gpu": true
+    },
+    {
+      "query": "q19",
+      "device_map": "scan:2=gpu; preagg:1,2=gpu",
+      "ops": [
+        {
+          "kind": "scan",
+          "relids": [
+            2
+          ],
+          "rows": 490.0,
+          "work": 490.0,
+          "width": 30.0,
+          "node": "Custom Scan",
+          "t_cpu": 3.118343231458901e-05,
+          "t_gpu": 2.1550130670443628e-05,
+          "device": "gpu"
+        },
+        {
+          "kind": "preagg",
+          "relids": [
+            1,
+            2
+          ],
+          "rows": 1.0,
+          "work": 490.0,
+          "width": 32.0,
+          "node": "Custom Scan",
+          "t_cpu": 3.1051832496167256e-05,
+          "t_gpu": 2.0923657734610127e-05,
+          "device": "gpu"
+        },
+        {
+          "kind": "preagg",
+          "relids": [
+            1,
+            2
+          ],
+          "rows": 1.0,
+          "work": 1.0,
+          "width": 32.0,
+          "node": "Aggregate",
+          "t_cpu": 6.36576015834059e-08,
+          "t_gpu": 4.401972744044116e-08,
+          "device": "gpu"
+        }
+      ],
+      "ms": 103.315,
+      "status": "OK",
+      "cv_pct": 2.1192886094997094,
+      "plan_has_gpu": true
+    }
+  ],
+  "_meta": {
+    "environment": "server-4x4090",
+    "config": "configs/server.yaml",
+    "timestamp_utc": "2026-10-30T10:41:19.369660+00:00",
+    "gpu_timing_trustworthy": true,
+    "system_load": {
+      "load1": 2.99,
+      "load5": 2.7,
+      "ncpu": 32,
+      "util_pct": 9.3
+    }
+  }
+}

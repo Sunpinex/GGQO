@@ -1,0 +1,12 @@
+query,n_plans,hit_est,hit_true,hit_true_nom0,pred_gap_est,pred_gap_true,rho_est,rho_true,measured_best,measured_best_ms
+q07,1,True,True,True,0.000e+00,0.000e+00,0.0,0.0,orig,452
+q17,3,False,False,False,0.000e+00,1.475e-02,0.0,-0.949,r3,1109
+q19,2,False,False,False,0.000e+00,1.933e-03,0.0,0.0,r3,122
+q25,2,False,False,False,0.000e+00,1.280e-02,0.0,-0.2,rev,1543
+q26,2,False,False,False,6.014e-06,0.000e+00,-0.258,0.0,r3,460
+q27,1,False,False,False,0.000e+00,2.708e-09,0.0,-0.775,rev,527
+q29,3,False,False,False,0.000e+00,1.340e-02,0.0,-0.8,best,373
+q32,1,False,False,False,0.000e+00,0.000e+00,0.0,0.0,r3,62
+q48,2,True,True,True,2.309e-07,0.000e+00,0.258,0.0,orig,146
+q52,1,True,True,True,0.000e+00,2.697e-06,0.0,0.632,orig,120
+q85,4,False,False,False,0.000e+00,3.471e-01,0.0,0.8,r2,49

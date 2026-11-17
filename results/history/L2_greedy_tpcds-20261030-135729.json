@@ -1,0 +1,97 @@
+{
+  "level": "L2",
+  "bench": "tpcds",
+  "platform_source": "psi + eff (fully calibrated)",
+  "T_cpu": 15780212.989744937,
+  "T_gpu": 23396549.707602337,
+  "BW_pcie": 24878342225.695152,
+  "results": [
+    {
+      "query": "q22",
+      "device_map": "scan:2=gpu; join:1,2=gpu; scan:3=gpu; join:1,2,3=cpu; preagg:1,2,3=gpu",
+      "ops": [
+        {
+          "kind": "scan",
+          "relids": [
+            2
+          ],
+          "rows": 404.0,
+          "width": 4.0,
+          "node": "Custom Scan",
+          "t_cpu": 2.56161809152082e-05,
+          "t_gpu": 1.7334217931630584e-05,
+          "device": "gpu"
+        },
+        {
+          "kind": "join",
+          "relids": [
+            1,
+            2
+          ],
+          "rows": 27067.0,
+          "width": 8.0,
+          "node": "Custom Scan",
+          "t_cpu": 0.0017171920845201884,
+          "t_gpu": 0.0016157171787761883,
+          "device": "gpu"
+        },
+        {
+          "kind": "scan",
+          "relids": [
+            3
+          ],
+          "rows": 10588.0,
+          "width": 208.0,
+          "node": "Seq Scan",
+          "t_cpu": 0.0006907257121829858,
+          "t_gpu": 0.0005434648105311958,
+          "device": "gpu"
+        },
+        {
+          "kind": "join",
+          "relids": [
+            1,
+            2,
+            3
+          ],
+          "rows": 27067.0,
+          "width": 208.0,
+          "node": "Hash Join",
+          "t_cpu": 0.0017657605640023495,
+          "t_gpu": 0.0018392028355529513,
+          "device": "cpu"
+        },
+        {
+          "kind": "preagg",
+          "relids": [
+            1,
+            2,
+            3
+          ],
+          "rows": 71857.0,
+          "width": 236.0,
+          "node": "Aggregate",
+          "t_cpu": 0.004705761805140495,
+          "t_gpu": 0.0037682974989663495,
+          "device": "gpu"
+        }
+      ],
+      "ms": 4219.67,
+      "status": "OK",
+      "cv_pct": 0.334025598427431,
+      "plan_has_gpu": true
+    }
+  ],
+  "_meta": {
+    "environment": "server-4x4090",
+    "config": "configs/server.yaml",
+    "timestamp_utc": "2026-10-30T05:57:29.299470+00:00",
+    "gpu_timing_trustworthy": true,
+    "system_load": {
+      "load1": 1.6,
+      "load5": 1.66,
+      "ncpu": 32,
+      "util_pct": 5.0
+    }
+  }
+}

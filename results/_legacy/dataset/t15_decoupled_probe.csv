@@ -1,0 +1,12 @@
+query,native_ms,decoupled_ms,probe_ms,decoupled_ratio,probe_ratio,decoupled_cfg,probe_pick
+q07,493,552,491,1.119,0.994,par,rev
+q17,2158,2006,1133,0.929,0.525,inj,best
+q19,121,97,115,0.798,0.951,inj_par,rev
+q25,1515,1380,1548,0.911,1.022,inj_par,rev
+q26,397,227,458,0.57,1.152,inj_par,best
+q27,413,396,462,0.959,1.12,cpu,rev
+q29,1255,1185,378,0.944,0.301,cpu,best
+q32,67,63,65,0.944,0.965,par,rev
+q48,147,148,129,1.007,0.877,par,rand
+q52,88,83,87,0.939,0.984,inj_par,best
+q85,48,54,42,1.115,0.875,inj_par,rev
