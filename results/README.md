@@ -72,6 +72,7 @@
 | `system_warm.json` | 稳态口径的系统结果与门禁 |
 | `gradient_search.json` | 梯度设备/驻留搜索与穷举对照 |
 | `system_gradient.json` | 梯度搜索 + 融合候选 + 稳态门禁 |
+| `structure_safe.json` | 结构候选、执行时限与回退 |
 
 ## 归档
 
