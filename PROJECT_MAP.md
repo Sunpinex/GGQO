@@ -14,8 +14,7 @@
 ├─ src/ggqo2/        连续表示、估计器、搜索器与代价模型
 ├─ _artifacts/       早期调试脚本与探针（非阶段交付）
 ├─ ExperimentsChecklist.md   阶段清单与状态
-├─ FINAL_PROPOSAL.md          终稿方案
-├─ ECList.md                  终稿方案的另一版本
+├─ ECList.md                  终稿方案（现行版本）
 ├─ MEMORY.md                  项目记忆与约定
 └─ README.md                  项目入口
 ```
@@ -61,11 +60,17 @@
 | `_artifacts/` | 早期调试脚本、探针与一次性工具 |
 | `results/_legacy/` | 被现行阶段文档取代的旧结果 |
 
-## 6. 待确认的整理项
+## 6. 已执行的整理
 
-| 项 | 建议 | 影响 |
-| --- | --- | --- |
-| `ECList.md` 与 `FINAL_PROPOSAL.md` | 两份终稿方案哈希不同，保留一份或改名区分 | 需确认保留版本 |
-| `scripts/stage9_system.py`、`scripts/stage9_system_warm.py` | 已被 `stage9_coverage.py` 与 `stage9_system_gradient.py` 取代，建议移入 `_artifacts/scripts_stage9_legacy/` | 需确认 |
-| 169 个脚本平铺 | 暂不拆子目录：多数脚本用 `__file__` 的两级父目录定位仓库根，拆目录需要逐个改路径 | 建议维持平铺并保留索引 |
-| 103 个一次性脚本 | 逐项确认后再归档，避免误移可复现脚本 | 需逐项确认 |
+| 项 | 执行结果 |
+| --- | --- |
+| `scripts/stage9_system.py`、`scripts/stage9_system_warm.py` | 已移入 `_artifacts/scripts_stage9_legacy/` |
+| 两份终稿方案 | 保留 `ECList.md`（含 2026-11-16 进度对照，现行版本）；`FINAL_PROPOSAL.md` 移入 `_artifacts/docs/FINAL_PROPOSAL_2026-11-11.md` |
+
+## 7. 暂不执行
+
+| 项 | 原因 |
+| --- | --- |
+| 55 个一次性脚本逐项归档 | 需逐项确认，避免误移可复现脚本 |
+| 拆分 `scripts/` 子目录 | 脚本用两级父目录定位仓库根，拆分需逐个改路径 |
+| 拆分 `docs/` 子目录 | 需重写大量交叉链接 |

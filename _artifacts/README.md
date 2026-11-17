@@ -11,5 +11,7 @@
 | `scripts_stage7_debug/` | 注入探针、早期并行规则与构建修正 |
 | `probes/` | 环境、分区与计划核对探针 |
 | `stage1_5_deadcode/` | 阶段 1–5 失效代码 |
+| `scripts_stage9_legacy/` | 阶段 9 早期系统脚本（已被覆盖入口取代） |
+| `docs/` | 终稿方案历史版本 |
 
 归档规则：只移动，不删除；移动后在 `PROJECT_MAP.md` 记录去向。

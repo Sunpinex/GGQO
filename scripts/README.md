@@ -129,3 +129,4 @@
 | `_artifacts/scripts_stage5_debug/` | 代价适配与分区实验 |
 | `_artifacts/scripts_stage6_debug/` | Pinned 调试、CUDA 工具链与构建排查 |
 | `_artifacts/scripts_stage7_debug/` | 注入探针、早期并行规则与构建修正 |
+| `_artifacts/scripts_stage9_legacy/` | 阶段 9 早期系统脚本（已被 `stage9_coverage.py` 与 `stage9_system_gradient.py` 取代） |
