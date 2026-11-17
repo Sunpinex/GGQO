@@ -66,6 +66,7 @@
 | `device_runs.json` | 固定结构的设备枚举、两种注入与校准比 |
 | `cache_fusion.json` | 缓存、融合与并行度的 8 种组合 |
 | `cache_fusion_validate.json` | 新一批测量复核最优组合 |
+| `selection.json` | 选择集、复核集与原生门禁 |
 
 ## 归档
 

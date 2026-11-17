@@ -4,7 +4,7 @@
  "cases": [
   {
    "query": 3,
-   "native_ms": 173.6,
+   "native_ms": 574.2,
    "native_digest": 1587942089454600635,
    "best_order": [
     "customer",
@@ -21,13 +21,13 @@
    "search_cost_ms": 97.62,
    "relaxed_cost_ms": 97.62,
    "relaxation_gap": 0.0,
-   "search_ms": 23.1,
+   "search_ms": 48.5,
    "stats": {
     "candidates": 480,
     "rejected": 5
    },
-   "exec_ms": 206.1,
-   "delta_pct": 18.7,
+   "exec_ms": 207.3,
+   "delta_pct": -63.89,
    "result_equal": true,
    "verification": {
     "matched": true,
@@ -57,7 +57,7 @@
   },
   {
    "query": 5,
-   "native_ms": 145.2,
+   "native_ms": 155.5,
    "native_digest": 527310745840740,
    "best_order": [
     "supplier",
@@ -80,22 +80,25 @@
    "search_cost_ms": 339.37,
    "relaxed_cost_ms": 339.37,
    "relaxation_gap": 0.0,
-   "search_ms": 38.7,
+   "search_ms": 44.0,
    "stats": {
     "candidates": 480,
     "rejected": 18
    },
-   "exec_ms": 145.2,
-   "delta_pct": 0.01,
-   "result_equal": false,
-   "verification": null,
-   "fallback": true,
-   "error": "plan-mismatch:device:customer:cpu,device:nation:cpu,device:region:cpu,device:supplier:cpu",
+   "exec_ms": 11150.5,
+   "delta_pct": 7072.28,
+   "result_equal": true,
+   "verification": {
+    "matched": true,
+    "mismatches": []
+   },
+   "fallback": false,
+   "error": null,
    "reference": null
   },
   {
    "query": 10,
-   "native_ms": 355.6,
+   "native_ms": 378.9,
    "native_digest": 2722004881590514,
    "best_order": [
     "customer",
@@ -114,13 +117,13 @@
    "search_cost_ms": 176.99,
    "relaxed_cost_ms": 176.99,
    "relaxation_gap": 0.0,
-   "search_ms": 51.3,
+   "search_ms": 52.0,
    "stats": {
     "candidates": 480,
     "rejected": 14
    },
-   "exec_ms": 385.1,
-   "delta_pct": 8.29,
+   "exec_ms": 406.9,
+   "delta_pct": 7.39,
    "result_equal": true,
    "verification": {
     "matched": true,
