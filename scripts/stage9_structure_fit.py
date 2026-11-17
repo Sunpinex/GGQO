@@ -63,10 +63,10 @@ def main() -> int:
         graph = QueryGraph(tables, GRAPH_PREDS[q])
         rows, widths = stats(tables)
         g = c["gradient"]
-        base, probe, _ = search.score_breakdown(
+        b = search.score_breakdown(
             graph, list(range(len(tables))), np.array([1.0 if m else 0.0 for m in g["mask"]]),
             1.0 if g["cache"] else 0.0, g["workers"], rows, widths, params)
-        points.append((base, probe, c["validated_ms"], q, "coverage"))
+        points.append((b["cost"], b["probe_rows"], c["validated_ms"], q, "coverage"))
 
     ss = json.loads((ROOT / "results/stage9/structure_safe.json").read_text())
     for c in ss["cases"]:
@@ -79,10 +79,10 @@ def main() -> int:
                 continue
             order = [tables.index(r) for r in p["order"]]
             probs = np.array([1.0 if p["devices"].get(t) == "gpu" else 0.0 for t in tables])
-            base, probe, _ = search.score_breakdown(
+            b = search.score_breakdown(
                 graph, order, probs, 1.0 if p.get("cache") else 0.0,
                 p.get("workers", 2), rows, widths, params)
-            points.append((base, probe, p["probe_ms"], q, p["seed"]))
+            points.append((b["cost"], b["probe_rows"], p["probe_ms"], q, p["seed"]))
 
     X = np.array([[p[0], p[1]] for p in points], dtype=float)
     y = np.array([p[2] for p in points], dtype=float)

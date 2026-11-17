@@ -267,9 +267,11 @@ def enumerate_choice(graph, rows, widths, params):
 
 def score_breakdown(graph, order, device_probs, cache_prob, workers,
                     rows, widths, params):
-    """修正后的分解：连接代价按构建侧字节计，另加探测侧行数项。"""
+    """分解：构建侧字节、探测行数与中间结果规模。"""
     total = 0.0
     probe_rows = 0.0
+    max_inter = 0.0
+    sum_inter = 0.0
     cache_on = cache_prob > 0.5
     cur = float(rows[graph.relations[order[0]]])
     total += _scan_cost(cur, device_probs[order[0]], cache_on)
@@ -282,13 +284,17 @@ def score_breakdown(graph, order, device_probs, cache_prob, workers,
         cpu = CPU_JOIN_FACTOR * gpu
         total += device_probs[rel] * gpu + (1.0 - device_probs[rel]) * cpu
         probe_rows += cur
+        max_inter = max(max_inter, cur)
+        sum_inter += cur
         rec = {"join_type": "Hash Join", "left_card": cur,
                "right_card": float(rows[graph.relations[rel]]), "equality": 1,
                "left_width": widths[graph.relations[order[pos - 1]]],
                "right_width": widths[graph.relations[rel]]}
         cur = max(1.0, estimator.predict_rows(params, rec))
     factor = _parallel_factor(workers)
-    return total / factor, probe_rows / factor, cur
+    return {"cost": total / factor, "probe_rows": probe_rows / factor,
+            "final_rows": cur, "max_inter": max_inter / factor,
+            "sum_inter": sum_inter / factor}
 
 
 def enumerate_orders(graph):

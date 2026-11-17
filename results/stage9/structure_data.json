@@ -1,0 +1,332 @@
+{
+ "orders_per_query": 5,
+ "cases": [
+  {
+   "query": 3,
+   "native_warm": 177.3,
+   "timeout_ms": 500,
+   "orders": [
+    {
+     "order": [
+      "customer",
+      "orders",
+      "lineitem"
+     ],
+     "order_idx": [
+      0,
+      1,
+      2
+     ],
+     "ms": 174.4,
+     "error": null,
+     "cost": 472.57,
+     "probe_rows": 73744.8,
+     "max_inter": 51206.6,
+     "sum_inter": 73744.8,
+     "final_rows": 40108.3
+    },
+    {
+     "order": [
+      "lineitem",
+      "orders",
+      "customer"
+     ],
+     "order_idx": [
+      2,
+      1,
+      0
+     ],
+     "ms": 322.9,
+     "error": null,
+     "cost": 222.11,
+     "probe_rows": 2295887.6,
+     "max_inter": 2048679.8,
+     "sum_inter": 2295887.6,
+     "final_rows": 142504.0
+    },
+    {
+     "order": [
+      "orders",
+      "customer",
+      "lineitem"
+     ],
+     "order_idx": [
+      1,
+      0,
+      2
+     ],
+     "ms": 152.0,
+     "error": null,
+     "cost": 368.88,
+     "probe_rows": 591120.8,
+     "max_inter": 512066.3,
+     "sum_inter": 591120.8,
+     "final_rows": 95046.5
+    },
+    {
+     "order": [
+      "orders",
+      "lineitem",
+      "customer"
+     ],
+     "order_idx": [
+      1,
+      2,
+      0
+     ],
+     "ms": 320.2,
+     "error": null,
+     "cost": 368.88,
+     "probe_rows": 621926.0,
+     "max_inter": 512066.3,
+     "sum_inter": 621926.0,
+     "final_rows": 79843.5
+    }
+   ]
+  },
+  {
+   "query": 5,
+   "native_warm": 144.6,
+   "timeout_ms": 500,
+   "orders": [
+    {
+     "order": [
+      "customer",
+      "orders",
+      "lineitem",
+      "supplier",
+      "nation",
+      "region"
+     ],
+     "order_idx": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "ms": 175.5,
+     "error": null,
+     "cost": 576.23,
+     "probe_rows": 92491.0,
+     "max_inter": 51206.6,
+     "sum_inter": 92491.0,
+     "final_rows": 402.9
+    },
+    {
+     "order": [
+      "region",
+      "nation",
+      "supplier",
+      "lineitem",
+      "orders",
+      "customer"
+     ],
+     "order_idx": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+     ],
+     "ms": null,
+     "error": "ERROR:  canceling statement due to statement timeout",
+     "cost": 594.39,
+     "probe_rows": 507.5,
+     "max_inter": 367.7,
+     "sum_inter": 507.5,
+     "final_rows": 1856.4
+    },
+    {
+     "order": [
+      "nation",
+      "supplier",
+      "lineitem",
+      "customer",
+      "orders",
+      "region"
+     ],
+     "order_idx": [
+      4,
+      3,
+      2,
+      0,
+      1,
+      5
+     ],
+     "ms": null,
+     "error": "ERROR:  canceling statement due to statement timeout",
+     "cost": 594.39,
+     "probe_rows": 1430.4,
+     "max_inter": 844.3,
+     "sum_inter": 1430.4,
+     "final_rows": 509.6
+    },
+    {
+     "order": [
+      "supplier",
+      "lineitem",
+      "nation",
+      "customer",
+      "region",
+      "orders"
+     ],
+     "order_idx": [
+      3,
+      2,
+      4,
+      0,
+      5,
+      1
+     ],
+     "ms": null,
+     "error": "ERROR:  canceling statement due to statement timeout",
+     "cost": 593.34,
+     "probe_rows": 8927.3,
+     "max_inter": 3954.4,
+     "sum_inter": 8927.3,
+     "final_rows": 1346.2
+    },
+    {
+     "order": [
+      "supplier",
+      "customer",
+      "lineitem",
+      "nation",
+      "region",
+      "orders"
+     ],
+     "order_idx": [
+      3,
+      0,
+      2,
+      4,
+      5,
+      1
+     ],
+     "ms": null,
+     "error": "ERROR:  canceling statement due to statement timeout",
+     "cost": 593.34,
+     "probe_rows": 10457.9,
+     "max_inter": 3536.4,
+     "sum_inter": 10457.9,
+     "final_rows": 1059.0
+    }
+   ]
+  },
+  {
+   "query": 10,
+   "native_warm": 367.7,
+   "timeout_ms": 735,
+   "orders": [
+    {
+     "order": [
+      "customer",
+      "orders",
+      "lineitem",
+      "nation"
+     ],
+     "order_idx": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "ms": 293.1,
+     "error": null,
+     "cost": 506.75,
+     "probe_rows": 87436.9,
+     "max_inter": 51206.6,
+     "sum_inter": 87436.9,
+     "final_rows": 3915.4
+    },
+    {
+     "order": [
+      "nation",
+      "customer",
+      "orders",
+      "lineitem"
+     ],
+     "order_idx": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "ms": 422.3,
+     "error": null,
+     "cost": 524.9,
+     "probe_rows": 276.6,
+     "max_inter": 219.1,
+     "sum_inter": 276.6,
+     "final_rows": 1827.5
+    },
+    {
+     "order": [
+      "orders",
+      "lineitem",
+      "customer",
+      "nation"
+     ],
+     "order_idx": [
+      1,
+      2,
+      0,
+      3
+     ],
+     "ms": 315.4,
+     "error": null,
+     "cost": 403.06,
+     "probe_rows": 649182.7,
+     "max_inter": 512066.3,
+     "sum_inter": 649182.7,
+     "final_rows": 6610.7
+    },
+    {
+     "order": [
+      "customer",
+      "nation",
+      "orders",
+      "lineitem"
+     ],
+     "order_idx": [
+      0,
+      3,
+      1,
+      2
+     ],
+     "ms": 398.5,
+     "error": null,
+     "cost": 506.75,
+     "probe_rows": 58017.3,
+     "max_inter": 51206.6,
+     "sum_inter": 58017.3,
+     "final_rows": 11307.2
+    },
+    {
+     "order": [
+      "orders",
+      "customer",
+      "nation",
+      "lineitem"
+     ],
+     "order_idx": [
+      1,
+      0,
+      3,
+      2
+     ],
+     "ms": 281.0,
+     "error": null,
+     "cost": 403.06,
+     "probe_rows": 595711.2,
+     "max_inter": 512066.3,
+     "sum_inter": 595711.2,
+     "final_rows": 12921.4
+    }
+   ]
+  }
+ ]
+}
