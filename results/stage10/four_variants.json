@@ -6,14 +6,14 @@
    "sign_n": 8,
    "same_accuracy": 0.0,
    "same_n": 17,
-   "value_mae": 0.863
+   "value_mae": 1.027
   },
   "cost_value": {
    "sign_accuracy": 0.875,
    "sign_n": 8,
    "same_accuracy": 0.0,
    "same_n": 17,
-   "value_mae": 0.913
+   "value_mae": 1.16
   },
   "naive": {
    "sign_accuracy": 0.5,
@@ -23,13 +23,14 @@
    "value_mae": null
   },
   "direction": {
-   "sign_accuracy": 0.375,
+   "sign_accuracy": 0.625,
    "sign_n": 8,
-   "same_accuracy": 0.529,
+   "same_accuracy": 0.118,
    "same_n": 17,
    "value_mae": null
   }
  },
+ "training_ms": 53.7,
  "collection": {
   "pairs": 25,
   "executions_per_pair": 4,

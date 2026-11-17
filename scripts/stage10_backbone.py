@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import math
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
@@ -60,6 +61,7 @@ def plan_cost(w, graph, order, mask, cache, rows, widths):
 
 
 def main() -> int:
+    t0 = time.monotonic()
     env = load_env(ROOT / "configs" / "server.yaml")
     recs = [json.loads(line) for line in
             (ROOT / "results/stage8/cardinality.jsonl").read_text().splitlines() if line]
@@ -156,6 +158,7 @@ def main() -> int:
         out["direction"][name] = {
             "sign_accuracy": round(sign_ok / max(1, sign_n), 3), "sign_n": sign_n,
             "same_accuracy": round(same_ok / max(1, same_n), 3), "same_n": same_n}
+    out["training_ms"] = round((time.monotonic() - t0) * 1000, 1)
     print(json.dumps(out, ensure_ascii=False, indent=1))
     (ROOT / "results/stage10/backbone.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

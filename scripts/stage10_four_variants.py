@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
@@ -32,18 +33,18 @@ def fit_ridge(X, y, lam=1.0, w=None):
     return np.linalg.solve(A, b)
 
 
-def fit_logistic(X, y3, lam=1.0):
+def fit_logistic(X, y3, lam=1.0, sw=None):
     W = np.zeros((X.shape[1], 3))
     counts = np.bincount(y3, minlength=3).astype(float)
     cw = len(y3) / (3.0 * np.maximum(counts, 1.0))
-    sw = cw[y3]
+    row = cw[y3] if sw is None else cw[y3] * sw
     for _ in range(800):
         z = X @ W
         z -= z.max(axis=1, keepdims=True)
         p = np.exp(z)
         p /= p.sum(axis=1, keepdims=True)
         Y = np.eye(3)[y3]
-        grad = (X * sw[:, None]).T @ (p - Y) / len(y3) + lam * W
+        grad = (X * row[:, None]).T @ (p - Y) / len(y3) + lam * W
         W -= 0.1 * grad
     return W
 
@@ -71,6 +72,7 @@ def main() -> int:
                          "pred_rel": p["predicted_delta"] / max(1.0, pred_base),
                          "base_ms": base})
     out = {"n": len(rows), "variants": {}}
+    t0 = time.monotonic()
     queries = sorted({r["query"] for r in rows})
     metrics = {name: {"sign_ok": 0, "sign_n": 0, "same_ok": 0, "same_n": 0,
                       "value_err": []}
@@ -80,12 +82,13 @@ def main() -> int:
         test = [r for r in rows if r["query"] == held]
         Xtr = np.stack([r["x"] for r in train])
         Xte = np.stack([r["x"] for r in test])
-        yval = np.array([r["rel"] for r in train])
+        yval = np.clip(np.array([r["rel"] for r in train]), -5.0, 5.0)
         y3 = np.array([r["y3"] for r in train])
-        weights = np.array([abs(r["pred_rel"]) + 0.05 for r in train])
-        w_q = fit_ridge(Xtr, yval)
+        base_w = np.array([0.5 if r["undecidable"] else 1.0 for r in train])
+        weights = base_w * (np.array([abs(r["pred_rel"]) + 0.05 for r in train]))
+        w_q = fit_ridge(Xtr, yval, w=base_w)
         w_c = fit_ridge(Xtr, yval, w=weights)
-        W_d = fit_logistic(Xtr, y3)
+        W_d = fit_logistic(Xtr, y3, sw=base_w)
         preds = {
             "qerror": Xte @ w_q,
             "cost_value": Xte @ w_c,
@@ -118,6 +121,7 @@ def main() -> int:
             "same_n": m["same_n"],
             "value_mae": round(float(np.mean(m["value_err"])), 3) if m["value_err"] else None,
         }
+    out["training_ms"] = round((time.monotonic() - t0) * 1000, 1)
     out["collection"] = {"pairs": 25,
                          "executions_per_pair": 4,
                          "total_executions": 25 * 4,
