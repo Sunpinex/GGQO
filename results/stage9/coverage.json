@@ -1,0 +1,164 @@
+{
+ "cases": [
+  {
+   "query": 3,
+   "tables": 3,
+   "native_ms": 198.6,
+   "gradient": {
+    "mask": [
+     true,
+     true,
+     true
+    ],
+    "cache": true,
+    "workers": 2,
+    "cost_ms": 87.75
+   },
+   "fusion": false,
+   "validated_ms": 192.7,
+   "fallback": false,
+   "final_ms": 192.7,
+   "final_delta_pct": -2.97,
+   "result_equal": true,
+   "plan_verified": true,
+   "search_ms": 4.95
+  },
+  {
+   "query": 5,
+   "tables": 6,
+   "native_ms": 149.9,
+   "gradient": {
+    "mask": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "cache": true,
+    "workers": 2,
+    "cost_ms": 191.17
+   },
+   "fusion": false,
+   "validated_ms": 195.1,
+   "fallback": true,
+   "final_ms": 149.9,
+   "final_delta_pct": 0.0,
+   "result_equal": true,
+   "plan_verified": true,
+   "search_ms": 13.28
+  },
+  {
+   "query": 6,
+   "tables": 1,
+   "native_ms": 75.7,
+   "gradient": {
+    "mask": [
+     true
+    ],
+    "cache": true,
+    "workers": 2,
+    "cost_ms": 9.83
+   },
+   "fusion": true,
+   "validated_ms": 60.9,
+   "fallback": false,
+   "final_ms": 60.9,
+   "final_delta_pct": -19.55,
+   "result_equal": true,
+   "plan_verified": true,
+   "search_ms": 7.0
+  },
+  {
+   "query": 10,
+   "tables": 4,
+   "native_ms": 374.6,
+   "gradient": {
+    "mask": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "cache": true,
+    "workers": 2,
+    "cost_ms": 122.13
+   },
+   "fusion": false,
+   "validated_ms": 318.3,
+   "fallback": false,
+   "final_ms": 318.3,
+   "final_delta_pct": -15.03,
+   "result_equal": true,
+   "plan_verified": true,
+   "search_ms": 6.08
+  },
+  {
+   "query": 12,
+   "tables": 2,
+   "native_ms": 106.8,
+   "gradient": {
+    "mask": [
+     true,
+     true
+    ],
+    "cache": true,
+    "workers": 2,
+    "cost_ms": 85.74
+   },
+   "fusion": true,
+   "validated_ms": 106.5,
+   "fallback": false,
+   "final_ms": 106.5,
+   "final_delta_pct": -0.28,
+   "result_equal": true,
+   "plan_verified": true,
+   "search_ms": 3.53
+  },
+  {
+   "query": 14,
+   "tables": 2,
+   "native_ms": 98.0,
+   "gradient": {
+    "mask": [
+     true,
+     true
+    ],
+    "cache": true,
+    "workers": 2,
+    "cost_ms": 70.81
+   },
+   "fusion": true,
+   "validated_ms": 95.8,
+   "fallback": false,
+   "final_ms": 95.8,
+   "final_delta_pct": -2.24,
+   "result_equal": true,
+   "plan_verified": true,
+   "search_ms": 6.58
+  },
+  {
+   "query": 19,
+   "tables": 2,
+   "native_ms": 81.2,
+   "gradient": {
+    "mask": [
+     true,
+     true
+    ],
+    "cache": true,
+    "workers": 2,
+    "cost_ms": 49.1
+   },
+   "fusion": true,
+   "validated_ms": 83.8,
+   "fallback": true,
+   "final_ms": 81.2,
+   "final_delta_pct": 0.0,
+   "result_equal": true,
+   "plan_verified": true,
+   "search_ms": 3.51
+  }
+ ]
+}
