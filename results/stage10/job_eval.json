@@ -1,0 +1,74 @@
+{
+ "db": "job",
+ "cases": [
+  {
+   "query": "001",
+   "tables": [
+    "company_type",
+    "info_type",
+    "movie_companies",
+    "movie_info_idx",
+    "title"
+   ],
+   "order": [
+    "company_type",
+    "movie_companies",
+    "movie_info_idx",
+    "info_type",
+    "title"
+   ],
+   "native_ms": 69.1,
+   "probes": 8,
+   "verified": 0,
+   "max_gpu_nodes": 0,
+   "fallback": true,
+   "reason": "no-verified"
+  },
+  {
+   "query": "002",
+   "tables": [
+    "company_type",
+    "info_type",
+    "movie_companies",
+    "movie_info_idx",
+    "title"
+   ],
+   "order": [
+    "company_type",
+    "movie_companies",
+    "movie_info_idx",
+    "info_type",
+    "title"
+   ],
+   "native_ms": 68.9,
+   "probes": 8,
+   "verified": 0,
+   "max_gpu_nodes": 0,
+   "fallback": true,
+   "reason": "no-verified"
+  },
+  {
+   "query": "003",
+   "tables": [
+    "company_type",
+    "info_type",
+    "movie_companies",
+    "movie_info_idx",
+    "title"
+   ],
+   "order": [
+    "company_type",
+    "movie_companies",
+    "movie_info_idx",
+    "info_type",
+    "title"
+   ],
+   "native_ms": 75.1,
+   "probes": 8,
+   "verified": 0,
+   "max_gpu_nodes": 0,
+   "fallback": true,
+   "reason": "no-verified"
+  }
+ ]
+}
