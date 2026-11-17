@@ -1,0 +1,54 @@
+{
+ "rows": [
+  {
+   "table": "region",
+   "cost": 12.13,
+   "ms": 0.086,
+   "ms_per_cost": 0.00709
+  },
+  {
+   "table": "nation",
+   "cost": 12.13,
+   "ms": 0.05,
+   "ms_per_cost": 0.004122
+  },
+  {
+   "table": "supplier",
+   "cost": 348.01,
+   "ms": 1.357,
+   "ms_per_cost": 0.003899
+  },
+  {
+   "table": "customer",
+   "cost": 5475.01,
+   "ms": 18.699,
+   "ms_per_cost": 0.003415
+  },
+  {
+   "table": "part",
+   "cost": 6628.01,
+   "ms": 24.469,
+   "ms_per_cost": 0.003692
+  },
+  {
+   "table": "partsupp",
+   "cost": 27560.01,
+   "ms": 98.596,
+   "ms_per_cost": 0.003578
+  },
+  {
+   "table": "orders",
+   "cost": 45654.01,
+   "ms": 168.329,
+   "ms_per_cost": 0.003687
+  },
+  {
+   "table": "lineitem",
+   "cost": 190551.81,
+   "ms": 705.617,
+   "ms_per_cost": 0.003703
+  }
+ ],
+ "median_ms_per_cost": 0.003698,
+ "mean_ms_per_cost": 0.004148
+}

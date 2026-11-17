@@ -2,38 +2,38 @@
  "tables": {
   "partsupp": {
    "cpu": {
-    "asymptote": 2.5,
-    "rate": 0.44,
-    "mse": 0.000164
+    "asymptote": 3.8,
+    "rate": 0.16,
+    "mse": 0.098191
    },
    "gpu": {
-    "asymptote": 0.0,
+    "asymptote": 3.8,
     "rate": 0.02,
-    "mse": 0.010129
+    "mse": 0.01721
    }
   },
   "orders": {
    "cpu": {
-    "asymptote": 1.6,
-    "rate": 0.84,
-    "mse": 0.026677
+    "asymptote": 2.4,
+    "rate": 0.4,
+    "mse": 0.03448
    },
    "gpu": {
-    "asymptote": 0.3,
-    "rate": 1.04,
-    "mse": 0.005548
+    "asymptote": 0.1,
+    "rate": 0.38,
+    "mse": 0.025187
    }
   },
   "lineitem": {
    "cpu": {
-    "asymptote": 7.9,
+    "asymptote": 7.7,
     "rate": 0.14,
-    "mse": 0.028079
+    "mse": 0.067248
    },
    "gpu": {
-    "asymptote": 0.0,
-    "rate": 0.02,
-    "mse": 0.002638
+    "asymptote": 0.1,
+    "rate": 2.0,
+    "mse": 0.002823
    }
   }
  }

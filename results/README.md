@@ -12,6 +12,7 @@
 | `stage4/` | 先导、连接顺序与调优基线 |
 | `stage5/` | 标签 v3、覆盖、融合映射、并发与验证集预演 |
 | `stage6/` | 微基准、传输、并行、显存、并发、求解、残差、留出、缓存、Pinned |
+| `stage7/` | 代价换算、扫描与连接注入、并行规则与留出 |
 
 ## 阶段 6 关键文件
 
@@ -28,6 +29,17 @@
 | `scaling.json` | 规模外推 |
 | `cache.json` | 缓存折减 |
 | `pinned_verify.json`、`pinned_onegpu.json` | Pinned 正确性与耗时 |
+
+## 阶段 7 关键文件
+
+| 文件 | 内容 |
+| --- | --- |
+| `units.json` | 毫秒与 PostgreSQL 代价单位换算 |
+| `inject_scan.json` | 单表扫描注入一致性 |
+| `inject_join.json` | 两表连接注入一致性 |
+| `parallel_features.json` | 并行特征规则与留一验证 |
+| `parallel_holdout.json` | 留出与回退统计 |
+| `parallel_rule.json` | 早期成本阈值规则对照 |
 
 ## 归档
 

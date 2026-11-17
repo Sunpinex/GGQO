@@ -3,186 +3,186 @@
   "partsupp": {
    "cpu": {
     "0": {
-     "ms": 103.9,
+     "ms": 96.416,
      "workers": 0
     },
     "1": {
-     "ms": 54.875,
+     "ms": 60.526,
      "workers": 1,
-     "speedup": 1.893
+     "speedup": 1.593
     },
     "2": {
-     "ms": 42.536,
+     "ms": 48.012,
      "workers": 2,
-     "speedup": 2.443
+     "speedup": 2.008
     },
     "4": {
-     "ms": 36.49,
+     "ms": 48.062,
      "workers": 3,
-     "speedup": 2.847
+     "speedup": 2.006
     },
     "8": {
-     "ms": 36.617,
+     "ms": 33.357,
      "workers": 3,
-     "speedup": 2.837
+     "speedup": 2.89
     },
     "fit": {
-     "serial_fraction": 0.01,
-     "mse": 0.257839
+     "serial_fraction": 0.1,
+     "mse": 0.195954
     }
    },
    "gpu": {
     "0": {
-     "ms": 27.5,
+     "ms": 42.064,
      "workers": 0
     },
     "1": {
-     "ms": 30.766,
+     "ms": 38.49,
      "workers": 1,
-     "speedup": 0.894
+     "speedup": 1.093
     },
     "2": {
-     "ms": 32.812,
+     "ms": 42.527,
      "workers": 2,
-     "speedup": 0.838
-    },
-    "4": {
-     "ms": 29.077,
-     "workers": 3,
-     "speedup": 0.946
-    },
-    "8": {
-     "ms": 27.813,
-     "workers": 3,
      "speedup": 0.989
     },
+    "4": {
+     "ms": 36.969,
+     "workers": 3,
+     "speedup": 1.138
+    },
+    "8": {
+     "ms": 29.816,
+     "workers": 3,
+     "speedup": 1.411
+    },
     "fit": {
-     "serial_fraction": 0.99,
-     "mse": 0.010783
+     "serial_fraction": 0.73,
+     "mse": 0.019968
     }
    }
   },
   "orders": {
    "cpu": {
     "0": {
-     "ms": 175.134,
+     "ms": 172.929,
      "workers": 0
     },
     "1": {
-     "ms": 97.275,
+     "ms": 99.471,
      "workers": 1,
-     "speedup": 1.8
+     "speedup": 1.738
     },
     "2": {
-     "ms": 69.473,
+     "ms": 71.672,
      "workers": 2,
-     "speedup": 2.521
+     "speedup": 2.413
     },
     "4": {
-     "ms": 68.966,
+     "ms": 71.855,
      "workers": 3,
-     "speedup": 2.539
+     "speedup": 2.407
     },
     "8": {
-     "ms": 77.296,
+     "ms": 59.451,
      "workers": 3,
-     "speedup": 2.266
+     "speedup": 2.909
     },
     "fit": {
-     "serial_fraction": 0.09,
-     "mse": 0.296795
+     "serial_fraction": 0.05,
+     "mse": 0.234637
     }
    },
    "gpu": {
     "0": {
-     "ms": 43.94,
+     "ms": 39.696,
      "workers": 0
     },
     "1": {
-     "ms": 35.467,
+     "ms": 33.621,
      "workers": 1,
-     "speedup": 1.239
+     "speedup": 1.181
     },
     "2": {
-     "ms": 37.918,
+     "ms": 45.023,
      "workers": 2,
-     "speedup": 1.159
+     "speedup": 0.882
     },
     "4": {
-     "ms": 34.797,
+     "ms": 31.741,
      "workers": 3,
-     "speedup": 1.263
+     "speedup": 1.251
     },
     "8": {
-     "ms": 31.827,
+     "ms": 42.099,
      "workers": 3,
-     "speedup": 1.381
+     "speedup": 0.943
     },
     "fit": {
-     "serial_fraction": 0.65,
-     "mse": 0.016882
+     "serial_fraction": 0.94,
+     "mse": 0.027124
     }
    }
   },
   "lineitem": {
    "cpu": {
     "0": {
-     "ms": 782.039,
+     "ms": 702.1,
      "workers": 0
     },
     "1": {
-     "ms": 407.344,
+     "ms": 373.325,
      "workers": 1,
-     "speedup": 1.92
+     "speedup": 1.881
     },
     "2": {
-     "ms": 270.202,
+     "ms": 252.352,
      "workers": 2,
-     "speedup": 2.894
+     "speedup": 2.782
     },
     "4": {
-     "ms": 168.165,
+     "ms": 176.507,
      "workers": 4,
-     "speedup": 4.65
+     "speedup": 3.978
     },
     "8": {
-     "ms": 162.762,
+     "ms": 133.77,
      "workers": 5,
-     "speedup": 4.805
+     "speedup": 5.249
     },
     "fit": {
      "serial_fraction": 0.0,
-     "mse": 0.52654
+     "mse": 0.362542
     }
    },
    "gpu": {
     "0": {
-     "ms": 95.295,
+     "ms": 60.582,
      "workers": 0
     },
     "1": {
-     "ms": 100.607,
+     "ms": 54.444,
      "workers": 1,
-     "speedup": 0.947
+     "speedup": 1.113
     },
     "2": {
-     "ms": 96.704,
+     "ms": 54.791,
      "workers": 2,
-     "speedup": 0.985
+     "speedup": 1.106
     },
     "4": {
-     "ms": 104.207,
+     "ms": 54.171,
      "workers": 4,
-     "speedup": 0.914
+     "speedup": 1.118
     },
     "8": {
-     "ms": 94.28,
+     "ms": 60.644,
      "workers": 5,
-     "speedup": 1.011
+     "speedup": 0.999
     },
     "fit": {
-     "serial_fraction": 0.99,
-     "mse": 0.002993
+     "serial_fraction": 0.91,
+     "mse": 0.006123
     }
    }
   }
