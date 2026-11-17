@@ -1,0 +1,28 @@
+{
+ "version": "stage11-summary-2026-11-17",
+ "criteria": {
+  "main_workload": "TPC-DS/JOB 目标子集",
+  "p_value_threshold": 0.05,
+  "median_reduction_threshold_pct": 15.0
+ },
+ "status": {
+  "main_workload_available": false,
+  "significance_met": false,
+  "median_threshold_met": false,
+  "test_set_independent": false,
+  "reproducible": true
+ },
+ "results": {
+  "native": 0.0,
+  "cost_model_only_median_pct": 19.85,
+  "b4_median_pct": -7.38,
+  "joint_median_pct": -9.79,
+  "joint_vs_b4_wins": 3,
+  "ties": 1,
+  "losses": 3,
+  "sign_test_p": 1.0
+ },
+ "scale_sf10": {"q3_pct": -45.8, "q6_pct": 27.21, "q10_pct": -41.06},
+ "job": {"queries": 3, "gpu_nodes": 0, "fallback": 3},
+ "conclusion": "未达主判据；不能声称联合搜索相对强解耦基线有显著收益"
+}

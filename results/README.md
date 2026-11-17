@@ -118,6 +118,7 @@
 | `ablation.json` | 阶段 11 消融汇总 |
 | `scale.json` | SF10 尺度稳健性 |
 | `truncation.json` | 搜索截断遗憾 |
+| `summary.json` | 阶段 11 判据与结论汇总 |
 
 ## 归档
 
