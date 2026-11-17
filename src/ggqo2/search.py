@@ -162,6 +162,109 @@ def search(graph, rows, widths, params, budget=240, restarts=2, seed=0) -> Searc
     return SearchResult(best, best_cost, best_relaxed, desc, stats, trace)
 
 
+def smooth_cost_grad(graph, order, device_logits, cache_logit, workers,
+                     rows, widths, params):
+    """固定顺序下，对设备 logits 与缓存 logit 求平滑代价及梯度。"""
+    n = graph.n
+    p = np.array([_sigmoid(float(x)) for x in device_logits])
+    pc = _sigmoid(float(cache_logit))
+    cache_mult = pc * CACHE_FACTOR + (1.0 - pc)
+    cost = 0.0
+    grad = np.zeros(n)
+    gcache = 0.0
+
+    def scan_terms(i, card):
+        nonlocal cost, gcache
+        gpu = scan_ms("gpu", card) * cache_mult
+        cpu = scan_ms("cpu", card)
+        cost += p[i] * gpu + (1.0 - p[i]) * cpu
+        grad[i] += (gpu - cpu) * p[i] * (1.0 - p[i])
+        gcache += p[i] * scan_ms("gpu", card) * (CACHE_FACTOR - 1.0) * pc * (1.0 - pc)
+
+    cur = float(rows[graph.relations[order[0]]])
+    scan_terms(order[0], cur)
+    for pos in range(1, len(order)):
+        rel = order[pos]
+        scan_terms(rel, float(rows[graph.relations[rel]]))
+        rec = {"join_type": "Hash Join", "left_card": cur,
+               "right_card": float(rows[graph.relations[rel]]), "equality": 1,
+               "left_width": widths[graph.relations[order[pos - 1]]],
+               "right_width": widths[graph.relations[rel]]}
+        cur = max(1.0, estimator.predict_rows(params, rec))
+        gpu = join_ms(cur * 32)
+        cpu = CPU_JOIN_FACTOR * gpu
+        cost += p[rel] * gpu + (1.0 - p[rel]) * cpu
+        grad[rel] += (gpu - cpu) * p[rel] * (1.0 - p[rel])
+
+    factor = _parallel_factor(workers)
+    return cost / factor, grad / factor, gcache / factor
+
+
+def gradient_device(graph, rows, widths, params, steps=200, lr=1.0, seed=0):
+    """梯度下降后离散化，再做设备与缓存的局部翻转。"""
+    n = graph.n
+    order = list(range(n))
+    device = np.zeros(n)
+    cache = 0.0
+    for _ in range(steps):
+        cost, grad, gcache = smooth_cost_grad(graph, order, device, cache, 2,
+                                              rows, widths, params)
+        device -= lr * grad
+        cache -= lr * gcache
+        device = np.clip(device, -20.0, 20.0)
+        cache = float(np.clip(cache, -20.0, 20.0))
+    relaxed, _, _ = smooth_cost_grad(graph, order, device, cache, 2,
+                                     rows, widths, params)
+    mask = [bool(x > 0) for x in device]
+    cache_on = cache > 0
+    workers = 2
+    best = (search_choice(graph, order, mask, cache_on, workers,
+                          rows, widths, params), mask, cache_on, workers)
+    improved = True
+    while improved:
+        improved = False
+        for i in range(n):
+            cand = list(mask)
+            cand[i] = not cand[i]
+            cost = search_choice(graph, order, cand, cache_on, workers,
+                                 rows, widths, params)
+            if cost < best[0]:
+                mask, best, improved = cand, (cost, cand, cache_on, workers), True
+        for c in (True, False):
+            cost = search_choice(graph, order, mask, c, workers, rows, widths, params)
+            if cost < best[0]:
+                cache_on, best, improved = c, (cost, mask, c, workers), True
+        for w in (0, 2):
+            cost = search_choice(graph, order, mask, cache_on, w, rows, widths, params)
+            if cost < best[0]:
+                workers, best, improved = w, (cost, mask, cache_on, w), True
+    return {"mask": best[1], "cache": best[2], "workers": best[3],
+            "discrete_cost": best[0], "relaxed_cost": relaxed,
+            "gap": relaxed / best[0] - 1.0}
+
+
+def search_choice(graph, order, mask, cache, workers, rows, widths, params):
+    probs = np.array([1.0 if m else 0.0 for m in mask])
+    return score_order(graph, order, probs, 1.0 if cache else 0.0, workers,
+                       rows, widths, params)
+
+
+def enumerate_choice(graph, rows, widths, params):
+    """固定升序顺序下，设备、缓存、并行度的穷举最优。"""
+    order = list(range(graph.n))
+    best = (math.inf, None)
+    for bits in itertools.product([False, True], repeat=graph.n):
+        for cache in (False, True):
+            for workers in (0, 2):
+                cost = search_choice(graph, order, list(bits), cache, workers,
+                                     rows, widths, params)
+                if cost < best[0]:
+                    best = (cost, {"mask": list(bits), "cache": cache,
+                                   "workers": workers})
+    return best
+
+
+
 def enumerate_orders(graph):
     orders = []
 

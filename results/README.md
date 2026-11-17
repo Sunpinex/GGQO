@@ -70,6 +70,7 @@
 | `system_runs.json` | 端到端系统、探测复核与开销 |
 | `memory.json` | 峰值显存与首次/后续执行耗时 |
 | `system_warm.json` | 稳态口径的系统结果与门禁 |
+| `gradient_search.json` | 梯度设备/驻留搜索与穷举对照 |
 
 ## 归档
 
