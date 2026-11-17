@@ -1,0 +1,18 @@
+{
+ "version": "stage11-ablation-2026-11-17",
+ "peak_memory": {"min_mib": 3895.2, "max_mib": 3995.2, "limit_mib": 4096},
+ "multi_pass": {"executed": false,
+                "reason": "分区上限等于已校验 GPU 数 4，R=1",
+                "pinned_1mb_ms": 302.1, "pinned_2mb_ms": 298.9},
+ "data_device": {"q3_cache_fusion": "缓存关融合关 154.8 ms",
+                 "q10_cache_fusion": "缓存关融合开 278.8 ms",
+                 "pinned_q3_pct": -17.4, "pinned_q10_pct": -29.4},
+ "interference": {"q9_factor": 0.12, "q10_factor": 0.61,
+                  "others": "默认 0.12"},
+ "fusion_granularity": {"q3_best": "融合开预聚合关 154.1 ms",
+                        "q10_best": "融合开预聚合开 293.0 ms",
+                        "mapping_level": "无接口"},
+ "direction": {"qerror_sign": 0.75, "cost_value_sign": 0.875,
+               "naive_sign": 0.5, "direction_sign": 0.625,
+               "direction_same": 0.118, "conclusion": "负结果，已撤回"}
+}

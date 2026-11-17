@@ -115,6 +115,7 @@
 | --- | --- |
 | `inventory.json` | TPC-H 22 条覆盖与 JOB 对照清点 |
 | `b4_baseline.json` | B4 强解耦基线四配置测量 |
+| `ablation.json` | 阶段 11 消融汇总 |
 
 ## 归档
 
