@@ -74,6 +74,7 @@
 | `system_gradient.json` | 梯度搜索 + 融合候选 + 稳态门禁 |
 | `structure_safe.json` | 结构候选、执行时限与回退 |
 | `coverage.json` | 七条查询的覆盖结果 |
+| `workingset.json` | 连接缓冲区工作集统计 |
 
 ## 归档
 
