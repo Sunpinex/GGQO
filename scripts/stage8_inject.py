@@ -51,8 +51,9 @@ def gucs_for(desc: dict, order_idx: list[int], graph: QueryGraph) -> list[str]:
     joins = []
     for pos in range(1, len(order_idx)):
         ids = ",".join(str(i + 1) for i in order_idx[:pos + 1])
-        rel = graph.relations[order_idx[pos]]
-        joins.append(f"join:{ids}={desc['devices'][rel]}")
+        prefix_gpu = all(desc["devices"][graph.relations[k]] == "gpu"
+                         for k in order_idx[:pos + 1])
+        joins.append(f"join:{ids}={'gpu' if prefix_gpu else 'cpu'}")
     out = [f"SET pg_strom.device_map = '{scan + ';' + ';'.join(joins)}'",
            f"SET pg_strom.join_order = '{','.join(str(i + 1) for i in order_idx)}'",
            f"SET max_parallel_workers_per_gather = {desc['workers']}",

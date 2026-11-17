@@ -3,31 +3,31 @@
  "cases": [
   {
    "query": 3,
-   "native_ms": 188.4,
+   "native_ms": 169.8,
    "selected": {
     "mask": [
      true,
      true,
      true
     ],
-    "cache": true,
+    "cache": false,
     "fusion": false,
     "workers": 0,
-    "probe_ms": 155.6
+    "probe_ms": 159.1
    },
-   "validated_ms": 165.6,
-   "selected_delta_pct": -12.11,
+   "validated_ms": 152.2,
+   "selected_delta_pct": -10.33,
    "fallback": false,
-   "final_ms": 165.6,
-   "final_delta_pct": -12.11,
+   "final_ms": 152.2,
+   "final_delta_pct": -10.33,
    "result_equal": true,
    "plan_verified": true,
    "overhead": {
-    "native_wall_ms": 632.1,
-    "search_ms": 0.26,
-    "probe_ms": 1562.6,
-    "validate_ms": 561.0,
-    "planning_ms": 1.889,
+    "native_wall_ms": 583.1,
+    "search_ms": 0.24,
+    "probe_ms": 1538.9,
+    "validate_ms": 533.3,
+    "planning_ms": 0.941,
     "probe_executions": 8
    },
    "probes": [
@@ -41,7 +41,7 @@
      "cache": true,
      "fusion": false,
      "workers": 2,
-     "probe_ms": 168.4,
+     "probe_ms": 160.0,
      "plan": {
       "matched": true,
       "mismatches": []
@@ -57,7 +57,7 @@
      "cache": true,
      "fusion": true,
      "workers": 2,
-     "probe_ms": 209.6,
+     "probe_ms": 180.8,
      "plan": {
       "matched": true,
       "mismatches": []
@@ -73,7 +73,7 @@
      "cache": false,
      "fusion": false,
      "workers": 2,
-     "probe_ms": 170.1,
+     "probe_ms": 163.4,
      "plan": {
       "matched": true,
       "mismatches": []
@@ -89,7 +89,7 @@
      "cache": false,
      "fusion": true,
      "workers": 2,
-     "probe_ms": 181.5,
+     "probe_ms": 170.2,
      "plan": {
       "matched": true,
       "mismatches": []
@@ -105,7 +105,7 @@
      "cache": true,
      "fusion": false,
      "workers": 0,
-     "probe_ms": 155.6,
+     "probe_ms": 162.1,
      "plan": {
       "matched": true,
       "mismatches": []
@@ -121,7 +121,7 @@
      "cache": true,
      "fusion": true,
      "workers": 0,
-     "probe_ms": 163.5,
+     "probe_ms": 188.0,
      "plan": {
       "matched": true,
       "mismatches": []
@@ -137,7 +137,7 @@
      "cache": false,
      "fusion": false,
      "workers": 0,
-     "probe_ms": 159.2,
+     "probe_ms": 159.1,
      "plan": {
       "matched": true,
       "mismatches": []
@@ -153,7 +153,7 @@
      "cache": false,
      "fusion": true,
      "workers": 0,
-     "probe_ms": 184.6,
+     "probe_ms": 192.6,
      "plan": {
       "matched": true,
       "mismatches": []
@@ -163,7 +163,7 @@
   },
   {
    "query": 5,
-   "native_ms": 154.2,
+   "native_ms": 151.3,
    "selected": {
     "mask": [
      true,
@@ -173,24 +173,24 @@
      true,
      true
     ],
-    "cache": true,
-    "fusion": true,
+    "cache": false,
+    "fusion": false,
     "workers": 2,
-    "probe_ms": 160.7
+    "probe_ms": 157.6
    },
-   "validated_ms": 175.0,
-   "selected_delta_pct": 13.48,
+   "validated_ms": 169.2,
+   "selected_delta_pct": 11.76,
    "fallback": true,
-   "final_ms": 154.2,
+   "final_ms": 151.3,
    "final_delta_pct": 0.0,
    "result_equal": true,
    "plan_verified": true,
    "overhead": {
-    "native_wall_ms": 527.4,
-    "search_ms": 1.01,
-    "probe_ms": 1655.8,
-    "validate_ms": 611.9,
-    "planning_ms": 7.279,
+    "native_wall_ms": 533.3,
+    "search_ms": 1.08,
+    "probe_ms": 1664.3,
+    "validate_ms": 588.8,
+    "planning_ms": 7.225,
     "probe_executions": 8
    },
    "probes": [
@@ -207,7 +207,7 @@
      "cache": true,
      "fusion": false,
      "workers": 2,
-     "probe_ms": 169.6,
+     "probe_ms": 165.0,
      "plan": {
       "matched": true,
       "mismatches": []
@@ -226,7 +226,7 @@
      "cache": true,
      "fusion": true,
      "workers": 2,
-     "probe_ms": 160.7,
+     "probe_ms": 174.2,
      "plan": {
       "matched": true,
       "mismatches": []
@@ -245,7 +245,7 @@
      "cache": false,
      "fusion": false,
      "workers": 2,
-     "probe_ms": 181.7,
+     "probe_ms": 157.6,
      "plan": {
       "matched": true,
       "mismatches": []
@@ -264,7 +264,7 @@
      "cache": false,
      "fusion": true,
      "workers": 2,
-     "probe_ms": 168.1,
+     "probe_ms": 166.8,
      "plan": {
       "matched": true,
       "mismatches": []
@@ -283,7 +283,7 @@
      "cache": true,
      "fusion": false,
      "workers": 0,
-     "probe_ms": 202.3,
+     "probe_ms": 197.3,
      "plan": {
       "matched": true,
       "mismatches": []
@@ -302,7 +302,7 @@
      "cache": true,
      "fusion": true,
      "workers": 0,
-     "probe_ms": 176.4,
+     "probe_ms": 207.0,
      "plan": {
       "matched": true,
       "mismatches": []
@@ -321,7 +321,7 @@
      "cache": false,
      "fusion": false,
      "workers": 0,
-     "probe_ms": 208.5,
+     "probe_ms": 215.4,
      "plan": {
       "matched": true,
       "mismatches": []
@@ -340,7 +340,7 @@
      "cache": false,
      "fusion": true,
      "workers": 0,
-     "probe_ms": 214.7,
+     "probe_ms": 200.1,
      "plan": {
       "matched": true,
       "mismatches": []
@@ -350,7 +350,7 @@
   },
   {
    "query": 10,
-   "native_ms": 353.5,
+   "native_ms": 360.2,
    "selected": {
     "mask": [
      true,
@@ -358,24 +358,24 @@
      true,
      true
     ],
-    "cache": false,
-    "fusion": true,
-    "workers": 0,
-    "probe_ms": 272.6
+    "cache": true,
+    "fusion": false,
+    "workers": 2,
+    "probe_ms": 266.5
    },
-   "validated_ms": 311.0,
-   "selected_delta_pct": -12.03,
+   "validated_ms": 263.2,
+   "selected_delta_pct": -26.93,
    "fallback": false,
-   "final_ms": 311.0,
-   "final_delta_pct": -12.03,
+   "final_ms": 263.2,
+   "final_delta_pct": -26.93,
    "result_equal": true,
    "plan_verified": true,
    "overhead": {
-    "native_wall_ms": 1153.3,
-    "search_ms": 0.22,
-    "probe_ms": 2544.1,
-    "validate_ms": 990.5,
-    "planning_ms": 3.002,
+    "native_wall_ms": 1134.8,
+    "search_ms": 0.74,
+    "probe_ms": 2560.7,
+    "validate_ms": 871.3,
+    "planning_ms": 1.809,
     "probe_executions": 8
    },
    "probes": [
@@ -390,7 +390,7 @@
      "cache": true,
      "fusion": false,
      "workers": 2,
-     "probe_ms": 289.5,
+     "probe_ms": 266.5,
      "plan": {
       "matched": true,
       "mismatches": []
@@ -407,7 +407,7 @@
      "cache": true,
      "fusion": true,
      "workers": 2,
-     "probe_ms": 306.1,
+     "probe_ms": 323.1,
      "plan": {
       "matched": true,
       "mismatches": []
@@ -424,7 +424,7 @@
      "cache": false,
      "fusion": false,
      "workers": 2,
-     "probe_ms": 287.9,
+     "probe_ms": 279.2,
      "plan": {
       "matched": true,
       "mismatches": []
@@ -441,7 +441,7 @@
      "cache": false,
      "fusion": true,
      "workers": 2,
-     "probe_ms": 308.4,
+     "probe_ms": 312.4,
      "plan": {
       "matched": true,
       "mismatches": []
@@ -458,7 +458,7 @@
      "cache": true,
      "fusion": false,
      "workers": 0,
-     "probe_ms": 306.3,
+     "probe_ms": 302.7,
      "plan": {
       "matched": true,
       "mismatches": []
@@ -475,7 +475,7 @@
      "cache": true,
      "fusion": true,
      "workers": 0,
-     "probe_ms": 305.0,
+     "probe_ms": 312.9,
      "plan": {
       "matched": true,
       "mismatches": []
@@ -492,7 +492,7 @@
      "cache": false,
      "fusion": false,
      "workers": 0,
-     "probe_ms": 311.9,
+     "probe_ms": 316.2,
      "plan": {
       "matched": true,
       "mismatches": []
@@ -509,7 +509,7 @@
      "cache": false,
      "fusion": true,
      "workers": 0,
-     "probe_ms": 272.6,
+     "probe_ms": 296.6,
      "plan": {
       "matched": true,
       "mismatches": []

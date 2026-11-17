@@ -48,7 +48,7 @@ def prelude_for(base, tables, mask, cache, fusion, workers):
     scan = ";".join(f"scan:{i + 1}={'gpu' if mask[i] else 'cpu'}"
                     for i in range(len(tables)))
     joins = ";".join("join:" + ",".join(str(k + 1) for k in range(i + 1)) +
-                     f"={'gpu' if mask[i] else 'cpu'}"
+                     f"={'gpu' if all(mask[:i + 1]) else 'cpu'}"
                      for i in range(1, len(tables)))
     return base + [
         f"SET pg_strom.device_map = '{scan + ';' + joins}'",
