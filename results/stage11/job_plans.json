@@ -1,0 +1,688 @@
+{
+ "total": 113,
+ "cases": [
+  {
+   "query": "001",
+   "tables": 5,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "002",
+   "tables": 5,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "003",
+   "tables": 5,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "004",
+   "tables": 5,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "005",
+   "tables": 5,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "006",
+   "tables": 5,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "007",
+   "tables": 5,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "008",
+   "tables": 5,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "009",
+   "tables": 4,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "010",
+   "tables": 4,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "011",
+   "tables": 4,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "012",
+   "tables": 5,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "013",
+   "tables": 5,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "014",
+   "tables": 5,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "015",
+   "tables": 5,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "016",
+   "tables": 5,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "017",
+   "tables": 5,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "018",
+   "tables": 5,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "019",
+   "tables": 5,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "020",
+   "tables": 5,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "021",
+   "tables": 5,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "022",
+   "tables": 5,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "023",
+   "tables": 5,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "024",
+   "tables": 8,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "025",
+   "tables": 8,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "026",
+   "tables": 8,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "027",
+   "tables": 7,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "028",
+   "tables": 7,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "029",
+   "tables": 7,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "030",
+   "tables": 7,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "031",
+   "tables": 8,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "032",
+   "tables": 8,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "033",
+   "tables": 8,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "034",
+   "tables": 8,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "035",
+   "tables": 7,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "036",
+   "tables": 7,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "037",
+   "tables": 7,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "038",
+   "tables": 8,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "039",
+   "tables": 8,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "040",
+   "tables": 8,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "041",
+   "tables": 8,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "042",
+   "tables": 8,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "043",
+   "tables": 8,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "044",
+   "tables": 8,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "045",
+   "tables": 9,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "046",
+   "tables": 9,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "047",
+   "tables": 9,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "048",
+   "tables": 9,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "049",
+   "tables": 8,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "050",
+   "tables": 8,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "051",
+   "tables": 8,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "052",
+   "tables": 9,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "053",
+   "tables": 9,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "054",
+   "tables": 9,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "055",
+   "tables": 9,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "056",
+   "tables": 8,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "057",
+   "tables": 8,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "058",
+   "tables": 8,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "059",
+   "tables": 8,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "060",
+   "tables": 7,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "061",
+   "tables": 7,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "062",
+   "tables": 7,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "063",
+   "tables": 7,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "064",
+   "tables": 7,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "065",
+   "tables": 7,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "066",
+   "tables": 7,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "067",
+   "tables": 7,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "068",
+   "tables": 7,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "069",
+   "tables": 10,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "070",
+   "tables": 10,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "071",
+   "tables": 10,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "072",
+   "tables": 10,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "073",
+   "tables": 10,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "074",
+   "tables": 10,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "075",
+   "tables": 10,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "076",
+   "tables": 9,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "077",
+   "tables": 9,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "078",
+   "tables": 9,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "079",
+   "tables": 11,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "080",
+   "tables": 11,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "081",
+   "tables": 11,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "082",
+   "tables": 11,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "083",
+   "tables": 11,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "084",
+   "tables": 11,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "085",
+   "tables": 11,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "086",
+   "tables": 12,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "087",
+   "tables": 12,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "088",
+   "tables": 9,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "089",
+   "tables": 9,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "090",
+   "tables": 9,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "091",
+   "tables": 12,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "092",
+   "tables": 12,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "093",
+   "tables": 12,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "094",
+   "tables": 12,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "095",
+   "tables": 12,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "096",
+   "tables": 12,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "097",
+   "tables": 14,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "098",
+   "tables": 14,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "099",
+   "tables": 14,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "100",
+   "tables": 17,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "101",
+   "tables": 17,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "102",
+   "tables": 17,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "103",
+   "tables": 12,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "104",
+   "tables": 12,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "105",
+   "tables": 12,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "106",
+   "tables": 11,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "107",
+   "tables": 11,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "108",
+   "tables": 11,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "109",
+   "tables": 6,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "110",
+   "tables": 6,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "111",
+   "tables": 14,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "112",
+   "tables": 14,
+   "gpu_mentions": 0,
+   "ok": true
+  },
+  {
+   "query": "113",
+   "tables": 14,
+   "gpu_mentions": 0,
+   "ok": true
+  }
+ ],
+ "summary": {
+  "queries": 113,
+  "gpu_plan_queries": 0,
+  "non_gpu": 113
+ }
+}

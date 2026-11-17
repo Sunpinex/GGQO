@@ -1,0 +1,13 @@
+{
+ "n": 7,
+ "sigma_log": 0.0947,
+ "observed_median": -0.0979,
+ "alpha": 0.05,
+ "criterion": "双侧 Wilcoxon，n=7 需 7 个差值同号，p=0.015625",
+ "power_observed": 0.351,
+ "power_delta_10": 0.371,
+ "power_delta_15": 0.734,
+ "power_delta_20": 0.94,
+ "mde_80pct_n7": 0.17,
+ "n_for_15pct_80pct": 8
+}

@@ -119,6 +119,10 @@
 | `scale.json` | SF10 尺度稳健性 |
 | `truncation.json` | 搜索截断遗憾 |
 | `summary.json` | 阶段 11 判据与结论汇总 |
+| `power.json` | 功效分析 |
+| `parallel.json` | 并行度单列 |
+| `job_inventory.json` | JOB 113 条结构分类 |
+| `job_plans.json` | JOB 113 条计划级 GPU 清点 |
 
 ## 归档
 

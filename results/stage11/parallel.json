@@ -1,0 +1,60 @@
+{
+ "cases": [
+  {
+   "query": 3,
+   "fusion": false,
+   "preagg": false,
+   "pinned": "2MB",
+   "workers": {
+    "0": 140.3,
+    "2": 146.4,
+    "4": 155.7
+   },
+   "equal_0": true,
+   "equal_2": true,
+   "equal_4": true
+  },
+  {
+   "query": 6,
+   "fusion": true,
+   "preagg": true,
+   "pinned": "0",
+   "workers": {
+    "0": 52.1,
+    "2": 49.4,
+    "4": 54.1
+   },
+   "equal_0": true,
+   "equal_2": true,
+   "equal_4": true
+  },
+  {
+   "query": 10,
+   "fusion": false,
+   "preagg": false,
+   "pinned": "2MB",
+   "workers": {
+    "0": 310.0,
+    "2": 225.4,
+    "4": 256.6
+   },
+   "equal_0": true,
+   "equal_2": true,
+   "equal_4": true
+  },
+  {
+   "query": 19,
+   "fusion": false,
+   "preagg": true,
+   "pinned": "0",
+   "workers": {
+    "0": 67.7,
+    "2": 79.6,
+    "4": 74.8
+   },
+   "equal_0": true,
+   "equal_2": true,
+   "equal_4": true
+  }
+ ]
+}
