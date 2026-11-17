@@ -1,0 +1,33 @@
+{
+ "model_version": "stage7-2026-11-17",
+ "reps": 1,
+ "runs": [
+  {
+   "query": 6,
+   "tables": [
+    "lineitem"
+   ],
+   "workers": 2,
+   "fallback": "simulated model failure",
+   "native": {
+    "ms": 63.3,
+    "cost": 51233.63,
+    "gpu_nodes": 1,
+    "workers": 2,
+    "nodes": {
+     "Aggregate": 1,
+     "Gather": 1,
+     "Custom Scan": 1
+    }
+   }
+  }
+ ],
+ "summary": {
+  "n": 1,
+  "compared": 0,
+  "fallback": 1,
+  "fallback_rate": 1.0,
+  "median_delta_pct": null,
+  "plan_changed": 0
+ }
+}

@@ -9,16 +9,25 @@
    ],
    "workers": 2,
    "native": {
-    "ms": 72.7,
+    "ms": 65.8,
     "cost": 64279.59,
-    "gpu_nodes": 1
+    "gpu_nodes": 1,
+    "workers": 2,
+    "nodes": {
+     "Gather": 1,
+     "Custom Scan": 1
+    }
    },
    "model": {
-    "ms": 70.5,
+    "ms": 74.2,
     "cost": 40311.49,
-    "gpu_nodes": 1
+    "gpu_nodes": 1,
+    "workers": 0,
+    "nodes": {
+     "Custom Scan": 1
+    }
    },
-   "delta_pct": -3.03,
+   "delta_pct": 12.77,
    "plan_changed": false
   },
   {
@@ -30,16 +39,27 @@
    ],
    "workers": 2,
    "native": {
-    "ms": 188.9,
+    "ms": 168.8,
     "cost": 149248.17,
-    "gpu_nodes": 3
+    "gpu_nodes": 3,
+    "workers": 2,
+    "nodes": {
+     "Sort": 1,
+     "Gather": 1,
+     "Custom Scan": 3
+    }
    },
    "model": {
-    "ms": 363.9,
+    "ms": 329.4,
     "cost": 97585.11,
-    "gpu_nodes": 3
+    "gpu_nodes": 3,
+    "workers": 0,
+    "nodes": {
+     "Sort": 1,
+     "Custom Scan": 3
+    }
    },
-   "delta_pct": 92.64,
+   "delta_pct": 95.14,
    "plan_changed": false
   },
   {
@@ -50,16 +70,33 @@
    ],
    "workers": 2,
    "native": {
-    "ms": 514.8,
+    "ms": 710.3,
     "cost": 123764.15,
-    "gpu_nodes": 2
+    "gpu_nodes": 2,
+    "workers": 2,
+    "nodes": {
+     "Aggregate": 2,
+     "Gather Merge": 1,
+     "Sort": 1,
+     "Hash Join": 1,
+     "Custom Scan": 2,
+     "Hash": 1
+    }
    },
    "model": {
-    "ms": 898.4,
+    "ms": 890.8,
     "cost": 56742.12,
-    "gpu_nodes": 2
+    "gpu_nodes": 2,
+    "workers": 0,
+    "nodes": {
+     "Sort": 1,
+     "Aggregate": 1,
+     "Hash Join": 1,
+     "Custom Scan": 2,
+     "Hash": 1
+    }
    },
-   "delta_pct": 74.51,
+   "delta_pct": 25.41,
    "plan_changed": false
   },
   {
@@ -74,16 +111,34 @@
    ],
    "workers": 2,
    "native": {
-    "ms": 152.8,
+    "ms": 153.9,
     "cost": 64341.29,
-    "gpu_nodes": 3
+    "gpu_nodes": 3,
+    "workers": 2,
+    "nodes": {
+     "Sort": 2,
+     "Aggregate": 2,
+     "Gather Merge": 1,
+     "Custom Scan": 3,
+     "Seq Scan": 3
+    }
    },
    "model": {
-    "ms": 152.2,
+    "ms": 143.5,
     "cost": 37327.57,
-    "gpu_nodes": 2
+    "gpu_nodes": 2,
+    "workers": 2,
+    "nodes": {
+     "Sort": 2,
+     "Aggregate": 2,
+     "Gather Merge": 1,
+     "Custom Scan": 2,
+     "Seq Scan": 4,
+     "Hash Join": 3,
+     "Hash": 3
+    }
    },
-   "delta_pct": -0.39,
+   "delta_pct": -6.76,
    "plan_changed": true
   },
   {
@@ -93,16 +148,27 @@
    ],
    "workers": 2,
    "native": {
-    "ms": 56.4,
+    "ms": 59.2,
     "cost": 51233.63,
-    "gpu_nodes": 1
+    "gpu_nodes": 1,
+    "workers": 2,
+    "nodes": {
+     "Aggregate": 1,
+     "Gather": 1,
+     "Custom Scan": 1
+    }
    },
    "model": {
-    "ms": 56.4,
+    "ms": 49.7,
     "cost": 3055.69,
-    "gpu_nodes": 1
+    "gpu_nodes": 1,
+    "workers": 0,
+    "nodes": {
+     "Aggregate": 1,
+     "Custom Scan": 1
+    }
    },
-   "delta_pct": 0.0,
+   "delta_pct": -16.05,
    "plan_changed": false
   },
   {
@@ -116,16 +182,36 @@
    ],
    "workers": 2,
    "native": {
-    "ms": 167.2,
+    "ms": 147.6,
     "cost": 64180.74,
-    "gpu_nodes": 4
+    "gpu_nodes": 4,
+    "workers": 2,
+    "nodes": {
+     "Aggregate": 2,
+     "Gather Merge": 1,
+     "Sort": 1,
+     "Hash Join": 1,
+     "Custom Scan": 4,
+     "Seq Scan": 2,
+     "Hash": 1
+    }
    },
    "model": {
-    "ms": 262.9,
+    "ms": 268.6,
     "cost": 51558.07,
-    "gpu_nodes": 2
+    "gpu_nodes": 2,
+    "workers": 2,
+    "nodes": {
+     "Aggregate": 2,
+     "Gather Merge": 1,
+     "Sort": 1,
+     "Hash Join": 4,
+     "Custom Scan": 2,
+     "Hash": 4,
+     "Seq Scan": 4
+    }
    },
-   "delta_pct": 57.24,
+   "delta_pct": 81.98,
    "plan_changed": true
   },
   {
@@ -141,16 +227,34 @@
    ],
    "workers": 2,
    "native": {
-    "ms": 194.3,
+    "ms": 179.6,
     "cost": 66197.78,
-    "gpu_nodes": 5
+    "gpu_nodes": 5,
+    "workers": 2,
+    "nodes": {
+     "Aggregate": 1,
+     "Sort": 1,
+     "Hash Join": 2,
+     "Seq Scan": 3,
+     "Hash": 2,
+     "Custom Scan": 5,
+     "Gather": 1
+    }
    },
    "model": {
-    "ms": 246.5,
+    "ms": 217.8,
     "cost": 41410.69,
-    "gpu_nodes": 3
+    "gpu_nodes": 3,
+    "workers": 2,
+    "nodes": {
+     "Custom Scan": 3,
+     "Seq Scan": 5,
+     "Hash Join": 3,
+     "Hash": 3,
+     "Gather": 1
+    }
    },
-   "delta_pct": 26.87,
+   "delta_pct": 21.27,
    "plan_changed": true
   },
   {
@@ -165,16 +269,34 @@
    ],
    "workers": 2,
    "native": {
-    "ms": 905.5,
+    "ms": 861.7,
     "cost": 73057.27,
-    "gpu_nodes": 5
+    "gpu_nodes": 5,
+    "workers": 2,
+    "nodes": {
+     "Aggregate": 1,
+     "Sort": 1,
+     "Custom Scan": 5,
+     "Gather": 1,
+     "Seq Scan": 1
+    }
    },
    "model": {
-    "ms": 513.3,
+    "ms": 477.7,
     "cost": 79296.19,
-    "gpu_nodes": 3
+    "gpu_nodes": 3,
+    "workers": 2,
+    "nodes": {
+     "Aggregate": 2,
+     "Gather Merge": 1,
+     "Sort": 1,
+     "Custom Scan": 3,
+     "Hash Join": 1,
+     "Seq Scan": 3,
+     "Hash": 1
+    }
    },
-   "delta_pct": -43.31,
+   "delta_pct": -44.56,
    "plan_changed": true
   },
   {
@@ -187,16 +309,35 @@
    ],
    "workers": 2,
    "native": {
-    "ms": 372.4,
+    "ms": 345.8,
     "cost": 74379.92,
-    "gpu_nodes": 3
+    "gpu_nodes": 3,
+    "workers": 2,
+    "nodes": {
+     "Limit": 1,
+     "Sort": 1,
+     "Gather": 1,
+     "Custom Scan": 3,
+     "Seq Scan": 1
+    }
    },
    "model": {
-    "ms": 463.0,
+    "ms": 366.6,
     "cost": 42036.79,
-    "gpu_nodes": 2
+    "gpu_nodes": 2,
+    "workers": 2,
+    "nodes": {
+     "Limit": 1,
+     "Sort": 2,
+     "Aggregate": 2,
+     "Gather Merge": 1,
+     "Hash Join": 3,
+     "Custom Scan": 2,
+     "Hash": 3,
+     "Seq Scan": 2
+    }
    },
-   "delta_pct": 24.33,
+   "delta_pct": 6.02,
    "plan_changed": true
   },
   {
@@ -209,16 +350,35 @@
    ],
    "workers": 2,
    "native": {
-    "ms": 136.4,
+    "ms": 132.6,
     "cost": 25414.36,
-    "gpu_nodes": 2
+    "gpu_nodes": 2,
+    "workers": 2,
+    "nodes": {
+     "Sort": 2,
+     "Aggregate": 3,
+     "Gather": 1,
+     "Custom Scan": 2,
+     "Seq Scan": 4,
+     "Gather Merge": 1
+    }
    },
    "model": {
-    "ms": 150.1,
+    "ms": 146.0,
     "cost": 47881.09,
-    "gpu_nodes": 0
+    "gpu_nodes": 0,
+    "workers": 2,
+    "nodes": {
+     "Sort": 2,
+     "Aggregate": 4,
+     "Gather": 1,
+     "Hash Join": 4,
+     "Seq Scan": 6,
+     "Hash": 4,
+     "Gather Merge": 1
+    }
    },
-   "delta_pct": 10.04,
+   "delta_pct": 10.11,
    "plan_changed": true
   },
   {
@@ -229,16 +389,25 @@
    ],
    "workers": 2,
    "native": {
-    "ms": 97.9,
+    "ms": 105.7,
     "cost": 63909.59,
-    "gpu_nodes": 2
+    "gpu_nodes": 2,
+    "workers": 2,
+    "nodes": {
+     "Gather": 1,
+     "Custom Scan": 2
+    }
    },
    "model": {
-    "ms": 99.2,
+    "ms": 85.4,
     "cost": 31180.1,
-    "gpu_nodes": 2
+    "gpu_nodes": 2,
+    "workers": 0,
+    "nodes": {
+     "Custom Scan": 2
+    }
    },
-   "delta_pct": 1.33,
+   "delta_pct": -19.21,
    "plan_changed": false
   },
   {
@@ -249,16 +418,30 @@
    ],
    "workers": 2,
    "native": {
-    "ms": 1266.5,
+    "ms": 1669.7,
     "cost": 44845.26,
-    "gpu_nodes": 1
+    "gpu_nodes": 1,
+    "workers": 2,
+    "nodes": {
+     "Sort": 1,
+     "Aggregate": 1,
+     "Gather": 1,
+     "Custom Scan": 1,
+     "Seq Scan": 1
+    }
    },
    "model": {
-    "ms": 1330.8,
+    "ms": 1517.2,
     "cost": 46503.52,
-    "gpu_nodes": 2
+    "gpu_nodes": 2,
+    "workers": 0,
+    "nodes": {
+     "Sort": 1,
+     "Aggregate": 1,
+     "Custom Scan": 2
+    }
    },
-   "delta_pct": 5.08,
+   "delta_pct": -9.13,
    "plan_changed": true
   },
   {
@@ -269,16 +452,31 @@
    ],
    "workers": 2,
    "native": {
-    "ms": 94.3,
+    "ms": 93.1,
     "cost": 55180.08,
-    "gpu_nodes": 2
+    "gpu_nodes": 2,
+    "workers": 2,
+    "nodes": {
+     "Aggregate": 1,
+     "Gather": 1,
+     "Custom Scan": 2
+    }
    },
    "model": {
-    "ms": 110.5,
+    "ms": 108.4,
     "cost": 10911.82,
-    "gpu_nodes": 1
+    "gpu_nodes": 1,
+    "workers": 2,
+    "nodes": {
+     "Aggregate": 2,
+     "Gather": 1,
+     "Hash Join": 1,
+     "Custom Scan": 1,
+     "Hash": 1,
+     "Seq Scan": 1
+    }
    },
-   "delta_pct": 17.18,
+   "delta_pct": 16.43,
    "plan_changed": true
   },
   {
@@ -289,16 +487,34 @@
    ],
    "workers": 2,
    "native": {
-    "ms": 102.9,
+    "ms": 112.4,
     "cost": 52207.07,
-    "gpu_nodes": 2
+    "gpu_nodes": 2,
+    "workers": 2,
+    "nodes": {
+     "Sort": 1,
+     "Gather": 1,
+     "Custom Scan": 2,
+     "Aggregate": 1,
+     "CTE Scan": 2
+    }
    },
    "model": {
-    "ms": 98.6,
+    "ms": 97.5,
     "cost": 5083.49,
-    "gpu_nodes": 1
+    "gpu_nodes": 1,
+    "workers": 0,
+    "nodes": {
+     "Sort": 1,
+     "Custom Scan": 1,
+     "Aggregate": 1,
+     "CTE Scan": 2,
+     "Hash Join": 1,
+     "Seq Scan": 1,
+     "Hash": 1
+    }
    },
-   "delta_pct": -4.18,
+   "delta_pct": -13.26,
    "plan_changed": true
   },
   {
@@ -311,16 +527,36 @@
    ],
    "workers": 2,
    "native": {
-    "ms": 217.5,
+    "ms": 219.6,
     "cost": 37016.03,
-    "gpu_nodes": 1
+    "gpu_nodes": 1,
+    "workers": 2,
+    "nodes": {
+     "Sort": 2,
+     "Aggregate": 1,
+     "Gather Merge": 1,
+     "Hash Join": 1,
+     "Seq Scan": 2,
+     "Hash": 1,
+     "Custom Scan": 1
+    }
    },
    "model": {
-    "ms": 206.9,
+    "ms": 223.6,
     "cost": 36971.74,
-    "gpu_nodes": 1
+    "gpu_nodes": 1,
+    "workers": 2,
+    "nodes": {
+     "Sort": 2,
+     "Aggregate": 1,
+     "Gather Merge": 1,
+     "Hash Join": 1,
+     "Seq Scan": 2,
+     "Hash": 1,
+     "Custom Scan": 1
+    }
    },
-   "delta_pct": -4.87,
+   "delta_pct": 1.82,
    "plan_changed": false
   },
   {
@@ -331,16 +567,29 @@
    ],
    "workers": 2,
    "native": {
-    "ms": 85.5,
+    "ms": 79.3,
     "cost": 54519.44,
-    "gpu_nodes": 2
+    "gpu_nodes": 2,
+    "workers": 2,
+    "nodes": {
+     "Aggregate": 1,
+     "Gather": 1,
+     "Custom Scan": 2
+    }
    },
    "model": {
-    "ms": 62.9,
+    "ms": 59.5,
     "cost": 5065.0,
-    "gpu_nodes": 2
+    "gpu_nodes": 2,
+    "workers": 0,
+    "nodes": {
+     "Aggregate": 1,
+     "Hash Join": 1,
+     "Custom Scan": 2,
+     "Hash": 1
+    }
    },
-   "delta_pct": -26.43,
+   "delta_pct": -24.97,
    "plan_changed": false
   },
   {
@@ -351,16 +600,37 @@
    ],
    "workers": 2,
    "native": {
-    "ms": 222.8,
+    "ms": 259.5,
     "cost": 43868.07,
-    "gpu_nodes": 2
+    "gpu_nodes": 2,
+    "workers": 2,
+    "nodes": {
+     "Aggregate": 4,
+     "Gather": 1,
+     "Custom Scan": 2,
+     "Gather Merge": 1,
+     "Sort": 1,
+     "Hash Join": 1,
+     "Seq Scan": 1,
+     "Hash": 1
+    }
    },
    "model": {
-    "ms": 229.1,
+    "ms": 240.1,
     "cost": 40222.39,
-    "gpu_nodes": 2
+    "gpu_nodes": 2,
+    "workers": 2,
+    "nodes": {
+     "Aggregate": 3,
+     "Custom Scan": 2,
+     "Gather Merge": 1,
+     "Sort": 1,
+     "Hash Join": 1,
+     "Seq Scan": 1,
+     "Hash": 1
+    }
    },
-   "delta_pct": 2.83,
+   "delta_pct": -7.48,
    "plan_changed": false
   }
  ],
@@ -369,7 +639,7 @@
   "compared": 17,
   "fallback": 0,
   "fallback_rate": 0.0,
-  "median_delta_pct": 2.83,
+  "median_delta_pct": 1.82,
   "plan_changed": 9
  }
 }

@@ -27,6 +27,24 @@ def qfile(q):
     return None
 
 
+def max_workers(plan):
+    best = int(plan.get("Workers Launched",
+                        plan.get("Actual Workers Launched",
+                                 plan.get("Workers Planned", 0))) or 0)
+    for c in plan.get("Plans", []):
+        best = max(best, max_workers(c))
+    return best
+
+
+def node_types(plan, acc=None):
+    acc = {} if acc is None else acc
+    t = str(plan.get("Node Type"))
+    acc[t] = acc.get(t, 0) + 1
+    for c in plan.get("Plans", []):
+        node_types(c, acc)
+    return acc
+
+
 def explain_plan(env, sql, prelude, workers):
     res = run_psql(env, "tpch", list(prelude) +
                    [f"SET max_parallel_workers_per_gather = {workers}",
@@ -73,11 +91,17 @@ def main() -> int:
         try:
             serial_ms = run_ms(env, sql, base, 0)
             par_ms = run_ms(env, sql, base, 2)
-            mr = max_rel_rows(explain_plan(env, sql, base, 0))
+            sp = explain_plan(env, sql, base, 0)
+            pp = explain_plan(env, sql, base, 2)
+            mr = max_rel_rows(sp)
             cases.append({"query": q, "serial_ms": round(serial_ms, 1),
                           "parallel_ms": round(par_ms, 1),
                           "actual_gain": round(1 - par_ms / serial_ms, 4),
-                          "max_rel_rows": mr})
+                          "max_rel_rows": mr,
+                          "workers_serial": max_workers(sp),
+                          "workers_parallel": max_workers(pp),
+                          "nodes_serial": node_types(sp),
+                          "nodes_parallel": node_types(pp)})
             print(cases[-1], flush=True)
         except Exception as exc:
             cases.append({"query": q, "skipped": str(exc)[:120]})

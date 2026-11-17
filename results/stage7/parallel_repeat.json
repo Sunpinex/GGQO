@@ -1,132 +1,378 @@
 {
  "threshold": 236145.0,
- "train_accuracy": 0.75,
- "holdout_accuracy": 0.8,
+ "train_accuracy": 0.917,
+ "holdout_accuracy": 1.0,
  "holdout_n": 5,
- "serial_ms": 5582.9,
- "parallel_ms": 5052.4,
- "rule_ms": 5035.2,
- "rule_vs_serial_pct": -9.81,
- "rule_vs_parallel_pct": -0.34,
+ "serial_ms": 5628.2,
+ "parallel_ms": 5308.4,
+ "rule_ms": 5055.7,
+ "rule_vs_serial_pct": -10.17,
+ "rule_vs_parallel_pct": -4.76,
  "cases": [
   {
    "query": 1,
-   "serial_ms": 67.3,
-   "parallel_ms": 68.6,
-   "actual_gain": -0.0194,
-   "max_rel_rows": 6
+   "serial_ms": 71.1,
+   "parallel_ms": 72.1,
+   "actual_gain": -0.0137,
+   "max_rel_rows": 6,
+   "workers_serial": 0,
+   "workers_parallel": 2,
+   "nodes_serial": {
+    "Custom Scan": 1
+   },
+   "nodes_parallel": {
+    "Gather": 1,
+    "Custom Scan": 1
+   }
   },
   {
    "query": 3,
-   "serial_ms": 181.9,
-   "parallel_ms": 158.8,
-   "actual_gain": 0.1273,
-   "max_rel_rows": 322290
+   "serial_ms": 183.9,
+   "parallel_ms": 173.7,
+   "actual_gain": 0.0554,
+   "max_rel_rows": 322290,
+   "workers_serial": 0,
+   "workers_parallel": 2,
+   "nodes_serial": {
+    "Sort": 1,
+    "Custom Scan": 3
+   },
+   "nodes_parallel": {
+    "Sort": 1,
+    "Gather": 1,
+    "Custom Scan": 3
+   }
   },
   {
    "query": 4,
-   "serial_ms": 893.3,
-   "parallel_ms": 724.7,
-   "actual_gain": 0.1887,
-   "max_rel_rows": 2000208
+   "serial_ms": 908.3,
+   "parallel_ms": 717.6,
+   "actual_gain": 0.21,
+   "max_rel_rows": 2000208,
+   "workers_serial": 0,
+   "workers_parallel": 2,
+   "nodes_serial": {
+    "Aggregate": 1,
+    "Sort": 1,
+    "Hash Join": 1,
+    "Custom Scan": 2,
+    "Hash": 1
+   },
+   "nodes_parallel": {
+    "Aggregate": 2,
+    "Gather Merge": 1,
+    "Sort": 1,
+    "Hash Join": 1,
+    "Custom Scan": 2,
+    "Hash": 1
+   }
   },
   {
    "query": 5,
-   "serial_ms": 152.8,
-   "parallel_ms": 141.7,
-   "actual_gain": 0.0725,
-   "max_rel_rows": 10000
+   "serial_ms": 154.0,
+   "parallel_ms": 143.6,
+   "actual_gain": 0.0671,
+   "max_rel_rows": 10000,
+   "workers_serial": 0,
+   "workers_parallel": 2,
+   "nodes_serial": {
+    "Sort": 2,
+    "Aggregate": 1,
+    "Custom Scan": 3,
+    "Hash Join": 1,
+    "Seq Scan": 3,
+    "Hash": 1
+   },
+   "nodes_parallel": {
+    "Sort": 2,
+    "Aggregate": 2,
+    "Gather Merge": 1,
+    "Custom Scan": 3,
+    "Seq Scan": 3
+   }
   },
   {
    "query": 6,
-   "serial_ms": 49.1,
-   "parallel_ms": 56.0,
-   "actual_gain": -0.1408,
-   "max_rel_rows": 1
+   "serial_ms": 53.9,
+   "parallel_ms": 52.4,
+   "actual_gain": 0.0271,
+   "max_rel_rows": 1,
+   "workers_serial": 0,
+   "workers_parallel": 2,
+   "nodes_serial": {
+    "Aggregate": 1,
+    "Custom Scan": 1
+   },
+   "nodes_parallel": {
+    "Aggregate": 1,
+    "Gather": 1,
+    "Custom Scan": 1
+   }
   },
   {
    "query": 7,
-   "serial_ms": 158.2,
-   "parallel_ms": 146.1,
-   "actual_gain": 0.0765,
-   "max_rel_rows": 17647
+   "serial_ms": 149.6,
+   "parallel_ms": 149.0,
+   "actual_gain": 0.0037,
+   "max_rel_rows": 17647,
+   "workers_serial": 0,
+   "workers_parallel": 2,
+   "nodes_serial": {
+    "Aggregate": 1,
+    "Sort": 1,
+    "Custom Scan": 4,
+    "Seq Scan": 2
+   },
+   "nodes_parallel": {
+    "Aggregate": 2,
+    "Gather Merge": 1,
+    "Sort": 1,
+    "Hash Join": 1,
+    "Custom Scan": 4,
+    "Seq Scan": 2,
+    "Hash": 1
+   }
   },
   {
    "query": 8,
-   "serial_ms": 159.9,
-   "parallel_ms": 165.7,
-   "actual_gain": -0.0362,
-   "max_rel_rows": 2657
+   "serial_ms": 151.4,
+   "parallel_ms": 174.2,
+   "actual_gain": -0.1504,
+   "max_rel_rows": 2657,
+   "workers_serial": 0,
+   "workers_parallel": 2,
+   "nodes_serial": {
+    "Custom Scan": 5,
+    "Hash Join": 1,
+    "Seq Scan": 3,
+    "Hash": 1
+   },
+   "nodes_parallel": {
+    "Aggregate": 1,
+    "Sort": 1,
+    "Hash Join": 2,
+    "Seq Scan": 3,
+    "Hash": 2,
+    "Custom Scan": 5,
+    "Gather": 1
+   }
   },
   {
    "query": 9,
-   "serial_ms": 768.9,
-   "parallel_ms": 850.2,
-   "actual_gain": -0.1058,
-   "max_rel_rows": 40404
+   "serial_ms": 761.6,
+   "parallel_ms": 853.5,
+   "actual_gain": -0.1206,
+   "max_rel_rows": 40404,
+   "workers_serial": 0,
+   "workers_parallel": 2,
+   "nodes_serial": {
+    "Aggregate": 1,
+    "Sort": 1,
+    "Hash Join": 1,
+    "Custom Scan": 4,
+    "Seq Scan": 2,
+    "Hash": 1
+   },
+   "nodes_parallel": {
+    "Aggregate": 1,
+    "Sort": 1,
+    "Custom Scan": 5,
+    "Gather": 1,
+    "Seq Scan": 1
+   }
   },
   {
    "query": 10,
-   "serial_ms": 344.5,
-   "parallel_ms": 336.3,
-   "actual_gain": 0.0239,
-   "max_rel_rows": 54393
+   "serial_ms": 353.7,
+   "parallel_ms": 367.2,
+   "actual_gain": -0.0382,
+   "max_rel_rows": 54393,
+   "workers_serial": 0,
+   "workers_parallel": 2,
+   "nodes_serial": {
+    "Limit": 1,
+    "Sort": 1,
+    "Custom Scan": 3,
+    "Seq Scan": 1
+   },
+   "nodes_parallel": {
+    "Limit": 1,
+    "Sort": 1,
+    "Gather": 1,
+    "Custom Scan": 3,
+    "Seq Scan": 1
+   }
   },
   {
    "query": 11,
-   "serial_ms": 113.4,
-   "parallel_ms": 129.4,
-   "actual_gain": -0.1411,
-   "max_rel_rows": 4686
+   "serial_ms": 120.6,
+   "parallel_ms": 126.6,
+   "actual_gain": -0.0494,
+   "max_rel_rows": 4686,
+   "workers_serial": 0,
+   "workers_parallel": 2,
+   "nodes_serial": {
+    "Sort": 1,
+    "Aggregate": 2,
+    "Custom Scan": 4,
+    "Seq Scan": 2
+   },
+   "nodes_parallel": {
+    "Sort": 2,
+    "Aggregate": 3,
+    "Gather": 1,
+    "Custom Scan": 2,
+    "Seq Scan": 4,
+    "Gather Merge": 1
+   }
   },
   {
    "query": 12,
-   "serial_ms": 81.5,
-   "parallel_ms": 94.2,
-   "actual_gain": -0.1565,
-   "max_rel_rows": 29006
+   "serial_ms": 90.9,
+   "parallel_ms": 93.4,
+   "actual_gain": -0.0281,
+   "max_rel_rows": 29006,
+   "workers_serial": 0,
+   "workers_parallel": 2,
+   "nodes_serial": {
+    "Custom Scan": 2
+   },
+   "nodes_parallel": {
+    "Gather": 1,
+    "Custom Scan": 2
+   }
   },
   {
    "query": 13,
-   "serial_ms": 1554.2,
-   "parallel_ms": 1498.6,
-   "actual_gain": 0.0358,
-   "max_rel_rows": 150000
+   "serial_ms": 1570.2,
+   "parallel_ms": 1688.3,
+   "actual_gain": -0.0752,
+   "max_rel_rows": 150000,
+   "workers_serial": 0,
+   "workers_parallel": 2,
+   "nodes_serial": {
+    "Sort": 1,
+    "Aggregate": 1,
+    "Custom Scan": 2
+   },
+   "nodes_parallel": {
+    "Sort": 1,
+    "Aggregate": 1,
+    "Gather": 1,
+    "Custom Scan": 1,
+    "Seq Scan": 1
+   }
   },
   {
    "query": 14,
-   "serial_ms": 96.6,
-   "parallel_ms": 80.6,
-   "actual_gain": 0.1659,
-   "max_rel_rows": 80483
+   "serial_ms": 82.2,
+   "parallel_ms": 87.7,
+   "actual_gain": -0.0673,
+   "max_rel_rows": 80483,
+   "workers_serial": 0,
+   "workers_parallel": 2,
+   "nodes_serial": {
+    "Aggregate": 1,
+    "Custom Scan": 2
+   },
+   "nodes_parallel": {
+    "Aggregate": 1,
+    "Gather": 1,
+    "Custom Scan": 2
+   }
   },
   {
    "query": 15,
-   "serial_ms": 118.3,
-   "parallel_ms": 107.7,
-   "actual_gain": 0.0894,
-   "max_rel_rows": 10008
+   "serial_ms": 112.3,
+   "parallel_ms": 108.7,
+   "actual_gain": 0.0321,
+   "max_rel_rows": 10008,
+   "workers_serial": 0,
+   "workers_parallel": 2,
+   "nodes_serial": {
+    "Sort": 1,
+    "Custom Scan": 2,
+    "Aggregate": 1,
+    "CTE Scan": 2
+   },
+   "nodes_parallel": {
+    "Sort": 1,
+    "Gather": 1,
+    "Custom Scan": 2,
+    "Aggregate": 1,
+    "CTE Scan": 2
+   }
   },
   {
    "query": 16,
-   "serial_ms": 391.5,
-   "parallel_ms": 192.9,
-   "actual_gain": 0.5072,
-   "max_rel_rows": 400000
+   "serial_ms": 405.8,
+   "parallel_ms": 194.5,
+   "actual_gain": 0.5207,
+   "max_rel_rows": 400000,
+   "workers_serial": 0,
+   "workers_parallel": 2,
+   "nodes_serial": {
+    "Sort": 2,
+    "Aggregate": 1,
+    "Hash Join": 1,
+    "Seq Scan": 2,
+    "Hash": 1,
+    "Custom Scan": 1
+   },
+   "nodes_parallel": {
+    "Sort": 2,
+    "Aggregate": 1,
+    "Gather Merge": 1,
+    "Hash Join": 1,
+    "Seq Scan": 2,
+    "Hash": 1,
+    "Custom Scan": 1
+   }
   },
   {
    "query": 19,
-   "serial_ms": 72.9,
-   "parallel_ms": 79.7,
-   "actual_gain": -0.0932,
-   "max_rel_rows": 490
+   "serial_ms": 68.4,
+   "parallel_ms": 75.9,
+   "actual_gain": -0.1083,
+   "max_rel_rows": 490,
+   "workers_serial": 0,
+   "workers_parallel": 2,
+   "nodes_serial": {
+    "Aggregate": 1,
+    "Custom Scan": 2
+   },
+   "nodes_parallel": {
+    "Aggregate": 1,
+    "Gather": 1,
+    "Custom Scan": 2
+   }
   },
   {
    "query": 22,
-   "serial_ms": 378.6,
-   "parallel_ms": 221.2,
-   "actual_gain": 0.4157,
-   "max_rel_rows": 1500000
+   "serial_ms": 390.3,
+   "parallel_ms": 230.0,
+   "actual_gain": 0.4107,
+   "max_rel_rows": 1500000,
+   "workers_serial": 0,
+   "workers_parallel": 2,
+   "nodes_serial": {
+    "Aggregate": 2,
+    "Custom Scan": 2,
+    "Sort": 1,
+    "Hash Join": 1,
+    "Seq Scan": 1,
+    "Hash": 1
+   },
+   "nodes_parallel": {
+    "Aggregate": 4,
+    "Gather": 1,
+    "Custom Scan": 2,
+    "Gather Merge": 1,
+    "Sort": 1,
+    "Hash Join": 1,
+    "Seq Scan": 1,
+    "Hash": 1
+   }
   }
  ]
 }
