@@ -1,0 +1,166 @@
+{
+ "total": 31,
+ "kept": 16,
+ "fallback": 15,
+ "median_final": -2.21,
+ "median_kept": -40.94,
+ "best": -91.06,
+ "worst_final": 0.0,
+ "rows": [
+  {
+   "query": "query12",
+   "delta": 0.0,
+   "fallback": true
+  },
+  {
+   "query": "query13",
+   "delta": 0.0,
+   "fallback": true
+  },
+  {
+   "query": "query15",
+   "delta": 0.0,
+   "fallback": true
+  },
+  {
+   "query": "query19",
+   "delta": -37.35,
+   "fallback": false
+  },
+  {
+   "query": "query20",
+   "delta": -7.68,
+   "fallback": false
+  },
+  {
+   "query": "query22",
+   "delta": 0.0,
+   "fallback": true
+  },
+  {
+   "query": "query26",
+   "delta": -91.06,
+   "fallback": false
+  },
+  {
+   "query": "query27",
+   "delta": -85.58,
+   "fallback": false
+  },
+  {
+   "query": "query37",
+   "delta": 0.0,
+   "fallback": true
+  },
+  {
+   "query": "query43",
+   "delta": -45.72,
+   "fallback": false
+  },
+  {
+   "query": "query48",
+   "delta": -2.21,
+   "fallback": false
+  },
+  {
+   "query": "query55",
+   "delta": -60.63,
+   "fallback": false
+  },
+  {
+   "query": "query62",
+   "delta": 0.0,
+   "fallback": true
+  },
+  {
+   "query": "query7",
+   "delta": -88.37,
+   "fallback": false
+  },
+  {
+   "query": "query82",
+   "delta": 0.0,
+   "fallback": true
+  },
+  {
+   "query": "query84",
+   "delta": -43.72,
+   "fallback": false
+  },
+  {
+   "query": "query91",
+   "delta": 0.0,
+   "fallback": true
+  },
+  {
+   "query": "query98",
+   "delta": -26.93,
+   "fallback": false
+  },
+  {
+   "query": "query99",
+   "delta": 0.0,
+   "fallback": true
+  },
+  {
+   "query": "query18",
+   "delta": -72.96,
+   "fallback": false
+  },
+  {
+   "query": "query3",
+   "delta": 0.0,
+   "fallback": true
+  },
+  {
+   "query": "query42",
+   "delta": -56.54,
+   "fallback": false
+  },
+  {
+   "query": "query50",
+   "delta": -21.5,
+   "fallback": false
+  },
+  {
+   "query": "query52",
+   "delta": -38.16,
+   "fallback": false
+  },
+  {
+   "query": "query96",
+   "delta": -37.64,
+   "fallback": false
+  },
+  {
+   "query": "query25",
+   "delta": 0.0,
+   "fallback": true
+  },
+  {
+   "query": "query36",
+   "delta": -2.4,
+   "fallback": false
+  },
+  {
+   "query": "query86",
+   "delta": 0.0,
+   "fallback": true
+  },
+  {
+   "query": "query29",
+   "delta": 0.0,
+   "fallback": true
+  },
+  {
+   "query": "query85",
+   "delta": 0.0,
+   "fallback": true
+  },
+  {
+   "query": "query17",
+   "delta": 0.0,
+   "fallback": true
+  }
+ ]
+}

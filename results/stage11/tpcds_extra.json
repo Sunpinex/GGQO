@@ -1,0 +1,14 @@
+[
+ {"query": "query18", "native_ms": 465.7, "best_ms": 125.9, "delta_pct": -72.96, "fallback": false, "result_equal": true},
+ {"query": "query3", "native_ms": 14.3, "best_ms": 26.6, "delta_pct": 86.27, "fallback": true, "result_equal": true},
+ {"query": "query42", "native_ms": 120.8, "best_ms": 52.5, "delta_pct": -56.54, "fallback": false, "result_equal": true},
+ {"query": "query50", "native_ms": 64.6, "best_ms": 50.7, "delta_pct": -21.5, "fallback": false, "result_equal": true},
+ {"query": "query52", "native_ms": 93.8, "best_ms": 58.0, "delta_pct": -38.16, "fallback": false, "result_equal": true},
+ {"query": "query96", "native_ms": 70.7, "best_ms": 44.1, "delta_pct": -37.64, "fallback": false, "result_equal": true},
+ {"query": "query25", "native_ms": 1988.8, "fallback": true, "reason": "no-gpu-plan"},
+ {"query": "query36", "native_ms": 1154.5, "best_ms": 1126.8, "delta_pct": -2.4, "fallback": false, "result_equal": true},
+ {"query": "query86", "native_ms": 232.2, "best_ms": 272.1, "delta_pct": 17.18, "fallback": true, "result_equal": true},
+ {"query": "query29", "native_ms": 1358.9, "fallback": true, "reason": "no-gpu-plan"},
+ {"query": "query85", "native_ms": 163.3, "fallback": true, "reason": "no-gpu-plan"},
+ {"query": "query17", "native_ms": 1452.5, "fallback": true, "reason": "no-gpu-plan"}
+]
