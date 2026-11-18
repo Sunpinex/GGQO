@@ -1,0 +1,535 @@
+{
+ "cases": [
+  {
+   "query": "query12",
+   "tables": [
+    "web_sales",
+    "item",
+    "date_dim"
+   ],
+   "order": [
+    "web_sales",
+    "item",
+    "date_dim"
+   ],
+   "native_ms": 62.5,
+   "probes": 8,
+   "gpu_probes": 8,
+   "best": {
+    "fusion": true,
+    "preagg": true,
+    "pinned": "0"
+   },
+   "best_ms": 74.2,
+   "delta_pct": 18.7,
+   "fallback": true,
+   "result_equal": true
+  },
+  {
+   "query": "query13",
+   "tables": [
+    "store_sales",
+    "store",
+    "customer_demographics",
+    "household_demographics",
+    "customer_address",
+    "date_dim"
+   ],
+   "order": [
+    "store_sales",
+    "store",
+    "customer_demographics",
+    "household_demographics",
+    "customer_address",
+    "date_dim"
+   ],
+   "native_ms": 62.9,
+   "probes": 8,
+   "gpu_probes": 8,
+   "best": {
+    "fusion": false,
+    "preagg": false,
+    "pinned": "2MB"
+   },
+   "best_ms": 129.7,
+   "delta_pct": 106.15,
+   "fallback": true,
+   "result_equal": true
+  },
+  {
+   "query": "query15",
+   "tables": [
+    "catalog_sales",
+    "customer",
+    "customer_address",
+    "date_dim"
+   ],
+   "order": [
+    "catalog_sales",
+    "customer",
+    "customer_address",
+    "date_dim"
+   ],
+   "native_ms": 182.2,
+   "probes": 8,
+   "gpu_probes": 8,
+   "best": {
+    "fusion": false,
+    "preagg": false,
+    "pinned": "0"
+   },
+   "best_ms": 773.8,
+   "delta_pct": 324.65,
+   "fallback": true,
+   "result_equal": true
+  },
+  {
+   "query": "query19",
+   "tables": [
+    "date_dim",
+    "store_sales",
+    "item",
+    "customer",
+    "customer_address",
+    "store"
+   ],
+   "order": [
+    "date_dim",
+    "store_sales",
+    "item",
+    "customer",
+    "customer_address",
+    "store"
+   ],
+   "native_ms": 118.7,
+   "probes": 8,
+   "gpu_probes": 8,
+   "best": {
+    "fusion": true,
+    "preagg": false,
+    "pinned": "0"
+   },
+   "best_ms": 74.4,
+   "delta_pct": -37.35,
+   "fallback": false,
+   "result_equal": true
+  },
+  {
+   "query": "query20",
+   "tables": [
+    "catalog_sales",
+    "item",
+    "date_dim"
+   ],
+   "order": [
+    "catalog_sales",
+    "item",
+    "date_dim"
+   ],
+   "native_ms": 98.4,
+   "probes": 8,
+   "gpu_probes": 8,
+   "best": {
+    "fusion": false,
+    "preagg": true,
+    "pinned": "0"
+   },
+   "best_ms": 90.8,
+   "delta_pct": -7.68,
+   "fallback": false,
+   "result_equal": true
+  },
+  {
+   "query": "query22",
+   "tables": [
+    "inventory",
+    "date_dim",
+    "item"
+   ],
+   "order": [
+    "inventory",
+    "date_dim",
+    "item"
+   ],
+   "native_ms": 5226.1,
+   "probes": 8,
+   "gpu_probes": 8,
+   "best": {
+    "fusion": true,
+    "preagg": true,
+    "pinned": "2MB"
+   },
+   "best_ms": 6684.7,
+   "delta_pct": 27.91,
+   "fallback": true,
+   "result_equal": true
+  },
+  {
+   "query": "query26",
+   "tables": [
+    "catalog_sales",
+    "customer_demographics",
+    "date_dim",
+    "item",
+    "promotion"
+   ],
+   "order": [
+    "catalog_sales",
+    "customer_demographics",
+    "date_dim",
+    "item",
+    "promotion"
+   ],
+   "native_ms": 985.9,
+   "probes": 8,
+   "gpu_probes": 8,
+   "best": {
+    "fusion": true,
+    "preagg": true,
+    "pinned": "2MB"
+   },
+   "best_ms": 88.1,
+   "delta_pct": -91.06,
+   "fallback": false,
+   "result_equal": true
+  },
+  {
+   "query": "query27",
+   "tables": [
+    "store_sales",
+    "customer_demographics",
+    "date_dim",
+    "store",
+    "item"
+   ],
+   "order": [
+    "store_sales",
+    "customer_demographics",
+    "date_dim",
+    "store",
+    "item"
+   ],
+   "native_ms": 875.4,
+   "probes": 8,
+   "gpu_probes": 8,
+   "best": {
+    "fusion": true,
+    "preagg": false,
+    "pinned": "2MB"
+   },
+   "best_ms": 126.2,
+   "delta_pct": -85.58,
+   "fallback": false,
+   "result_equal": true
+  },
+  {
+   "query": "query37",
+   "tables": [
+    "item",
+    "inventory",
+    "date_dim",
+    "catalog_sales"
+   ],
+   "order": [
+    "item",
+    "inventory",
+    "date_dim",
+    "catalog_sales"
+   ],
+   "native_ms": 6.8,
+   "probes": 8,
+   "gpu_probes": 8,
+   "best": {
+    "fusion": false,
+    "preagg": false,
+    "pinned": "2MB"
+   },
+   "best_ms": 47.2,
+   "delta_pct": 598.02,
+   "fallback": true,
+   "result_equal": true
+  },
+  {
+   "query": "query43",
+   "tables": [
+    "date_dim",
+    "store_sales",
+    "store"
+   ],
+   "order": [
+    "date_dim",
+    "store_sales",
+    "store"
+   ],
+   "native_ms": 104.1,
+   "probes": 8,
+   "gpu_probes": 8,
+   "best": {
+    "fusion": true,
+    "preagg": true,
+    "pinned": "0"
+   },
+   "best_ms": 56.5,
+   "delta_pct": -45.72,
+   "fallback": false,
+   "result_equal": true
+  },
+  {
+   "query": "query48",
+   "tables": [
+    "store_sales",
+    "store",
+    "customer_demographics",
+    "customer_address",
+    "date_dim"
+   ],
+   "order": [
+    "store_sales",
+    "store",
+    "customer_demographics",
+    "customer_address",
+    "date_dim"
+   ],
+   "native_ms": 161.2,
+   "probes": 8,
+   "gpu_probes": 8,
+   "best": {
+    "fusion": true,
+    "preagg": true,
+    "pinned": "2MB"
+   },
+   "best_ms": 157.6,
+   "delta_pct": -2.21,
+   "fallback": false,
+   "result_equal": true
+  },
+  {
+   "query": "query55",
+   "tables": [
+    "date_dim",
+    "store_sales",
+    "item"
+   ],
+   "order": [
+    "date_dim",
+    "store_sales",
+    "item"
+   ],
+   "native_ms": 147.6,
+   "probes": 8,
+   "gpu_probes": 8,
+   "best": {
+    "fusion": false,
+    "preagg": false,
+    "pinned": "0"
+   },
+   "best_ms": 58.1,
+   "delta_pct": -60.63,
+   "fallback": false,
+   "result_equal": true
+  },
+  {
+   "query": "query62",
+   "tables": [
+    "web_sales",
+    "warehouse",
+    "ship_mode",
+    "web_site",
+    "date_dim"
+   ],
+   "order": [
+    "web_sales",
+    "warehouse",
+    "ship_mode",
+    "web_site",
+    "date_dim"
+   ],
+   "native_ms": 255.7,
+   "probes": 8,
+   "gpu_probes": 8,
+   "best": {
+    "fusion": false,
+    "preagg": false,
+    "pinned": "2MB"
+   },
+   "best_ms": 550.3,
+   "delta_pct": 115.21,
+   "fallback": true,
+   "result_equal": true
+  },
+  {
+   "query": "query7",
+   "tables": [
+    "store_sales",
+    "customer_demographics",
+    "date_dim",
+    "item",
+    "promotion"
+   ],
+   "order": [
+    "store_sales",
+    "customer_demographics",
+    "date_dim",
+    "item",
+    "promotion"
+   ],
+   "native_ms": 842.6,
+   "probes": 8,
+   "gpu_probes": 8,
+   "best": {
+    "fusion": false,
+    "preagg": true,
+    "pinned": "0"
+   },
+   "best_ms": 98.0,
+   "delta_pct": -88.37,
+   "fallback": false,
+   "result_equal": true
+  },
+  {
+   "query": "query82",
+   "tables": [
+    "item",
+    "inventory",
+    "date_dim",
+    "store_sales"
+   ],
+   "order": [
+    "item",
+    "inventory",
+    "date_dim",
+    "store_sales"
+   ],
+   "native_ms": 27.0,
+   "probes": 8,
+   "gpu_probes": 8,
+   "best": {
+    "fusion": true,
+    "preagg": false,
+    "pinned": "2MB"
+   },
+   "best_ms": 71.7,
+   "delta_pct": 165.53,
+   "fallback": true,
+   "result_equal": true
+  },
+  {
+   "query": "query84",
+   "tables": [
+    "customer",
+    "customer_address",
+    "customer_demographics",
+    "household_demographics",
+    "income_band",
+    "store_returns"
+   ],
+   "order": [
+    "customer",
+    "customer_address",
+    "customer_demographics",
+    "household_demographics",
+    "income_band",
+    "store_returns"
+   ],
+   "native_ms": 81.2,
+   "probes": 8,
+   "gpu_probes": 8,
+   "best": {
+    "fusion": true,
+    "preagg": true,
+    "pinned": "0"
+   },
+   "best_ms": 45.7,
+   "delta_pct": -43.72,
+   "fallback": false,
+   "result_equal": true
+  },
+  {
+   "query": "query91",
+   "tables": [
+    "call_center",
+    "catalog_returns",
+    "date_dim",
+    "customer",
+    "customer_address",
+    "customer_demographics",
+    "household_demographics"
+   ],
+   "order": [
+    "call_center",
+    "catalog_returns",
+    "date_dim",
+    "customer",
+    "customer_address",
+    "customer_demographics",
+    "household_demographics"
+   ],
+   "native_ms": 55.3,
+   "probes": 8,
+   "gpu_probes": 8,
+   "best": {
+    "fusion": false,
+    "preagg": true,
+    "pinned": "2MB"
+   },
+   "best_ms": 67.4,
+   "delta_pct": 21.9,
+   "fallback": true,
+   "result_equal": true
+  },
+  {
+   "query": "query98",
+   "tables": [
+    "store_sales",
+    "item",
+    "date_dim"
+   ],
+   "order": [
+    "store_sales",
+    "item",
+    "date_dim"
+   ],
+   "native_ms": 118.1,
+   "probes": 8,
+   "gpu_probes": 8,
+   "best": {
+    "fusion": true,
+    "preagg": false,
+    "pinned": "0"
+   },
+   "best_ms": 86.3,
+   "delta_pct": -26.93,
+   "fallback": false,
+   "result_equal": true
+  },
+  {
+   "query": "query99",
+   "tables": [
+    "catalog_sales",
+    "warehouse",
+    "ship_mode",
+    "call_center",
+    "date_dim"
+   ],
+   "order": [
+    "catalog_sales",
+    "warehouse",
+    "ship_mode",
+    "call_center",
+    "date_dim"
+   ],
+   "native_ms": 354.8,
+   "probes": 8,
+   "gpu_probes": 8,
+   "best": {
+    "fusion": true,
+    "preagg": true,
+    "pinned": "0"
+   },
+   "best_ms": 917.8,
+   "delta_pct": 158.7,
+   "fallback": true,
+   "result_equal": true
+  }
+ ]
+}
