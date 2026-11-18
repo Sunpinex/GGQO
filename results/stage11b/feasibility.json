@@ -1,0 +1,252 @@
+[
+ {
+  "query": "query10",
+  "tables": 3,
+  "native_ok": true,
+  "rc": 0,
+  "gpu": 12,
+  "equal": true
+ },
+ {
+  "query": "query14",
+  "tables": 5,
+  "native_ok": true,
+  "rc": 0,
+  "err": "Extra data: line 1341 column 1 (char 74038)"
+ },
+ {
+  "query": "query21",
+  "tables": 6,
+  "native_ok": true,
+  "rc": 0,
+  "gpu": 4,
+  "equal": true
+ },
+ {
+  "query": "query23",
+  "tables": 3,
+  "native_ok": true,
+  "rc": 2,
+  "err": "server closed the connection unexpectedly\n\tThis probably means the server terminated abnormally\n\tbef"
+ },
+ {
+  "query": "query30",
+  "tables": 3,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query31",
+  "tables": 3,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query32",
+  "tables": 3,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query34",
+  "tables": 5,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query35",
+  "tables": 3,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query38",
+  "tables": 4,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query4",
+  "tables": 3,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query41",
+  "tables": 1,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query45",
+  "tables": 5,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query46",
+  "tables": 8,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query49",
+  "tables": 9,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query5",
+  "tables": 12,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query51",
+  "tables": 2,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query53",
+  "tables": 5,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query56",
+  "tables": 4,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query57",
+  "tables": 4,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query58",
+  "tables": 3,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query59",
+  "tables": 2,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query6",
+  "tables": 5,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query60",
+  "tables": 4,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query63",
+  "tables": 5,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query64",
+  "tables": 2,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query65",
+  "tables": 6,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query66",
+  "tables": 34,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query68",
+  "tables": 9,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query69",
+  "tables": 3,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query70",
+  "tables": 3,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query72",
+  "tables": 1,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query74",
+  "tables": 3,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query76",
+  "tables": 6,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query77",
+  "tables": 3,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query78",
+  "tables": 1,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query79",
+  "tables": 7,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query8",
+  "tables": 3,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query80",
+  "tables": 5,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query81",
+  "tables": 3,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query83",
+  "tables": 3,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query88",
+  "tables": 3,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query89",
+  "tables": 13,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query90",
+  "tables": 3,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query92",
+  "tables": 3,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query94",
+  "tables": 4,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query95",
+  "tables": 2,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ },
+ {
+  "query": "query97",
+  "tables": 2,
+  "error": "psql: error: connection to server on socket \"/tmp/.s.PGSQL.5433\" failed: FATAL: "
+ }
+]
