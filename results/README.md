@@ -128,6 +128,7 @@
 | `tpcds_plans.json` | TPC-DS 99 条计划级 GPU 清点 |
 | `tpcds_eval.json` | TPC-DS 抽样执行记录 |
 | `tpcds_run.json` | TPC-DS 19 条简单查询执行结果 |
+| `tpcds_b4.json` | TPC-DS 19 条 B4 强解耦对照 |
 
 ## 归档
 
