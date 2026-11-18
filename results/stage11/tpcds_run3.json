@@ -1,0 +1,66 @@
+{
+ "cases": [
+  {
+   "query": "query17",
+   "tables": [
+    "store_sales",
+    "store_returns",
+    "catalog_sales",
+    "date_dim",
+    "date_dim",
+    "date_dim",
+    "store",
+    "item"
+   ],
+   "native_ms": 1494.2,
+   "probes": 8,
+   "gpu_probes": 0,
+   "fallback": true,
+   "reason": "no-gpu-plan"
+  },
+  {
+   "query": "query18",
+   "error": "Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+   "query": "query25",
+   "error": "Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+   "query": "query29",
+   "error": "Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+   "query": "query3",
+   "error": "Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+   "query": "query36",
+   "error": "Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+   "query": "query42",
+   "error": "Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+   "query": "query50",
+   "error": "Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+   "query": "query52",
+   "error": "Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+   "query": "query85",
+   "error": "Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+   "query": "query86",
+   "error": "Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+   "query": "query96",
+   "error": "Expecting value: line 1 column 1 (char 0)"
+  }
+ ]
+}

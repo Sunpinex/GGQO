@@ -1,0 +1,52 @@
+{
+ "cases": [
+  {
+   "query": "query17",
+   "error": "no-order"
+  },
+  {
+   "query": "query18",
+   "error": "no-order"
+  },
+  {
+   "query": "query25",
+   "error": "no-order"
+  },
+  {
+   "query": "query29",
+   "error": "no-order"
+  },
+  {
+   "query": "query3",
+   "error": "no-order"
+  },
+  {
+   "query": "query36",
+   "error": "Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+   "query": "query42",
+   "error": "no-order"
+  },
+  {
+   "query": "query50",
+   "error": "no-order"
+  },
+  {
+   "query": "query52",
+   "error": "no-order"
+  },
+  {
+   "query": "query85",
+   "error": "no-order"
+  },
+  {
+   "query": "query86",
+   "error": "Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+   "query": "query96",
+   "error": "no-order"
+  }
+ ]
+}
