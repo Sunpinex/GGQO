@@ -9,3 +9,7 @@ dist/
 .ruff_cache/
 
 # 结果目录保留在版本库中，便于回溯实验数据
+
+# 本地许可证文件，不入库
+heterodb.license
+
