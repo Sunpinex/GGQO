@@ -59,7 +59,7 @@ def run_one(env, q, gucs):
 
 def main() -> int:
     env = load_env(ROOT / "configs" / "server.yaml")
-    out = ROOT / "results" / "stage4" / "tuning.jsonl"
+    out = ROOT / "results" / "exp1_structure_gap" / "tuning.jsonl"
     out.parent.mkdir(parents=True, exist_ok=True)
 
     done = set()
