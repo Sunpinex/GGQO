@@ -1,4 +1,0 @@
-query,native_ms,best_ms,best_map,vs_native
-3t_ss_dd_item,256,147,join12,0.575
-2t_ss_dd,148,109,scan2,0.739
-3t_cs_dd_item,191,154,join12,0.805

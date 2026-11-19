@@ -1,5 +1,11 @@
 __pycache__/
-*.pyc
-*.o
-*.so
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 结果目录保留在版本库中，便于回溯实验数据

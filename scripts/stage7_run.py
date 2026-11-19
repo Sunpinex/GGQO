@@ -15,9 +15,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from ggqo2.config import load_env  # noqa: E402
-from ggqo2.costmodel import MODEL_VERSION, parallel_workers  # noqa: E402
-from ggqo2.db import run_psql  # noqa: E402
+from ggqo.config import load_env  # noqa: E402
+from ggqo.costmodel import MODEL_VERSION, parallel_workers  # noqa: E402
+from ggqo.db import run_psql  # noqa: E402
 
 QUERY_DIR = Path("/home/xsy/GGQO/tpchgen/queries")
 TABLES = ["region", "nation", "supplier", "customer", "part", "partsupp", "orders", "lineitem"]

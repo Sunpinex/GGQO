@@ -12,7 +12,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from ggqo2.representation import (  # noqa: E402
+from ggqo.representation import (  # noqa: E402
     CPU_ALGOS, GPU_ALGOS, DecodeLimits, QueryGraph, Solution, decode,
     one_hot_tree, sample_tree,
 )

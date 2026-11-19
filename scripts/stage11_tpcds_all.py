@@ -2,7 +2,7 @@
 """阶段 11：TPC-DS 31 条合并统计。"""
 import json, statistics
 from pathlib import Path
-ROOT = Path("/home/xsy/GGQO/repo")
+ROOT = Path(__file__).resolve().parent.parent
 a = json.loads((ROOT / "results/stage11/tpcds_run.json").read_text())["cases"]
 b = json.loads((ROOT / "results/stage11/tpcds_extra.json").read_text())
 rows = []

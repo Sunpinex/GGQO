@@ -11,9 +11,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from ggqo2.config import load_env  # noqa: E402
-from ggqo2.costmodel import MS_PER_COST, join_ms, scan_ms  # noqa: E402
-from ggqo2.db import run_psql  # noqa: E402
+from ggqo.config import load_env  # noqa: E402
+from ggqo.costmodel import MS_PER_COST, join_ms, scan_ms  # noqa: E402
+from ggqo.db import run_psql  # noqa: E402
 
 SCAN_SQL = "SELECT l_orderkey FROM lineitem WHERE l_quantity > 10"
 JOIN_SQL = ("SELECT count(*) FROM lineitem l JOIN orders o "

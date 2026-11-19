@@ -6,7 +6,7 @@ from __future__ import annotations
 import shutil
 from pathlib import Path
 
-REPO = Path("/home/xsy/GGQO/repo")
+REPO = Path(__file__).resolve().parent.parent
 ARCH = REPO / "_artifacts"
 DOCS_ARCH = REPO / "docs/_archive"
 

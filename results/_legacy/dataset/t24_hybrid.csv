@@ -1,7 +1,0 @@
-query,native_ms,model_ms,hybrid_ms,probe3_ms
-tpcds-50,64,50,42,42
-tpcds-52,97,88,97,97
-tpcds-55,96,96,96,93
-tpcds-58,188,545,188,188
-tpcds-62,222,206,208,195
-tpcds-69,369,411,369,369

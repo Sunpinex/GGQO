@@ -1,7 +1,0 @@
-  factor     内表GB    native    pinned      比值
-       2     14.4     74249     95143   1.281
-       4     28.8        失败
-       6     43.2        失败
-       8     57.6        失败
-      10     72.0        失败
-  -> results/multipass_synth.json

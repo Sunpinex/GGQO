@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from ggqo2.config import load_env  # noqa: E402
+from ggqo.config import load_env  # noqa: E402
 
 TPCH = Path("/home/xsy/GGQO/tpchgen/queries")
 QUERIES = {"q5": 5, "q9": 9, "q10": 10}

@@ -16,9 +16,9 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from stage4_smoke import QUERIES, load_sql  # noqa: E402
 
-from ggqo2.config import load_env  # noqa: E402
-from ggqo2.db import run_psql  # noqa: E402
-from ggqo2.plan import summarize  # noqa: E402
+from ggqo.config import load_env  # noqa: E402
+from ggqo.db import run_psql  # noqa: E402
+from ggqo.plan import summarize  # noqa: E402
 
 CONFIGS = [("stock", {})]
 for setup in (0, 100, 1000):
@@ -121,7 +121,8 @@ def main() -> int:
         "best_config": best[0],
         "best_total_median_ms": best[1]["total_median_ms"],
     }
-    summ = ROOT / "results" / "stage4" / "tuning_summary.json"
+    summ = ROOT / "results" / "exp1_structure_gap" / "tuning_summary.json"
+    summ.parent.mkdir(parents=True, exist_ok=True)
     summ.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print("BEST", best[0], best[1]["total_median_ms"], flush=True)
     print("DONE", len(rows), "ok rows", flush=True)

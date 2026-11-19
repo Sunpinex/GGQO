@@ -10,9 +10,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from ggqo2.config import load_env, load_env_fixed  # noqa: E402
-from ggqo2.runner import run_case  # noqa: E402
-from ggqo2.splits import load_splits, split_of  # noqa: E402
+from ggqo.config import load_env, load_env_fixed  # noqa: E402
+from ggqo.runner import run_case  # noqa: E402
+from ggqo.splits import load_splits, split_of  # noqa: E402
 
 
 def main() -> int:

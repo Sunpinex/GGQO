@@ -2,14 +2,14 @@
 """阶段 11：单条 TPC-DS 查询执行（独立进程，输出一行 JSON）。"""
 import json, re, sys, statistics
 from pathlib import Path
-ROOT = Path("/home/xsy/GGQO/repo")
+ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
-from ggqo2.config import load_env
-from ggqo2.db import result_digest, run_psql
+from ggqo.config import load_env
+from ggqo.db import result_digest, run_psql
 
 env = load_env(ROOT / "configs/server.yaml")
 q = sys.argv[1]
-sql = Path(f"/tmp/tpcds_queries/{q}.sql").read_text()
+sql = Path(__file__).resolve().parent.parent / "data" / "tpcds_queries" / f"{q}.sql".read_text()
 sql = re.sub(r"([+-])\s+([0-9]+)\s+days", r"\1 interval '\2 days'", sql, flags=re.I).strip().rstrip(";")
 head = re.split(r"\bwhere\b", sql, maxsplit=1, flags=re.I)[0]
 m = re.search(r"\bfrom\b(.*)", head, flags=re.I | re.S)

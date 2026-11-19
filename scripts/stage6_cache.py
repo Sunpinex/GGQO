@@ -11,8 +11,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from ggqo2.config import load_env  # noqa: E402
-from ggqo2.db import run_psql  # noqa: E402
+from ggqo.config import load_env  # noqa: E402
+from ggqo.db import run_psql  # noqa: E402
 
 SQL = ("SELECT count(*), sum(o_totalprice) FROM cache_probe_big "
        "WHERE o_orderdate < DATE '1995-01-01'")

@@ -12,10 +12,10 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from ggqo2 import search  # noqa: E402
-from ggqo2.db import run_psql  # noqa: E402
-from ggqo2.config import load_env  # noqa: E402
-from ggqo2.representation import QueryGraph  # noqa: E402
+from ggqo import search  # noqa: E402
+from ggqo.db import run_psql  # noqa: E402
+from ggqo.config import load_env  # noqa: E402
+from ggqo.representation import QueryGraph  # noqa: E402
 
 TABLES = {
     3: ["customer", "orders", "lineitem"],

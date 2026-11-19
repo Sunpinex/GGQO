@@ -1,6 +1,0 @@
-{
- "baseline_session_ms": 14.68,
- "with_prelude_ms": 12.99,
- "config_overhead_ms": -1.69,
- "statements": 8
-}

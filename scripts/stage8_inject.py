@@ -12,9 +12,9 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from ggqo2.config import load_env  # noqa: E402
-from ggqo2.db import result_digest, run_psql  # noqa: E402
-from ggqo2.representation import (  # noqa: E402
+from ggqo.config import load_env  # noqa: E402
+from ggqo.db import result_digest, run_psql  # noqa: E402
+from ggqo.representation import (  # noqa: E402
     DecodeLimits, QueryGraph, Solution, decode, one_hot_tree,
 )
 
@@ -63,16 +63,32 @@ def gucs_for(desc: dict, order_idx: list[int], graph: QueryGraph) -> list[str]:
            "SET enable_nestloop = 'off'"]
     builds = []
     for pos, join in enumerate(desc.get("joins", []), start=1):
-        if join.get("build") == "outer":
+        if join.get("build") == "inner":
             ids = ",".join(str(k + 1) for k in order_idx[:pos + 1])
-            inner = ",".join(str(k + 1) for k in order_idx[:pos])
-            builds.append(f"{ids}={inner}")
+            builds.append(f"{ids}={order_idx[pos] + 1}")
     out.append(f"SET pg_strom.join_build = '{';'.join(builds)}'")
     return out
 
 
+def gpu_joins(plan):
+    """列出各 GpuJoin 节点的探测侧关系与构建侧关系集合。"""
+    out, stack = [], [plan]
+    while stack:
+        node = stack.pop()
+        if any("GpuJoin buffer usage" in key for key in node):
+            build, inner_stack = set(), list(node.get("Plans", []) or [])
+            while inner_stack:
+                child = inner_stack.pop()
+                if child.get("Relation Name"):
+                    build.add(child["Relation Name"])
+                inner_stack.extend(child.get("Plans", []) or [])
+            out.append({"probe": node.get("Relation Name"), "build": sorted(build)})
+        stack.extend(node.get("Plans", []) or [])
+    return out
+
+
 def verify(plan, desc, graph):
-    """核对实际计划的设备、算法与构建侧是否与解码描述一致。"""
+    """核对实际计划的设备放置是否与解码描述一致。"""
     mismatches = []
 
     def walk(node, gpu_parent=False):
@@ -87,11 +103,6 @@ def verify(plan, desc, graph):
         ntype = node.get("Node Type")
         if ntype == "Merge Join" or ntype == "Nested Loop":
             mismatches.append(f"algorithm:{ntype}")
-        if ntype == "Hash Join":
-            kids = node.get("Plans", [])
-            build_idx = 0 if kids and kids[0].get("Node Type") == "Hash" else 1
-            if build_idx != 1:
-                mismatches.append("build-side:outer")
         for child in node.get("Plans", []):
             walk(child, gpu)
 

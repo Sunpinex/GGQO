@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = Path("/tmp/tpcds_queries")
+SRC = Path(__file__).resolve().parent.parent / "data" / "tpcds_queries"
 
 
 def main() -> int:

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 import json, re, sys
 from pathlib import Path
-ROOT = Path("/home/xsy/GGQO/repo")
+ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
-from ggqo2.config import load_env
-from ggqo2.db import result_digest, run_psql
+from ggqo.config import load_env
+from ggqo.db import result_digest, run_psql
 
 env = load_env(ROOT / "configs/server.yaml")
 inv = json.loads((ROOT / "results/stage11/tpcds_inventory.json").read_text())
@@ -12,7 +12,7 @@ hold = set(json.loads((ROOT / "results/stage11/holdout.json").read_text(encoding
 pool = [c["query"] for c in inv["cases"] if c["status"] != "simple" and c["query"] not in hold]
 out = []
 for name in pool:
-    sql = Path(f"/tmp/tpcds_queries/{name}.sql").read_text()
+    sql = Path(__file__).resolve().parent.parent / "data" / "tpcds_queries" / f"{name}.sql".read_text()
     sql = re.sub(r"([+-])\s+([0-9]+)\s+days", r"\1 interval '\2 days'", sql, flags=re.I).strip().rstrip(";")
     head = re.split(r"\bwhere\b", sql, maxsplit=1, flags=re.I)[0]
     m = re.search(r"\bfrom\b(.*)", head, flags=re.I | re.S)

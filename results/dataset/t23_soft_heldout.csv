@@ -1,7 +1,0 @@
-query,native_ms,search_ms,ratio
-tpcds-50,79,48,0.614
-tpcds-52,136,104,0.765
-tpcds-55,118,108,0.91
-tpcds-58,182,566,3.11
-tpcds-62,170,208,1.221
-tpcds-69,366,410,1.121

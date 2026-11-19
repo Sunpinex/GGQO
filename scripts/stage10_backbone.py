@@ -14,11 +14,11 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from ggqo2 import estimator  # noqa: E402
-from ggqo2.config import load_env  # noqa: E402
-from ggqo2.costmodel import PARALLEL, join_ms, scan_ms  # noqa: E402
-from ggqo2.db import run_psql  # noqa: E402
-from ggqo2.representation import QueryGraph  # noqa: E402
+from ggqo import estimator  # noqa: E402
+from ggqo.config import load_env  # noqa: E402
+from ggqo.costmodel import PARALLEL, join_ms, scan_ms  # noqa: E402
+from ggqo.db import run_psql  # noqa: E402
+from ggqo.representation import QueryGraph  # noqa: E402
 
 CPU_JOIN_FACTOR = 2.38
 CACHE_FACTOR = 0.298

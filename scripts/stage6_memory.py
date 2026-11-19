@@ -13,9 +13,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from ggqo2.config import load_env  # noqa: E402
-from ggqo2.db import run_psql  # noqa: E402
-from ggqo2.labels import plan_transfer_bytes  # noqa: E402
+from ggqo.config import load_env  # noqa: E402
+from ggqo.db import run_psql  # noqa: E402
+from ggqo.labels import plan_transfer_bytes  # noqa: E402
 
 CASES = [
     ("build_part_9mb", "SELECT count(*) FROM lineitem l JOIN part p ON l.l_partkey = p.p_partkey"),

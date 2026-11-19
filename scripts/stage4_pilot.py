@@ -17,9 +17,9 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from stage4_smoke import QUERIES, load_sql  # noqa: E402
 
-from ggqo2.config import load_env  # noqa: E402
-from ggqo2.db import run_psql  # noqa: E402
-from ggqo2.plan import summarize  # noqa: E402
+from ggqo.config import load_env  # noqa: E402
+from ggqo.db import run_psql  # noqa: E402
+from ggqo.plan import summarize  # noqa: E402
 
 TIER = {"ds_q77": "structure", "ds_q72": "structure", "ds_q29": "structure",
         "T01": "transfer", "T02": "transfer", "T03": "transfer",

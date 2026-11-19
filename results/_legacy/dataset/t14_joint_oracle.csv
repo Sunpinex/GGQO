@@ -1,9 +1,0 @@
-query,native_ms,oracle_ms,oracle_combo,place_best_ms,struct_best_ms,capture
-4 months@1996-01,2851,2177,"['native', 'place']",2039,2851,1.206
-6 months@1996-01,4131,2905,"['native', 'place']",2662,4131,1.198
-8 months@1996-01,5500,5794,"['native', 'place']",5352,5500,1.0
-12 months@1996-01,14313,3300,"['native', 'place_par']",3263,14313,0.855
-4 months@1994-01,2745,2272,"['native', 'place']",1863,2745,1.866
-6 months@1994-01,4054,3026,"['native', 'place']",2815,4054,1.205
-8 months@1994-01,5485,5581,"['native', 'place_par']",4994,5485,1.0
-12 months@1994-01,14255,3281,"['native', 'place_par']",3451,14255,0.571

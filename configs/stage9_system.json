@@ -2,7 +2,7 @@
  "version": "stage9-2026-11-17",
  "entry": "scripts/stage9_coverage.py",
  "model": {
-  "source": "src/ggqo2/costmodel.py",
+  "source": "src/ggqo/costmodel.py",
   "ms_per_cost": 0.0037,
   "join_input": "GpuJoin buffer bytes"
  },

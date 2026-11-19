@@ -1,6 +1,0 @@
-metric,value
-val_qerr_median,
-pg_qerr_median,7.0
-cost_v4_q17_spearman,0.6
-cost_v4_q25_spearman,0.59
-cost_v4_q29_spearman,0.52

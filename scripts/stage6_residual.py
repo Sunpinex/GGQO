@@ -12,7 +12,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from ggqo2 import costmodel as cm  # noqa: E402
+from ggqo import costmodel as cm  # noqa: E402
 
 
 def main() -> int:

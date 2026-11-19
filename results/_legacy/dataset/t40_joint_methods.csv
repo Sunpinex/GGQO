@@ -1,4 +1,0 @@
-method,metric,value
-joint_encoder,median_qerr,2.42
-joint_encoder,top1,2
-joint_encoder,median_regret,1.048

@@ -1,7 +1,0 @@
-query,native_ms,search_ms,guard,final_ms
-q50,92,53,allow,53
-q52,117,125,allow,117
-q55,124,96,allow,96
-q58,171,552,block,171
-q62,161,207,allow,161
-q69,377,414,block,377

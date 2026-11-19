@@ -13,8 +13,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from ggqo2.config import load_env  # noqa: E402
-from ggqo2.db import run_psql  # noqa: E402
+from ggqo.config import load_env  # noqa: E402
+from ggqo.db import run_psql  # noqa: E402
 
 QUERIES = [
     ("group_2400", "SELECT o_orderdate, count(*) FROM orders GROUP BY 1 ORDER BY 2 DESC LIMIT 10"),

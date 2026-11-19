@@ -1,0 +1,19 @@
+{
+ "version": "stage9-joint-2026-11-18-sampled",
+ "structure": "sampled",
+ "measurement": "interleaved_paired",
+ "pairs": 3,
+ "iterations": 80,
+ "gradient_steps": 200,
+ "learning_rate": 1.0,
+ "fusion": "model(FUSION_FACTOR=0.90, gate in [0,1])",
+ "preagg_candidates": ["preagg_on", "preagg_off"],
+ "pinned_candidates": ["0", "2MB"],
+ "direction_candidates": ["inner", "swap"],
+ "workers": [0, 2, 4],
+ "timeout": "max(500, 2*native_ref)",
+ "warmup": 1,
+ "reps": 3,
+ "fallback": "candidate_median > native_median",
+ "entry": "scripts/stage11b_joint.py"
+}

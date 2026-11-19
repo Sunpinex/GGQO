@@ -1,7 +1,0 @@
-{
- "n_train": 370,
- "n_test": 60,
- "model_qerr_median": 25.582576914309055,
- "pg_qerr_median": 13.500000777567736,
- "n_steps": 160
-}

@@ -1,6 +1,0 @@
-tier,measurable,n,gap_median,gap_max_or_note,evidence
-信噪比,可测,,0.9998,14.3%,results/snr_pilot.json
-传输-自然,不可测,12,0,1.45e-08,results/empirical_limits_tpcds.json
-传输-构造,可测,10,36.3%,55.0%,results/formal_pilot_xfer.json
-多趟,不可测,,—,—,results/calib_join_tput.json
-结构,部分,11,26.3%,2/11 ≥15%,results/struct_oracle_tpcds.json

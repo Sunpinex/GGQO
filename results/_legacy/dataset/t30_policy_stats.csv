@@ -1,3 +1,0 @@
-dataset,n,reduction_pct,median_ratio,improved,equal,worse,wilcoxon_p,rank_biserial
-11 靶心,11,25.8,0.974,6,5,0,0.0312,1.0
-留出 6 条,6,6.3,1.0,2,4,0,0.5,1.0

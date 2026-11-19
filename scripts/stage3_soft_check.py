@@ -9,9 +9,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from ggqo2.config import load_env  # noqa: E402
-from ggqo2.db import explain_json  # noqa: E402
-from ggqo2.plan import node_records, summarize  # noqa: E402
+from ggqo.config import load_env  # noqa: E402
+from ggqo.db import explain_json  # noqa: E402
+from ggqo.plan import node_records, summarize  # noqa: E402
 
 SQL = ("SELECT count(*) AS n FROM lineitem JOIN orders ON l_orderkey = o_orderkey "
        "WHERE o_orderdate < DATE '1995-03-15'")

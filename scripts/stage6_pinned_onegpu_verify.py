@@ -8,11 +8,11 @@ import statistics
 import sys
 from pathlib import Path
 
-ROOT = Path("/home/xsy/GGQO/repo")
+ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from ggqo2.config import load_env  # noqa: E402
-from ggqo2.db import result_digest, run_psql  # noqa: E402
+from ggqo.config import load_env  # noqa: E402
+from ggqo.db import result_digest, run_psql  # noqa: E402
 
 SQL = Path("/home/xsy/GGQO/tpchgen/queries/tpch-10.sql").read_text()
 env = load_env(ROOT / "configs" / "server.yaml")

@@ -1,7 +1,8 @@
+from pathlib import Path
 import sys
-sys.path.insert(0, "/home/xsy/GGQO/repo/src")
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 import numpy as np
-from ggqo2.representation import QueryGraph, Solution, decode, one_hot_tree
+from ggqo.representation import QueryGraph, Solution, decode, one_hot_tree
 
 g = QueryGraph(["customer", "orders", "lineitem"],
                {(0, 1): "c_custkey = o_custkey", (1, 2): "o_orderkey = l_orderkey"})

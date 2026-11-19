@@ -5,8 +5,8 @@ echo "== db/module =="
 /home/xsy/.conda/envs/ggqo/bin/python - <<'PY'
 import sys
 sys.path.insert(0, "src")
-from ggqo2.config import load_env
-from ggqo2.db import run_psql
+from ggqo.config import load_env
+from ggqo.db import run_psql
 env = load_env("configs/server.yaml")
 r = run_psql(env, "tpch", ["SELECT count(*) FROM lineitem"])
 print("rc=", r.rc, "out=", r.out.strip())

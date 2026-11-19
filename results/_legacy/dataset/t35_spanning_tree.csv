@@ -1,3 +1,0 @@
-variant,n_tables,n_edges,n_trees,order_spread,mst_ms,best_ms
-l-ps-p-s,4,4,4,1.29,1288,1227
-l-ps-p-s+o,5,5,4,1.13,3281,3250

@@ -1,7 +1,0 @@
-query,native_ms,pick_ms,pick_tag,final_ms,ratio
-q03,57,45,scan3,45,0.786
-q10,4876,5741,scan1,4876,1.0
-q58,545,977,scan1,545,1.0
-3t_ss_dd_item,280,150,join12,150,0.535
-2t_ss_dd,137,123,scan2,123,0.899
-3t_cs_dd_item,251,162,join12,162,0.646
