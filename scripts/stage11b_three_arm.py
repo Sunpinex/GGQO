@@ -80,7 +80,7 @@ def launched_workers(plan):
 
 def main() -> int:
     env = load_env(ROOT / "configs/server.yaml")
-    tuning = json.loads((ROOT / "results/stage4/tuning_summary.json").read_text())
+    tuning = json.loads((ROOT / "results/exp1_structure_gap/tuning_summary.json").read_text())
     base = [f"SET {k} = {v}" for k, v in tuning["configs"][tuning["best_config"]].items()]
     params = json.loads((ROOT / "results/stage8/estimator.json").read_text())["params"]
     cfg = json.loads((ROOT / "configs/stage11b_joint.json").read_text(encoding="utf-8"))
@@ -239,8 +239,8 @@ def main() -> int:
                           "delta": rec["delta_pct"], "gated": rec["gated_delta_pct"]},
                          ensure_ascii=False), flush=True)
 
-    (ROOT / "results/stage11b").mkdir(parents=True, exist_ok=True)
-    (ROOT / "results/stage11b/three_arm.json").write_text(
+    (ROOT / "results/exp4_joint_search").mkdir(parents=True, exist_ok=True)
+    (ROOT / "results/exp4_joint_search/three_arm.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return 0
 

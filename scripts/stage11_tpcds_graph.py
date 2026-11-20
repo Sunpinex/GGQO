@@ -84,7 +84,7 @@ def main() -> int:
         out["graphs"][name] = {"tables": tables,
                                "preds": {f"{k[0]},{k[1]}": v for k, v in preds.items()}}
         print(name, len(tables), "preds", len(preds), flush=True)
-    (ROOT / "results/stage11/tpcds_graphs.json").write_text(
+    (ROOT / "results/exp6_independent/tpcds_graphs.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return 0
 

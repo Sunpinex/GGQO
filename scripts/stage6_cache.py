@@ -32,7 +32,7 @@ def timed(env, prelude, sql):
 
 def main() -> int:
     env = load_env(ROOT / "configs" / "server.yaml")
-    tuned = json.loads((ROOT / "results/stage4/tuning_summary.json").read_text())
+    tuned = json.loads((ROOT / "results/exp1_structure_gap/tuning_summary.json").read_text())
     base = ["SET statement_timeout = '120s'",
             "SET max_parallel_workers_per_gather = 0"] + [
         f"SET {k} = {v}" for k, v in tuned["configs"][tuned["best_config"]].items()]
@@ -42,7 +42,7 @@ def main() -> int:
     off = timed(env, base + ["SET pg_strom.enable_gpucache = off"], SQL)
     factor = round(on["ms"] / off["ms"], 4) if on.get("ms") and off.get("ms") else None
     out = {"warm": warm, "cache_on": on, "cache_off": off, "factor": factor}
-    p = ROOT / "results" / "stage6" / "cache.json"
+    p = ROOT / "results" / "exp2_cost_model" / "cache.json"
     p.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(out, ensure_ascii=False))
     print("written", p)

@@ -18,9 +18,9 @@ from ggqo.config import load_env  # noqa: E402
 from ggqo.db import run_psql  # noqa: E402
 
 SRC = Path(__file__).resolve().parent.parent / "data" / "tpcds_queries"
-inv = json.loads((ROOT / "results/stage11/tpcds_inventory.json").read_text())
+inv = json.loads((ROOT / "results/exp6_independent/tpcds_inventory.json").read_text())
 used = {c["query"] for c in inv["cases"] if c["status"] == "simple"}
-graphs = json.loads((ROOT / "results/stage11/tpcds_graphs.json").read_text())["graphs"]
+graphs = json.loads((ROOT / "results/exp6_independent/tpcds_graphs.json").read_text())["graphs"]
 
 
 def connected(tables, preds):
@@ -69,7 +69,7 @@ def main() -> int:
         out["candidates"].append({"query": name, "tables": len(g["tables"]),
                                   "gpu_nodes": gpu})
     print(json.dumps(out, ensure_ascii=False, indent=1)[:1200])
-    (ROOT / "results/stage11/independent_candidates.json").write_text(
+    (ROOT / "results/exp6_independent/independent_candidates.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return 0
 

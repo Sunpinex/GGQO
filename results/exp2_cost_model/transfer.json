@@ -1,0 +1,49 @@
+{
+ "cases": {
+  "lineitem_supplier": {
+   "gpu": {
+    "ms": 101.284,
+    "bytes": 483328
+   },
+   "cpu": {
+    "ms": 2141.679,
+    "bytes": 0
+   }
+  },
+  "lineitem_part": {
+   "gpu": {
+    "ms": 213.554,
+    "bytes": 9604956
+   },
+   "cpu": {
+    "ms": 2796.732,
+    "bytes": 0
+   }
+  },
+  "lineitem_partssupp": {
+   "gpu": {
+    "ms": 412.606,
+    "bytes": 44805652
+   },
+   "cpu": {
+    "ms": 3411.623,
+    "bytes": 0
+   }
+  },
+  "lineitem_orders": {
+   "gpu": {
+    "ms": 653.198,
+    "bytes": 84001423
+   },
+   "cpu": {
+    "ms": 3254.096,
+    "bytes": 0
+   }
+  }
+ },
+ "fit": {
+  "startup_ms": 124.671,
+  "ms_per_mib": 6.6583,
+  "mib_per_ms": 0.15
+ }
+}

@@ -46,7 +46,7 @@ def predict(W, X):
 
 
 def main() -> int:
-    data = json.loads((ROOT / "results/stage10/direction_labels_v2.json").read_text())
+    data = json.loads((ROOT / "results/exp5_direction/direction_labels_v2.json").read_text())
     rows = []
     for case in data["cases"]:
         base = case["base_ms"]
@@ -111,7 +111,7 @@ def main() -> int:
         "random_same": round(float(np.mean([f["random"]["same"] for f in out["folds"]])), 3),
     }
     print(json.dumps(out["summary"], ensure_ascii=False))
-    (ROOT / "results/stage10/active_sampling.json").write_text(
+    (ROOT / "results/exp5_direction/active_sampling.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return 0
 

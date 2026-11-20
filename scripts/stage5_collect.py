@@ -92,7 +92,7 @@ def configs_for(n: int, qid: str) -> dict:
 
 def main() -> int:
     env = load_env(ROOT / "configs" / "server.yaml")
-    tuned = json.loads((ROOT / "results/stage4/tuning_summary.json").read_text())
+    tuned = json.loads((ROOT / "results/exp1_structure_gap/tuning_summary.json").read_text())
     tuned_gucs = tuned["configs"][tuned["best_config"]]
     base = ["SET statement_timeout = '60s'",
             "SET pg_strom.explain_developer_mode = on"] + [
@@ -100,6 +100,7 @@ def main() -> int:
 
     run_id = new_run_id()
     out = ROOT / "results" / "stage5" / "labels_full_v3.jsonl"
+    out.parent.mkdir(parents=True, exist_ok=True)
     rng = random.Random(20261118)
     records, problems = [], []
     started = time.time()

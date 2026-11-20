@@ -71,7 +71,7 @@ class ProcSampler:
 
 def main() -> int:
     env = load_env(ROOT / "configs" / "server.yaml")
-    tuned = json.loads((ROOT / "results/stage4/tuning_summary.json").read_text())
+    tuned = json.loads((ROOT / "results/exp1_structure_gap/tuning_summary.json").read_text())
     prelude = ["SET statement_timeout = '120s'",
                "SET max_parallel_workers_per_gather = 0"] + [
         f"SET {k} = {v}" for k, v in tuned["configs"][tuned["best_config"]].items()]
@@ -94,7 +94,7 @@ def main() -> int:
         out[name] = runs
         print(name, runs, flush=True)
 
-    p = ROOT / "results" / "stage6" / "peak_memory.json"
+    p = ROOT / "results" / "exp2_cost_model" / "peak_memory.json"
     p.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print("written", p)
     return 0

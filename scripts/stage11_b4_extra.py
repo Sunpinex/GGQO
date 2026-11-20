@@ -29,7 +29,7 @@ REPS = 2
 
 def main() -> int:
     env = load_env(ROOT / "configs/server.yaml")
-    extra = json.loads((ROOT / "results/stage11/tpcds_extra.json").read_text())
+    extra = json.loads((ROOT / "results/exp6_independent/tpcds_extra.json").read_text())
     names = [c["query"] for c in extra]
     out = {"cases": []}
     for name in names:
@@ -90,9 +90,9 @@ def main() -> int:
                "result_equal": (n0 == n1 and h0 == h1)}
         out["cases"].append(rec)
         print(json.dumps(rec, ensure_ascii=False), flush=True)
-        (ROOT / "results/stage11/tpcds_b4_extra.json").write_text(
+        (ROOT / "results/exp6_independent/tpcds_b4_extra.json").write_text(
             json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    (ROOT / "results/stage11/tpcds_b4_extra.json").write_text(
+    (ROOT / "results/exp6_independent/tpcds_b4_extra.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return 0
 

@@ -1,0 +1,40 @@
+{
+ "tables": {
+  "partsupp": {
+   "cpu": {
+    "asymptote": 6.8,
+    "rate": 0.08,
+    "mse": 0.021468
+   },
+   "gpu": {
+    "asymptote": 2.6,
+    "rate": 0.02,
+    "mse": 0.032533
+   }
+  },
+  "orders": {
+   "cpu": {
+    "asymptote": 8.0,
+    "rate": 0.1,
+    "mse": 0.138864
+   },
+   "gpu": {
+    "asymptote": 0.0,
+    "rate": 0.02,
+    "mse": 0.030121
+   }
+  },
+  "lineitem": {
+   "cpu": {
+    "asymptote": 8.0,
+    "rate": 0.06,
+    "mse": 0.050481
+   },
+   "gpu": {
+    "asymptote": 0.7,
+    "rate": 0.02,
+    "mse": 0.005807
+   }
+  }
+ }
+}

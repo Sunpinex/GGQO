@@ -41,7 +41,7 @@ def main() -> int:
     base = mem_info(env)
     print("base", base, flush=True)
 
-    tuned = json.loads((ROOT / "results/stage4/tuning_summary.json").read_text())
+    tuned = json.loads((ROOT / "results/exp1_structure_gap/tuning_summary.json").read_text())
     prelude = ["SET statement_timeout = '120s'", "SET max_parallel_workers_per_gather = 0"] + [
         f"SET {k} = {v}" for k, v in tuned["configs"][tuned["best_config"]].items()]
 
@@ -77,7 +77,7 @@ def main() -> int:
                                             if "GGQO_PINNED" in l][:3]}
     out["pinned"] = pinned
 
-    p = ROOT / "results" / "stage6" / "peak_sampled.json"
+    p = ROOT / "results" / "exp2_cost_model" / "peak_sampled.json"
     p.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(out, ensure_ascii=False, indent=1))
     print("written", p)

@@ -84,7 +84,7 @@ def main() -> int:
     wts = np.array([max(1.0, r["left_card"] * r["right_card"] ** 0.5) for r in recs])
     w_cv, *_ = np.linalg.lstsq(X * wts[:, None], y * wts, rcond=None)
 
-    labels = json.loads((ROOT / "results/stage10/direction_labels_v2.json").read_text())
+    labels = json.loads((ROOT / "results/exp5_direction/direction_labels_v2.json").read_text())
     pairs = []
     for case in labels["cases"]:
         q = case["query"]
@@ -192,7 +192,7 @@ def main() -> int:
                           if m["value_err"] else None)}
     out["training_ms"] = round((time.monotonic() - t0) * 1000, 1)
     print(json.dumps(out, ensure_ascii=False, indent=1))
-    (ROOT / "results/stage10/four_systems.json").write_text(
+    (ROOT / "results/exp5_direction/four_systems.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return 0
 

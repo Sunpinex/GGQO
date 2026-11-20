@@ -15,7 +15,7 @@ PRED_PCT = 20.0
 
 
 def main() -> int:
-    data = json.loads((ROOT / "results/stage10/direction_labels_v2.json").read_text())
+    data = json.loads((ROOT / "results/exp5_direction/direction_labels_v2.json").read_text())
     out = {"near_pct": NEAR_PCT, "pred_pct": PRED_PCT, "cases": [], "summary": {}}
     amb, multi = [], []
     for case in data["cases"]:
@@ -43,7 +43,7 @@ def main() -> int:
                       "queries": len(data["cases"])}
     print(json.dumps({"summary": out["summary"],
                       "ambiguous": amb, "multi": multi}, ensure_ascii=False, indent=1))
-    (ROOT / "results/stage10/separation.json").write_text(
+    (ROOT / "results/exp5_direction/separation.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return 0
 

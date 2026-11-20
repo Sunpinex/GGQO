@@ -16,8 +16,8 @@ from ggqo import costmodel as cm  # noqa: E402
 
 
 def main() -> int:
-    micro = json.loads((ROOT / "results/stage6/microbench.json").read_text())
-    transfer = json.loads((ROOT / "results/stage6/transfer.json").read_text())
+    micro = json.loads((ROOT / "results/exp2_cost_model/microbench.json").read_text())
+    transfer = json.loads((ROOT / "results/exp2_cost_model/transfer.json").read_text())
     out = {"scan": {}, "join": {}, "checks": {}}
 
     scan_rows = [(v["rows"], v["gpu"]["ms"]) for v in micro["tables"].values()
@@ -67,7 +67,7 @@ def main() -> int:
     out["checks"]["break_even_rows"] = int(hi)
     out["checks"]["break_even_continuity"] = abs(cm.scan_ms("gpu", hi) - cm.scan_ms("cpu", hi)) < 0.01
 
-    p = ROOT / "results" / "stage6" / "residual.json"
+    p = ROOT / "results" / "exp2_cost_model" / "residual.json"
     p.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(out, ensure_ascii=False, indent=1))
     print("written", p)

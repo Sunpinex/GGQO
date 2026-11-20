@@ -71,7 +71,7 @@ def measure(env, sql, stmts):
 
 def main() -> int:
     env = load_env(ROOT / "configs" / "server.yaml")
-    tuning = json.loads((ROOT / "results/stage4/tuning_summary.json").read_text())
+    tuning = json.loads((ROOT / "results/exp1_structure_gap/tuning_summary.json").read_text())
     base = [f"SET {k} = {v}" for k, v in tuning["configs"][tuning["best_config"]].items()]
     params = json.loads((ROOT / "results/stage8/estimator.json").read_text())["params"]
     out = {"version": "stage10-labels-v2", "reps": REPS + 1,
@@ -145,7 +145,7 @@ def main() -> int:
                 pairs.append({"block": name, "error": str(exc)[:120]})
         out["cases"].append({"query": q, "base_ms": base_ms, "pairs": pairs})
         print(json.dumps(out["cases"][-1], ensure_ascii=False), flush=True)
-    p = ROOT / "results/stage10"
+    p = ROOT / "results/exp5_direction"
     p.mkdir(parents=True, exist_ok=True)
     (p / "direction_labels_v2.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

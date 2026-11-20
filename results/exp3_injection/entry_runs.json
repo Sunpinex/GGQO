@@ -1,0 +1,640 @@
+{
+ "model_version": "stage7-2026-11-17",
+ "reps": 3,
+ "runs": [
+  {
+   "query": 1,
+   "tables": [
+    "lineitem"
+   ],
+   "max_rel_rows": 6,
+   "workers": 0,
+   "native": {
+    "ms": 126.7,
+    "cost": 131226.37,
+    "gpu_nodes": 1,
+    "workers": 0,
+    "nodes": {
+     "Custom Scan": 1
+    }
+   },
+   "model": {
+    "ms": 126.7,
+    "cost": 40311.49,
+    "gpu_nodes": 1,
+    "workers": 0,
+    "nodes": {
+     "Custom Scan": 1
+    }
+   },
+   "delta_pct": 0.0,
+   "plan_changed": false
+  },
+  {
+   "query": 3,
+   "tables": [
+    "customer",
+    "orders",
+    "lineitem"
+   ],
+   "max_rel_rows": 322290,
+   "workers": 2,
+   "native": {
+    "ms": 231.4,
+    "cost": 149248.17,
+    "gpu_nodes": 3,
+    "workers": 2,
+    "nodes": {
+     "Sort": 1,
+     "Gather": 1,
+     "Custom Scan": 3
+    }
+   },
+   "model": {
+    "ms": 635.5,
+    "cost": 97585.11,
+    "gpu_nodes": 3,
+    "workers": 0,
+    "nodes": {
+     "Sort": 1,
+     "Custom Scan": 3
+    }
+   },
+   "delta_pct": 174.63,
+   "plan_changed": false
+  },
+  {
+   "query": 4,
+   "tables": [
+    "orders",
+    "lineitem"
+   ],
+   "max_rel_rows": 2000208,
+   "workers": 2,
+   "native": {
+    "ms": 697.9,
+    "cost": 123764.15,
+    "gpu_nodes": 2,
+    "workers": 2,
+    "nodes": {
+     "Aggregate": 2,
+     "Gather Merge": 1,
+     "Sort": 1,
+     "Hash Join": 1,
+     "Custom Scan": 2,
+     "Hash": 1
+    }
+   },
+   "model": {
+    "ms": 1593.9,
+    "cost": 56742.12,
+    "gpu_nodes": 2,
+    "workers": 0,
+    "nodes": {
+     "Sort": 1,
+     "Aggregate": 1,
+     "Hash Join": 1,
+     "Custom Scan": 2,
+     "Hash": 1
+    }
+   },
+   "delta_pct": 128.39,
+   "plan_changed": false
+  },
+  {
+   "query": 5,
+   "tables": [
+    "supplier",
+    "customer",
+    "orders",
+    "lineitem",
+    "nation",
+    "region"
+   ],
+   "max_rel_rows": 10000,
+   "workers": 0,
+   "native": {
+    "ms": 273.2,
+    "cost": 149436.53,
+    "gpu_nodes": 3,
+    "workers": 0,
+    "nodes": {
+     "Sort": 2,
+     "Aggregate": 1,
+     "Custom Scan": 3,
+     "Hash Join": 1,
+     "Seq Scan": 3,
+     "Hash": 1
+    }
+   },
+   "model": {
+    "ms": 367.9,
+    "cost": 37731.14,
+    "gpu_nodes": 2,
+    "workers": 0,
+    "nodes": {
+     "Sort": 2,
+     "Aggregate": 1,
+     "Custom Scan": 2,
+     "Seq Scan": 4,
+     "Hash Join": 3,
+     "Hash": 3
+    }
+   },
+   "delta_pct": 34.66,
+   "plan_changed": true
+  },
+  {
+   "query": 6,
+   "tables": [
+    "lineitem"
+   ],
+   "max_rel_rows": 1,
+   "workers": 0,
+   "native": {
+    "ms": 134.0,
+    "cost": 120368.87,
+    "gpu_nodes": 1,
+    "workers": 0,
+    "nodes": {
+     "Aggregate": 1,
+     "Custom Scan": 1
+    }
+   },
+   "model": {
+    "ms": 126.1,
+    "cost": 3055.69,
+    "gpu_nodes": 1,
+    "workers": 0,
+    "nodes": {
+     "Aggregate": 1,
+     "Custom Scan": 1
+    }
+   },
+   "delta_pct": -5.9,
+   "plan_changed": false
+  },
+  {
+   "query": 7,
+   "tables": [
+    "nation",
+    "supplier",
+    "lineitem",
+    "orders",
+    "customer"
+   ],
+   "max_rel_rows": 17647,
+   "workers": 0,
+   "native": {
+    "ms": 291.1,
+    "cost": 150348.03,
+    "gpu_nodes": 4,
+    "workers": 0,
+    "nodes": {
+     "Aggregate": 1,
+     "Sort": 1,
+     "Custom Scan": 4,
+     "Seq Scan": 2
+    }
+   },
+   "model": {
+    "ms": 843.4,
+    "cost": 52180.36,
+    "gpu_nodes": 2,
+    "workers": 0,
+    "nodes": {
+     "Aggregate": 1,
+     "Sort": 1,
+     "Custom Scan": 2,
+     "Hash Join": 3,
+     "Hash": 3,
+     "Seq Scan": 4
+    }
+   },
+   "delta_pct": 189.73,
+   "plan_changed": true
+  },
+  {
+   "query": 8,
+   "tables": [
+    "nation",
+    "part",
+    "supplier",
+    "lineitem",
+    "orders",
+    "customer",
+    "region"
+   ],
+   "max_rel_rows": 2657,
+   "workers": 0,
+   "native": {
+    "ms": 364.5,
+    "cost": 153737.96,
+    "gpu_nodes": 5,
+    "workers": 0,
+    "nodes": {
+     "Custom Scan": 5,
+     "Hash Join": 1,
+     "Seq Scan": 3,
+     "Hash": 1
+    }
+   },
+   "model": {
+    "ms": 362.6,
+    "cost": 41523.72,
+    "gpu_nodes": 3,
+    "workers": 0,
+    "nodes": {
+     "Aggregate": 1,
+     "Sort": 1,
+     "Custom Scan": 3,
+     "Seq Scan": 5,
+     "Hash Join": 3,
+     "Hash": 3
+    }
+   },
+   "delta_pct": -0.52,
+   "plan_changed": true
+  },
+  {
+   "query": 9,
+   "tables": [
+    "nation",
+    "part",
+    "supplier",
+    "lineitem",
+    "partsupp",
+    "orders"
+   ],
+   "max_rel_rows": 40404,
+   "workers": 0,
+   "native": {
+    "ms": 1541.1,
+    "cost": 170751.02,
+    "gpu_nodes": 4,
+    "workers": 0,
+    "nodes": {
+     "Aggregate": 1,
+     "Sort": 1,
+     "Hash Join": 1,
+     "Custom Scan": 4,
+     "Seq Scan": 2,
+     "Hash": 1
+    }
+   },
+   "model": {
+    "ms": 1844.0,
+    "cost": 83115.72,
+    "gpu_nodes": 4,
+    "workers": 0,
+    "nodes": {
+     "Aggregate": 1,
+     "Sort": 1,
+     "Custom Scan": 4,
+     "Seq Scan": 2
+    }
+   },
+   "delta_pct": 19.65,
+   "plan_changed": false
+  },
+  {
+   "query": 10,
+   "tables": [
+    "customer",
+    "orders",
+    "lineitem",
+    "nation"
+   ],
+   "max_rel_rows": 54393,
+   "workers": 0,
+   "native": {
+    "ms": 575.3,
+    "cost": 155239.28,
+    "gpu_nodes": 3,
+    "workers": 0,
+    "nodes": {
+     "Limit": 1,
+     "Sort": 1,
+     "Custom Scan": 3,
+     "Seq Scan": 1
+    }
+   },
+   "model": {
+    "ms": 1500.6,
+    "cost": 49030.57,
+    "gpu_nodes": 2,
+    "workers": 0,
+    "nodes": {
+     "Limit": 1,
+     "Sort": 2,
+     "Aggregate": 1,
+     "Hash Join": 3,
+     "Custom Scan": 2,
+     "Hash": 3,
+     "Seq Scan": 2
+    }
+   },
+   "delta_pct": 160.84,
+   "plan_changed": true
+  },
+  {
+   "query": 11,
+   "tables": [
+    "part",
+    "partsupp",
+    "supplier",
+    "nation"
+   ],
+   "max_rel_rows": 4686,
+   "workers": 0,
+   "native": {
+    "ms": 395.0,
+    "cost": 36799.04,
+    "gpu_nodes": 4,
+    "workers": 0,
+    "nodes": {
+     "Sort": 1,
+     "Aggregate": 2,
+     "Custom Scan": 4,
+     "Seq Scan": 2
+    }
+   },
+   "model": {
+    "ms": 300.2,
+    "cost": 54089.7,
+    "gpu_nodes": 2,
+    "workers": 0,
+    "nodes": {
+     "Sort": 1,
+     "Aggregate": 2,
+     "Custom Scan": 2,
+     "Hash Join": 2,
+     "Seq Scan": 4,
+     "Hash": 2
+    }
+   },
+   "delta_pct": -24.0,
+   "plan_changed": true
+  },
+  {
+   "query": 12,
+   "tables": [
+    "orders",
+    "lineitem"
+   ],
+   "max_rel_rows": 29006,
+   "workers": 0,
+   "native": {
+    "ms": 256.1,
+    "cost": 148798.44,
+    "gpu_nodes": 2,
+    "workers": 0,
+    "nodes": {
+     "Custom Scan": 2
+    }
+   },
+   "model": {
+    "ms": 266.0,
+    "cost": 31180.1,
+    "gpu_nodes": 2,
+    "workers": 0,
+    "nodes": {
+     "Custom Scan": 2
+    }
+   },
+   "delta_pct": 3.87,
+   "plan_changed": false
+  },
+  {
+   "query": 13,
+   "tables": [
+    "customer",
+    "orders"
+   ],
+   "max_rel_rows": 150000,
+   "workers": 0,
+   "native": {
+    "ms": 1069.2,
+    "cost": 55565.42,
+    "gpu_nodes": 2,
+    "workers": 0,
+    "nodes": {
+     "Sort": 1,
+     "Aggregate": 1,
+     "Custom Scan": 2
+    }
+   },
+   "model": {
+    "ms": 989.8,
+    "cost": 46503.52,
+    "gpu_nodes": 2,
+    "workers": 0,
+    "nodes": {
+     "Sort": 1,
+     "Aggregate": 1,
+     "Custom Scan": 2
+    }
+   },
+   "delta_pct": -7.43,
+   "plan_changed": false
+  },
+  {
+   "query": 14,
+   "tables": [
+    "lineitem",
+    "part"
+   ],
+   "max_rel_rows": 80483,
+   "workers": 0,
+   "native": {
+    "ms": 184.3,
+    "cost": 124512.46,
+    "gpu_nodes": 2,
+    "workers": 0,
+    "nodes": {
+     "Aggregate": 1,
+     "Custom Scan": 2
+    }
+   },
+   "model": {
+    "ms": 177.6,
+    "cost": 17348.2,
+    "gpu_nodes": 1,
+    "workers": 0,
+    "nodes": {
+     "Aggregate": 1,
+     "Hash Join": 1,
+     "Custom Scan": 1,
+     "Hash": 1,
+     "Seq Scan": 1
+    }
+   },
+   "delta_pct": -3.64,
+   "plan_changed": true
+  },
+  {
+   "query": 15,
+   "tables": [
+    "supplier",
+    "lineitem"
+   ],
+   "max_rel_rows": 10008,
+   "workers": 0,
+   "native": {
+    "ms": 153.6,
+    "cost": 118802.97,
+    "gpu_nodes": 2,
+    "workers": 0,
+    "nodes": {
+     "Sort": 1,
+     "Custom Scan": 2,
+     "Aggregate": 1,
+     "CTE Scan": 2
+    }
+   },
+   "model": {
+    "ms": 153.2,
+    "cost": 5083.49,
+    "gpu_nodes": 1,
+    "workers": 0,
+    "nodes": {
+     "Sort": 1,
+     "Custom Scan": 1,
+     "Aggregate": 1,
+     "CTE Scan": 2,
+     "Hash Join": 1,
+     "Seq Scan": 1,
+     "Hash": 1
+    }
+   },
+   "delta_pct": -0.26,
+   "plan_changed": true
+  },
+  {
+   "query": 16,
+   "tables": [
+    "part",
+    "supplier",
+    "partsupp",
+    "customer"
+   ],
+   "max_rel_rows": 400000,
+   "workers": 2,
+   "native": {
+    "ms": 438.2,
+    "cost": 37016.03,
+    "gpu_nodes": 1,
+    "workers": 2,
+    "nodes": {
+     "Sort": 2,
+     "Aggregate": 1,
+     "Gather Merge": 1,
+     "Hash Join": 1,
+     "Seq Scan": 2,
+     "Hash": 1,
+     "Custom Scan": 1
+    }
+   },
+   "model": {
+    "ms": 359.7,
+    "cost": 36971.74,
+    "gpu_nodes": 1,
+    "workers": 2,
+    "nodes": {
+     "Sort": 2,
+     "Aggregate": 1,
+     "Gather Merge": 1,
+     "Hash Join": 1,
+     "Seq Scan": 2,
+     "Hash": 1,
+     "Custom Scan": 1
+    }
+   },
+   "delta_pct": -17.91,
+   "plan_changed": false
+  },
+  {
+   "query": 19,
+   "tables": [
+    "lineitem",
+    "part"
+   ],
+   "max_rel_rows": 490,
+   "workers": 0,
+   "native": {
+    "ms": 144.5,
+    "cost": 128134.51,
+    "gpu_nodes": 2,
+    "workers": 0,
+    "nodes": {
+     "Aggregate": 1,
+     "Custom Scan": 2
+    }
+   },
+   "model": {
+    "ms": 132.6,
+    "cost": 5065.0,
+    "gpu_nodes": 2,
+    "workers": 0,
+    "nodes": {
+     "Aggregate": 1,
+     "Hash Join": 1,
+     "Custom Scan": 2,
+     "Hash": 1
+    }
+   },
+   "delta_pct": -8.24,
+   "plan_changed": false
+  },
+  {
+   "query": 22,
+   "tables": [
+    "customer",
+    "orders"
+   ],
+   "max_rel_rows": 1500000,
+   "workers": 2,
+   "native": {
+    "ms": 308.7,
+    "cost": 43868.07,
+    "gpu_nodes": 2,
+    "workers": 2,
+    "nodes": {
+     "Aggregate": 4,
+     "Gather": 1,
+     "Custom Scan": 2,
+     "Gather Merge": 1,
+     "Sort": 1,
+     "Hash Join": 1,
+     "Seq Scan": 1,
+     "Hash": 1
+    }
+   },
+   "model": {
+    "ms": 388.3,
+    "cost": 40222.39,
+    "gpu_nodes": 2,
+    "workers": 2,
+    "nodes": {
+     "Aggregate": 3,
+     "Custom Scan": 2,
+     "Gather Merge": 1,
+     "Sort": 1,
+     "Hash Join": 1,
+     "Seq Scan": 1,
+     "Hash": 1
+    }
+   },
+   "delta_pct": 25.79,
+   "plan_changed": false
+  }
+ ],
+ "summary": {
+  "n": 17,
+  "compared": 17,
+  "fallback": 0,
+  "fallback_rate": 0.0,
+  "median_delta_pct": 0.0,
+  "plan_changed": 7
+ }
+}

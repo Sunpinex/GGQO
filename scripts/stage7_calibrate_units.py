@@ -43,7 +43,7 @@ def main() -> int:
            "median_ms_per_cost": round(statistics.median(ks), 6),
            "mean_ms_per_cost": round(statistics.mean(ks), 6)}
     print(json.dumps(out, ensure_ascii=False, indent=1))
-    p = ROOT / "results" / "stage7"
+    p = ROOT / "results" / "exp3_injection"
     p.mkdir(parents=True, exist_ok=True)
     (p / "units.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n",
                                   encoding="utf-8")

@@ -23,7 +23,7 @@ def rewrite(sql):
 
 def main() -> int:
     env = load_env(ROOT / "configs" / "server.yaml")
-    inv = json.loads((ROOT / "results/stage11/tpcds_inventory.json").read_text())
+    inv = json.loads((ROOT / "results/exp6_independent/tpcds_inventory.json").read_text())
     simple = [c["query"] for c in inv["cases"] if c["status"] == "simple"]
     colmap = {}
     def cols(t):
@@ -50,7 +50,7 @@ def main() -> int:
             explain = False
         out.append({"query": name, "tables": tables, "explain": explain})
     print(json.dumps(out, ensure_ascii=False))
-    (ROOT / "results/stage11/tpcds_diag.json").write_text(
+    (ROOT / "results/exp6_independent/tpcds_diag.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return 0
 

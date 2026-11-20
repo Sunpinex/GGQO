@@ -59,7 +59,7 @@ def cliffs_delta(a, b):
 
 
 def main() -> int:
-    data = json.loads((ROOT / "results/stage11/tpcds_eval_improved.json").read_text())
+    data = json.loads((ROOT / "results/exp8_summary/tpcds_eval_improved.json").read_text())
     rows = []
     for c in data["cases"]:
         if c.get("delta_pct") is None:
@@ -90,7 +90,7 @@ def main() -> int:
            "sources": dict(Counter(r["source"] for r in rows)),
            "rows": rows}
     print(json.dumps({k: v for k, v in out.items() if k != "rows"}, ensure_ascii=False))
-    (ROOT / "results/stage11/improved_stats.json").write_text(
+    (ROOT / "results/exp8_summary/improved_stats.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return 0
 

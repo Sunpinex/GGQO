@@ -82,7 +82,7 @@ def paired(env, sql, native_stmts, cand_stmts):
 
 def main() -> int:
     env = load_env(ROOT / "configs/server.yaml")
-    tuning = json.loads((ROOT / "results/stage4/tuning_summary.json").read_text())
+    tuning = json.loads((ROOT / "results/exp1_structure_gap/tuning_summary.json").read_text())
     base = [f"SET {k} = {v}" for k, v in tuning["configs"][tuning["best_config"]].items()]
     params = json.loads((ROOT / "results/stage8/estimator.json").read_text())["params"]
     out = {"baselines": ["B4", "stage9_joint"], "pairs": PAIRS, "cases": []}
@@ -174,8 +174,8 @@ def main() -> int:
                           "joint_delta": rec["stage9_joint"]["delta_pct"]},
                          ensure_ascii=False), flush=True)
 
-    (ROOT / "results/stage11b").mkdir(parents=True, exist_ok=True)
-    (ROOT / "results/stage11b/paired_baselines.json").write_text(
+    (ROOT / "results/exp4_joint_search").mkdir(parents=True, exist_ok=True)
+    (ROOT / "results/exp4_joint_search/paired_baselines.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return 0
 

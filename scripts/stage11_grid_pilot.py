@@ -34,7 +34,7 @@ def run(env, sql, stmts):
 
 def main() -> int:
     env = load_env(ROOT / "configs/server.yaml")
-    data = json.loads((ROOT / "results/stage11/tpcds_eval_independent.json").read_text())
+    data = json.loads((ROOT / "results/exp6_independent/tpcds_eval_independent.json").read_text())
     cases = [c for c in data["cases"]
              if c.get("native_ms") and c["native_ms"] < 300 and c.get("delta_pct") is not None]
     cases = cases[:PILOT]
@@ -81,7 +81,7 @@ def main() -> int:
             rec["grid_vs_b4_pct"] = round((rec["best_grid_ms"] / rec["best_b4_ms"] - 1) * 100, 2)
         out["cases"].append(rec)
         print(json.dumps(rec, ensure_ascii=False), flush=True)
-        (ROOT / "results/stage11/grid_pilot.json").write_text(
+        (ROOT / "results/exp7_grid/grid_pilot.json").write_text(
             json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     gains = [c["grid_vs_b4_pct"] for c in out["cases"] if c.get("grid_vs_b4_pct") is not None]
     if gains:
@@ -89,7 +89,7 @@ def main() -> int:
                    "wins": sum(1 for g in gains if g < 0)}
         print(json.dumps(summary, ensure_ascii=False))
         out["summary"] = summary
-        (ROOT / "results/stage11/grid_pilot.json").write_text(
+        (ROOT / "results/exp7_grid/grid_pilot.json").write_text(
             json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return 0
 

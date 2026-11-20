@@ -1,0 +1,517 @@
+{
+ "total": 101,
+ "cases": [
+  {
+   "query": "query1",
+   "status": "rejected",
+   "reason": "公共表表达式"
+  },
+  {
+   "query": "query10",
+   "status": "rejected",
+   "reason": "子查询"
+  },
+  {
+   "query": "query11",
+   "status": "rejected",
+   "reason": "公共表表达式"
+  },
+  {
+   "query": "query12",
+   "status": "simple",
+   "reason": "简单连接"
+  },
+  {
+   "query": "query12_ansi",
+   "status": "simple",
+   "reason": "简单连接"
+  },
+  {
+   "query": "query12_pg",
+   "status": "simple",
+   "reason": "简单连接"
+  },
+  {
+   "query": "query13",
+   "status": "simple",
+   "reason": "简单连接"
+  },
+  {
+   "query": "query14",
+   "status": "rejected",
+   "reason": "公共表表达式"
+  },
+  {
+   "query": "query15",
+   "status": "simple",
+   "reason": "简单连接"
+  },
+  {
+   "query": "query16",
+   "status": "rejected",
+   "reason": "子查询"
+  },
+  {
+   "query": "query17",
+   "status": "simple",
+   "reason": "简单连接"
+  },
+  {
+   "query": "query18",
+   "status": "simple",
+   "reason": "简单连接"
+  },
+  {
+   "query": "query19",
+   "status": "simple",
+   "reason": "简单连接"
+  },
+  {
+   "query": "query2",
+   "status": "rejected",
+   "reason": "公共表表达式"
+  },
+  {
+   "query": "query20",
+   "status": "simple",
+   "reason": "简单连接"
+  },
+  {
+   "query": "query21",
+   "status": "rejected",
+   "reason": "子查询"
+  },
+  {
+   "query": "query22",
+   "status": "simple",
+   "reason": "简单连接"
+  },
+  {
+   "query": "query23",
+   "status": "rejected",
+   "reason": "公共表表达式"
+  },
+  {
+   "query": "query24",
+   "status": "rejected",
+   "reason": "公共表表达式"
+  },
+  {
+   "query": "query25",
+   "status": "simple",
+   "reason": "简单连接"
+  },
+  {
+   "query": "query26",
+   "status": "simple",
+   "reason": "简单连接"
+  },
+  {
+   "query": "query27",
+   "status": "simple",
+   "reason": "简单连接"
+  },
+  {
+   "query": "query28",
+   "status": "rejected",
+   "reason": "子查询"
+  },
+  {
+   "query": "query29",
+   "status": "simple",
+   "reason": "简单连接"
+  },
+  {
+   "query": "query3",
+   "status": "simple",
+   "reason": "简单连接"
+  },
+  {
+   "query": "query30",
+   "status": "rejected",
+   "reason": "公共表表达式"
+  },
+  {
+   "query": "query31",
+   "status": "rejected",
+   "reason": "公共表表达式"
+  },
+  {
+   "query": "query32",
+   "status": "rejected",
+   "reason": "子查询"
+  },
+  {
+   "query": "query33",
+   "status": "rejected",
+   "reason": "公共表表达式"
+  },
+  {
+   "query": "query34",
+   "status": "rejected",
+   "reason": "子查询"
+  },
+  {
+   "query": "query35",
+   "status": "rejected",
+   "reason": "子查询"
+  },
+  {
+   "query": "query36",
+   "status": "simple",
+   "reason": "简单连接"
+  },
+  {
+   "query": "query37",
+   "status": "simple",
+   "reason": "简单连接"
+  },
+  {
+   "query": "query38",
+   "status": "rejected",
+   "reason": "子查询"
+  },
+  {
+   "query": "query39",
+   "status": "rejected",
+   "reason": "公共表表达式"
+  },
+  {
+   "query": "query4",
+   "status": "rejected",
+   "reason": "公共表表达式"
+  },
+  {
+   "query": "query40",
+   "status": "rejected",
+   "reason": "外连接"
+  },
+  {
+   "query": "query41",
+   "status": "rejected",
+   "reason": "子查询"
+  },
+  {
+   "query": "query42",
+   "status": "simple",
+   "reason": "简单连接"
+  },
+  {
+   "query": "query43",
+   "status": "simple",
+   "reason": "简单连接"
+  },
+  {
+   "query": "query44",
+   "status": "rejected",
+   "reason": "子查询"
+  },
+  {
+   "query": "query45",
+   "status": "rejected",
+   "reason": "子查询"
+  },
+  {
+   "query": "query46",
+   "status": "rejected",
+   "reason": "子查询"
+  },
+  {
+   "query": "query47",
+   "status": "rejected",
+   "reason": "公共表表达式"
+  },
+  {
+   "query": "query48",
+   "status": "simple",
+   "reason": "简单连接"
+  },
+  {
+   "query": "query49",
+   "status": "rejected",
+   "reason": "子查询"
+  },
+  {
+   "query": "query5",
+   "status": "rejected",
+   "reason": "公共表表达式"
+  },
+  {
+   "query": "query50",
+   "status": "simple",
+   "reason": "简单连接"
+  },
+  {
+   "query": "query51",
+   "status": "rejected",
+   "reason": "公共表表达式"
+  },
+  {
+   "query": "query52",
+   "status": "simple",
+   "reason": "简单连接"
+  },
+  {
+   "query": "query53",
+   "status": "rejected",
+   "reason": "子查询"
+  },
+  {
+   "query": "query54",
+   "status": "rejected",
+   "reason": "公共表表达式"
+  },
+  {
+   "query": "query55",
+   "status": "simple",
+   "reason": "简单连接"
+  },
+  {
+   "query": "query56",
+   "status": "rejected",
+   "reason": "公共表表达式"
+  },
+  {
+   "query": "query57",
+   "status": "rejected",
+   "reason": "公共表表达式"
+  },
+  {
+   "query": "query58",
+   "status": "rejected",
+   "reason": "公共表表达式"
+  },
+  {
+   "query": "query59",
+   "status": "rejected",
+   "reason": "公共表表达式"
+  },
+  {
+   "query": "query6",
+   "status": "rejected",
+   "reason": "子查询"
+  },
+  {
+   "query": "query60",
+   "status": "rejected",
+   "reason": "公共表表达式"
+  },
+  {
+   "query": "query61",
+   "status": "rejected",
+   "reason": "子查询"
+  },
+  {
+   "query": "query62",
+   "status": "simple",
+   "reason": "简单连接"
+  },
+  {
+   "query": "query63",
+   "status": "rejected",
+   "reason": "子查询"
+  },
+  {
+   "query": "query64",
+   "status": "rejected",
+   "reason": "公共表表达式"
+  },
+  {
+   "query": "query65",
+   "status": "rejected",
+   "reason": "子查询"
+  },
+  {
+   "query": "query66",
+   "status": "rejected",
+   "reason": "子查询"
+  },
+  {
+   "query": "query67",
+   "status": "rejected",
+   "reason": "子查询"
+  },
+  {
+   "query": "query68",
+   "status": "rejected",
+   "reason": "子查询"
+  },
+  {
+   "query": "query69",
+   "status": "rejected",
+   "reason": "子查询"
+  },
+  {
+   "query": "query7",
+   "status": "simple",
+   "reason": "简单连接"
+  },
+  {
+   "query": "query70",
+   "status": "rejected",
+   "reason": "子查询"
+  },
+  {
+   "query": "query71",
+   "status": "rejected",
+   "reason": "子查询"
+  },
+  {
+   "query": "query72",
+   "status": "rejected",
+   "reason": "外连接"
+  },
+  {
+   "query": "query73",
+   "status": "rejected",
+   "reason": "子查询"
+  },
+  {
+   "query": "query74",
+   "status": "rejected",
+   "reason": "公共表表达式"
+  },
+  {
+   "query": "query75",
+   "status": "rejected",
+   "reason": "公共表表达式"
+  },
+  {
+   "query": "query76",
+   "status": "rejected",
+   "reason": "子查询"
+  },
+  {
+   "query": "query77",
+   "status": "rejected",
+   "reason": "公共表表达式"
+  },
+  {
+   "query": "query78",
+   "status": "rejected",
+   "reason": "公共表表达式"
+  },
+  {
+   "query": "query79",
+   "status": "rejected",
+   "reason": "子查询"
+  },
+  {
+   "query": "query8",
+   "status": "rejected",
+   "reason": "子查询"
+  },
+  {
+   "query": "query80",
+   "status": "rejected",
+   "reason": "公共表表达式"
+  },
+  {
+   "query": "query81",
+   "status": "rejected",
+   "reason": "公共表表达式"
+  },
+  {
+   "query": "query82",
+   "status": "simple",
+   "reason": "简单连接"
+  },
+  {
+   "query": "query83",
+   "status": "rejected",
+   "reason": "公共表表达式"
+  },
+  {
+   "query": "query84",
+   "status": "simple",
+   "reason": "简单连接"
+  },
+  {
+   "query": "query85",
+   "status": "simple",
+   "reason": "简单连接"
+  },
+  {
+   "query": "query86",
+   "status": "simple",
+   "reason": "简单连接"
+  },
+  {
+   "query": "query87",
+   "status": "rejected",
+   "reason": "子查询"
+  },
+  {
+   "query": "query88",
+   "status": "rejected",
+   "reason": "子查询"
+  },
+  {
+   "query": "query89",
+   "status": "rejected",
+   "reason": "子查询"
+  },
+  {
+   "query": "query9",
+   "status": "rejected",
+   "reason": "子查询"
+  },
+  {
+   "query": "query90",
+   "status": "rejected",
+   "reason": "子查询"
+  },
+  {
+   "query": "query91",
+   "status": "simple",
+   "reason": "简单连接"
+  },
+  {
+   "query": "query92",
+   "status": "rejected",
+   "reason": "子查询"
+  },
+  {
+   "query": "query93",
+   "status": "rejected",
+   "reason": "子查询"
+  },
+  {
+   "query": "query94",
+   "status": "rejected",
+   "reason": "子查询"
+  },
+  {
+   "query": "query95",
+   "status": "rejected",
+   "reason": "公共表表达式"
+  },
+  {
+   "query": "query96",
+   "status": "simple",
+   "reason": "简单连接"
+  },
+  {
+   "query": "query97",
+   "status": "rejected",
+   "reason": "公共表表达式"
+  },
+  {
+   "query": "query98",
+   "status": "simple",
+   "reason": "简单连接"
+  },
+  {
+   "query": "query99",
+   "status": "simple",
+   "reason": "简单连接"
+  }
+ ],
+ "summary": {
+  "simple": 33,
+  "cte": 30,
+  "subquery": 36,
+  "outer": 2,
+  "union": 0
+ }
+}

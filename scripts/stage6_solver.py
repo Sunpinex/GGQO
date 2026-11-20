@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LABELS = ROOT / "results" / "stage5" / "labels_full_v3.jsonl"
-MODEL = ROOT / "results" / "stage6" / "concurrency_model.json"
+MODEL = ROOT / "results" / "exp2_cost_model" / "concurrency_model.json"
 
 QUERIES = ["tpch_q5", "tpch_q9", "tpch_q10", "tpch_q16"]
 GPU_CONFIGS = {"native", "gpu", "order_fwd", "order_rev", "order_rot", "fusion_off"}
@@ -76,7 +76,7 @@ def main() -> int:
            "gpu_queries": n_gpu, "max_iter": MAX_ITER,
            "assignment": assignment, "details": details,
            "estimated_wall_ms": max(d["adjusted_ms"] for d in details.values()) if details else None}
-    p = ROOT / "results" / "stage6" / "solver.json"
+    p = ROOT / "results" / "exp2_cost_model" / "solver.json"
     p.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(out, ensure_ascii=False, indent=1))
     print("written", p)

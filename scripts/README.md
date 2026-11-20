@@ -14,7 +14,7 @@
 | 5 方向训练 | `stage10_labels_v2.py`、`stage10_label_stats.py`、`stage10_separation.py`、`stage10_four_variants.py`、`stage10_backbone.py`、`stage10_four_systems.py`、`stage10_job_eval.py`、`stage10_active_sampling.py` |
 | 6 独立测试集 | `stage11_independent_pick.py`、`stage11_tpcds_graph.py`、`stage11_tpcds_eval.py`、`stage11_validate.py`、`stage11_b4_extra.py`、`stage11_significance.py` |
 | 7 放置网格 | `stage11_grid_pilot.py`、`stage11_grid_eval.py` |
-| 8 汇总与复现 | `stage11_improved_stats.py`、`stage12_repro_check.py` |
+| 8 汇总与复现 | `stage12_summary.py`、`stage12_repro_check.py` |
 
 ## 2. 宿主补丁工具
 

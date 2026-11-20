@@ -1,0 +1,103 @@
+{
+ "scan": {
+  "fit_tables": [
+   "supplier",
+   "customer",
+   "partsupp"
+  ],
+  "holdout": {
+   "orders": {
+    "measured": 53.9,
+    "predicted": 44.4,
+    "rel_error": 0.176
+   },
+   "lineitem": {
+    "measured": 107.9,
+    "predicted": 71.5,
+    "rel_error": 0.3374
+   }
+  },
+  "fit_params": [
+   1.107282,
+   0.298714,
+   0.35
+  ],
+  "form": "a + b * rows^c"
+ },
+ "join": {
+  "holdout_bytes": 84001423,
+  "measured": 653.2,
+  "predicted": 678.9,
+  "rel_error": 0.0393,
+  "startup_ms": 120.953,
+  "ms_per_mib": 6.964
+ },
+ "direction": {
+  "cases": [
+   {
+    "table": "region",
+    "rows": 5,
+    "cpu": 0.035,
+    "gpu": 0.028,
+    "gpu_faster": true,
+    "predicted_gpu_faster": false,
+    "correct": false
+   },
+   {
+    "table": "nation",
+    "rows": 25,
+    "cpu": 0.04,
+    "gpu": 0.029,
+    "gpu_faster": true,
+    "predicted_gpu_faster": false,
+    "correct": false
+   },
+   {
+    "table": "supplier",
+    "rows": 10000,
+    "cpu": 1.248,
+    "gpu": 7.565,
+    "gpu_faster": false,
+    "predicted_gpu_faster": false,
+    "correct": true
+   },
+   {
+    "table": "customer",
+    "rows": 150000,
+    "cpu": 25.027,
+    "gpu": 22.316,
+    "gpu_faster": true,
+    "predicted_gpu_faster": true,
+    "correct": true
+   },
+   {
+    "table": "partsupp",
+    "rows": 800000,
+    "cpu": 113.605,
+    "gpu": 35.084,
+    "gpu_faster": true,
+    "predicted_gpu_faster": true,
+    "correct": true
+   },
+   {
+    "table": "orders",
+    "rows": 1500000,
+    "cpu": 231.18,
+    "gpu": 53.94,
+    "gpu_faster": true,
+    "predicted_gpu_faster": true,
+    "correct": true
+   },
+   {
+    "table": "lineitem",
+    "rows": 6001215,
+    "cpu": 863.327,
+    "gpu": 107.931,
+    "gpu_faster": true,
+    "predicted_gpu_faster": true,
+    "correct": true
+   }
+  ],
+  "accuracy": 0.714
+ }
+}

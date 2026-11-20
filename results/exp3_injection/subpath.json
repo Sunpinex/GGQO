@@ -1,0 +1,19 @@
+{
+ "queries": [
+  {
+   "query": 6,
+   "same_structure": true,
+   "non_gpu_diffs": []
+  },
+  {
+   "query": 16,
+   "same_structure": true,
+   "non_gpu_diffs": []
+  },
+  {
+   "query": 22,
+   "same_structure": true,
+   "non_gpu_diffs": []
+  }
+ ]
+}

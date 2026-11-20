@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "results" / "stage6" / "parallel.json"
+SRC = ROOT / "results" / "exp2_cost_model" / "parallel.json"
 
 
 def fit(points):
@@ -38,7 +38,7 @@ def main() -> int:
                       for w in (1, 2, 4, 8) if rows.get(str(w), {}).get("speedup")]
             if points:
                 out["tables"][table][mode] = fit(points)
-    p = ROOT / "results" / "stage6" / "parallel_fit.json"
+    p = ROOT / "results" / "exp2_cost_model" / "parallel_fit.json"
     p.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(out, ensure_ascii=False, indent=1))
     print("written", p)

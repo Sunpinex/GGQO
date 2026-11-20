@@ -63,7 +63,7 @@ def main() -> int:
                       "ms_per_mib": round(float(slope), 4),
                       "mib_per_ms": round(float(1.0 / slope), 2) if slope else None}
 
-    p = ROOT / "results" / "stage6" / "transfer.json"
+    p = ROOT / "results" / "exp2_cost_model" / "transfer.json"
     p.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(out.get("fit", {}), ensure_ascii=False))
     print("written", p)

@@ -16,7 +16,7 @@ from ggqo.db import result_digest, run_psql  # noqa: E402
 
 SQL = Path("/home/xsy/GGQO/tpchgen/queries/tpch-10.sql").read_text()
 env = load_env(ROOT / "configs" / "server.yaml")
-tuned = json.loads((ROOT / "results/stage4/tuning_summary.json").read_text())
+tuned = json.loads((ROOT / "results/exp1_structure_gap/tuning_summary.json").read_text())
 base = [f"SET {k} = {v}" for k, v in tuned["configs"][tuned["best_config"]].items()]
 
 
@@ -38,6 +38,6 @@ for th in ("1MB", "64MB"):
     n, h, _ = result_digest(env, "tpch", SQL, base + prelude)
     out[f"pinned_{th}"] = {"digest": h, "n": n, "equal": h == h0, **measure(prelude)}
 print(json.dumps(out, ensure_ascii=False, indent=1))
-p = ROOT / "results" / "stage6" / "pinned_verify.json"
+p = ROOT / "results" / "exp2_cost_model" / "pinned_verify.json"
 p.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 print("written", p)

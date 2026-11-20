@@ -98,7 +98,7 @@ def main() -> int:
     ap.add_argument("--out", default="entry_runs.json")
     args = ap.parse_args()
     env = load_env(ROOT / "configs" / "server.yaml")
-    tuning = json.loads((ROOT / "results/stage4/tuning_summary.json").read_text())
+    tuning = json.loads((ROOT / "results/exp1_structure_gap/tuning_summary.json").read_text())
     base = [f"SET {k} = {v}" for k, v in tuning["configs"][tuning["best_config"]].items()]
 
     out = {"model_version": MODEL_VERSION, "reps": args.reps, "runs": []}
@@ -147,7 +147,7 @@ def main() -> int:
         "plan_changed": sum(1 for r in ok if r["plan_changed"]),
     }
     print(json.dumps(out["summary"], ensure_ascii=False, indent=1))
-    p = ROOT / "results/stage7"
+    p = ROOT / "results/exp3_injection"
     p.mkdir(parents=True, exist_ok=True)
     (p / args.out).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n",
                               encoding="utf-8")

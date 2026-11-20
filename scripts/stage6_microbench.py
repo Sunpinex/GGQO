@@ -82,7 +82,7 @@ def main() -> int:
                              "SET max_parallel_workers_per_gather = 0"], JOIN_SQL)
     out["join"] = {"sql": JOIN_SQL, "cpu": cpu_join, "gpu": gpu_join}
 
-    p = ROOT / "results" / "stage6" / "microbench.json"
+    p = ROOT / "results" / "exp2_cost_model" / "microbench.json"
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(out["fit"], ensure_ascii=False))

@@ -43,7 +43,7 @@ def walk(node, path="root", acc=None):
 
 def main() -> int:
     env = load_env(ROOT / "configs" / "server.yaml")
-    tuning = json.loads((ROOT / "results/stage4/tuning_summary.json").read_text())
+    tuning = json.loads((ROOT / "results/exp1_structure_gap/tuning_summary.json").read_text())
     base = [f"SET {k} = {v}" for k, v in tuning["configs"][tuning["best_config"]].items()]
     out = {"queries": []}
     for q in QUERIES:
@@ -69,7 +69,7 @@ def main() -> int:
         out["queries"].append({"query": q, "same_structure": same,
                                "non_gpu_diffs": diffs})
         print({"query": q, "same_structure": same, "non_gpu_diffs": len(diffs)})
-    json.dump(out, open(ROOT / "results/stage7/subpath.json", "w"), ensure_ascii=False, indent=1)
+    json.dump(out, open(ROOT / "results/exp3_injection/subpath.json", "w"), ensure_ascii=False, indent=1)
     return 0
 
 

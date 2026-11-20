@@ -59,11 +59,11 @@ def prelude(tables, order, fusion, preagg, pinned):
 
 def main() -> int:
     env = load_env(ROOT / "configs/server.yaml")
-    graphs = json.loads((ROOT / "results/stage11/tpcds_graphs.json").read_text())["graphs"]
+    graphs = json.loads((ROOT / "results/exp6_independent/tpcds_graphs.json").read_text())["graphs"]
     data_path = Path(sys.argv[1]) if len(sys.argv) > 1 else \
-        ROOT / "results/stage11/tpcds_eval_improved.json"
+        ROOT / "results/exp6_independent/tpcds_eval_improved.json"
     out_path = Path(sys.argv[2]) if len(sys.argv) > 2 else \
-        ROOT / "results/stage11/improved_validation.json"
+        ROOT / "results/exp6_independent/improved_validation.json"
     data = json.loads(data_path.read_text())
     out = {"reps": REPS, "cases": []}
     for c in data["cases"]:

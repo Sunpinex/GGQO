@@ -70,7 +70,7 @@ def measure(env, sql, stmts, reps=3):
 
 def main() -> int:
     env = load_env(ROOT / "configs" / "server.yaml")
-    tuning = json.loads((ROOT / "results/stage4/tuning_summary.json").read_text())
+    tuning = json.loads((ROOT / "results/exp1_structure_gap/tuning_summary.json").read_text())
     base = [f"SET {k} = {v}" for k, v in tuning["configs"][tuning["best_config"]].items()]
     params = json.loads((ROOT / "results/stage8/estimator.json").read_text())["params"]
     out = {"version": "stage10-2026-11-17", "undecidable_pct": 3.0, "cases": []}
@@ -134,8 +134,8 @@ def main() -> int:
                 pairs.append({"block": name, "error": str(exc)[:120]})
         out["cases"].append({"query": q, "base_ms": base_ms, "pairs": pairs})
         print(json.dumps(out["cases"][-1], ensure_ascii=False), flush=True)
-    (ROOT / "results/stage10/direction_labels.json").parent.mkdir(parents=True, exist_ok=True)
-    (ROOT / "results/stage10/direction_labels.json").write_text(
+    (ROOT / "results/exp5_direction/direction_labels.json").parent.mkdir(parents=True, exist_ok=True)
+    (ROOT / "results/exp5_direction/direction_labels.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return 0
 

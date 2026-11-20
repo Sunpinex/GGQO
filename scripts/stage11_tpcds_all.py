@@ -3,8 +3,8 @@
 import json, statistics
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
-a = json.loads((ROOT / "results/stage11/tpcds_run.json").read_text())["cases"]
-b = json.loads((ROOT / "results/stage11/tpcds_extra.json").read_text())
+a = json.loads((ROOT / "results/exp6_independent/tpcds_run.json").read_text())["cases"]
+b = json.loads((ROOT / "results/exp6_independent/tpcds_extra.json").read_text())
 rows = []
 for c in a + b:
     if c.get("fallback"):
@@ -18,4 +18,4 @@ out = {"total": len(rows), "kept": len(kept), "fallback": len(rows) - len(kept),
        "median_kept": round(statistics.median([r["delta"] for r in kept]), 2) if kept else None,
        "best": min(d), "worst_final": max(d), "rows": rows}
 print(json.dumps(out, ensure_ascii=False, indent=1))
-(ROOT / "results/stage11/tpcds_all.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
+(ROOT / "results/exp6_independent/tpcds_all.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")

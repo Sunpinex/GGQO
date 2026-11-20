@@ -51,5 +51,5 @@ print(json.dumps({"total": len(out),
                   "gpu": sum(1 for r in out if r.get("gpu", 0) > 0),
                   "equal": sum(1 for r in out if r.get("equal")),
                   "errors": sum(1 for r in out if r.get("error") or r.get("err"))}))
-(ROOT / "results/stage11b").mkdir(exist_ok=True)
-(ROOT / "results/stage11b/feasibility.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
+(ROOT / "results/exp4_joint_search").mkdir(exist_ok=True)
+(ROOT / "results/exp4_joint_search/feasibility.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")

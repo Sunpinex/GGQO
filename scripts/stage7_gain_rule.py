@@ -103,11 +103,11 @@ def total_ms(items, workers: int) -> float:
 
 def main() -> int:
     env = load_env(ROOT / "configs/server.yaml")
-    tuned = json.loads((ROOT / "results/stage4/tuning_summary.json").read_text())
+    tuned = json.loads((ROOT / "results/exp1_structure_gap/tuning_summary.json").read_text())
     base = ["SET statement_timeout = '300s'",
             "SET max_parallel_workers_per_gather = 0"] + [
         f"SET {k} = {v}" for k, v in tuned["configs"][tuned["best_config"]].items()]
-    ref = json.loads((ROOT / "results/stage7/parallel_repeat.json").read_text())
+    ref = json.loads((ROOT / "results/exp3_injection/parallel_repeat.json").read_text())
     labels = {c["query"]: c for c in ref["cases"]}
     out = {"theta_grid": [], "cases": []}
     rows = []
@@ -160,8 +160,8 @@ def main() -> int:
         if best is None or key > best[0]:
             best = (key, item)
     out["chosen_theta"] = best[1] if best else None
-    (ROOT / "results/stage7").mkdir(parents=True, exist_ok=True)
-    (ROOT / "results/stage7/gain_rule.json").write_text(
+    (ROOT / "results/exp3_injection").mkdir(parents=True, exist_ok=True)
+    (ROOT / "results/exp3_injection/gain_rule.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     if best:
         print("chosen", json.dumps(best[1], ensure_ascii=False))

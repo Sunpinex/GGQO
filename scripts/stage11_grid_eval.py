@@ -40,9 +40,9 @@ def grid_stmts(dev, fusion, preagg, par):
 
 def main() -> int:
     env = load_env(ROOT / "configs/server.yaml")
-    data = json.loads((ROOT / "results/stage11/tpcds_eval_independent.json").read_text())
+    data = json.loads((ROOT / "results/exp6_independent/tpcds_eval_independent.json").read_text())
     cases = [c for c in data["cases"] if c.get("delta_pct") is not None]
-    out_path = ROOT / "results/stage11/grid_eval_independent.json"
+    out_path = ROOT / "results/exp7_grid/grid_eval_independent.json"
     out = {"cases": []}
     if out_path.exists():
         prev = json.loads(out_path.read_text())

@@ -1,0 +1,12 @@
+{
+ "warm": {
+  "error": "ERROR:  relation \"cache_probe_big\" does not exist\nLINE 1: ...MAT JSON) SELECT count(*), sum(o_totalprice) FROM cache_pro"
+ },
+ "cache_on": {
+  "error": "ERROR:  relation \"cache_probe_big\" does not exist\nLINE 1: ...MAT JSON) SELECT count(*), sum(o_totalprice) FROM cache_pro"
+ },
+ "cache_off": {
+  "error": "ERROR:  relation \"cache_probe_big\" does not exist\nLINE 1: ...MAT JSON) SELECT count(*), sum(o_totalprice) FROM cache_pro"
+ },
+ "factor": null
+}

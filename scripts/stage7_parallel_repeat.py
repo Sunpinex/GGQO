@@ -80,7 +80,7 @@ def run_ms(env, sql, prelude, workers, reps=3):
 
 def main() -> int:
     env = load_env(ROOT / "configs" / "server.yaml")
-    tuning = json.loads((ROOT / "results/stage4/tuning_summary.json").read_text())
+    tuning = json.loads((ROOT / "results/exp1_structure_gap/tuning_summary.json").read_text())
     base = [f"SET {k} = {v}" for k, v in tuning["configs"][tuning["best_config"]].items()]
     cases = []
     for q in QUERIES:
@@ -137,7 +137,7 @@ def main() -> int:
            "rule_vs_parallel_pct": round((chosen / par - 1) * 100, 2),
            "cases": cases}
     print(json.dumps({k: out[k] for k in out if k != "cases"}, ensure_ascii=False, indent=1))
-    p = ROOT / "results/stage7"
+    p = ROOT / "results/exp3_injection"
     p.mkdir(parents=True, exist_ok=True)
     (p / "parallel_repeat.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n",
                                            encoding="utf-8")

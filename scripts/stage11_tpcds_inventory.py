@@ -40,7 +40,7 @@ def main() -> int:
         out["cases"].append({"query": f.stem, "status": status, "reason": reason})
     out["summary"] = counts
     print(json.dumps(out["summary"], ensure_ascii=False))
-    p = ROOT / "results/stage11"
+    p = ROOT / "results/exp6_independent"
     p.mkdir(parents=True, exist_ok=True)
     (p / "tpcds_inventory.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

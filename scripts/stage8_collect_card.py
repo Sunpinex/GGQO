@@ -33,7 +33,7 @@ def card(node):
 
 def main() -> int:
     env = load_env(ROOT / "configs" / "server.yaml")
-    tuning = json.loads((ROOT / "results/stage4/tuning_summary.json").read_text())
+    tuning = json.loads((ROOT / "results/exp1_structure_gap/tuning_summary.json").read_text())
     base = [f"SET {k} = {v}" for k, v in tuning["configs"][tuning["best_config"]].items()]
     prelude = base + ["SET pg_strom.enabled = 'off'",
                       "SET max_parallel_workers_per_gather = 0"]

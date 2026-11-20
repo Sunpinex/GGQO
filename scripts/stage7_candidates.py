@@ -47,7 +47,7 @@ def ms(env, sql, stmts, reps=3):
 
 def main() -> int:
     env = load_env(ROOT / "configs" / "server.yaml")
-    tuning = json.loads((ROOT / "results/stage4/tuning_summary.json").read_text())
+    tuning = json.loads((ROOT / "results/exp1_structure_gap/tuning_summary.json").read_text())
     base = [f"SET {k} = {v}" for k, v in tuning["configs"][tuning["best_config"]].items()]
     base = base + ["SET max_parallel_workers_per_gather = 0",
                    "SET pg_strom.enable_gpupreagg = 'off'"]
@@ -92,7 +92,7 @@ def main() -> int:
     }
 
     print(json.dumps(out, ensure_ascii=False, indent=1))
-    p = ROOT / "results/stage7"
+    p = ROOT / "results/exp3_injection"
     p.mkdir(parents=True, exist_ok=True)
     (p / "candidates.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n",
                                        encoding="utf-8")

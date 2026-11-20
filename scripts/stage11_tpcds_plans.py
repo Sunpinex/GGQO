@@ -48,7 +48,7 @@ def main() -> int:
     out["summary"] = {"queries": len(files), "gpu_plan_queries": gpu,
                       "non_gpu": len(files) - gpu}
     print(json.dumps(out["summary"], ensure_ascii=False))
-    p = ROOT / "results/stage11"
+    p = ROOT / "results/exp6_independent"
     p.mkdir(parents=True, exist_ok=True)
     (p / "tpcds_plans.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

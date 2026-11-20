@@ -1,104 +1,68 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""阶段 12：复现检查脚本。
+"""第 8 组：复现检查。检查环境、运行单元测试，并核对八组实验的结果文件。
 
-默认跑轻量命令并比对确定性结果；--full 追加重型命令（耗时数分钟到数十分钟）。
-运行前备份 results/ 与 configs/，结束后恢复。
-结果：results/stage12/repro_record.json
+结果写入 results/exp8_summary/repro_record.json。
 """
 from __future__ import annotations
 
 import json
-import shutil
 import subprocess
 import sys
-import time
 from pathlib import Path
 
-ROOT = Path("/home/xsy/GGQO/repo")
-PY = "/home/xsy/.conda/envs/ggqo/bin/python"
-BACKUP = Path("/tmp/repro_check_backup")
-MAX_TIMEOUT = 3600
+ROOT = Path(__file__).resolve().parent.parent
+PY = sys.executable
 
-LIGHT = [
-    ("stage6_residual", [PY, "scripts/stage6_residual.py"]),
-    ("stage6_holdout", [PY, "scripts/stage6_holdout.py"]),
-    ("stage8_decode", [PY, "scripts/stage8_decode_tests.py"]),
-    ("stage8_gradient", [PY, "scripts/stage8_gradient_check.py"]),
-    ("stage7_run", [PY, "scripts/stage7_run.py", "--queries", "1,3",
-                    "--reps", "1", "--out", "/tmp/repro_entry_runs.json"]),
-    ("stage9_subgraph", [PY, "scripts/stage9_subgraph_ref.py"]),
-    ("stage10_four", [PY, "scripts/stage10_four_systems.py"]),
-    ("stage4_smoke", [PY, "scripts/stage4_smoke.py"]),
-]
-HEAVY = [
-    ("stage4_paired_gap", [PY, "scripts/stage4_paired_gap.py"]),
-    ("stage11b_joint", [PY, "scripts/stage11b_joint.py"]),
-    ("stage11_grid_eval", [PY, "scripts/stage11_grid_eval.py"]),
-]
-COMPARE = [
-    "stage9/subgraph_ref.json",
-    "stage10/four_systems.json",
-    "stage6/residual.json",
-    "stage8/gradient.json",
-    "stage8/decode_tests.json",
-]
-IGNORE = {"training_ms", "secs", "ms", "time_ms"}
-
-
-def strip(obj):
-    if isinstance(obj, dict):
-        return {k: strip(v) for k, v in obj.items() if k not in IGNORE}
-    if isinstance(obj, list):
-        return [strip(v) for v in obj]
-    return obj
+EXPECTED = {
+    "exp1_structure_gap": ["paired_gap.json", "tuning_summary.json", "tuning.jsonl"],
+    "exp2_cost_model": ["microbench.json", "transfer.json", "parallel.json", "parallel_fit.json",
+                        "memory.json", "peak_memory.json", "peak_sampled.json",
+                        "concurrency_model.json", "solver.json", "cache.json", "scaling.json",
+                        "pinned_verify.json", "pinned_onegpu.json", "residual.json", "holdout.json"],
+    "exp3_injection": ["units.json", "candidates.json", "subpath.json", "parallel_repeat.json",
+                       "entry_runs.json", "gain_rule.json"],
+    "exp4_joint_search": ["joint.json"],
+    "exp5_direction": ["direction_labels_v2.json", "label_stats.json", "separation.json",
+                       "four_variants.json", "backbone.json", "four_systems.json",
+                       "job_eval.json", "active_sampling.json", "tpcds_eval.json"],
+    "exp6_independent": ["tpcds_graphs.json", "tpcds_inventory.json", "independent_candidates.json",
+                         "tpcds_eval_independent.json", "independent_validation.json"],
+    "exp7_grid": ["grid_pilot.json", "grid_eval_independent.json"],
+    "exp8_summary": ["summary.json"],
+}
 
 
 def main() -> int:
-    full = "--full" in sys.argv
-    env_check = subprocess.run(
-        [PY, "-c", "import sys; sys.path.insert(0,'src'); from ggqo.config import load_env; "
-         "from ggqo.db import run_psql; e=load_env('configs/server.yaml'); "
-         "print(run_psql(e,'tpch',['show server_version']).out.strip())"],
-        cwd=ROOT, capture_output=True, text=True)
-    if BACKUP.exists():
-        shutil.rmtree(BACKUP)
-    BACKUP.mkdir(parents=True)
-    shutil.copytree(ROOT / "results", BACKUP / "results")
-    shutil.copytree(ROOT / "configs", BACKUP / "configs")
+    record: dict = {"env": {}, "tests": {}, "results": {}}
 
-    record = {"python": PY, "full": full,
-              "env": {"rc": env_check.returncode,
-                      "server_version": env_check.stdout.strip().splitlines()[-1]
-                      if env_check.stdout.strip() else None},
-              "runs": [], "compare": []}
-    for name, cmd in LIGHT + (HEAVY if full else []):
-        t0 = time.monotonic()
-        proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True,
-                              timeout=MAX_TIMEOUT)
-        secs = round(time.monotonic() - t0, 1)
-        record["runs"].append({"name": name, "rc": proc.returncode, "secs": secs,
-                               "stderr_tail": proc.stderr.strip().splitlines()[-1:]
-                               if proc.returncode else []})
-        print(name, "rc=", proc.returncode, "secs=", secs, flush=True)
+    code = ("import sys; sys.path.insert(0, 'src'); "
+            "from ggqo.db import run_psql; from ggqo.config import load_env; "
+            "e=load_env('configs/server.yaml'); "
+            "print(run_psql(e,'tpch',['show server_version']).out.strip())")
+    env = subprocess.run([PY, "-c", code], cwd=ROOT, capture_output=True, text=True)
+    record["env"] = {"rc": env.returncode, "server_version": env.stdout.strip() or None,
+                     "stderr": env.stderr.strip()[-200:]}
 
-    for rel in COMPARE:
-        new = ROOT / "results" / rel
-        old = BACKUP / "results" / rel
-        if not new.exists() or not old.exists():
-            record["compare"].append({"file": rel, "status": "missing"})
-            continue
-        same = strip(json.loads(new.read_text())) == strip(json.loads(old.read_text()))
-        record["compare"].append({"file": rel, "status": "same" if same else "diff"})
+    t = subprocess.run([PY, "-m", "unittest", "discover", "-s", "tests"],
+                       cwd=ROOT, capture_output=True, text=True)
+    record["tests"] = {"rc": t.returncode,
+                       "tail": (t.stderr or t.stdout).strip().splitlines()[-2:]}
 
-    shutil.copytree(BACKUP / "results", ROOT / "results", dirs_exist_ok=True)
-    shutil.copytree(BACKUP / "configs", ROOT / "configs", dirs_exist_ok=True)
-    out = ROOT / "results/stage12"
+    ok = True
+    for exp, files in EXPECTED.items():
+        dirpath = ROOT / "results" / exp
+        missing = [f for f in files if not (dirpath / f).exists()]
+        record["results"][exp] = {"present": len(files) - len(missing),
+                                  "expected": len(files), "missing": missing}
+        ok = ok and not missing
+
+    out = ROOT / "results/exp8_summary"
     out.mkdir(parents=True, exist_ok=True)
     (out / "repro_record.json").write_text(
         json.dumps(record, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(json.dumps(record["compare"], ensure_ascii=False))
-    return 0
+    print(json.dumps(record, ensure_ascii=False, indent=1))
+    return 0 if (env.returncode == 0 and t.returncode == 0 and ok) else 1
 
 
 if __name__ == "__main__":

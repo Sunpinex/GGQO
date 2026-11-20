@@ -43,7 +43,7 @@ def measure(env, sql, stmts):
 
 def main() -> int:
     env = load_env(ROOT / "configs" / "server.yaml")
-    run = json.loads((ROOT / "results/stage11/tpcds_run.json").read_text())
+    run = json.loads((ROOT / "results/exp6_independent/tpcds_run.json").read_text())
     names = [c["query"] for c in run["cases"]]
     out = {"cases": []}
     for name in names:
@@ -70,7 +70,7 @@ def main() -> int:
                "result_equal": equal}
         out["cases"].append(rec)
         print(json.dumps(rec, ensure_ascii=False), flush=True)
-    (ROOT / "results/stage11/tpcds_b4.json").write_text(
+    (ROOT / "results/exp6_independent/tpcds_b4.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return 0
 

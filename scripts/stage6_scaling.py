@@ -24,7 +24,7 @@ def fit_power(rows, times):
 
 
 def main() -> int:
-    micro = json.loads((ROOT / "results/stage6/microbench.json").read_text())
+    micro = json.loads((ROOT / "results/exp2_cost_model/microbench.json").read_text())
     points = [(v["rows"], v["gpu"]["ms"]) for v in micro["tables"].values()
               if v["gpu"].get("ms") and all(n > 0 for n in v["gpu"].get("gpu_nodes", []))]
     rows = np.array([p[0] for p in points], dtype=float)
@@ -55,7 +55,7 @@ def main() -> int:
            "loo": {"power": loo["power"], "linear": loo["linear"],
                    "power_median": round(float(np.median(loo["power"])), 4),
                    "linear_median": round(float(np.median(loo["linear"])), 4)}}
-    p = ROOT / "results" / "stage6" / "scaling.json"
+    p = ROOT / "results" / "exp2_cost_model" / "scaling.json"
     p.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(out, ensure_ascii=False, indent=1))
     print("written", p)

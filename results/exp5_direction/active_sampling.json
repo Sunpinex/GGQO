@@ -1,0 +1,57 @@
+{
+ "seed": 4,
+ "batches": 3,
+ "batch": 4,
+ "folds": [
+  {
+   "held": 3,
+   "active": {
+    "sign": 0.0,
+    "same": 0.4
+   },
+   "random": {
+    "sign": 0.5,
+    "same": 0.6
+   }
+  },
+  {
+   "held": 12,
+   "active": {
+    "sign": 0.333,
+    "same": 0.667
+   },
+   "random": {
+    "sign": 0.333,
+    "same": 0.667
+   }
+  },
+  {
+   "held": 14,
+   "active": {
+    "sign": 0.0,
+    "same": 0.75
+   },
+   "random": {
+    "sign": 0.0,
+    "same": 0.5
+   }
+  },
+  {
+   "held": 19,
+   "active": {
+    "sign": 0.0,
+    "same": 0.333
+   },
+   "random": {
+    "sign": 0.0,
+    "same": 0.5
+   }
+  }
+ ],
+ "summary": {
+  "active_sign": 0.083,
+  "random_sign": 0.208,
+  "active_same": 0.538,
+  "random_same": 0.567
+ }
+}

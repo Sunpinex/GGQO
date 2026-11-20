@@ -67,11 +67,11 @@ def cliffs_delta(a, b):
 
 
 def main() -> int:
-    run = json.loads((ROOT / "results/stage11/tpcds_run.json").read_text())["cases"]
-    extra = json.loads((ROOT / "results/stage11/tpcds_extra.json").read_text())
+    run = json.loads((ROOT / "results/exp6_independent/tpcds_run.json").read_text())["cases"]
+    extra = json.loads((ROOT / "results/exp6_independent/tpcds_extra.json").read_text())
     b4 = {c["query"]: c for c in
-          json.loads((ROOT / "results/stage11/tpcds_b4.json").read_text())["cases"]}
-    extra_b4_path = ROOT / "results/stage11/tpcds_b4_extra.json"
+          json.loads((ROOT / "results/exp6_independent/tpcds_b4.json").read_text())["cases"]}
+    extra_b4_path = ROOT / "results/exp6_independent/tpcds_b4_extra.json"
     if extra_b4_path.exists():
         for c in json.loads(extra_b4_path.read_text())["cases"]:
             if c.get("b4_delta_pct") is not None:
@@ -96,7 +96,7 @@ def main() -> int:
     diffs = [r["sys_pct"] - r["b4_pct"] for r in rows]
     sys_vals = [r["sys_pct"] for r in rows]
     b4_vals = [r["b4_pct"] for r in rows]
-    tpch = json.loads((ROOT / "results/stage11/main_comparison.json").read_text())["rows"]
+    tpch = json.loads((ROOT / "results/exp6_independent/main_comparison.json").read_text())["rows"]
     t_diffs = [r["joint_delta_pct"] - r["b4_delta_pct"] for r in tpch]
     out = {
         "tpcds": {
@@ -126,7 +126,7 @@ def main() -> int:
     print(json.dumps({k: v for k, v in out["tpcds"].items() if k != "rows"},
                      ensure_ascii=False))
     print(json.dumps(out["tpch"], ensure_ascii=False))
-    (ROOT / "results/stage11/significance.json").write_text(
+    (ROOT / "results/exp6_independent/significance.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return 0
 

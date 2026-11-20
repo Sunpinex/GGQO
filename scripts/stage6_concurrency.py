@@ -48,7 +48,7 @@ def finish(proc):
 
 def main() -> int:
     env = load_env(ROOT / "configs" / "server.yaml")
-    tuned = json.loads((ROOT / "results/stage4/tuning_summary.json").read_text())
+    tuned = json.loads((ROOT / "results/exp1_structure_gap/tuning_summary.json").read_text())
     prelude = ["SET statement_timeout = '120s'"] + [
         f"SET {k} = {v}" for k, v in tuned["configs"][tuned["best_config"]].items()]
     texts = {"q9": (TPCH / "tpch-09.sql").read_text(),
@@ -82,7 +82,7 @@ def main() -> int:
 
     out["isolated_ms"] = base
     out["interference_factors"] = factors
-    p = ROOT / "results" / "stage6" / "concurrency_model.json"
+    p = ROOT / "results" / "exp2_cost_model" / "concurrency_model.json"
     p.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps({"isolated": base, "factors": factors}, ensure_ascii=False))
     print("written", p)

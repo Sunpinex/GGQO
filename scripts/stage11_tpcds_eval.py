@@ -62,15 +62,15 @@ def prelude(tables, order, fusion, preagg, pinned):
 
 def main() -> int:
     env = load_env(ROOT / "configs/server.yaml")
-    inv = json.loads((ROOT / "results/stage11/tpcds_inventory.json").read_text())
+    inv = json.loads((ROOT / "results/exp6_independent/tpcds_inventory.json").read_text())
     if len(sys.argv) > 1:
         names = json.loads(Path(sys.argv[1]).read_text())["queries"]
         out_path = Path(sys.argv[2]) if len(sys.argv) > 2 else \
-            ROOT / "results/stage11/tpcds_eval_independent.json"
+            ROOT / "results/exp6_independent/tpcds_eval_independent.json"
     else:
         names = [c["query"] for c in inv["cases"] if c["status"] == "simple"]
-        out_path = ROOT / "results/stage11/tpcds_eval_improved.json"
-    graphs = json.loads((ROOT / "results/stage11/tpcds_graphs.json").read_text())["graphs"]
+        out_path = ROOT / "results/exp6_independent/tpcds_eval_improved.json"
+    graphs = json.loads((ROOT / "results/exp6_independent/tpcds_graphs.json").read_text())["graphs"]
     out = {"cases": []}
     if out_path.exists():
         prev = json.loads(out_path.read_text())

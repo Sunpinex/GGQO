@@ -70,7 +70,7 @@ def main() -> int:
             rec["result_equal"] = (n0 == n1 and h0 == h1)
         out["queries"].append(rec)
         print(json.dumps(rec, ensure_ascii=False), flush=True)
-    (ROOT / "results/stage10/tpcds_eval.json").write_text(
+    (ROOT / "results/exp5_direction/tpcds_eval.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return 0
 

@@ -95,7 +95,7 @@ def main() -> int:
             "bytes": max((r.get("bytes", 0) for r in runs), default=0),
         }
         print(name, out["cases"][name], flush=True)
-    p = ROOT / "results" / "stage6" / "memory.json"
+    p = ROOT / "results" / "exp2_cost_model" / "memory.json"
     p.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print("written", p)
     return 0

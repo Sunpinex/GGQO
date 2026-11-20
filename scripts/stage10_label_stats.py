@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 
 def main() -> int:
-    data = json.loads((ROOT / "results/stage10/direction_labels_v2.json").read_text())
+    data = json.loads((ROOT / "results/exp5_direction/direction_labels_v2.json").read_text())
     rows = []
     for case in data["cases"]:
         for p in case["pairs"]:
@@ -46,7 +46,7 @@ def main() -> int:
         "by_block": by_block,
     }
     print(json.dumps(out, ensure_ascii=False, indent=1))
-    (ROOT / "results/stage10/label_stats.json").write_text(
+    (ROOT / "results/exp5_direction/label_stats.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return 0
 

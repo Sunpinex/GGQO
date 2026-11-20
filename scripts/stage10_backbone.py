@@ -72,7 +72,7 @@ def main() -> int:
     Xw = X * wts[:, None]
     w_cv, *_ = np.linalg.lstsq(Xw, y * wts, rcond=None)
 
-    labels = json.loads((ROOT / "results/stage10/direction_labels_v2.json").read_text())
+    labels = json.loads((ROOT / "results/exp5_direction/direction_labels_v2.json").read_text())
     pairs = []
     for case in labels["cases"]:
         q = case["query"]
@@ -160,7 +160,7 @@ def main() -> int:
             "same_accuracy": round(same_ok / max(1, same_n), 3), "same_n": same_n}
     out["training_ms"] = round((time.monotonic() - t0) * 1000, 1)
     print(json.dumps(out, ensure_ascii=False, indent=1))
-    (ROOT / "results/stage10/backbone.json").write_text(
+    (ROOT / "results/exp5_direction/backbone.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return 0
 

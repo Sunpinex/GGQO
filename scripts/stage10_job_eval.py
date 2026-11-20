@@ -82,7 +82,7 @@ def run_once(env, sql, stmts):
 
 def main() -> int:
     env = load_env(ROOT / "configs" / "server.yaml")
-    tuning = json.loads((ROOT / "results/stage4/tuning_summary.json").read_text())
+    tuning = json.loads((ROOT / "results/exp1_structure_gap/tuning_summary.json").read_text())
     base = [f"SET {k} = {v}" for k, v in tuning["configs"][tuning["best_config"]].items()]
     out = {"db": "job", "cases": []}
     for qid in ("001", "002", "003"):
@@ -142,7 +142,7 @@ def main() -> int:
                         "result_equal": h0 == h1 and n0 == n1})
         out["cases"].append(rec)
         print(json.dumps(rec, ensure_ascii=False), flush=True)
-    (ROOT / "results/stage10/job_eval.json").write_text(
+    (ROOT / "results/exp5_direction/job_eval.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return 0
 

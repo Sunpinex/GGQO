@@ -1,0 +1,1378 @@
+{
+ "version": "stage9-joint-2026-11-18-sampled",
+ "config": {
+  "version": "stage9-joint-2026-11-18-sampled",
+  "structure": "sampled",
+  "measurement": "interleaved_paired",
+  "pairs": 3,
+  "iterations": 80,
+  "gradient_steps": 200,
+  "learning_rate": 1.0,
+  "fusion": "model(FUSION_FACTOR=0.90, gate in [0,1])",
+  "preagg_candidates": [
+   "preagg_on",
+   "preagg_off"
+  ],
+  "pinned_candidates": [
+   "0",
+   "2MB"
+  ],
+  "direction_candidates": [
+   "inner",
+   "swap"
+  ],
+  "workers": [
+   0,
+   2,
+   4
+  ],
+  "timeout": "max(500, 2*native_ref)",
+  "warmup": 1,
+  "reps": 3,
+  "fallback": "candidate_median > native_median",
+  "entry": "scripts/stage11b_joint.py"
+ },
+ "cases": [
+  {
+   "query": 3,
+   "tables": 3,
+   "native_warm_ms": 287.9,
+   "search_ms": 1281.8,
+   "structure": "sampled",
+   "structure_fallback": false,
+   "planning_ms": 1.22,
+   "peak_used_mib": 5584.2,
+   "cache": true,
+   "first_candidate_ms": 281.4,
+   "retry": null,
+   "model_cost_ms": 263.26,
+   "relaxed_cost_ms": 263.26,
+   "gap": 0.0,
+   "probe_best_ms": 232.6,
+   "probes": 2,
+   "order": [
+    "customer",
+    "orders",
+    "lineitem"
+   ],
+   "devices": {
+    "customer": "gpu",
+    "orders": "gpu",
+    "lineitem": "gpu"
+   },
+   "direction_swaps": [],
+   "workers_requested": 0,
+   "workers_launched": 0,
+   "pinned_mib": 0.0,
+   "fusion": true,
+   "preagg": false,
+   "validated_ms": 281.4,
+   "paired_order": [
+    "native",
+    "candidate",
+    "native",
+    "candidate",
+    "native",
+    "candidate"
+   ],
+   "paired_native_ms": [
+    350.1,
+    287.9,
+    282.3
+   ],
+   "paired_candidate_ms": [
+    281.4,
+    254.4,
+    318.1
+   ],
+   "fallback": false,
+   "final_ms": 281.4,
+   "final_delta_pct": -2.26,
+   "result_equal": true,
+   "plan_verified": true,
+   "direction": {
+    "expected": {
+     "probe": "lineitem",
+     "build": "左侧累积子树"
+    },
+    "observed": [
+     {
+      "probe": "lineitem",
+      "build": [
+       "customer",
+       "orders"
+      ]
+     },
+     {
+      "probe": "orders",
+      "build": [
+       "customer"
+      ]
+     }
+    ],
+    "matched": true
+   },
+   "pinned_used": false,
+   "errors": null,
+   "trace": [
+    {
+     "iter": 0,
+     "best_model": 263.26,
+     "best_measured": 232.6,
+     "probes": 2
+    },
+    {
+     "iter": 10,
+     "best_model": 263.26,
+     "best_measured": 232.6,
+     "probes": 2
+    },
+    {
+     "iter": 20,
+     "best_model": 263.26,
+     "best_measured": 232.6,
+     "probes": 2
+    },
+    {
+     "iter": 30,
+     "best_model": 263.26,
+     "best_measured": 232.6,
+     "probes": 2
+    },
+    {
+     "iter": 40,
+     "best_model": 263.26,
+     "best_measured": 232.6,
+     "probes": 2
+    },
+    {
+     "iter": 50,
+     "best_model": 263.26,
+     "best_measured": 232.6,
+     "probes": 2
+    },
+    {
+     "iter": 60,
+     "best_model": 263.26,
+     "best_measured": 232.6,
+     "probes": 2
+    },
+    {
+     "iter": 70,
+     "best_model": 263.26,
+     "best_measured": 232.6,
+     "probes": 2
+    }
+   ],
+   "probe_records": [
+    {
+     "workers": 0,
+     "pinned_mib": 0.0,
+     "fusion": true,
+     "preagg": true,
+     "ms": 277.0,
+     "workers_launched": 0,
+     "pinned_used": false,
+     "plan_verified": true,
+     "direction": {
+      "expected": {
+       "probe": "lineitem",
+       "build": "左侧累积子树"
+      },
+      "observed": [
+       {
+        "probe": "lineitem",
+        "build": [
+         "customer",
+         "orders"
+        ]
+       },
+       {
+        "probe": "orders",
+        "build": [
+         "customer"
+        ]
+       }
+      ],
+      "matched": true
+     },
+     "mismatches": []
+    },
+    {
+     "workers": 0,
+     "pinned_mib": 0.0,
+     "fusion": true,
+     "preagg": false,
+     "ms": 232.6,
+     "workers_launched": 0,
+     "pinned_used": false,
+     "plan_verified": true,
+     "direction": {
+      "expected": {
+       "probe": "lineitem",
+       "build": "左侧累积子树"
+      },
+      "observed": [
+       {
+        "probe": "lineitem",
+        "build": [
+         "customer",
+         "orders"
+        ]
+       },
+       {
+        "probe": "orders",
+        "build": [
+         "customer"
+        ]
+       }
+      ],
+      "matched": true
+     },
+     "mismatches": []
+    }
+   ]
+  },
+  {
+   "query": 5,
+   "tables": 6,
+   "native_warm_ms": 233.8,
+   "search_ms": 6682.3,
+   "structure": "ascending-fallback",
+   "structure_fallback": true,
+   "planning_ms": 7.43,
+   "peak_used_mib": 5574.2,
+   "cache": true,
+   "first_candidate_ms": 293.6,
+   "retry": null,
+   "model_cost_ms": 567.92,
+   "relaxed_cost_ms": 567.92,
+   "gap": 0.0,
+   "probe_best_ms": 349.1,
+   "probes": 2,
+   "order": [
+    "customer",
+    "orders",
+    "lineitem",
+    "supplier",
+    "nation",
+    "region"
+   ],
+   "devices": {
+    "customer": "gpu",
+    "orders": "gpu",
+    "lineitem": "gpu",
+    "supplier": "gpu",
+    "nation": "gpu",
+    "region": "gpu"
+   },
+   "direction_swaps": [
+    "supplier",
+    "nation",
+    "region"
+   ],
+   "workers_requested": 0,
+   "workers_launched": 0,
+   "pinned_mib": 0.0,
+   "fusion": true,
+   "preagg": false,
+   "validated_ms": 293.6,
+   "paired_order": [
+    "native",
+    "candidate",
+    "native",
+    "candidate",
+    "native",
+    "candidate"
+   ],
+   "paired_native_ms": [
+    233.8,
+    229.8,
+    234.9
+   ],
+   "paired_candidate_ms": [
+    293.6,
+    299.4,
+    287.7
+   ],
+   "fallback": true,
+   "final_ms": 233.8,
+   "final_delta_pct": 0.0,
+   "result_equal": true,
+   "plan_verified": true,
+   "direction": {
+    "expected": {
+     "probe": "左侧累积子树",
+     "build": "region"
+    },
+    "observed": [
+     {
+      "probe": "lineitem",
+      "build": [
+       "customer",
+       "nation",
+       "orders",
+       "region",
+       "supplier"
+      ]
+     },
+     {
+      "probe": "orders",
+      "build": [
+       "customer"
+      ]
+     }
+    ],
+    "matched": true
+   },
+   "pinned_used": false,
+   "errors": null,
+   "trace": [
+    {
+     "iter": 0,
+     "best_model": 567.92,
+     "best_measured": 349.1,
+     "probes": 2
+    },
+    {
+     "iter": 10,
+     "best_model": 567.92,
+     "best_measured": 349.1,
+     "probes": 2
+    },
+    {
+     "iter": 20,
+     "best_model": 567.92,
+     "best_measured": 349.1,
+     "probes": 2
+    },
+    {
+     "iter": 30,
+     "best_model": 567.92,
+     "best_measured": 349.1,
+     "probes": 2
+    },
+    {
+     "iter": 40,
+     "best_model": 567.92,
+     "best_measured": 349.1,
+     "probes": 2
+    },
+    {
+     "iter": 50,
+     "best_model": 567.92,
+     "best_measured": 349.1,
+     "probes": 2
+    },
+    {
+     "iter": 60,
+     "best_model": 567.92,
+     "best_measured": 349.1,
+     "probes": 2
+    },
+    {
+     "iter": 70,
+     "best_model": 567.92,
+     "best_measured": 349.1,
+     "probes": 2
+    }
+   ],
+   "probe_records": [
+    {
+     "workers": 0,
+     "pinned_mib": 0.0,
+     "fusion": true,
+     "preagg": true,
+     "ms": null,
+     "error": "ERROR:  canceling statement due to statement timeout"
+    },
+    {
+     "workers": 0,
+     "pinned_mib": 0.0,
+     "fusion": true,
+     "preagg": false,
+     "ms": null,
+     "error": "ERROR:  canceling statement due to statement timeout"
+    },
+    {
+     "workers": 0,
+     "pinned_mib": 0.0,
+     "fusion": true,
+     "preagg": true,
+     "ms": null,
+     "error": "ERROR:  canceling statement due to statement timeout"
+    },
+    {
+     "workers": 0,
+     "pinned_mib": 0.0,
+     "fusion": true,
+     "preagg": false,
+     "ms": null,
+     "error": "ERROR:  canceling statement due to statement timeout"
+    },
+    {
+     "workers": 0,
+     "pinned_mib": 0.0,
+     "fusion": true,
+     "preagg": true,
+     "ms": 395.0,
+     "workers_launched": 0,
+     "pinned_used": false,
+     "plan_verified": true,
+     "direction": {
+      "expected": {
+       "probe": "左侧累积子树",
+       "build": "region"
+      },
+      "observed": [
+       {
+        "probe": "lineitem",
+        "build": [
+         "customer",
+         "nation",
+         "orders",
+         "region",
+         "supplier"
+        ]
+       },
+       {
+        "probe": "orders",
+        "build": [
+         "customer"
+        ]
+       }
+      ],
+      "matched": true
+     },
+     "mismatches": []
+    },
+    {
+     "workers": 0,
+     "pinned_mib": 0.0,
+     "fusion": true,
+     "preagg": false,
+     "ms": 349.1,
+     "workers_launched": 0,
+     "pinned_used": false,
+     "plan_verified": true,
+     "direction": {
+      "expected": {
+       "probe": "左侧累积子树",
+       "build": "region"
+      },
+      "observed": [
+       {
+        "probe": "lineitem",
+        "build": [
+         "customer",
+         "nation",
+         "orders",
+         "region",
+         "supplier"
+        ]
+       },
+       {
+        "probe": "orders",
+        "build": [
+         "customer"
+        ]
+       }
+      ],
+      "matched": true
+     },
+     "mismatches": []
+    }
+   ]
+  },
+  {
+   "query": 6,
+   "tables": 1,
+   "native_warm_ms": 87.7,
+   "search_ms": 537.4,
+   "structure": "sampled",
+   "structure_fallback": false,
+   "planning_ms": 0.65,
+   "peak_used_mib": 5648.2,
+   "cache": true,
+   "first_candidate_ms": 150.5,
+   "retry": null,
+   "model_cost_ms": 28.79,
+   "relaxed_cost_ms": 28.79,
+   "gap": 0.0,
+   "probe_best_ms": 114.6,
+   "probes": 2,
+   "order": [
+    "lineitem"
+   ],
+   "devices": {
+    "lineitem": "gpu"
+   },
+   "direction_swaps": [],
+   "workers_requested": 0,
+   "workers_launched": 0,
+   "pinned_mib": 0.0,
+   "fusion": false,
+   "preagg": false,
+   "validated_ms": 138.6,
+   "paired_order": [
+    "native",
+    "candidate",
+    "native",
+    "candidate",
+    "native",
+    "candidate"
+   ],
+   "paired_native_ms": [
+    105.2,
+    87.7,
+    87.5
+   ],
+   "paired_candidate_ms": [
+    150.5,
+    138.6,
+    135.0
+   ],
+   "fallback": true,
+   "final_ms": 87.7,
+   "final_delta_pct": 0.0,
+   "result_equal": true,
+   "plan_verified": true,
+   "direction": {
+    "expected": null,
+    "observed": [],
+    "matched": true
+   },
+   "pinned_used": false,
+   "errors": null,
+   "trace": [
+    {
+     "iter": 0,
+     "best_model": 28.79,
+     "best_measured": 114.6,
+     "probes": 2
+    },
+    {
+     "iter": 10,
+     "best_model": 28.79,
+     "best_measured": 114.6,
+     "probes": 2
+    },
+    {
+     "iter": 20,
+     "best_model": 28.79,
+     "best_measured": 114.6,
+     "probes": 2
+    },
+    {
+     "iter": 30,
+     "best_model": 28.79,
+     "best_measured": 114.6,
+     "probes": 2
+    },
+    {
+     "iter": 40,
+     "best_model": 28.79,
+     "best_measured": 114.6,
+     "probes": 2
+    },
+    {
+     "iter": 50,
+     "best_model": 28.79,
+     "best_measured": 114.6,
+     "probes": 2
+    },
+    {
+     "iter": 60,
+     "best_model": 28.79,
+     "best_measured": 114.6,
+     "probes": 2
+    },
+    {
+     "iter": 70,
+     "best_model": 28.79,
+     "best_measured": 114.6,
+     "probes": 2
+    }
+   ],
+   "probe_records": [
+    {
+     "workers": 0,
+     "pinned_mib": 0.0,
+     "fusion": false,
+     "preagg": true,
+     "ms": 141.3,
+     "workers_launched": 0,
+     "pinned_used": false,
+     "plan_verified": true,
+     "direction": {
+      "expected": null,
+      "observed": [],
+      "matched": true
+     },
+     "mismatches": []
+    },
+    {
+     "workers": 0,
+     "pinned_mib": 0.0,
+     "fusion": false,
+     "preagg": false,
+     "ms": 114.6,
+     "workers_launched": 0,
+     "pinned_used": false,
+     "plan_verified": true,
+     "direction": {
+      "expected": null,
+      "observed": [],
+      "matched": true
+     },
+     "mismatches": []
+    }
+   ]
+  },
+  {
+   "query": 10,
+   "tables": 4,
+   "native_warm_ms": 463.7,
+   "search_ms": 1614.1,
+   "structure": "sampled",
+   "structure_fallback": false,
+   "planning_ms": 5.1,
+   "peak_used_mib": 5642.2,
+   "cache": true,
+   "first_candidate_ms": 404.6,
+   "retry": null,
+   "model_cost_ms": 333.79,
+   "relaxed_cost_ms": 333.79,
+   "gap": 0.0,
+   "probe_best_ms": 349.4,
+   "probes": 2,
+   "order": [
+    "customer",
+    "nation",
+    "orders",
+    "lineitem"
+   ],
+   "devices": {
+    "customer": "gpu",
+    "orders": "gpu",
+    "lineitem": "gpu",
+    "nation": "gpu"
+   },
+   "direction_swaps": [
+    "nation"
+   ],
+   "workers_requested": 0,
+   "workers_launched": 0,
+   "pinned_mib": 0.0,
+   "fusion": true,
+   "preagg": true,
+   "validated_ms": 404.6,
+   "paired_order": [
+    "native",
+    "candidate",
+    "native",
+    "candidate",
+    "native",
+    "candidate"
+   ],
+   "paired_native_ms": [
+    527.5,
+    463.7,
+    454.7
+   ],
+   "paired_candidate_ms": [
+    404.6,
+    414.7,
+    380.3
+   ],
+   "fallback": false,
+   "final_ms": 404.6,
+   "final_delta_pct": -12.75,
+   "result_equal": true,
+   "plan_verified": true,
+   "direction": {
+    "expected": {
+     "probe": "lineitem",
+     "build": "左侧累积子树"
+    },
+    "observed": [
+     {
+      "probe": "lineitem",
+      "build": [
+       "customer",
+       "nation",
+       "orders"
+      ]
+     },
+     {
+      "probe": "customer",
+      "build": [
+       "nation",
+       "orders"
+      ]
+     }
+    ],
+    "matched": true
+   },
+   "pinned_used": false,
+   "errors": null,
+   "trace": [
+    {
+     "iter": 0,
+     "best_model": 333.79,
+     "best_measured": 349.4,
+     "probes": 2
+    },
+    {
+     "iter": 10,
+     "best_model": 333.79,
+     "best_measured": 349.4,
+     "probes": 2
+    },
+    {
+     "iter": 20,
+     "best_model": 333.79,
+     "best_measured": 349.4,
+     "probes": 2
+    },
+    {
+     "iter": 30,
+     "best_model": 333.79,
+     "best_measured": 349.4,
+     "probes": 2
+    },
+    {
+     "iter": 40,
+     "best_model": 333.79,
+     "best_measured": 349.4,
+     "probes": 2
+    },
+    {
+     "iter": 50,
+     "best_model": 333.79,
+     "best_measured": 349.4,
+     "probes": 2
+    },
+    {
+     "iter": 60,
+     "best_model": 333.79,
+     "best_measured": 349.4,
+     "probes": 2
+    },
+    {
+     "iter": 70,
+     "best_model": 333.79,
+     "best_measured": 349.4,
+     "probes": 2
+    }
+   ],
+   "probe_records": [
+    {
+     "workers": 0,
+     "pinned_mib": 0.0,
+     "fusion": true,
+     "preagg": true,
+     "ms": 349.4,
+     "workers_launched": 0,
+     "pinned_used": false,
+     "plan_verified": true,
+     "direction": {
+      "expected": {
+       "probe": "lineitem",
+       "build": "左侧累积子树"
+      },
+      "observed": [
+       {
+        "probe": "lineitem",
+        "build": [
+         "customer",
+         "nation",
+         "orders"
+        ]
+       },
+       {
+        "probe": "customer",
+        "build": [
+         "nation",
+         "orders"
+        ]
+       }
+      ],
+      "matched": true
+     },
+     "mismatches": []
+    },
+    {
+     "workers": 0,
+     "pinned_mib": 0.0,
+     "fusion": true,
+     "preagg": false,
+     "ms": 494.6,
+     "workers_launched": 0,
+     "pinned_used": false,
+     "plan_verified": true,
+     "direction": {
+      "expected": {
+       "probe": "lineitem",
+       "build": "左侧累积子树"
+      },
+      "observed": [
+       {
+        "probe": "lineitem",
+        "build": [
+         "customer",
+         "nation",
+         "orders"
+        ]
+       },
+       {
+        "probe": "customer",
+        "build": [
+         "nation",
+         "orders"
+        ]
+       }
+      ],
+      "matched": true
+     },
+     "mismatches": []
+    }
+   ]
+  },
+  {
+   "query": 12,
+   "tables": 2,
+   "native_warm_ms": 167.4,
+   "search_ms": 826.7,
+   "structure": "sampled",
+   "structure_fallback": false,
+   "planning_ms": 1.02,
+   "peak_used_mib": 5644.2,
+   "cache": true,
+   "first_candidate_ms": 165.9,
+   "retry": null,
+   "model_cost_ms": 392.47,
+   "relaxed_cost_ms": 392.47,
+   "gap": 0.0,
+   "probe_best_ms": 178.9,
+   "probes": 2,
+   "order": [
+    "lineitem",
+    "orders"
+   ],
+   "devices": {
+    "lineitem": "gpu",
+    "orders": "gpu"
+   },
+   "direction_swaps": [
+    "orders"
+   ],
+   "workers_requested": 0,
+   "workers_launched": 0,
+   "pinned_mib": 0.0,
+   "fusion": true,
+   "preagg": true,
+   "validated_ms": 172.6,
+   "paired_order": [
+    "native",
+    "candidate",
+    "native",
+    "candidate",
+    "native",
+    "candidate"
+   ],
+   "paired_native_ms": [
+    173.5,
+    167.4,
+    146.5
+   ],
+   "paired_candidate_ms": [
+    165.9,
+    178.6,
+    172.6
+   ],
+   "fallback": true,
+   "final_ms": 167.4,
+   "final_delta_pct": 0.0,
+   "result_equal": true,
+   "plan_verified": true,
+   "direction": {
+    "expected": {
+     "probe": "左侧累积子树",
+     "build": "orders"
+    },
+    "observed": [
+     {
+      "probe": "orders",
+      "build": [
+       "lineitem"
+      ]
+     }
+    ],
+    "matched": false
+   },
+   "pinned_used": false,
+   "errors": null,
+   "trace": [
+    {
+     "iter": 0,
+     "best_model": 392.47,
+     "best_measured": 178.9,
+     "probes": 2
+    },
+    {
+     "iter": 10,
+     "best_model": 392.47,
+     "best_measured": 178.9,
+     "probes": 2
+    },
+    {
+     "iter": 20,
+     "best_model": 392.47,
+     "best_measured": 178.9,
+     "probes": 2
+    },
+    {
+     "iter": 30,
+     "best_model": 392.47,
+     "best_measured": 178.9,
+     "probes": 2
+    },
+    {
+     "iter": 40,
+     "best_model": 392.47,
+     "best_measured": 178.9,
+     "probes": 2
+    },
+    {
+     "iter": 50,
+     "best_model": 392.47,
+     "best_measured": 178.9,
+     "probes": 2
+    },
+    {
+     "iter": 60,
+     "best_model": 392.47,
+     "best_measured": 178.9,
+     "probes": 2
+    },
+    {
+     "iter": 70,
+     "best_model": 392.47,
+     "best_measured": 178.9,
+     "probes": 2
+    }
+   ],
+   "probe_records": [
+    {
+     "workers": 0,
+     "pinned_mib": 0.0,
+     "fusion": true,
+     "preagg": true,
+     "ms": 178.9,
+     "workers_launched": 0,
+     "pinned_used": false,
+     "plan_verified": true,
+     "direction": {
+      "expected": {
+       "probe": "左侧累积子树",
+       "build": "orders"
+      },
+      "observed": [
+       {
+        "probe": "orders",
+        "build": [
+         "lineitem"
+        ]
+       }
+      ],
+      "matched": false
+     },
+     "mismatches": []
+    },
+    {
+     "workers": 0,
+     "pinned_mib": 0.0,
+     "fusion": true,
+     "preagg": false,
+     "ms": 198.2,
+     "workers_launched": 0,
+     "pinned_used": false,
+     "plan_verified": true,
+     "direction": {
+      "expected": {
+       "probe": "左侧累积子树",
+       "build": "orders"
+      },
+      "observed": [
+       {
+        "probe": "orders",
+        "build": [
+         "lineitem"
+        ]
+       }
+      ],
+      "matched": false
+     },
+     "mismatches": []
+    }
+   ]
+  },
+  {
+   "query": 14,
+   "tables": 2,
+   "native_warm_ms": 165.9,
+   "search_ms": 974.8,
+   "structure": "sampled",
+   "structure_fallback": false,
+   "planning_ms": 1.14,
+   "peak_used_mib": 5586.2,
+   "cache": true,
+   "first_candidate_ms": 220.7,
+   "retry": null,
+   "model_cost_ms": 60.08,
+   "relaxed_cost_ms": 60.08,
+   "gap": 0.0,
+   "probe_best_ms": 209.3,
+   "probes": 2,
+   "order": [
+    "lineitem",
+    "part"
+   ],
+   "devices": {
+    "lineitem": "gpu",
+    "part": "gpu"
+   },
+   "direction_swaps": [
+    "part"
+   ],
+   "workers_requested": 0,
+   "workers_launched": 0,
+   "pinned_mib": 0.0,
+   "fusion": true,
+   "preagg": true,
+   "validated_ms": 251.0,
+   "paired_order": [
+    "native",
+    "candidate",
+    "native",
+    "candidate",
+    "native",
+    "candidate"
+   ],
+   "paired_native_ms": [
+    134.0,
+    185.5,
+    165.9
+   ],
+   "paired_candidate_ms": [
+    220.7,
+    251.0,
+    295.5
+   ],
+   "fallback": true,
+   "final_ms": 165.9,
+   "final_delta_pct": 0.0,
+   "result_equal": true,
+   "plan_verified": true,
+   "direction": {
+    "expected": {
+     "probe": "左侧累积子树",
+     "build": "part"
+    },
+    "observed": [
+     {
+      "probe": "lineitem",
+      "build": [
+       "part"
+      ]
+     }
+    ],
+    "matched": true
+   },
+   "pinned_used": false,
+   "errors": null,
+   "trace": [
+    {
+     "iter": 0,
+     "best_model": 60.08,
+     "best_measured": 209.3,
+     "probes": 2
+    },
+    {
+     "iter": 10,
+     "best_model": 60.08,
+     "best_measured": 209.3,
+     "probes": 2
+    },
+    {
+     "iter": 20,
+     "best_model": 60.08,
+     "best_measured": 209.3,
+     "probes": 2
+    },
+    {
+     "iter": 30,
+     "best_model": 60.08,
+     "best_measured": 209.3,
+     "probes": 2
+    },
+    {
+     "iter": 40,
+     "best_model": 60.08,
+     "best_measured": 209.3,
+     "probes": 2
+    },
+    {
+     "iter": 50,
+     "best_model": 60.08,
+     "best_measured": 209.3,
+     "probes": 2
+    },
+    {
+     "iter": 60,
+     "best_model": 60.08,
+     "best_measured": 209.3,
+     "probes": 2
+    },
+    {
+     "iter": 70,
+     "best_model": 60.08,
+     "best_measured": 209.3,
+     "probes": 2
+    }
+   ],
+   "probe_records": [
+    {
+     "workers": 0,
+     "pinned_mib": 0.0,
+     "fusion": true,
+     "preagg": true,
+     "ms": 209.3,
+     "workers_launched": 0,
+     "pinned_used": false,
+     "plan_verified": true,
+     "direction": {
+      "expected": {
+       "probe": "左侧累积子树",
+       "build": "part"
+      },
+      "observed": [
+       {
+        "probe": "lineitem",
+        "build": [
+         "part"
+        ]
+       }
+      ],
+      "matched": true
+     },
+     "mismatches": []
+    },
+    {
+     "workers": 0,
+     "pinned_mib": 0.0,
+     "fusion": true,
+     "preagg": false,
+     "ms": 279.8,
+     "workers_launched": 0,
+     "pinned_used": false,
+     "plan_verified": true,
+     "direction": {
+      "expected": {
+       "probe": "左侧累积子树",
+       "build": "part"
+      },
+      "observed": [
+       {
+        "probe": "lineitem",
+        "build": [
+         "part"
+        ]
+       }
+      ],
+      "matched": true
+     },
+     "mismatches": []
+    }
+   ]
+  },
+  {
+   "query": 19,
+   "tables": 2,
+   "native_warm_ms": 160.6,
+   "search_ms": 998.1,
+   "structure": "sampled",
+   "structure_fallback": false,
+   "planning_ms": 1.2,
+   "peak_used_mib": 5656.2,
+   "cache": true,
+   "first_candidate_ms": 136.5,
+   "retry": null,
+   "model_cost_ms": 149.26,
+   "relaxed_cost_ms": 149.27,
+   "gap": 0.0,
+   "probe_best_ms": 138.1,
+   "probes": 2,
+   "order": [
+    "part",
+    "lineitem"
+   ],
+   "devices": {
+    "part": "gpu",
+    "lineitem": "gpu"
+   },
+   "direction_swaps": [],
+   "workers_requested": 0,
+   "workers_launched": 0,
+   "pinned_mib": 0.0,
+   "fusion": true,
+   "preagg": false,
+   "validated_ms": 136.5,
+   "paired_order": [
+    "native",
+    "candidate",
+    "native",
+    "candidate",
+    "native",
+    "candidate"
+   ],
+   "paired_native_ms": [
+    160.6,
+    137.1,
+    163.9
+   ],
+   "paired_candidate_ms": [
+    136.5,
+    151.3,
+    118.0
+   ],
+   "fallback": false,
+   "final_ms": 136.5,
+   "final_delta_pct": -15.01,
+   "result_equal": true,
+   "plan_verified": true,
+   "direction": {
+    "expected": {
+     "probe": "lineitem",
+     "build": "左侧累积子树"
+    },
+    "observed": [
+     {
+      "probe": "lineitem",
+      "build": [
+       "part"
+      ]
+     }
+    ],
+    "matched": true
+   },
+   "pinned_used": false,
+   "errors": null,
+   "trace": [
+    {
+     "iter": 0,
+     "best_model": 149.26,
+     "best_measured": 138.1,
+     "probes": 2
+    },
+    {
+     "iter": 10,
+     "best_model": 149.26,
+     "best_measured": 138.1,
+     "probes": 2
+    },
+    {
+     "iter": 20,
+     "best_model": 149.26,
+     "best_measured": 138.1,
+     "probes": 2
+    },
+    {
+     "iter": 30,
+     "best_model": 149.26,
+     "best_measured": 138.1,
+     "probes": 2
+    },
+    {
+     "iter": 40,
+     "best_model": 149.26,
+     "best_measured": 138.1,
+     "probes": 2
+    },
+    {
+     "iter": 50,
+     "best_model": 149.26,
+     "best_measured": 138.1,
+     "probes": 2
+    },
+    {
+     "iter": 60,
+     "best_model": 149.26,
+     "best_measured": 138.1,
+     "probes": 2
+    },
+    {
+     "iter": 70,
+     "best_model": 149.26,
+     "best_measured": 138.1,
+     "probes": 2
+    }
+   ],
+   "probe_records": [
+    {
+     "workers": 0,
+     "pinned_mib": 0.0,
+     "fusion": true,
+     "preagg": true,
+     "ms": 152.9,
+     "workers_launched": 0,
+     "pinned_used": false,
+     "plan_verified": true,
+     "direction": {
+      "expected": {
+       "probe": "lineitem",
+       "build": "左侧累积子树"
+      },
+      "observed": [
+       {
+        "probe": "lineitem",
+        "build": [
+         "part"
+        ]
+       }
+      ],
+      "matched": true
+     },
+     "mismatches": []
+    },
+    {
+     "workers": 0,
+     "pinned_mib": 0.0,
+     "fusion": true,
+     "preagg": false,
+     "ms": 138.1,
+     "workers_launched": 0,
+     "pinned_used": false,
+     "plan_verified": true,
+     "direction": {
+      "expected": {
+       "probe": "lineitem",
+       "build": "左侧累积子树"
+      },
+      "observed": [
+       {
+        "probe": "lineitem",
+        "build": [
+         "part"
+        ]
+       }
+      ],
+      "matched": true
+     },
+     "mismatches": []
+    }
+   ]
+  }
+ ]
+}

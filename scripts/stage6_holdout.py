@@ -16,8 +16,8 @@ from ggqo.costmodel import scan_ms  # noqa: E402
 
 
 def main() -> int:
-    micro = json.loads((ROOT / "results/stage6/microbench.json").read_text())
-    transfer = json.loads((ROOT / "results/stage6/transfer.json").read_text())
+    micro = json.loads((ROOT / "results/exp2_cost_model/microbench.json").read_text())
+    transfer = json.loads((ROOT / "results/exp2_cost_model/transfer.json").read_text())
     out = {}
 
     scan = {t: (v["rows"], v["gpu"]["ms"]) for t, v in micro["tables"].items()
@@ -74,7 +74,7 @@ def main() -> int:
     out["direction"] = {"cases": direction,
                         "accuracy": round(sum(1 for d in direction if d["correct"]) / len(direction), 3)}
 
-    p = ROOT / "results" / "stage6" / "holdout.json"
+    p = ROOT / "results" / "exp2_cost_model" / "holdout.json"
     p.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(out, ensure_ascii=False, indent=1))
     print("written", p)

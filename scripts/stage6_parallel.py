@@ -77,7 +77,7 @@ def main() -> int:
             out["tables"][table][mode] = rows
             print(table, mode, rows.get("fit"), flush=True)
 
-    p = ROOT / "results" / "stage6" / "parallel.json"
+    p = ROOT / "results" / "exp2_cost_model" / "parallel.json"
     p.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print("written", p)
     return 0
