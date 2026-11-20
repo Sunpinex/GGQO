@@ -661,76 +661,76 @@
   },
   "exp6_independent": {
    "reps": 3,
-   "n": 31,
+   "n": 30,
    "system_vs_native": {
     "label": "独立集系统相对原生",
-    "n": 31,
-    "median_pct": -24.05,
-    "mean_pct": -30.48,
-    "min_pct": -83.1,
+    "n": 30,
+    "median_pct": -19.08,
+    "mean_pct": -27.66,
+    "min_pct": -86.02,
     "max_pct": 0.0,
-    "le_15": 21,
+    "le_15": 17,
     "wilcoxon_vs_zero": {
-     "n": 25,
+     "n": 23,
      "w_plus": 0,
-     "z": 4.359,
-     "p": 1.3e-05
+     "z": 4.182,
+     "p": 2.9e-05
     }
    },
    "system_minus_b4": {
     "label": "系统相对 B4 的差",
-    "n": 31,
-    "median_pct": -5.54,
-    "mean_pct": -10.28,
-    "min_pct": -54.51,
-    "max_pct": 11.07,
-    "le_15": 8,
+    "n": 30,
+    "median_pct": -2.49,
+    "mean_pct": -5.55,
+    "min_pct": -50.34,
+    "max_pct": 30.36,
+    "le_15": 5,
     "wilcoxon_vs_zero": {
-     "n": 31,
-     "w_plus": 112.0,
-     "z": 2.655,
-     "p": 0.007923
+     "n": 30,
+     "w_plus": 157.0,
+     "z": 1.543,
+     "p": 0.122922
     }
    },
-   "wins_vs_b4": 21,
-   "losses_vs_b4": 10,
-   "cliffs_delta_vs_b4": 0.1842
+   "wins_vs_b4": 19,
+   "losses_vs_b4": 11,
+   "cliffs_delta_vs_b4": 0.0533
   },
   "exp7_grid": {
-   "n": 31,
+   "n": 30,
    "grid_vs_native": {
     "label": "放置网格相对原生",
-    "n": 31,
-    "median_pct": -28.58,
-    "mean_pct": -31.89,
-    "min_pct": -99.85,
-    "max_pct": 29.81,
-    "le_15": 20,
+    "n": 30,
+    "median_pct": -30.86,
+    "mean_pct": -31.33,
+    "min_pct": -99.84,
+    "max_pct": 16.12,
+    "le_15": 17,
     "wilcoxon_vs_zero": {
-     "n": 31,
-     "w_plus": 37.0,
-     "z": 4.125,
-     "p": 3.7e-05
+     "n": 30,
+     "w_plus": 41.0,
+     "z": 3.929,
+     "p": 8.5e-05
     }
    },
    "grid_minus_b4": {
     "label": "网格相对 B4 的差",
-    "n": 31,
-    "median_pct": -3.81,
-    "mean_pct": -6.51,
-    "min_pct": -65.17,
-    "max_pct": 34.05,
-    "le_15": 10,
+    "n": 30,
+    "median_pct": -3.5,
+    "mean_pct": -7.29,
+    "min_pct": -47.5,
+    "max_pct": 26.63,
+    "le_15": 7,
     "wilcoxon_vs_zero": {
-     "n": 31,
-     "w_plus": 181.0,
-     "z": 1.303,
-     "p": 0.192517
+     "n": 30,
+     "w_plus": 124.0,
+     "z": 2.221,
+     "p": 0.026325
     }
    },
-   "wins_vs_b4": 20,
-   "losses_vs_b4": 11,
-   "cliffs_delta_vs_b4": 0.1238,
+   "wins_vs_b4": 18,
+   "losses_vs_b4": 12,
+   "cliffs_delta_vs_b4": 0.1267,
    "strict_excluding_pilot": {
     "pilot_queries": [
      "query32",
@@ -741,22 +741,21 @@
      "query76",
      "query89",
      "query90",
-     "query92",
-     "query93"
+     "query92"
     ],
     "grid_vs_native": {
      "label": "严格未见（剔除试点）",
      "n": 21,
-     "median_pct": -33.51,
-     "mean_pct": -33.07,
-     "min_pct": -87.74,
-     "max_pct": 29.81,
-     "le_15": 14,
+     "median_pct": -33.71,
+     "mean_pct": -32.59,
+     "min_pct": -83.05,
+     "max_pct": 6.16,
+     "le_15": 12,
      "wilcoxon_vs_zero": {
       "n": 21,
-      "w_plus": 17.0,
-      "z": 3.406,
-      "p": 0.000659
+      "w_plus": 14.0,
+      "z": 3.511,
+      "p": 0.000447
      }
     },
     "n": 21
