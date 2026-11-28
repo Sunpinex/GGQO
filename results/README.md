@@ -12,6 +12,6 @@
 | `exp5_direction/` | 方向训练 | `scripts/stage10_*.py` |
 | `exp6_independent/` | 独立测试集 | `scripts/stage11_independent_pick.py` 等 |
 | `exp7_grid/` | 放置网格 | `scripts/stage11_grid_pilot.py`、`stage11_grid_eval.py` |
-| `exp8_summary/` | 汇总与复现 | `scripts/stage11_improved_stats.py`、`stage12_repro_check.py` |
+| `exp8_summary/` | 汇总与复现 | `scripts/stage12_summary.py`、`stage12_repro_check.py` |
 
 约定：每组实验的结果写入对应目录，保留脚本原输出名；未达判据的结果如实保留。

@@ -28,8 +28,7 @@
 | `costmodel` | 扫描、连接、传输、缓存、Pinned、并行 |
 | `estimator` | 线性基数估计器 |
 | `representation` | 连续变量、解码与合法性 |
-| `search` | 顺序评分、模拟退火、联合搜索、穷举 |
-| `target`、`perturb` | 目标比较与单步扰动 |
+| `search` | 顺序评分、单步扰动、模拟退火、联合搜索、穷举 |
 
 ## 3. 文档
 

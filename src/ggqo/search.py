@@ -93,11 +93,9 @@ def score_order(graph, order, device_probs, cache_prob, workers, rows, widths,
     return total
 
 
-def _last_join_cost(graph, order, device_probs, cache_prob, workers, rows, widths,
-                    params):
+def _last_join_cost(graph, order, device_probs, workers, rows, widths, params):
     """最后一个连接（紧邻融合边界）的代价：构建工作集与跨界传输，只计一次。"""
     factor = _parallel_factor(workers)
-    cache_on = cache_prob > 0.5
     cur = float(rows[graph.relations[order[0]]])
     last = 0.0
     for pos in range(1, len(order)):
@@ -131,8 +129,7 @@ def plan_cost(graph, sol: Solution, rows, widths, params, relaxed=False,
                        pinned_mib=pinned_mib)
     p_fusion = min(1.0, max(0.0, float(getattr(sol, "fusion", 0.0))))
     if p_fusion > 0:
-        component = _last_join_cost(graph, order, soft, cache_p, workers,
-                                    rows, widths, params)
+        component = _last_join_cost(graph, order, soft, workers, rows, widths, params)
         cost -= p_fusion * (1.0 - FUSION_FACTOR) * component
     return cost, desc
 
@@ -194,20 +191,20 @@ def search(graph, rows, widths, params, budget=240, restarts=2, seed=0) -> Searc
     trace = []
     for _restart in range(restarts):
         sol = random_solution(graph, rng)
-        cur_cost, cur_desc = plan_cost(graph, sol, rows, widths, params)
+        cur_cost, _ = plan_cost(graph, sol, rows, widths, params)
         while math.isinf(cur_cost):
             stats["rejected"] += 1
             sol = random_solution(graph, rng)
-            cur_cost, cur_desc = plan_cost(graph, sol, rows, widths, params)
+            cur_cost, _ = plan_cost(graph, sol, rows, widths, params)
         temperature = 1.0
         for step in range(budget):
             cand = perturb(graph, sol, rng)
-            cost, desc = plan_cost(graph, cand, rows, widths, params)
+            cost, _ = plan_cost(graph, cand, rows, widths, params)
             stats["candidates"] += 1
             if math.isinf(cost):
                 stats["rejected"] += 1
             elif cost < cur_cost or rng.random() < math.exp(-(cost - cur_cost) / max(temperature, 1e-9)):
-                sol, cur_cost, cur_desc = cand, cost, desc
+                sol, cur_cost = cand, cost
             if cost < best_cost:
                 best, best_cost = cand, cost
             temperature *= 0.995
@@ -453,7 +450,7 @@ def joint_search(graph, rows, widths, params, iters=80, grad_steps=200, lr=1.0,
     trace = []
     probes = 0
 
-    def solution_with(tree_adj, direction, pinned_mib, workers):
+    def solution_with(tree_adj, direction, workers):
         return Solution(
             adjacency=tree_adj,
             device=np.where(device > 0, 1.0, -1.0),
@@ -478,11 +475,10 @@ def joint_search(graph, rows, widths, params, iters=80, grad_steps=200, lr=1.0,
                 adj[i, j] = adj[j, i] = min(3.0, adj[i, j] + 0.02)
         if len(order) != n:
             continue
-        smooth = 0.0
         # 并行度在评分中是 CPU 项乘子，梯度在串行口径下求解不改变设备最优方向
         for _ in range(grad_steps):
-            smooth, grad, gcache = smooth_cost_grad(graph, order, device, cache, 0,
-                                                    rows, widths, params)
+            _, grad, gcache = smooth_cost_grad(graph, order, device, cache, 0,
+                                               rows, widths, params)
             device -= lr * grad
             cache -= lr * gcache
             np.clip(device, -20.0, 20.0, out=device)
@@ -492,7 +488,7 @@ def joint_search(graph, rows, widths, params, iters=80, grad_steps=200, lr=1.0,
             tree_adj[i, j] = tree_adj[j, i] = 1.0
 
         for pinned_mib in pinned_choices:
-            base = solution_with(tree_adj, np.zeros(n), pinned_mib, workers_choices[0])
+            base = solution_with(tree_adj, np.zeros(n), workers_choices[0])
             base, _, _ = _legalize(graph, base, rows, widths, params, pinned_mib,
                                    order_hint)
             if base is None:
