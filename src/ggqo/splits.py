@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from pathlib import Path
 
 SPLITS = ("dev", "cal", "val", "test")
@@ -28,7 +29,12 @@ def load_splits(path: str | Path) -> dict:
 
 def split_of(data: dict, bench: str, query_id: str) -> str:
     table = data["splits"].get(bench, {})
-    return table.get(str(query_id), "unassigned")
+    key = str(query_id).strip()
+    numeric_id = re.fullmatch(r"q?([0-9]+)", key, re.IGNORECASE)
+    if numeric_id:
+        canonical = numeric_id.group(1).lstrip("0") or "0"
+        return table.get(canonical, table.get(key, "unassigned"))
+    return table.get(key, "unassigned")
 
 
 def assert_allowed(data: dict, bench: str, query_id: str, allow_test: bool = False) -> str:

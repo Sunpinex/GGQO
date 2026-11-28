@@ -15,7 +15,7 @@ postgres:
 paths:
   tpch_queries: "data/tpch_queries"
   tpcds_queries: "data/tpcds_queries"
-  results: "results"
+  results: "results_local"
 
 modes:
   cpu:

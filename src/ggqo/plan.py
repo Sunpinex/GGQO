@@ -131,6 +131,10 @@ def summarize(root: dict) -> dict:
     return {
         "n_nodes": len(nodes),
         "gpu_nodes": sum(1 for _, cur in nodes if device(cur) == "gpu"),
+        "gpu_executed_nodes": sum(
+            device(cur) == "gpu" and (cur.get("Actual Loops") or 0) > 0
+            for _, cur in nodes
+        ),
         "gpu_providers": gpu_providers,
         "relations": sorted(relations),
         "join_count": join_count,
@@ -158,6 +162,10 @@ def node_records(root: dict) -> list[dict]:
                 "subtree_hash": subtree_hash(node),
                 "workers_planned": _workers(node)[0],
                 "workers_launched": _workers(node)[1],
+                "plan_rows": node.get("Plan Rows"),
+                "plan_width": node.get("Plan Width"),
+                "actual_rows": node.get("Actual Rows"),
+                "actual_loops": node.get("Actual Loops"),
                 "scan_engine": node.get("Scan-Engine"),
             }
         )

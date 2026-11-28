@@ -1,0 +1,295 @@
+{
+  "cases": {
+    "lineitem_supplier": {
+      "sql": "SELECT count(*) FROM lineitem l JOIN supplier s ON l.l_suppkey = s.s_suppkey",
+      "measurements": {
+        "cpu": [
+          {
+            "execution_ms": 1251.693,
+            "join_node": "Hash Join",
+            "gpu_join_buffer_bytes": null
+          },
+          {
+            "execution_ms": 1286.393,
+            "join_node": "Hash Join",
+            "gpu_join_buffer_bytes": null
+          },
+          {
+            "execution_ms": 1259.615,
+            "join_node": "Hash Join",
+            "gpu_join_buffer_bytes": null
+          },
+          {
+            "execution_ms": 1287.002,
+            "join_node": "Hash Join",
+            "gpu_join_buffer_bytes": null
+          },
+          {
+            "execution_ms": 1268.063,
+            "join_node": "Hash Join",
+            "gpu_join_buffer_bytes": null
+          }
+        ],
+        "gpu": [
+          {
+            "execution_ms": 204.744,
+            "join_node": "GpuPreAgg",
+            "gpu_join_buffer_bytes": 483328
+          },
+          {
+            "execution_ms": 214.378,
+            "join_node": "GpuPreAgg",
+            "gpu_join_buffer_bytes": 483328
+          },
+          {
+            "execution_ms": 210.112,
+            "join_node": "GpuPreAgg",
+            "gpu_join_buffer_bytes": 483328
+          },
+          {
+            "execution_ms": 211.706,
+            "join_node": "GpuPreAgg",
+            "gpu_join_buffer_bytes": 483328
+          },
+          {
+            "execution_ms": 210.482,
+            "join_node": "GpuPreAgg",
+            "gpu_join_buffer_bytes": 483328
+          }
+        ]
+      },
+      "cpu": {
+        "execution_ms": 1268.063,
+        "join_node": "Hash Join"
+      },
+      "gpu": {
+        "execution_ms": 210.482,
+        "join_node": "GpuPreAgg",
+        "gpu_join_buffer_bytes": 483328
+      }
+    },
+    "lineitem_part": {
+      "sql": "SELECT count(*) FROM lineitem l JOIN part p ON l.l_partkey = p.p_partkey",
+      "measurements": {
+        "cpu": [
+          {
+            "execution_ms": 1958.453,
+            "join_node": "Hash Join",
+            "gpu_join_buffer_bytes": null
+          },
+          {
+            "execution_ms": 1933.117,
+            "join_node": "Hash Join",
+            "gpu_join_buffer_bytes": null
+          },
+          {
+            "execution_ms": 1917.023,
+            "join_node": "Hash Join",
+            "gpu_join_buffer_bytes": null
+          },
+          {
+            "execution_ms": 2011.836,
+            "join_node": "Hash Join",
+            "gpu_join_buffer_bytes": null
+          },
+          {
+            "execution_ms": 2017.681,
+            "join_node": "Hash Join",
+            "gpu_join_buffer_bytes": null
+          }
+        ],
+        "gpu": [
+          {
+            "execution_ms": 239.574,
+            "join_node": "GpuPreAgg",
+            "gpu_join_buffer_bytes": 9604956
+          },
+          {
+            "execution_ms": 247.602,
+            "join_node": "GpuPreAgg",
+            "gpu_join_buffer_bytes": 9604956
+          },
+          {
+            "execution_ms": 251.229,
+            "join_node": "GpuPreAgg",
+            "gpu_join_buffer_bytes": 9604956
+          },
+          {
+            "execution_ms": 244.662,
+            "join_node": "GpuPreAgg",
+            "gpu_join_buffer_bytes": 9604956
+          },
+          {
+            "execution_ms": 247.623,
+            "join_node": "GpuPreAgg",
+            "gpu_join_buffer_bytes": 9604956
+          }
+        ]
+      },
+      "cpu": {
+        "execution_ms": 1958.453,
+        "join_node": "Hash Join"
+      },
+      "gpu": {
+        "execution_ms": 247.602,
+        "join_node": "GpuPreAgg",
+        "gpu_join_buffer_bytes": 9604956
+      }
+    },
+    "lineitem_partssupp": {
+      "sql": "SELECT count(*) FROM lineitem l JOIN partsupp ps ON l.l_partkey = ps.ps_partkey AND l.l_suppkey = ps.ps_suppkey",
+      "measurements": {
+        "cpu": [
+          {
+            "execution_ms": 2285.161,
+            "join_node": "Hash Join",
+            "gpu_join_buffer_bytes": null
+          },
+          {
+            "execution_ms": 2329.125,
+            "join_node": "Hash Join",
+            "gpu_join_buffer_bytes": null
+          },
+          {
+            "execution_ms": 2303.625,
+            "join_node": "Hash Join",
+            "gpu_join_buffer_bytes": null
+          },
+          {
+            "execution_ms": 2235.694,
+            "join_node": "Hash Join",
+            "gpu_join_buffer_bytes": null
+          },
+          {
+            "execution_ms": 2254.61,
+            "join_node": "Hash Join",
+            "gpu_join_buffer_bytes": null
+          }
+        ],
+        "gpu": [
+          {
+            "execution_ms": 405.317,
+            "join_node": "GpuPreAgg",
+            "gpu_join_buffer_bytes": 44805652
+          },
+          {
+            "execution_ms": 404.292,
+            "join_node": "GpuPreAgg",
+            "gpu_join_buffer_bytes": 44805652
+          },
+          {
+            "execution_ms": 412.725,
+            "join_node": "GpuPreAgg",
+            "gpu_join_buffer_bytes": 44805652
+          },
+          {
+            "execution_ms": 403.957,
+            "join_node": "GpuPreAgg",
+            "gpu_join_buffer_bytes": 44805652
+          },
+          {
+            "execution_ms": 400.036,
+            "join_node": "GpuPreAgg",
+            "gpu_join_buffer_bytes": 44805652
+          }
+        ]
+      },
+      "cpu": {
+        "execution_ms": 2285.161,
+        "join_node": "Hash Join"
+      },
+      "gpu": {
+        "execution_ms": 404.292,
+        "join_node": "GpuPreAgg",
+        "gpu_join_buffer_bytes": 44805652
+      }
+    },
+    "lineitem_orders": {
+      "sql": "SELECT count(*) FROM lineitem l JOIN orders o ON l.l_orderkey = o.o_orderkey",
+      "measurements": {
+        "cpu": [
+          {
+            "execution_ms": 1901.534,
+            "join_node": "Hash Join",
+            "gpu_join_buffer_bytes": null
+          },
+          {
+            "execution_ms": 1948.425,
+            "join_node": "Hash Join",
+            "gpu_join_buffer_bytes": null
+          },
+          {
+            "execution_ms": 1898.463,
+            "join_node": "Hash Join",
+            "gpu_join_buffer_bytes": null
+          },
+          {
+            "execution_ms": 1889.499,
+            "join_node": "Hash Join",
+            "gpu_join_buffer_bytes": null
+          },
+          {
+            "execution_ms": 1972.448,
+            "join_node": "Hash Join",
+            "gpu_join_buffer_bytes": null
+          }
+        ],
+        "gpu": [
+          {
+            "execution_ms": 528.961,
+            "join_node": "GpuPreAgg",
+            "gpu_join_buffer_bytes": 72005713
+          },
+          {
+            "execution_ms": 524.099,
+            "join_node": "GpuPreAgg",
+            "gpu_join_buffer_bytes": 72005713
+          },
+          {
+            "execution_ms": 514.367,
+            "join_node": "GpuPreAgg",
+            "gpu_join_buffer_bytes": 72005713
+          },
+          {
+            "execution_ms": 526.1,
+            "join_node": "GpuPreAgg",
+            "gpu_join_buffer_bytes": 72005713
+          },
+          {
+            "execution_ms": 526.43,
+            "join_node": "GpuPreAgg",
+            "gpu_join_buffer_bytes": 72005713
+          }
+        ]
+      },
+      "cpu": {
+        "execution_ms": 1901.534,
+        "join_node": "Hash Join"
+      },
+      "gpu": {
+        "execution_ms": 526.1,
+        "join_node": "GpuPreAgg",
+        "gpu_join_buffer_bytes": 72005713
+      }
+    }
+  },
+  "repetitions": 5,
+  "gucs": {
+    "cpu": {
+      "max_parallel_workers_per_gather": "0",
+      "pg_strom.cpu_fallback": "off",
+      "pg_strom.enabled": "off",
+      "enable_mergejoin": "off",
+      "enable_nestloop": "off"
+    },
+    "gpu": {
+      "max_parallel_workers_per_gather": "0",
+      "pg_strom.cpu_fallback": "off",
+      "pg_strom.enabled": "on",
+      "pg_strom.explain_developer_mode": "on",
+      "pg_strom.gpu_setup_cost": "0",
+      "pg_strom.gpu_tuple_cost": "0",
+      "pg_strom.gpu_operator_cost": "0"
+    }
+  }
+}

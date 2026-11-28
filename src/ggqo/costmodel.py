@@ -2,7 +2,7 @@
 """阶段 6：可微异构代价模型（标定参数版）。
 
 所有时间单位为毫秒；输入为行数、字节数与并发度。
-参数来源：results/stage6/microbench.json、transfer.json、parallel_fit.json、concurrency_model.json。
+参数来自旧服务器的微基准和拟合结果，用作代价模型基线。
 """
 from __future__ import annotations
 

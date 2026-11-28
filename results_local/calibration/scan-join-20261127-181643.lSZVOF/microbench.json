@@ -1,0 +1,200 @@
+{
+ "tables": {
+  "region": {
+   "rows": 5,
+   "cpu": {
+    "ms": 0.053,
+    "gpu_nodes": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "gpu": {
+    "ms": 2.354,
+    "gpu_nodes": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  "nation": {
+   "rows": 25,
+   "cpu": {
+    "ms": 0.057,
+    "gpu_nodes": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "gpu": {
+    "ms": 2.169,
+    "gpu_nodes": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  "supplier": {
+   "rows": 10000,
+   "cpu": {
+    "ms": 0.921,
+    "gpu_nodes": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "gpu": {
+    "ms": 2.529,
+    "gpu_nodes": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  "customer": {
+   "rows": 150000,
+   "cpu": {
+    "ms": 12.521,
+    "gpu_nodes": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "gpu": {
+    "ms": 9.153,
+    "gpu_nodes": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  "partsupp": {
+   "rows": 800000,
+   "cpu": {
+    "ms": 65.91,
+    "gpu_nodes": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "gpu": {
+    "ms": 33.697,
+    "gpu_nodes": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  "orders": {
+   "rows": 1500000,
+   "cpu": {
+    "ms": 119.412,
+    "gpu_nodes": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "gpu": {
+    "ms": 51.916,
+    "gpu_nodes": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  "lineitem": {
+   "rows": 6001215,
+   "cpu": {
+    "ms": 492.64,
+    "gpu_nodes": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "gpu": {
+    "ms": 192.735,
+    "gpu_nodes": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  }
+ },
+ "fit": {
+  "cpu": {
+   "startup_ms": -0.369,
+   "ms_per_mrow": 82.0325,
+   "rows_per_ms": 12190.3
+  },
+  "gpu": {
+   "startup_ms": 3.8857,
+   "ms_per_mrow": 31.5974,
+   "rows_per_ms": 31648.2
+  }
+ },
+ "join": {
+  "sql": "SELECT count(*) FROM lineitem l JOIN orders o ON l.l_orderkey = o.o_orderkey",
+  "cpu": {
+   "ms": 1849.094,
+   "gpu_nodes": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "gpu": {
+   "ms": 530.871,
+   "gpu_nodes": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  }
+ }
+}

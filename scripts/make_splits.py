@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""生成 configs/splits.json：按查询 ID 确定性划分，测试集锁定。"""
+"""按查询 ID 生成确定性划分，保留测试集锁。"""
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import random
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
 SEED = 20261116
 RATIOS = {"dev": 0.2, "cal": 0.4, "val": 0.2, "test": 0.2}
 BENCHES = {"tpch": 22, "tpcds": 99, "job": 113}
@@ -28,7 +28,10 @@ def assign(bench: str, n: int) -> dict:
     return out
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, required=True, help="写入新的划分文件")
+    args = parser.parse_args(argv)
     splits = {bench: assign(bench, n) for bench, n in BENCHES.items()}
     core = {"seed": SEED, "ratios": RATIOS, "splits": splits}
     sha = hashlib.sha256(
@@ -40,13 +43,17 @@ def main() -> int:
         "rule": "按查询 ID 确定性划分；同一查询 ID 跨规模保持同一划分；测试集锁定到阶段 11",
         "sha256": sha,
     }
-    target = ROOT / "configs" / "splits.json"
-    target.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    try:
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        with args.out.open("x", encoding="utf-8") as stream:
+            stream.write(json.dumps(payload, ensure_ascii=False, indent=1) + "\n")
+    except OSError as error:
+        parser.error(str(error))
     counts = {
         bench: {s: sum(1 for v in table.values() if v == s) for s in RATIOS}
         for bench, table in splits.items()
     }
-    print("wrote", target)
+    print("wrote", args.out)
     print("sha256", sha)
     print(json.dumps(counts, ensure_ascii=False))
     return 0

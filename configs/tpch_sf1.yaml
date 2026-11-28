@@ -1,0 +1,30 @@
+# TPC-H SF1 本机三组对照协议。
+seed: 20261127
+statement_timeout_s: 60
+last_queries: [17, 18]
+
+arms:
+  cpu:
+    pg_strom.cpu_fallback: "off"
+  native:
+    pg_strom.enabled: "on"
+    pg_strom.cpu_fallback: "off"
+  gpu_on:
+    pg_strom.cpu_fallback: "off"
+    pg_strom.gpu_setup_cost: "0"
+    pg_strom.gpu_tuple_cost: "0"
+    pg_strom.gpu_operator_cost: "0"
+
+gpu_overrides:
+  2:
+    pg_strom.enable_gpujoin: "off"
+    pg_strom.enable_gpupreagg: "off"
+  13:
+    pg_strom.enable_gpujoin: "off"
+  17:
+    pg_strom.enable_gpupreagg: "off"
+  18:
+    pg_strom.enable_gpupreagg: "off"
+all_arm_overrides:
+  21:
+    enable_nestloop: "off"

@@ -8,7 +8,9 @@ dist/
 .mypy_cache/
 .ruff_cache/
 
-# 结果目录保留在版本库中，便于回溯实验数据
+# 本机新产物和待清理归档
+/results_local/
+/archive/
 
 # 本地许可证文件，不入库
 heterodb.license

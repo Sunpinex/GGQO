@@ -1,6 +1,0 @@
-{
-  "stamp": "2026-11-20T15:54:24+08:00",
-  "loadavg": "50.57 44.18 45.19 32/3656 3620053",
-  "gpu": "0, 37 %, 9862 MiB;1, 3 %, 3505 MiB;2, 100 %, 16591 MiB;3, 0 %, 8015 MiB;",
-  "top_cpu": "USER     %CPU COMMAND;gty       776 python;gty       444 python;gty       215 python;"
-}

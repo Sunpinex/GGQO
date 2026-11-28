@@ -1,7 +1,7 @@
-PY ?= python
+PY ?= $(HOME)/venvs/ggqo/bin/python
 PIP ?= $(PY) -m pip
 
-.PHONY: install check test clean
+.PHONY: install check test
 
 install:
 	$(PIP) install -e .
@@ -12,7 +12,3 @@ check:
 
 test:
 	$(PY) -m unittest discover -s tests -v
-
-clean:
-	find . -name '__pycache__' -type d -exec rm -r {} + 2>/dev/null || true
-	rm -rf .pytest_cache build dist *.egg-info
