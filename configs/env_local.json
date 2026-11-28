@@ -1,0 +1,13 @@
+{
+  "captured_at": "2026-11-27",
+  "host": "local-ubuntu",
+  "os": "Ubuntu 26.04.1 LTS",
+  "cpu": "AMD Ryzen 7 5700X 8-Core Processor",
+  "ram_gb": 16,
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "gpu_driver": "595.99.02",
+  "cuda": "13.2",
+  "pg_version": "17.12",
+  "pgstrom_version": "6.2.0",
+  "cpu_fallback": "off"
+}

@@ -57,3 +57,23 @@
   GitHub 最新发布版 v0.4.2，发布提交 `5247dd68`，npm 同版本）。
 - 落地位置：`C:\Users\Administrator\.dsh\profiles\desktop\node_modules\dsh-whale-widget`。
 - 卸载：`dsh plugin --profile desktop remove dsh-whale-widget`。
+
+## 2026-11-27 Ubuntu 实机依赖
+
+- 本机 Ubuntu 26.04.1，NVIDIA GeForce RTX 5060 Ti，驱动 595.99.02。Codex 沙箱外可访问 GPU。
+- 用户级 PostgreSQL 客户端 18.6 位于 `~/.local/opt/ggqo-postgresql-client-18`，`~/.local/bin` 提供 `psql` 和 `pg_isready`。GGQO 已从 PATH 找到客户端。`configs/local.yaml` 对应的 `127.0.0.1:5432` 无 PostgreSQL 服务监听。
+- CUDA 编译器 13.2.51 和 GCC 14.4 位于 `~/.local/opt/ggqo-cuda-13.2` 的独立 Conda 环境，`~/.local/bin/nvcc` 可直接调用。已用 `-arch=sm_120` 编译并在实机运行 `scripts/stage6_bandwidth.cu`，验证 15 条测量记录。
+- 已从 PostgreSQL 官方软件源安装用户级 PostgreSQL 17.12，实例数据在 `~/.local/share/ggqo-postgresql-17/data`。`ggqo-postgresql.service` 随用户登录启动，只监听 `127.0.0.1:5432`，使用 SCRAM 认证。GGQO 通过 `configs/local.yaml` 连接 `tpch`、`tpcds`、`job`，三个库的 `SELECT 1` 均通过。后续需导入基准数据并安装 PG-Strom。
+- 已将 TPC-H SF1 八表导入本机 `tpch` 并执行 `ANALYZE`。DBGen 自报 3.0.0，`lineitem` 有 6,001,215 行。PG-Strom 6.2.0 使用 HeteroDB 提交 `779a74927314efa514eea84fd08a1adc51a88783` 构建，由 `ggqo-postgresql.service` 启动时加载，并在 `tpch` 启用。GGQO Q6 记录为 `status=ok`，计划含 1 个 `GpuPreAgg` 节点，执行耗时 297.564 ms，结果摘要与 CPU 一致。记录位于 `results_local/smoke/tpch-q6-20261127-171808.5kufml/gpu.jsonl`。
+
+## 2026-11-28 本机标定与 TPC-H 批量验收
+
+- 本机参数记录在 `configs/hardware_local.json`。16、64、256 MiB 传输带宽中位数为 H2D 14.03 GB/s、D2H 14.48 GB/s。扫描用七种表规模，GPU 连接用四种构建缓冲区规模。
+- 本机 PostgreSQL 的 `tpch` 库新增 `partsupp(ps_partkey)` 和 `lineitem(l_partkey,l_suppkey,l_shipdate)` 索引，改善 Q2、Q17 和 Q20 的相关子查询查找。
+- 批量验收覆盖 TPC-H SF1 全部 22 条查询。CPU、原生 PG-Strom 和偏向 GPU 的设置各 5 次，共 330 条通过验收记录。两种启用 PG-Strom 的设置中，每条记录均有 GPU 节点。三种设置的结果摘要均一致。
+- 会话调整：Q2 关闭 GPU 连接和预聚合，Q13 关闭 GPU 连接，Q17 和 Q18 关闭 GPU 预聚合，Q21 三种设置均关闭嵌套循环。保留各批原始记录。验收汇总在 `results_local/batch/tpch-sf1-acceptance-20261128/summary.json`。
+
+## Ubuntu 工作区的 Git 历史
+
+- 当前 Ubuntu 工作区接入 Gitee 上游历史，`local-ubuntu` 起点为 `origin/master` 的 `b5f98a2`。现有 `master` 跟踪上游基线。
+- `results_local/` 与 `.idea/` 通过本机仓库的 `.git/info/exclude` 保留在工作目录。既有标定配置、执行入口和迁移说明进入本地提交。

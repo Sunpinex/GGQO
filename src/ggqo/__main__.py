@@ -13,7 +13,7 @@ from .splits import load_splits
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="ggqo")
     parser.add_argument("--config", default="configs/server.yaml")
-    parser.add_argument("--env-fixed", default="configs/env_fixed.json")
+    parser.add_argument("--env-fixed", help="覆盖配置选用的环境记录")
     parser.add_argument("--splits", default="configs/splits.json")
     parser.add_argument("--bench", required=True, choices=["tpch", "tpcds", "job"])
     parser.add_argument("--query-id", required=True)
@@ -41,7 +41,7 @@ def main(argv: list[str] | None = None) -> int:
         gucs[key] = value
 
     env = load_env(args.config)
-    env_fixed = load_env_fixed(args.env_fixed)
+    env_fixed = load_env_fixed(args.env_fixed or env.env_fixed_path or "configs/env_fixed.json")
     splits = load_splits(args.splits)
 
     records = run_case(

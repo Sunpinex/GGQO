@@ -24,6 +24,10 @@ def run_psql(env, db: str, statements: list[str], timeout_s: float | None = None
         "-p", str(env.port),
         "-d", db,
     ]
+    if env.host:
+        cmd += ["-h", env.host]
+    if env.user:
+        cmd += ["-U", env.user]
     for stmt in statements:
         cmd += ["-c", stmt]
 

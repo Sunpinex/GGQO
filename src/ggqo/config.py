@@ -20,6 +20,9 @@ class Env:
     statement_timeout_s: int
     reps: int
     warmup: bool
+    host: str | None = None
+    user: str | None = None
+    env_fixed_path: Path | None = None
 
 
 def load_env(config_path: str | Path) -> Env:
@@ -29,6 +32,8 @@ def load_env(config_path: str | Path) -> Env:
     prefix = pg.get("prefix") or data.get("conda", {}).get("prefix")
     psql = str(Path(prefix) / "bin" / "psql") if prefix else "psql"
     execution = data.get("execution", {})
+    environment = data.get("environment")
+    metadata = environment.get("metadata") if isinstance(environment, dict) else None
     return Env(
         config_path=str(p),
         repo_root=str(p.parent.parent),
@@ -38,6 +43,9 @@ def load_env(config_path: str | Path) -> Env:
         statement_timeout_s=int(execution.get("statement_timeout_s", 120)),
         reps=int(execution.get("reps", 3)),
         warmup=bool(execution.get("warmup", True)),
+        host=pg.get("host") or None,
+        user=pg.get("user") or None,
+        env_fixed_path=p.parent / metadata if metadata else None,
     )
 
 

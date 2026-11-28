@@ -42,3 +42,18 @@
 - 所有脚本从仓库根目录执行，内部用 `Path(__file__).resolve().parent.parent` 定位根目录；
 - 结果统一写入 `results/expN_*/`；
 - 新增脚本请在本索引中登记，并注明所属实验。
+
+## 6. Ubuntu 本机硬件标定
+
+带宽测试需要 CUDA 编译器和可访问的 GPU。扫描和连接微基准需要已导入 TPC-H 数据的本地 PostgreSQL，以及可用的 PG-Strom 执行计划。
+
+```bash
+mkdir -p results/calibration
+stamp=$(date +%Y%m%d-%H%M%S)
+(set -o noclobber; scripts/stage6_bandwidth_run.sh > "results/calibration/bandwidth-$stamp.csv")
+~/venvs/ggqo/bin/python scripts/stage6_microbench.py \
+  --config configs/local.yaml --gpu-mode planner \
+  --out "results/calibration/microbench-$stamp.json"
+```
+
+带宽表的 `size_mb` 以 MiB 为单位，`gb_per_s` 以十进制 GB/s 为单位。脚本返回非零状态时，检查错误和已生成记录，再决定是否重跑。

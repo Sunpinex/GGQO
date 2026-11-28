@@ -1,47 +1,82 @@
+#include <cmath>
 #include <cstdio>
+#include <cstdlib>
+#include <cstring>
 #include <cuda_runtime.h>
 
-static void check(cudaError_t e, const char *what) {
-    if (e != cudaSuccess) {
-        std::printf("ERROR %s: %s\n", what, cudaGetErrorString(e));
+static void check(cudaError_t status, const char *operation) {
+    if (status != cudaSuccess) {
+        std::fprintf(stderr, "%s: %s\n", operation, cudaGetErrorString(status));
+        std::exit(EXIT_FAILURE);
     }
 }
 
 int main() {
-    const size_t sizes_mb[] = {1, 4, 16, 64, 256};
-    const int reps = 20;
+    const std::size_t sizes_mib[] = {1, 4, 16, 64, 256};
+    const int warmup_repetitions = 3;
+    const int repetitions = 20;
+    // 保持原有列名。size_mb 以 MiB 计，gb_per_s 以十进制 GB/s 计。
     std::printf("size_mb,direction,ms,gb_per_s\n");
-    for (size_t s = 0; s < sizeof(sizes_mb) / sizeof(sizes_mb[0]); s++) {
-        size_t bytes = sizes_mb[s] * 1024UL * 1024UL;
-        void *h = nullptr, *d = nullptr;
-        check(cudaMallocHost(&h, bytes), "malloc host");
-        check(cudaMalloc(&d, bytes), "malloc device");
-        check(cudaMemset(h, 1, bytes), "memset host");
-        check(cudaMemset(d, 0, bytes), "memset device");
-        cudaEvent_t a, b;
-        cudaEventCreate(&a);
-        cudaEventCreate(&b);
-        const char *dirs[] = {"h2d", "d2h", "d2d"};
-        for (int k = 0; k < 3; k++) {
-            cudaMemcpyKind kind = (k == 0) ? cudaMemcpyHostToDevice
-                                : (k == 1) ? cudaMemcpyDeviceToHost
-                                           : cudaMemcpyDeviceToDevice;
-            void *dst = (k == 0) ? d : (k == 1) ? h : d;
-            void *src = (k == 1) ? d : h;
-            if (k == 2) { src = d; dst = d; }
-            for (int i = 0; i < 3; i++) check(cudaMemcpy(dst, src, bytes, kind), "warmup");
-            check(cudaDeviceSynchronize(), "sync");
-            cudaEventRecord(a);
-            for (int i = 0; i < reps; i++) check(cudaMemcpy(dst, src, bytes, kind), "copy");
-            cudaEventRecord(b);
-            check(cudaDeviceSynchronize(), "sync");
-            float ms = 0.0f;
-            cudaEventElapsedTime(&ms, a, b);
-            double gb = (double)bytes * reps / (ms * 1e6);
-            std::printf("%zu,%s,%.4f,%.2f\n", sizes_mb[s], dirs[k], ms / reps, gb);
+
+    cudaEvent_t start, stop;
+    check(cudaEventCreate(&start), "cudaEventCreate(start)");
+    check(cudaEventCreate(&stop), "cudaEventCreate(stop)");
+
+    for (std::size_t size_mib : sizes_mib) {
+        const std::size_t bytes = size_mib * 1024 * 1024;
+        void *host = nullptr;
+        void *device = nullptr;
+        void *device_destination = nullptr;
+        check(cudaMallocHost(&host, bytes), "cudaMallocHost");
+        check(cudaMalloc(&device, bytes), "cudaMalloc(device)");
+        check(cudaMalloc(&device_destination, bytes), "cudaMalloc(device_destination)");
+        std::memset(host, 1, bytes);
+
+        struct Transfer {
+            const char *direction;
+            void *destination;
+            const void *source;
+            cudaMemcpyKind kind;
+        };
+        const Transfer transfers[] = {
+            {"h2d", device, host, cudaMemcpyHostToDevice},
+            {"d2h", host, device, cudaMemcpyDeviceToHost},
+            {"d2d", device_destination, device, cudaMemcpyDeviceToDevice},
+        };
+        for (const Transfer &transfer : transfers) {
+            for (int i = 0; i < warmup_repetitions; ++i) {
+                check(cudaMemcpyAsync(transfer.destination, transfer.source, bytes, transfer.kind),
+                      "cudaMemcpyAsync(warmup)");
+            }
+            check(cudaEventRecord(start), "cudaEventRecord(start)");
+            for (int i = 0; i < repetitions; ++i) {
+                check(cudaMemcpyAsync(transfer.destination, transfer.source, bytes, transfer.kind),
+                      "cudaMemcpyAsync(measurement)");
+            }
+            check(cudaEventRecord(stop), "cudaEventRecord(stop)");
+            check(cudaEventSynchronize(stop), "cudaEventSynchronize(stop)");
+            float elapsed_ms = 0.0f;
+            check(cudaEventElapsedTime(&elapsed_ms, start, stop), "cudaEventElapsedTime");
+            if (!std::isfinite(elapsed_ms) || elapsed_ms <= 0.0f) {
+                std::fprintf(stderr, "Invalid elapsed time for %zu MiB %s\n",
+                             size_mib, transfer.direction);
+                return EXIT_FAILURE;
+            }
+            const double gb_per_s = static_cast<double>(bytes) * repetitions / (elapsed_ms * 1e6);
+            std::printf("%zu,%s,%.4f,%.2f\n", size_mib, transfer.direction,
+                        elapsed_ms / repetitions, gb_per_s);
         }
-        cudaFreeHost(h);
-        cudaFree(d);
+
+        check(cudaFree(device_destination), "cudaFree(device_destination)");
+        check(cudaFree(device), "cudaFree(device)");
+        check(cudaFreeHost(host), "cudaFreeHost");
     }
-    return 0;
+
+    check(cudaEventDestroy(stop), "cudaEventDestroy(stop)");
+    check(cudaEventDestroy(start), "cudaEventDestroy(start)");
+    if (std::fflush(stdout) == EOF) {
+        std::perror("write bandwidth CSV");
+        return EXIT_FAILURE;
+    }
+    return EXIT_SUCCESS;
 }

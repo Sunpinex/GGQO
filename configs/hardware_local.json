@@ -1,0 +1,78 @@
+{
+  "captured_at": "2026-11-27T18:20:47+08:00",
+  "environment": {
+    "captured_at": "2026-11-27",
+    "host": "local-ubuntu",
+    "os": "Ubuntu 26.04.1 LTS",
+    "cpu": "AMD Ryzen 7 5700X 8-Core Processor",
+    "ram_gb": 16,
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "gpu_driver": "595.99.02",
+    "cuda": "13.2",
+    "pg_version": "17.12",
+    "pgstrom_version": "6.2.0",
+    "cpu_fallback": "off"
+  },
+  "benchmark": {
+    "suite": "TPC-H",
+    "scale_factor": 1,
+    "workers": 0,
+    "repetitions": 5
+  },
+  "pcie": {
+    "host_to_device_gb_s": 14.03,
+    "device_to_host_gb_s": 14.48,
+    "median_copy_sizes_mib": [
+      16,
+      64,
+      256
+    ]
+  },
+  "scan": {
+    "cpu": {
+      "model": "startup_ms + ms_per_mrow * rows / 1e6",
+      "startup_ms": 0.0,
+      "ms_per_mrow": 81.952297,
+      "unconstrained_startup_ms": -0.36902,
+      "fit": "nonnegative startup least squares"
+    },
+    "gpu": {
+      "model": "a + b * rows ** c",
+      "a": 2.578073756,
+      "b": 8.0739142e-05,
+      "c": 0.94,
+      "fit": "least squares with c in [0.35, 0.95], step 0.005"
+    },
+    "sample_count": 7,
+    "rows_range": [
+      5,
+      6001215
+    ]
+  },
+  "join": {
+    "gpu": {
+      "model": "startup_ms + (estimated_h2d_ms_per_mib + build_ms_per_mib) * join_buffer_mib",
+      "startup_ms": 206.673428,
+      "build_ms_per_mib": 4.567287,
+      "estimated_h2d_ms_per_mib": 0.074738,
+      "sample_count": 4,
+      "join_buffer_mib_range": [
+        0.460938,
+        68.669999
+      ]
+    },
+    "cpu": {
+      "median_execution_ms": {
+        "lineitem_supplier": 1268.063,
+        "lineitem_part": 1958.453,
+        "lineitem_partssupp": 2285.161,
+        "lineitem_orders": 1901.534
+      }
+    }
+  },
+  "measurements": {
+    "cuda_bandwidth": "results_local/calibration/scan-join-20261127-181643.lSZVOF/bandwidth.csv",
+    "scan_and_join": "results_local/calibration/scan-join-20261127-181643.lSZVOF/microbench.json",
+    "join_build_sizes": "results_local/calibration/scan-join-20261127-181643.lSZVOF/join-sizes.json"
+  }
+}
