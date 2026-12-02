@@ -1,0 +1,81 @@
+{
+  "metadata": {
+    "functions": [
+      "pg_column_compression(\"any\")",
+      "pg_column_toast_chunk_id(\"any\")"
+    ],
+    "toast_relations": {
+      "movie_companies": "pg_toast.pg_toast_33596",
+      "movie_info": "pg_toast.pg_toast_33603",
+      "movie_info_idx": "pg_toast.pg_toast_33610",
+      "person_info": "pg_toast.pg_toast_33634"
+    }
+  },
+  "movie_info": {
+    "rows": 14835720,
+    "max_combined_text_bytes": 19815,
+    "info": {
+      "compressed_rows": 3692,
+      "max_bytes": 19806,
+      "externally_stored_rows": 1192
+    },
+    "note": {
+      "compressed_rows": 0,
+      "max_bytes": 387,
+      "externally_stored_rows": 0
+    },
+    "external": {
+      "chunks": 2376,
+      "values": 1192
+    }
+  },
+  "movie_info_idx": {
+    "rows": 1380035,
+    "max_combined_text_bytes": 10,
+    "info": {
+      "compressed_rows": 0,
+      "max_bytes": 10,
+      "externally_stored_rows": 0
+    },
+    "note": {
+      "compressed_rows": 0,
+      "max_bytes": null,
+      "externally_stored_rows": 0
+    },
+    "external": {
+      "chunks": 0,
+      "values": 0
+    }
+  },
+  "movie_companies": {
+    "rows": 2609129,
+    "max_combined_text_bytes": 208,
+    "note": {
+      "compressed_rows": 0,
+      "max_bytes": 208,
+      "externally_stored_rows": 0
+    },
+    "external": {
+      "chunks": 0,
+      "values": 0
+    }
+  },
+  "person_info": {
+    "rows": 2963664,
+    "max_combined_text_bytes": 55671,
+    "info": {
+      "compressed_rows": 14543,
+      "max_bytes": 55657,
+      "externally_stored_rows": 12335
+    },
+    "note": {
+      "compressed_rows": 0,
+      "max_bytes": 430,
+      "externally_stored_rows": 0
+    },
+    "external": {
+      "chunks": 25470,
+      "values": 12335
+    }
+  }
+}

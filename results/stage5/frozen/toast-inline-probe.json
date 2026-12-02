@@ -1,0 +1,12 @@
+{
+  "relation": "public.movie_info",
+  "column": "info",
+  "profile": {
+    "page_bytes": 8192,
+    "beyond_page": 24,
+    "max_info_bytes": 19806,
+    "max_info_id": 2110691
+  },
+  "plain_insert_error": "ERROR:  row is too big: size 19856, maximum size 8160",
+  "original_data_modified": false
+}

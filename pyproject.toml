@@ -14,6 +14,11 @@ dependencies = [
     "PyYAML>=6.0",
 ]
 
+[project.optional-dependencies]
+baselines = ["sqlglot==30.35.0"]
+ml = ["torch>=2.0", "scipy>=1.10"]
+dev = ["pytest>=8.0"]
+
 [project.scripts]
 ggqo = "ggqo.__main__:main"
 

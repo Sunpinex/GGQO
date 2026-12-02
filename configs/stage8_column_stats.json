@@ -1,0 +1,3109 @@
+{
+  "schema": "ggqo.stage8.column-stats.v1",
+  "databases": {
+    "tpch": {
+      "customer": {
+        "c_acctbal": {
+          "n_distinct_raw": -0.87535334,
+          "ndv": 131303.001,
+          "null_frac": 0.0
+        },
+        "c_address": {
+          "n_distinct_raw": -1.0,
+          "ndv": 150000.0,
+          "null_frac": 0.0
+        },
+        "c_comment": {
+          "n_distinct_raw": -0.9997,
+          "ndv": 149955.0,
+          "null_frac": 0.0
+        },
+        "c_custkey": {
+          "n_distinct_raw": -1.0,
+          "ndv": 150000.0,
+          "null_frac": 0.0
+        },
+        "c_mktsegment": {
+          "n_distinct_raw": 5.0,
+          "ndv": 5.0,
+          "null_frac": 0.0
+        },
+        "c_name": {
+          "n_distinct_raw": -1.0,
+          "ndv": 150000.0,
+          "null_frac": 0.0
+        },
+        "c_nationkey": {
+          "n_distinct_raw": 25.0,
+          "ndv": 25.0,
+          "null_frac": 0.0
+        },
+        "c_phone": {
+          "n_distinct_raw": -1.0,
+          "ndv": 150000.0,
+          "null_frac": 0.0
+        }
+      },
+      "lineitem": {
+        "l_comment": {
+          "n_distinct_raw": -0.14552581,
+          "ndv": 873062.015,
+          "null_frac": 0.0
+        },
+        "l_commitdate": {
+          "n_distinct_raw": 2459.0,
+          "ndv": 2459.0,
+          "null_frac": 0.0
+        },
+        "l_discount": {
+          "n_distinct_raw": 11.0,
+          "ndv": 11.0,
+          "null_frac": 0.0
+        },
+        "l_extendedprice": {
+          "n_distinct_raw": -0.119780235,
+          "ndv": 718604.99,
+          "null_frac": 0.0
+        },
+        "l_linenumber": {
+          "n_distinct_raw": 7.0,
+          "ndv": 7.0,
+          "null_frac": 0.0
+        },
+        "l_linestatus": {
+          "n_distinct_raw": 2.0,
+          "ndv": 2.0,
+          "null_frac": 0.0
+        },
+        "l_orderkey": {
+          "n_distinct_raw": 378198.0,
+          "ndv": 378198.0,
+          "null_frac": 0.0
+        },
+        "l_partkey": {
+          "n_distinct_raw": 189385.0,
+          "ndv": 189385.0,
+          "null_frac": 0.0
+        },
+        "l_quantity": {
+          "n_distinct_raw": 50.0,
+          "ndv": 50.0,
+          "null_frac": 0.0
+        },
+        "l_receiptdate": {
+          "n_distinct_raw": 2517.0,
+          "ndv": 2517.0,
+          "null_frac": 0.0
+        },
+        "l_returnflag": {
+          "n_distinct_raw": 3.0,
+          "ndv": 3.0,
+          "null_frac": 0.0
+        },
+        "l_shipdate": {
+          "n_distinct_raw": 2510.0,
+          "ndv": 2510.0,
+          "null_frac": 0.0
+        },
+        "l_shipinstruct": {
+          "n_distinct_raw": 4.0,
+          "ndv": 4.0,
+          "null_frac": 0.0
+        },
+        "l_shipmode": {
+          "n_distinct_raw": 7.0,
+          "ndv": 7.0,
+          "null_frac": 0.0
+        },
+        "l_suppkey": {
+          "n_distinct_raw": 10007.0,
+          "ndv": 10007.0,
+          "null_frac": 0.0
+        },
+        "l_tax": {
+          "n_distinct_raw": 9.0,
+          "ndv": 9.0,
+          "null_frac": 0.0
+        }
+      },
+      "nation": {
+        "n_comment": {
+          "n_distinct_raw": -1.0,
+          "ndv": 25.0,
+          "null_frac": 0.0
+        },
+        "n_name": {
+          "n_distinct_raw": -1.0,
+          "ndv": 25.0,
+          "null_frac": 0.0
+        },
+        "n_nationkey": {
+          "n_distinct_raw": -1.0,
+          "ndv": 25.0,
+          "null_frac": 0.0
+        },
+        "n_regionkey": {
+          "n_distinct_raw": -0.2,
+          "ndv": 5.0,
+          "null_frac": 0.0
+        }
+      },
+      "orders": {
+        "o_clerk": {
+          "n_distinct_raw": 1000.0,
+          "ndv": 1000.0,
+          "null_frac": 0.0
+        },
+        "o_comment": {
+          "n_distinct_raw": -0.97427267,
+          "ndv": 1461409.005,
+          "null_frac": 0.0
+        },
+        "o_custkey": {
+          "n_distinct_raw": 87671.0,
+          "ndv": 87671.0,
+          "null_frac": 0.0
+        },
+        "o_orderdate": {
+          "n_distinct_raw": 2406.0,
+          "ndv": 2406.0,
+          "null_frac": 0.0
+        },
+        "o_orderkey": {
+          "n_distinct_raw": -1.0,
+          "ndv": 1500000.0,
+          "null_frac": 0.0
+        },
+        "o_orderpriority": {
+          "n_distinct_raw": 5.0,
+          "ndv": 5.0,
+          "null_frac": 0.0
+        },
+        "o_orderstatus": {
+          "n_distinct_raw": 3.0,
+          "ndv": 3.0,
+          "null_frac": 0.0
+        },
+        "o_shippriority": {
+          "n_distinct_raw": 1.0,
+          "ndv": 1.0,
+          "null_frac": 0.0
+        },
+        "o_totalprice": {
+          "n_distinct_raw": -0.94982266,
+          "ndv": 1424733.99,
+          "null_frac": 0.0
+        }
+      },
+      "part": {
+        "p_brand": {
+          "n_distinct_raw": 25.0,
+          "ndv": 25.0,
+          "null_frac": 0.0
+        },
+        "p_comment": {
+          "n_distinct_raw": -0.368725,
+          "ndv": 73745.0,
+          "null_frac": 0.0
+        },
+        "p_container": {
+          "n_distinct_raw": 40.0,
+          "ndv": 40.0,
+          "null_frac": 0.0
+        },
+        "p_mfgr": {
+          "n_distinct_raw": 5.0,
+          "ndv": 5.0,
+          "null_frac": 0.0
+        },
+        "p_name": {
+          "n_distinct_raw": -1.0,
+          "ndv": 200000.0,
+          "null_frac": 0.0
+        },
+        "p_partkey": {
+          "n_distinct_raw": -1.0,
+          "ndv": 200000.0,
+          "null_frac": 0.0
+        },
+        "p_retailprice": {
+          "n_distinct_raw": -0.102595,
+          "ndv": 20519.0,
+          "null_frac": 0.0
+        },
+        "p_size": {
+          "n_distinct_raw": 50.0,
+          "ndv": 50.0,
+          "null_frac": 0.0
+        },
+        "p_type": {
+          "n_distinct_raw": 150.0,
+          "ndv": 150.0,
+          "null_frac": 0.0
+        }
+      },
+      "partsupp": {
+        "ps_availqty": {
+          "n_distinct_raw": 9996.0,
+          "ndv": 9996.0,
+          "null_frac": 0.0
+        },
+        "ps_comment": {
+          "n_distinct_raw": -0.99825877,
+          "ndv": 798607.016,
+          "null_frac": 0.0
+        },
+        "ps_partkey": {
+          "n_distinct_raw": -0.25421876,
+          "ndv": 203375.008,
+          "null_frac": 0.0
+        },
+        "ps_suppkey": {
+          "n_distinct_raw": 9967.0,
+          "ndv": 9967.0,
+          "null_frac": 0.0
+        },
+        "ps_supplycost": {
+          "n_distinct_raw": -0.11583875,
+          "ndv": 92671.0,
+          "null_frac": 0.0
+        }
+      },
+      "region": {
+        "r_comment": {
+          "n_distinct_raw": -1.0,
+          "ndv": 5.0,
+          "null_frac": 0.0
+        },
+        "r_name": {
+          "n_distinct_raw": -1.0,
+          "ndv": 5.0,
+          "null_frac": 0.0
+        },
+        "r_regionkey": {
+          "n_distinct_raw": -1.0,
+          "ndv": 5.0,
+          "null_frac": 0.0
+        }
+      },
+      "supplier": {
+        "s_acctbal": {
+          "n_distinct_raw": -0.9955,
+          "ndv": 9955.0,
+          "null_frac": 0.0
+        },
+        "s_address": {
+          "n_distinct_raw": -1.0,
+          "ndv": 10000.0,
+          "null_frac": 0.0
+        },
+        "s_comment": {
+          "n_distinct_raw": -1.0,
+          "ndv": 10000.0,
+          "null_frac": 0.0
+        },
+        "s_name": {
+          "n_distinct_raw": -1.0,
+          "ndv": 10000.0,
+          "null_frac": 0.0
+        },
+        "s_nationkey": {
+          "n_distinct_raw": 25.0,
+          "ndv": 25.0,
+          "null_frac": 0.0
+        },
+        "s_phone": {
+          "n_distinct_raw": -1.0,
+          "ndv": 10000.0,
+          "null_frac": 0.0
+        },
+        "s_suppkey": {
+          "n_distinct_raw": -1.0,
+          "ndv": 10000.0,
+          "null_frac": 0.0
+        }
+      }
+    },
+    "tpcds": {
+      "call_center": {
+        "cc_call_center_id": {
+          "n_distinct_raw": -0.5,
+          "ndv": 3.0,
+          "null_frac": 0.0
+        },
+        "cc_call_center_sk": {
+          "n_distinct_raw": -1.0,
+          "ndv": 6.0,
+          "null_frac": 0.0
+        },
+        "cc_city": {
+          "n_distinct_raw": -0.16666667,
+          "ndv": 1.0,
+          "null_frac": 0.0
+        },
+        "cc_class": {
+          "n_distinct_raw": -0.5,
+          "ndv": 3.0,
+          "null_frac": 0.0
+        },
+        "cc_closed_date_sk": {
+          "n_distinct_raw": 0.0,
+          "ndv": 1.0,
+          "null_frac": 1.0
+        },
+        "cc_company": {
+          "n_distinct_raw": -0.6666667,
+          "ndv": 4.0,
+          "null_frac": 0.0
+        },
+        "cc_company_name": {
+          "n_distinct_raw": -0.6666667,
+          "ndv": 4.0,
+          "null_frac": 0.0
+        },
+        "cc_country": {
+          "n_distinct_raw": -0.16666667,
+          "ndv": 1.0,
+          "null_frac": 0.0
+        },
+        "cc_county": {
+          "n_distinct_raw": -0.16666667,
+          "ndv": 1.0,
+          "null_frac": 0.0
+        },
+        "cc_division": {
+          "n_distinct_raw": -0.6666667,
+          "ndv": 4.0,
+          "null_frac": 0.0
+        },
+        "cc_division_name": {
+          "n_distinct_raw": -0.6666667,
+          "ndv": 4.0,
+          "null_frac": 0.0
+        },
+        "cc_employees": {
+          "n_distinct_raw": -0.8333333,
+          "ndv": 5.0,
+          "null_frac": 0.0
+        },
+        "cc_gmt_offset": {
+          "n_distinct_raw": -0.16666667,
+          "ndv": 1.0,
+          "null_frac": 0.0
+        },
+        "cc_hours": {
+          "n_distinct_raw": -0.33333334,
+          "ndv": 2.0,
+          "null_frac": 0.0
+        },
+        "cc_manager": {
+          "n_distinct_raw": -0.6666667,
+          "ndv": 4.0,
+          "null_frac": 0.0
+        },
+        "cc_market_manager": {
+          "n_distinct_raw": -0.6666667,
+          "ndv": 4.0,
+          "null_frac": 0.0
+        },
+        "cc_mkt_class": {
+          "n_distinct_raw": -0.8333333,
+          "ndv": 5.0,
+          "null_frac": 0.0
+        },
+        "cc_mkt_desc": {
+          "n_distinct_raw": -0.6666667,
+          "ndv": 4.0,
+          "null_frac": 0.0
+        },
+        "cc_mkt_id": {
+          "n_distinct_raw": -0.5,
+          "ndv": 3.0,
+          "null_frac": 0.0
+        },
+        "cc_name": {
+          "n_distinct_raw": -0.5,
+          "ndv": 3.0,
+          "null_frac": 0.0
+        },
+        "cc_open_date_sk": {
+          "n_distinct_raw": -0.5,
+          "ndv": 3.0,
+          "null_frac": 0.0
+        },
+        "cc_rec_end_date": {
+          "n_distinct_raw": -0.5,
+          "ndv": 3.0,
+          "null_frac": 0.5
+        },
+        "cc_rec_start_date": {
+          "n_distinct_raw": -0.6666667,
+          "ndv": 4.0,
+          "null_frac": 0.0
+        },
+        "cc_sq_ft": {
+          "n_distinct_raw": -1.0,
+          "ndv": 6.0,
+          "null_frac": 0.0
+        },
+        "cc_state": {
+          "n_distinct_raw": -0.16666667,
+          "ndv": 1.0,
+          "null_frac": 0.0
+        },
+        "cc_street_name": {
+          "n_distinct_raw": -0.5,
+          "ndv": 3.0,
+          "null_frac": 0.0
+        },
+        "cc_street_number": {
+          "n_distinct_raw": -0.5,
+          "ndv": 3.0,
+          "null_frac": 0.0
+        },
+        "cc_street_type": {
+          "n_distinct_raw": -0.5,
+          "ndv": 3.0,
+          "null_frac": 0.0
+        },
+        "cc_suite_number": {
+          "n_distinct_raw": -0.5,
+          "ndv": 3.0,
+          "null_frac": 0.0
+        },
+        "cc_tax_percentage": {
+          "n_distinct_raw": -0.6666667,
+          "ndv": 4.0,
+          "null_frac": 0.0
+        },
+        "cc_zip": {
+          "n_distinct_raw": -0.16666667,
+          "ndv": 1.0,
+          "null_frac": 0.0
+        }
+      },
+      "catalog_page": {
+        "cp_catalog_number": {
+          "n_distinct_raw": 109.0,
+          "ndv": 109.0,
+          "null_frac": 0.008875235
+        },
+        "cp_catalog_page_id": {
+          "n_distinct_raw": -1.0,
+          "ndv": 11718.0,
+          "null_frac": 0.0
+        },
+        "cp_catalog_page_number": {
+          "n_distinct_raw": 108.0,
+          "ndv": 108.0,
+          "null_frac": 0.0098993005
+        },
+        "cp_catalog_page_sk": {
+          "n_distinct_raw": -1.0,
+          "ndv": 11718.0,
+          "null_frac": 0.0
+        },
+        "cp_department": {
+          "n_distinct_raw": 1.0,
+          "ndv": 1.0,
+          "null_frac": 0.010240655
+        },
+        "cp_description": {
+          "n_distinct_raw": -0.9906981,
+          "ndv": 11609.0,
+          "null_frac": 0.009301929
+        },
+        "cp_end_date_sk": {
+          "n_distinct_raw": 97.0,
+          "ndv": 97.0,
+          "null_frac": 0.00921659
+        },
+        "cp_start_date_sk": {
+          "n_distinct_raw": 91.0,
+          "ndv": 91.0,
+          "null_frac": 0.008619218
+        },
+        "cp_type": {
+          "n_distinct_raw": 3.0,
+          "ndv": 3.0,
+          "null_frac": 0.009387268
+        }
+      },
+      "catalog_returns": {
+        "cr_call_center_sk": {
+          "n_distinct_raw": 6.0,
+          "ndv": 6.0,
+          "null_frac": 0.019966668
+        },
+        "cr_catalog_page_sk": {
+          "n_distinct_raw": 5482.0,
+          "ndv": 5482.0,
+          "null_frac": 0.020233333
+        },
+        "cr_fee": {
+          "n_distinct_raw": 9836.0,
+          "ndv": 9836.0,
+          "null_frac": 0.02
+        },
+        "cr_item_sk": {
+          "n_distinct_raw": -0.10890072,
+          "ndv": 15689.0,
+          "null_frac": 0.0
+        },
+        "cr_net_loss": {
+          "n_distinct_raw": -0.4474793,
+          "ndv": 64467.0,
+          "null_frac": 0.0201
+        },
+        "cr_order_number": {
+          "n_distinct_raw": -0.540915,
+          "ndv": 77928.001,
+          "null_frac": 0.0
+        },
+        "cr_reason_sk": {
+          "n_distinct_raw": 75.0,
+          "ndv": 75.0,
+          "null_frac": 0.0181
+        },
+        "cr_refunded_addr_sk": {
+          "n_distinct_raw": -0.22872691,
+          "ndv": 32952.0,
+          "null_frac": 0.0206
+        },
+        "cr_refunded_cash": {
+          "n_distinct_raw": -0.32337037,
+          "ndv": 46586.999,
+          "null_frac": 0.0192
+        },
+        "cr_refunded_cdemo_sk": {
+          "n_distinct_raw": -0.516711,
+          "ndv": 74441.004,
+          "null_frac": 0.019866666
+        },
+        "cr_refunded_customer_sk": {
+          "n_distinct_raw": -0.32676464,
+          "ndv": 47076.001,
+          "null_frac": 0.0189
+        },
+        "cr_refunded_hdemo_sk": {
+          "n_distinct_raw": 7134.0,
+          "ndv": 7134.0,
+          "null_frac": 0.019933334
+        },
+        "cr_return_amount": {
+          "n_distinct_raw": -0.40365246,
+          "ndv": 58152.999,
+          "null_frac": 0.0193
+        },
+        "cr_return_amt_inc_tax": {
+          "n_distinct_raw": -0.502183,
+          "ndv": 72347.998,
+          "null_frac": 0.019966668
+        },
+        "cr_return_quantity": {
+          "n_distinct_raw": 100.0,
+          "ndv": 100.0,
+          "null_frac": 0.0197
+        },
+        "cr_return_ship_cost": {
+          "n_distinct_raw": -0.27855095,
+          "ndv": 40130.0,
+          "null_frac": 0.019666666
+        },
+        "cr_return_tax": {
+          "n_distinct_raw": 13895.0,
+          "ndv": 13895.0,
+          "null_frac": 0.0197
+        },
+        "cr_returned_date_sk": {
+          "n_distinct_raw": 2022.0,
+          "ndv": 2022.0,
+          "null_frac": 0.0
+        },
+        "cr_returned_time_sk": {
+          "n_distinct_raw": -0.36182472,
+          "ndv": 52127.002,
+          "null_frac": 0.0
+        },
+        "cr_returning_addr_sk": {
+          "n_distinct_raw": -0.27256763,
+          "ndv": 39268.001,
+          "null_frac": 0.019133333
+        },
+        "cr_returning_cdemo_sk": {
+          "n_distinct_raw": -0.90595347,
+          "ndv": 130517.999,
+          "null_frac": 0.019266667
+        },
+        "cr_returning_customer_sk": {
+          "n_distinct_raw": -0.4280439,
+          "ndv": 61667.001,
+          "null_frac": 0.020066667
+        },
+        "cr_returning_hdemo_sk": {
+          "n_distinct_raw": 7157.0,
+          "ndv": 7157.0,
+          "null_frac": 0.0206
+        },
+        "cr_reversed_charge": {
+          "n_distinct_raw": -0.2083475,
+          "ndv": 30015.999,
+          "null_frac": 0.0205
+        },
+        "cr_ship_mode_sk": {
+          "n_distinct_raw": 20.0,
+          "ndv": 20.0,
+          "null_frac": 0.019333333
+        },
+        "cr_store_credit": {
+          "n_distinct_raw": -0.20677185,
+          "ndv": 29789.0,
+          "null_frac": 0.0193
+        },
+        "cr_warehouse_sk": {
+          "n_distinct_raw": 5.0,
+          "ndv": 5.0,
+          "null_frac": 0.020966666
+        }
+      },
+      "catalog_sales": {
+        "cs_bill_addr_sk": {
+          "n_distinct_raw": 38117.0,
+          "ndv": 38117.0,
+          "null_frac": 0.0051666666
+        },
+        "cs_bill_cdemo_sk": {
+          "n_distinct_raw": 116395.0,
+          "ndv": 116395.0,
+          "null_frac": 0.005433333
+        },
+        "cs_bill_customer_sk": {
+          "n_distinct_raw": 58418.0,
+          "ndv": 58418.0,
+          "null_frac": 0.0051666666
+        },
+        "cs_bill_hdemo_sk": {
+          "n_distinct_raw": 7144.0,
+          "ndv": 7144.0,
+          "null_frac": 0.0054666665
+        },
+        "cs_call_center_sk": {
+          "n_distinct_raw": 6.0,
+          "ndv": 6.0,
+          "null_frac": 0.005266667
+        },
+        "cs_catalog_page_sk": {
+          "n_distinct_raw": 5584.0,
+          "ndv": 5584.0,
+          "null_frac": 0.0048666666
+        },
+        "cs_coupon_amt": {
+          "n_distinct_raw": 6807.0,
+          "ndv": 6807.0,
+          "null_frac": 0.0044
+        },
+        "cs_ext_discount_amt": {
+          "n_distinct_raw": 138115.0,
+          "ndv": 138115.0,
+          "null_frac": 0.0049
+        },
+        "cs_ext_list_price": {
+          "n_distinct_raw": -0.20510654,
+          "ndv": 295670.923,
+          "null_frac": 0.0053333333
+        },
+        "cs_ext_sales_price": {
+          "n_distinct_raw": 131182.0,
+          "ndv": 131182.0,
+          "null_frac": 0.004833333
+        },
+        "cs_ext_ship_cost": {
+          "n_distinct_raw": 79014.0,
+          "ndv": 79014.0,
+          "null_frac": 0.0053
+        },
+        "cs_ext_tax": {
+          "n_distinct_raw": 21725.0,
+          "ndv": 21725.0,
+          "null_frac": 0.0054666665
+        },
+        "cs_ext_wholesale_cost": {
+          "n_distinct_raw": -0.12228815,
+          "ndv": 176284.238,
+          "null_frac": 0.0059
+        },
+        "cs_item_sk": {
+          "n_distinct_raw": 16393.0,
+          "ndv": 16393.0,
+          "null_frac": 0.0
+        },
+        "cs_list_price": {
+          "n_distinct_raw": 23092.0,
+          "ndv": 23092.0,
+          "null_frac": 0.0051666666
+        },
+        "cs_net_paid": {
+          "n_distinct_raw": 141844.0,
+          "ndv": 141844.0,
+          "null_frac": 0.0052
+        },
+        "cs_net_paid_inc_ship": {
+          "n_distinct_raw": -0.17315581,
+          "ndv": 249612.412,
+          "null_frac": 0.0
+        },
+        "cs_net_paid_inc_ship_tax": {
+          "n_distinct_raw": -0.30830708,
+          "ndv": 444439.455,
+          "null_frac": 0.0
+        },
+        "cs_net_paid_inc_tax": {
+          "n_distinct_raw": -0.14937489,
+          "ndv": 215331.074,
+          "null_frac": 0.0050666668
+        },
+        "cs_net_profit": {
+          "n_distinct_raw": -0.12777585,
+          "ndv": 184195.021,
+          "null_frac": 0.0
+        },
+        "cs_order_number": {
+          "n_distinct_raw": 123010.0,
+          "ndv": 123010.0,
+          "null_frac": 0.0
+        },
+        "cs_promo_sk": {
+          "n_distinct_raw": 300.0,
+          "ndv": 300.0,
+          "null_frac": 0.0054
+        },
+        "cs_quantity": {
+          "n_distinct_raw": 100.0,
+          "ndv": 100.0,
+          "null_frac": 0.0049666665
+        },
+        "cs_sales_price": {
+          "n_distinct_raw": 14635.0,
+          "ndv": 14635.0,
+          "null_frac": 0.004833333
+        },
+        "cs_ship_addr_sk": {
+          "n_distinct_raw": 38123.0,
+          "ndv": 38123.0,
+          "null_frac": 0.004833333
+        },
+        "cs_ship_cdemo_sk": {
+          "n_distinct_raw": 116818.0,
+          "ndv": 116818.0,
+          "null_frac": 0.0054666665
+        },
+        "cs_ship_customer_sk": {
+          "n_distinct_raw": 59018.0,
+          "ndv": 59018.0,
+          "null_frac": 0.0055333334
+        },
+        "cs_ship_date_sk": {
+          "n_distinct_raw": 1910.0,
+          "ndv": 1910.0,
+          "null_frac": 0.0050666668
+        },
+        "cs_ship_hdemo_sk": {
+          "n_distinct_raw": 7153.0,
+          "ndv": 7153.0,
+          "null_frac": 0.0051
+        },
+        "cs_ship_mode_sk": {
+          "n_distinct_raw": 20.0,
+          "ndv": 20.0,
+          "null_frac": 0.0053
+        },
+        "cs_sold_date_sk": {
+          "n_distinct_raw": 1830.0,
+          "ndv": 1830.0,
+          "null_frac": 0.0052
+        },
+        "cs_sold_time_sk": {
+          "n_distinct_raw": 48786.0,
+          "ndv": 48786.0,
+          "null_frac": 0.0054666665
+        },
+        "cs_warehouse_sk": {
+          "n_distinct_raw": 5.0,
+          "ndv": 5.0,
+          "null_frac": 0.0055
+        },
+        "cs_wholesale_cost": {
+          "n_distinct_raw": 9902.0,
+          "ndv": 9902.0,
+          "null_frac": 0.0052
+        }
+      },
+      "customer": {
+        "c_birth_country": {
+          "n_distinct_raw": 211.0,
+          "ndv": 211.0,
+          "null_frac": 0.0331
+        },
+        "c_birth_day": {
+          "n_distinct_raw": 31.0,
+          "ndv": 31.0,
+          "null_frac": 0.0345
+        },
+        "c_birth_month": {
+          "n_distinct_raw": 12.0,
+          "ndv": 12.0,
+          "null_frac": 0.035633333
+        },
+        "c_birth_year": {
+          "n_distinct_raw": 69.0,
+          "ndv": 69.0,
+          "null_frac": 0.035666667
+        },
+        "c_current_addr_sk": {
+          "n_distinct_raw": -0.36661,
+          "ndv": 36661.0,
+          "null_frac": 0.0
+        },
+        "c_current_cdemo_sk": {
+          "n_distinct_raw": -0.92377,
+          "ndv": 92377.0,
+          "null_frac": 0.034166668
+        },
+        "c_current_hdemo_sk": {
+          "n_distinct_raw": 7149.0,
+          "ndv": 7149.0,
+          "null_frac": 0.034433335
+        },
+        "c_customer_id": {
+          "n_distinct_raw": -1.0,
+          "ndv": 100000.0,
+          "null_frac": 0.0
+        },
+        "c_customer_sk": {
+          "n_distinct_raw": -1.0,
+          "ndv": 100000.0,
+          "null_frac": 0.0
+        },
+        "c_email_address": {
+          "n_distinct_raw": -0.96416664,
+          "ndv": 96416.664,
+          "null_frac": 0.035833333
+        },
+        "c_first_name": {
+          "n_distinct_raw": 2924.0,
+          "ndv": 2924.0,
+          "null_frac": 0.034266666
+        },
+        "c_first_sales_date_sk": {
+          "n_distinct_raw": 3652.0,
+          "ndv": 3652.0,
+          "null_frac": 0.0356
+        },
+        "c_first_shipto_date_sk": {
+          "n_distinct_raw": 3651.0,
+          "ndv": 3651.0,
+          "null_frac": 0.034566667
+        },
+        "c_last_name": {
+          "n_distinct_raw": 4499.0,
+          "ndv": 4499.0,
+          "null_frac": 0.0347
+        },
+        "c_last_review_date": {
+          "n_distinct_raw": 366.0,
+          "ndv": 366.0,
+          "null_frac": 0.035733335
+        },
+        "c_login": {
+          "n_distinct_raw": 0.0,
+          "ndv": 1.0,
+          "null_frac": 1.0
+        },
+        "c_preferred_cust_flag": {
+          "n_distinct_raw": 2.0,
+          "ndv": 2.0,
+          "null_frac": 0.034666665
+        },
+        "c_salutation": {
+          "n_distinct_raw": 6.0,
+          "ndv": 6.0,
+          "null_frac": 0.033533335
+        }
+      },
+      "customer_address": {
+        "ca_address_id": {
+          "n_distinct_raw": -1.0,
+          "ndv": 50000.0,
+          "null_frac": 0.0
+        },
+        "ca_address_sk": {
+          "n_distinct_raw": -1.0,
+          "ndv": 50000.0,
+          "null_frac": 0.0
+        },
+        "ca_city": {
+          "n_distinct_raw": 601.0,
+          "ndv": 601.0,
+          "null_frac": 0.0307
+        },
+        "ca_country": {
+          "n_distinct_raw": 1.0,
+          "ndv": 1.0,
+          "null_frac": 0.030633334
+        },
+        "ca_county": {
+          "n_distinct_raw": 1845.0,
+          "ndv": 1845.0,
+          "null_frac": 0.029433334
+        },
+        "ca_gmt_offset": {
+          "n_distinct_raw": 6.0,
+          "ndv": 6.0,
+          "null_frac": 0.031133333
+        },
+        "ca_location_type": {
+          "n_distinct_raw": 3.0,
+          "ndv": 3.0,
+          "null_frac": 0.028766667
+        },
+        "ca_state": {
+          "n_distinct_raw": 51.0,
+          "ndv": 51.0,
+          "null_frac": 0.031133333
+        },
+        "ca_street_name": {
+          "n_distinct_raw": -0.12274,
+          "ndv": 6137.0,
+          "null_frac": 0.029733334
+        },
+        "ca_street_number": {
+          "n_distinct_raw": 1000.0,
+          "ndv": 1000.0,
+          "null_frac": 0.029866667
+        },
+        "ca_street_type": {
+          "n_distinct_raw": 20.0,
+          "ndv": 20.0,
+          "null_frac": 0.029966667
+        },
+        "ca_suite_number": {
+          "n_distinct_raw": 75.0,
+          "ndv": 75.0,
+          "null_frac": 0.029433334
+        },
+        "ca_zip": {
+          "n_distinct_raw": 3161.0,
+          "ndv": 3161.0,
+          "null_frac": 0.030933334
+        }
+      },
+      "customer_demographics": {
+        "cd_credit_rating": {
+          "n_distinct_raw": 4.0,
+          "ndv": 4.0,
+          "null_frac": 0.0
+        },
+        "cd_demo_sk": {
+          "n_distinct_raw": -1.0,
+          "ndv": 1920800.0,
+          "null_frac": 0.0
+        },
+        "cd_dep_college_count": {
+          "n_distinct_raw": 7.0,
+          "ndv": 7.0,
+          "null_frac": 0.0
+        },
+        "cd_dep_count": {
+          "n_distinct_raw": 7.0,
+          "ndv": 7.0,
+          "null_frac": 0.0
+        },
+        "cd_dep_employed_count": {
+          "n_distinct_raw": 7.0,
+          "ndv": 7.0,
+          "null_frac": 0.0
+        },
+        "cd_education_status": {
+          "n_distinct_raw": 7.0,
+          "ndv": 7.0,
+          "null_frac": 0.0
+        },
+        "cd_gender": {
+          "n_distinct_raw": 2.0,
+          "ndv": 2.0,
+          "null_frac": 0.0
+        },
+        "cd_marital_status": {
+          "n_distinct_raw": 5.0,
+          "ndv": 5.0,
+          "null_frac": 0.0
+        },
+        "cd_purchase_estimate": {
+          "n_distinct_raw": 20.0,
+          "ndv": 20.0,
+          "null_frac": 0.0
+        }
+      },
+      "date_dim": {
+        "d_current_day": {
+          "n_distinct_raw": 1.0,
+          "ndv": 1.0,
+          "null_frac": 0.0
+        },
+        "d_current_month": {
+          "n_distinct_raw": 2.0,
+          "ndv": 2.0,
+          "null_frac": 0.0
+        },
+        "d_current_quarter": {
+          "n_distinct_raw": 2.0,
+          "ndv": 2.0,
+          "null_frac": 0.0
+        },
+        "d_current_week": {
+          "n_distinct_raw": 1.0,
+          "ndv": 1.0,
+          "null_frac": 0.0
+        },
+        "d_current_year": {
+          "n_distinct_raw": 2.0,
+          "ndv": 2.0,
+          "null_frac": 0.0
+        },
+        "d_date": {
+          "n_distinct_raw": -1.0,
+          "ndv": 73049.0,
+          "null_frac": 0.0
+        },
+        "d_date_id": {
+          "n_distinct_raw": -1.0,
+          "ndv": 73049.0,
+          "null_frac": 0.0
+        },
+        "d_date_sk": {
+          "n_distinct_raw": -1.0,
+          "ndv": 73049.0,
+          "null_frac": 0.0
+        },
+        "d_day_name": {
+          "n_distinct_raw": 7.0,
+          "ndv": 7.0,
+          "null_frac": 0.0
+        },
+        "d_dom": {
+          "n_distinct_raw": 31.0,
+          "ndv": 31.0,
+          "null_frac": 0.0
+        },
+        "d_dow": {
+          "n_distinct_raw": 7.0,
+          "ndv": 7.0,
+          "null_frac": 0.0
+        },
+        "d_first_dom": {
+          "n_distinct_raw": 2401.0,
+          "ndv": 2401.0,
+          "null_frac": 0.0
+        },
+        "d_following_holiday": {
+          "n_distinct_raw": 2.0,
+          "ndv": 2.0,
+          "null_frac": 0.0
+        },
+        "d_fy_quarter_seq": {
+          "n_distinct_raw": 801.0,
+          "ndv": 801.0,
+          "null_frac": 0.0
+        },
+        "d_fy_week_seq": {
+          "n_distinct_raw": -0.14271243,
+          "ndv": 10425.0,
+          "null_frac": 0.0
+        },
+        "d_fy_year": {
+          "n_distinct_raw": 201.0,
+          "ndv": 201.0,
+          "null_frac": 0.0
+        },
+        "d_holiday": {
+          "n_distinct_raw": 2.0,
+          "ndv": 2.0,
+          "null_frac": 0.0
+        },
+        "d_last_dom": {
+          "n_distinct_raw": 2401.0,
+          "ndv": 2401.0,
+          "null_frac": 0.0
+        },
+        "d_month_seq": {
+          "n_distinct_raw": 2401.0,
+          "ndv": 2401.0,
+          "null_frac": 0.0
+        },
+        "d_moy": {
+          "n_distinct_raw": 12.0,
+          "ndv": 12.0,
+          "null_frac": 0.0
+        },
+        "d_qoy": {
+          "n_distinct_raw": 4.0,
+          "ndv": 4.0,
+          "null_frac": 0.0
+        },
+        "d_quarter_name": {
+          "n_distinct_raw": 801.0,
+          "ndv": 801.0,
+          "null_frac": 0.0
+        },
+        "d_quarter_seq": {
+          "n_distinct_raw": 801.0,
+          "ndv": 801.0,
+          "null_frac": 0.0
+        },
+        "d_same_day_lq": {
+          "n_distinct_raw": -0.9897603,
+          "ndv": 72301.0,
+          "null_frac": 0.0
+        },
+        "d_same_day_ly": {
+          "n_distinct_raw": -0.9990965,
+          "ndv": 72983.0,
+          "null_frac": 0.0
+        },
+        "d_week_seq": {
+          "n_distinct_raw": -0.14271243,
+          "ndv": 10425.0,
+          "null_frac": 0.0
+        },
+        "d_weekend": {
+          "n_distinct_raw": 2.0,
+          "ndv": 2.0,
+          "null_frac": 0.0
+        },
+        "d_year": {
+          "n_distinct_raw": 201.0,
+          "ndv": 201.0,
+          "null_frac": 0.0
+        }
+      },
+      "dbgen_version": {
+        "dv_cmdline_args": {
+          "n_distinct_raw": -1.0,
+          "ndv": 1.0,
+          "null_frac": 0.0
+        },
+        "dv_create_date": {
+          "n_distinct_raw": -1.0,
+          "ndv": 1.0,
+          "null_frac": 0.0
+        },
+        "dv_create_time": {
+          "n_distinct_raw": -1.0,
+          "ndv": 1.0,
+          "null_frac": 0.0
+        },
+        "dv_version": {
+          "n_distinct_raw": -1.0,
+          "ndv": 1.0,
+          "null_frac": 0.0
+        }
+      },
+      "household_demographics": {
+        "hd_buy_potential": {
+          "n_distinct_raw": 6.0,
+          "ndv": 6.0,
+          "null_frac": 0.0
+        },
+        "hd_demo_sk": {
+          "n_distinct_raw": -1.0,
+          "ndv": 7200.0,
+          "null_frac": 0.0
+        },
+        "hd_dep_count": {
+          "n_distinct_raw": 10.0,
+          "ndv": 10.0,
+          "null_frac": 0.0
+        },
+        "hd_income_band_sk": {
+          "n_distinct_raw": 20.0,
+          "ndv": 20.0,
+          "null_frac": 0.0
+        },
+        "hd_vehicle_count": {
+          "n_distinct_raw": 6.0,
+          "ndv": 6.0,
+          "null_frac": 0.0
+        }
+      },
+      "income_band": {
+        "ib_income_band_sk": {
+          "n_distinct_raw": -1.0,
+          "ndv": 20.0,
+          "null_frac": 0.0
+        },
+        "ib_lower_bound": {
+          "n_distinct_raw": -1.0,
+          "ndv": 20.0,
+          "null_frac": 0.0
+        },
+        "ib_upper_bound": {
+          "n_distinct_raw": -1.0,
+          "ndv": 20.0,
+          "null_frac": 0.0
+        }
+      },
+      "inventory": {
+        "inv_date_sk": {
+          "n_distinct_raw": 261.0,
+          "ndv": 261.0,
+          "null_frac": 0.0
+        },
+        "inv_item_sk": {
+          "n_distinct_raw": 16483.0,
+          "ndv": 16483.0,
+          "null_frac": 0.0
+        },
+        "inv_quantity_on_hand": {
+          "n_distinct_raw": 1001.0,
+          "ndv": 1001.0,
+          "null_frac": 0.049333334
+        },
+        "inv_warehouse_sk": {
+          "n_distinct_raw": 5.0,
+          "ndv": 5.0,
+          "null_frac": 0.0
+        }
+      },
+      "item": {
+        "i_brand": {
+          "n_distinct_raw": 712.0,
+          "ndv": 712.0,
+          "null_frac": 0.0022222223
+        },
+        "i_brand_id": {
+          "n_distinct_raw": 948.0,
+          "ndv": 948.0,
+          "null_frac": 0.0024444445
+        },
+        "i_category": {
+          "n_distinct_raw": 10.0,
+          "ndv": 10.0,
+          "null_frac": 0.002388889
+        },
+        "i_category_id": {
+          "n_distinct_raw": 10.0,
+          "ndv": 10.0,
+          "null_frac": 0.0023333333
+        },
+        "i_class": {
+          "n_distinct_raw": 99.0,
+          "ndv": 99.0,
+          "null_frac": 0.002388889
+        },
+        "i_class_id": {
+          "n_distinct_raw": 16.0,
+          "ndv": 16.0,
+          "null_frac": 0.0019444445
+        },
+        "i_color": {
+          "n_distinct_raw": 92.0,
+          "ndv": 92.0,
+          "null_frac": 0.0025
+        },
+        "i_container": {
+          "n_distinct_raw": 1.0,
+          "ndv": 1.0,
+          "null_frac": 0.0021666666
+        },
+        "i_current_price": {
+          "n_distinct_raw": -0.14933333,
+          "ndv": 2688.0,
+          "null_frac": 0.0025
+        },
+        "i_formulation": {
+          "n_distinct_raw": -0.74983335,
+          "ndv": 13497.0,
+          "null_frac": 0.002388889
+        },
+        "i_item_desc": {
+          "n_distinct_raw": -0.7473889,
+          "ndv": 13453.0,
+          "null_frac": 0.0028333333
+        },
+        "i_item_id": {
+          "n_distinct_raw": -0.5,
+          "ndv": 9000.0,
+          "null_frac": 0.0
+        },
+        "i_item_sk": {
+          "n_distinct_raw": -1.0,
+          "ndv": 18000.0,
+          "null_frac": 0.0
+        },
+        "i_manager_id": {
+          "n_distinct_raw": 100.0,
+          "ndv": 100.0,
+          "null_frac": 0.0022777778
+        },
+        "i_manufact": {
+          "n_distinct_raw": 989.0,
+          "ndv": 989.0,
+          "null_frac": 0.002388889
+        },
+        "i_manufact_id": {
+          "n_distinct_raw": 994.0,
+          "ndv": 994.0,
+          "null_frac": 0.002111111
+        },
+        "i_product_name": {
+          "n_distinct_raw": -0.998,
+          "ndv": 17964.0,
+          "null_frac": 0.002
+        },
+        "i_rec_end_date": {
+          "n_distinct_raw": 3.0,
+          "ndv": 3.0,
+          "null_frac": 0.5
+        },
+        "i_rec_start_date": {
+          "n_distinct_raw": 4.0,
+          "ndv": 4.0,
+          "null_frac": 0.0025555557
+        },
+        "i_size": {
+          "n_distinct_raw": 7.0,
+          "ndv": 7.0,
+          "null_frac": 0.0022777778
+        },
+        "i_units": {
+          "n_distinct_raw": 21.0,
+          "ndv": 21.0,
+          "null_frac": 0.002388889
+        },
+        "i_wholesale_cost": {
+          "n_distinct_raw": -0.11333334,
+          "ndv": 2040.0,
+          "null_frac": 0.0025555557
+        }
+      },
+      "promotion": {
+        "p_channel_catalog": {
+          "n_distinct_raw": 1.0,
+          "ndv": 1.0,
+          "null_frac": 0.013333334
+        },
+        "p_channel_demo": {
+          "n_distinct_raw": 1.0,
+          "ndv": 1.0,
+          "null_frac": 0.01
+        },
+        "p_channel_details": {
+          "n_distinct_raw": -0.99333334,
+          "ndv": 298.0,
+          "null_frac": 0.006666667
+        },
+        "p_channel_dmail": {
+          "n_distinct_raw": 2.0,
+          "ndv": 2.0,
+          "null_frac": 0.016666668
+        },
+        "p_channel_email": {
+          "n_distinct_raw": 1.0,
+          "ndv": 1.0,
+          "null_frac": 0.016666668
+        },
+        "p_channel_event": {
+          "n_distinct_raw": 1.0,
+          "ndv": 1.0,
+          "null_frac": 0.013333334
+        },
+        "p_channel_press": {
+          "n_distinct_raw": 1.0,
+          "ndv": 1.0,
+          "null_frac": 0.023333333
+        },
+        "p_channel_radio": {
+          "n_distinct_raw": 1.0,
+          "ndv": 1.0,
+          "null_frac": 0.02
+        },
+        "p_channel_tv": {
+          "n_distinct_raw": 1.0,
+          "ndv": 1.0,
+          "null_frac": 0.02
+        },
+        "p_cost": {
+          "n_distinct_raw": 1.0,
+          "ndv": 1.0,
+          "null_frac": 0.02
+        },
+        "p_discount_active": {
+          "n_distinct_raw": 1.0,
+          "ndv": 1.0,
+          "null_frac": 0.023333333
+        },
+        "p_end_date_sk": {
+          "n_distinct_raw": -0.83,
+          "ndv": 249.0,
+          "null_frac": 0.02
+        },
+        "p_item_sk": {
+          "n_distinct_raw": -0.97,
+          "ndv": 291.0,
+          "null_frac": 0.023333333
+        },
+        "p_promo_id": {
+          "n_distinct_raw": -1.0,
+          "ndv": 300.0,
+          "null_frac": 0.0
+        },
+        "p_promo_name": {
+          "n_distinct_raw": 10.0,
+          "ndv": 10.0,
+          "null_frac": 0.023333333
+        },
+        "p_promo_sk": {
+          "n_distinct_raw": -1.0,
+          "ndv": 300.0,
+          "null_frac": 0.0
+        },
+        "p_purpose": {
+          "n_distinct_raw": 1.0,
+          "ndv": 1.0,
+          "null_frac": 0.013333334
+        },
+        "p_response_target": {
+          "n_distinct_raw": 1.0,
+          "ndv": 1.0,
+          "null_frac": 0.023333333
+        },
+        "p_start_date_sk": {
+          "n_distinct_raw": -0.85,
+          "ndv": 255.0,
+          "null_frac": 0.02
+        }
+      },
+      "reason": {
+        "r_reason_desc": {
+          "n_distinct_raw": -1.0,
+          "ndv": 75.0,
+          "null_frac": 0.0
+        },
+        "r_reason_id": {
+          "n_distinct_raw": -1.0,
+          "ndv": 75.0,
+          "null_frac": 0.0
+        },
+        "r_reason_sk": {
+          "n_distinct_raw": -1.0,
+          "ndv": 75.0,
+          "null_frac": 0.0
+        }
+      },
+      "ship_mode": {
+        "sm_carrier": {
+          "n_distinct_raw": -1.0,
+          "ndv": 20.0,
+          "null_frac": 0.0
+        },
+        "sm_code": {
+          "n_distinct_raw": -0.2,
+          "ndv": 4.0,
+          "null_frac": 0.0
+        },
+        "sm_contract": {
+          "n_distinct_raw": -1.0,
+          "ndv": 20.0,
+          "null_frac": 0.0
+        },
+        "sm_ship_mode_id": {
+          "n_distinct_raw": -1.0,
+          "ndv": 20.0,
+          "null_frac": 0.0
+        },
+        "sm_ship_mode_sk": {
+          "n_distinct_raw": -1.0,
+          "ndv": 20.0,
+          "null_frac": 0.0
+        },
+        "sm_type": {
+          "n_distinct_raw": -0.3,
+          "ndv": 6.0,
+          "null_frac": 0.0
+        }
+      },
+      "store": {
+        "s_city": {
+          "n_distinct_raw": -0.16666667,
+          "ndv": 2.0,
+          "null_frac": 0.0
+        },
+        "s_closed_date_sk": {
+          "n_distinct_raw": -0.25,
+          "ndv": 3.0,
+          "null_frac": 0.75
+        },
+        "s_company_id": {
+          "n_distinct_raw": 1.0,
+          "ndv": 1.0,
+          "null_frac": 0.0
+        },
+        "s_company_name": {
+          "n_distinct_raw": 1.0,
+          "ndv": 1.0,
+          "null_frac": 0.0
+        },
+        "s_country": {
+          "n_distinct_raw": 1.0,
+          "ndv": 1.0,
+          "null_frac": 0.0
+        },
+        "s_county": {
+          "n_distinct_raw": 1.0,
+          "ndv": 1.0,
+          "null_frac": 0.0
+        },
+        "s_division_id": {
+          "n_distinct_raw": 1.0,
+          "ndv": 1.0,
+          "null_frac": 0.0
+        },
+        "s_division_name": {
+          "n_distinct_raw": 1.0,
+          "ndv": 1.0,
+          "null_frac": 0.0
+        },
+        "s_floor_space": {
+          "n_distinct_raw": -0.8333333,
+          "ndv": 10.0,
+          "null_frac": 0.0
+        },
+        "s_geography_class": {
+          "n_distinct_raw": 1.0,
+          "ndv": 1.0,
+          "null_frac": 0.0
+        },
+        "s_gmt_offset": {
+          "n_distinct_raw": 1.0,
+          "ndv": 1.0,
+          "null_frac": 0.0
+        },
+        "s_hours": {
+          "n_distinct_raw": -0.16666667,
+          "ndv": 2.0,
+          "null_frac": 0.0
+        },
+        "s_manager": {
+          "n_distinct_raw": -0.5833333,
+          "ndv": 7.0,
+          "null_frac": 0.0
+        },
+        "s_market_desc": {
+          "n_distinct_raw": -0.8333333,
+          "ndv": 10.0,
+          "null_frac": 0.0
+        },
+        "s_market_id": {
+          "n_distinct_raw": -0.5833333,
+          "ndv": 7.0,
+          "null_frac": 0.0
+        },
+        "s_market_manager": {
+          "n_distinct_raw": -0.5833333,
+          "ndv": 7.0,
+          "null_frac": 0.0
+        },
+        "s_number_employees": {
+          "n_distinct_raw": -0.75,
+          "ndv": 9.0,
+          "null_frac": 0.0
+        },
+        "s_rec_end_date": {
+          "n_distinct_raw": -0.25,
+          "ndv": 3.0,
+          "null_frac": 0.5
+        },
+        "s_rec_start_date": {
+          "n_distinct_raw": -0.33333334,
+          "ndv": 4.0,
+          "null_frac": 0.0
+        },
+        "s_state": {
+          "n_distinct_raw": 1.0,
+          "ndv": 1.0,
+          "null_frac": 0.0
+        },
+        "s_store_id": {
+          "n_distinct_raw": -0.5,
+          "ndv": 6.0,
+          "null_frac": 0.0
+        },
+        "s_store_name": {
+          "n_distinct_raw": -0.6666667,
+          "ndv": 8.0,
+          "null_frac": 0.0
+        },
+        "s_store_sk": {
+          "n_distinct_raw": -1.0,
+          "ndv": 12.0,
+          "null_frac": 0.0
+        },
+        "s_street_name": {
+          "n_distinct_raw": -1.0,
+          "ndv": 12.0,
+          "null_frac": 0.0
+        },
+        "s_street_number": {
+          "n_distinct_raw": -0.75,
+          "ndv": 9.0,
+          "null_frac": 0.0
+        },
+        "s_street_type": {
+          "n_distinct_raw": -0.6666667,
+          "ndv": 8.0,
+          "null_frac": 0.0
+        },
+        "s_suite_number": {
+          "n_distinct_raw": -0.9166667,
+          "ndv": 11.0,
+          "null_frac": 0.0
+        },
+        "s_tax_precentage": {
+          "n_distinct_raw": -0.41666666,
+          "ndv": 5.0,
+          "null_frac": 0.0
+        },
+        "s_zip": {
+          "n_distinct_raw": -0.16666667,
+          "ndv": 2.0,
+          "null_frac": 0.0
+        }
+      },
+      "store_returns": {
+        "sr_addr_sk": {
+          "n_distinct_raw": -0.15371425,
+          "ndv": 44194.999,
+          "null_frac": 0.035233334
+        },
+        "sr_cdemo_sk": {
+          "n_distinct_raw": -0.85523486,
+          "ndv": 245891.996,
+          "null_frac": 0.034033332
+        },
+        "sr_customer_sk": {
+          "n_distinct_raw": -0.22981837,
+          "ndv": 66075.999,
+          "null_frac": 0.033533335
+        },
+        "sr_fee": {
+          "n_distinct_raw": 9922.0,
+          "ndv": 9922.0,
+          "null_frac": 0.035866667
+        },
+        "sr_hdemo_sk": {
+          "n_distinct_raw": 7187.0,
+          "ndv": 7187.0,
+          "null_frac": 0.036366668
+        },
+        "sr_item_sk": {
+          "n_distinct_raw": 16100.0,
+          "ndv": 16100.0,
+          "null_frac": 0.0
+        },
+        "sr_net_loss": {
+          "n_distinct_raw": -0.2463567,
+          "ndv": 70831.0,
+          "null_frac": 0.033866666
+        },
+        "sr_reason_sk": {
+          "n_distinct_raw": 75.0,
+          "ndv": 75.0,
+          "null_frac": 0.0358
+        },
+        "sr_refunded_cash": {
+          "n_distinct_raw": -0.16041306,
+          "ndv": 46121.001,
+          "null_frac": 0.0348
+        },
+        "sr_return_amt": {
+          "n_distinct_raw": -0.20530479,
+          "ndv": 59028.001,
+          "null_frac": 0.035266668
+        },
+        "sr_return_amt_inc_tax": {
+          "n_distinct_raw": -0.28477222,
+          "ndv": 81876.0,
+          "null_frac": 0.0341
+        },
+        "sr_return_quantity": {
+          "n_distinct_raw": 100.0,
+          "ndv": 100.0,
+          "null_frac": 0.0351
+        },
+        "sr_return_ship_cost": {
+          "n_distinct_raw": -0.13112405,
+          "ndv": 37700.0,
+          "null_frac": 0.034033332
+        },
+        "sr_return_tax": {
+          "n_distinct_raw": 12264.0,
+          "ndv": 12264.0,
+          "null_frac": 0.035633333
+        },
+        "sr_return_time_sk": {
+          "n_distinct_raw": -0.104547955,
+          "ndv": 30059.001,
+          "null_frac": 0.0345
+        },
+        "sr_returned_date_sk": {
+          "n_distinct_raw": 1984.0,
+          "ndv": 1984.0,
+          "null_frac": 0.0348
+        },
+        "sr_reversed_charge": {
+          "n_distinct_raw": 28606.0,
+          "ndv": 28606.0,
+          "null_frac": 0.033633333
+        },
+        "sr_store_credit": {
+          "n_distinct_raw": 27928.0,
+          "ndv": 27928.0,
+          "null_frac": 0.035466667
+        },
+        "sr_store_sk": {
+          "n_distinct_raw": 6.0,
+          "ndv": 6.0,
+          "null_frac": 0.0349
+        },
+        "sr_ticket_number": {
+          "n_distinct_raw": -0.4792671,
+          "ndv": 137796.001,
+          "null_frac": 0.0
+        }
+      },
+      "store_sales": {
+        "ss_addr_sk": {
+          "n_distinct_raw": 39570.0,
+          "ndv": 39570.0,
+          "null_frac": 0.0446
+        },
+        "ss_cdemo_sk": {
+          "n_distinct_raw": 135668.0,
+          "ndv": 135668.0,
+          "null_frac": 0.043366667
+        },
+        "ss_coupon_amt": {
+          "n_distinct_raw": 6815.0,
+          "ndv": 6815.0,
+          "null_frac": 0.044733334
+        },
+        "ss_customer_sk": {
+          "n_distinct_raw": 61992.0,
+          "ndv": 61992.0,
+          "null_frac": 0.0445
+        },
+        "ss_ext_discount_amt": {
+          "n_distinct_raw": 6815.0,
+          "ndv": 6815.0,
+          "null_frac": 0.044733334
+        },
+        "ss_ext_list_price": {
+          "n_distinct_raw": 257440.0,
+          "ndv": 257440.0,
+          "null_frac": 0.044833332
+        },
+        "ss_ext_sales_price": {
+          "n_distinct_raw": 114180.0,
+          "ndv": 114180.0,
+          "null_frac": 0.0448
+        },
+        "ss_ext_tax": {
+          "n_distinct_raw": 18271.0,
+          "ndv": 18271.0,
+          "null_frac": 0.0453
+        },
+        "ss_ext_wholesale_cost": {
+          "n_distinct_raw": 176103.0,
+          "ndv": 176103.0,
+          "null_frac": 0.04366667
+        },
+        "ss_hdemo_sk": {
+          "n_distinct_raw": 7193.0,
+          "ndv": 7193.0,
+          "null_frac": 0.045466665
+        },
+        "ss_item_sk": {
+          "n_distinct_raw": 16441.0,
+          "ndv": 16441.0,
+          "null_frac": 0.0
+        },
+        "ss_list_price": {
+          "n_distinct_raw": 16955.0,
+          "ndv": 16955.0,
+          "null_frac": 0.043766666
+        },
+        "ss_net_paid": {
+          "n_distinct_raw": 123058.0,
+          "ndv": 123058.0,
+          "null_frac": 0.0437
+        },
+        "ss_net_paid_inc_tax": {
+          "n_distinct_raw": 192975.0,
+          "ndv": 192975.0,
+          "null_frac": 0.043233335
+        },
+        "ss_net_profit": {
+          "n_distinct_raw": 153524.0,
+          "ndv": 153524.0,
+          "null_frac": 0.043233335
+        },
+        "ss_promo_sk": {
+          "n_distinct_raw": 300.0,
+          "ndv": 300.0,
+          "null_frac": 0.0427
+        },
+        "ss_quantity": {
+          "n_distinct_raw": 100.0,
+          "ndv": 100.0,
+          "null_frac": 0.043733332
+        },
+        "ss_sales_price": {
+          "n_distinct_raw": 11342.0,
+          "ndv": 11342.0,
+          "null_frac": 0.044933334
+        },
+        "ss_sold_date_sk": {
+          "n_distinct_raw": 1823.0,
+          "ndv": 1823.0,
+          "null_frac": 0.044533335
+        },
+        "ss_sold_time_sk": {
+          "n_distinct_raw": 34438.0,
+          "ndv": 34438.0,
+          "null_frac": 0.043566667
+        },
+        "ss_store_sk": {
+          "n_distinct_raw": 6.0,
+          "ndv": 6.0,
+          "null_frac": 0.044066668
+        },
+        "ss_ticket_number": {
+          "n_distinct_raw": 145507.0,
+          "ndv": 145507.0,
+          "null_frac": 0.0
+        },
+        "ss_wholesale_cost": {
+          "n_distinct_raw": 9873.0,
+          "ndv": 9873.0,
+          "null_frac": 0.045133334
+        }
+      },
+      "time_dim": {
+        "t_am_pm": {
+          "n_distinct_raw": 2.0,
+          "ndv": 2.0,
+          "null_frac": 0.0
+        },
+        "t_hour": {
+          "n_distinct_raw": 24.0,
+          "ndv": 24.0,
+          "null_frac": 0.0
+        },
+        "t_meal_time": {
+          "n_distinct_raw": 3.0,
+          "ndv": 3.0,
+          "null_frac": 0.5838
+        },
+        "t_minute": {
+          "n_distinct_raw": 60.0,
+          "ndv": 60.0,
+          "null_frac": 0.0
+        },
+        "t_second": {
+          "n_distinct_raw": 60.0,
+          "ndv": 60.0,
+          "null_frac": 0.0
+        },
+        "t_shift": {
+          "n_distinct_raw": 3.0,
+          "ndv": 3.0,
+          "null_frac": 0.0
+        },
+        "t_sub_shift": {
+          "n_distinct_raw": 4.0,
+          "ndv": 4.0,
+          "null_frac": 0.0
+        },
+        "t_time": {
+          "n_distinct_raw": -1.0,
+          "ndv": 86400.0,
+          "null_frac": 0.0
+        },
+        "t_time_id": {
+          "n_distinct_raw": -1.0,
+          "ndv": 86400.0,
+          "null_frac": 0.0
+        },
+        "t_time_sk": {
+          "n_distinct_raw": -1.0,
+          "ndv": 86400.0,
+          "null_frac": 0.0
+        }
+      },
+      "warehouse": {
+        "w_city": {
+          "n_distinct_raw": -0.2,
+          "ndv": 1.0,
+          "null_frac": 0.0
+        },
+        "w_country": {
+          "n_distinct_raw": -0.2,
+          "ndv": 1.0,
+          "null_frac": 0.0
+        },
+        "w_county": {
+          "n_distinct_raw": -0.2,
+          "ndv": 1.0,
+          "null_frac": 0.0
+        },
+        "w_gmt_offset": {
+          "n_distinct_raw": -0.2,
+          "ndv": 1.0,
+          "null_frac": 0.2
+        },
+        "w_state": {
+          "n_distinct_raw": -0.2,
+          "ndv": 1.0,
+          "null_frac": 0.0
+        },
+        "w_street_name": {
+          "n_distinct_raw": -0.8,
+          "ndv": 4.0,
+          "null_frac": 0.2
+        },
+        "w_street_number": {
+          "n_distinct_raw": -0.8,
+          "ndv": 4.0,
+          "null_frac": 0.2
+        },
+        "w_street_type": {
+          "n_distinct_raw": -0.8,
+          "ndv": 4.0,
+          "null_frac": 0.2
+        },
+        "w_suite_number": {
+          "n_distinct_raw": -0.8,
+          "ndv": 4.0,
+          "null_frac": 0.2
+        },
+        "w_warehouse_id": {
+          "n_distinct_raw": -1.0,
+          "ndv": 5.0,
+          "null_frac": 0.0
+        },
+        "w_warehouse_name": {
+          "n_distinct_raw": -0.8,
+          "ndv": 4.0,
+          "null_frac": 0.2
+        },
+        "w_warehouse_sk": {
+          "n_distinct_raw": -1.0,
+          "ndv": 5.0,
+          "null_frac": 0.0
+        },
+        "w_warehouse_sq_ft": {
+          "n_distinct_raw": -0.8,
+          "ndv": 4.0,
+          "null_frac": 0.2
+        },
+        "w_zip": {
+          "n_distinct_raw": -0.2,
+          "ndv": 1.0,
+          "null_frac": 0.0
+        }
+      },
+      "web_page": {
+        "wp_access_date_sk": {
+          "n_distinct_raw": -0.6666667,
+          "ndv": 40.0,
+          "null_frac": 0.0
+        },
+        "wp_autogen_flag": {
+          "n_distinct_raw": 2.0,
+          "ndv": 2.0,
+          "null_frac": 0.0
+        },
+        "wp_char_count": {
+          "n_distinct_raw": -0.7,
+          "ndv": 42.0,
+          "null_frac": 0.016666668
+        },
+        "wp_creation_date_sk": {
+          "n_distinct_raw": -0.15,
+          "ndv": 9.0,
+          "null_frac": 0.016666668
+        },
+        "wp_customer_sk": {
+          "n_distinct_raw": -0.28333333,
+          "ndv": 17.0,
+          "null_frac": 0.65
+        },
+        "wp_image_count": {
+          "n_distinct_raw": -0.11666667,
+          "ndv": 7.0,
+          "null_frac": 0.016666668
+        },
+        "wp_link_count": {
+          "n_distinct_raw": -0.35,
+          "ndv": 21.0,
+          "null_frac": 0.016666668
+        },
+        "wp_max_ad_count": {
+          "n_distinct_raw": 5.0,
+          "ndv": 5.0,
+          "null_frac": 0.016666668
+        },
+        "wp_rec_end_date": {
+          "n_distinct_raw": 3.0,
+          "ndv": 3.0,
+          "null_frac": 0.5
+        },
+        "wp_rec_start_date": {
+          "n_distinct_raw": 4.0,
+          "ndv": 4.0,
+          "null_frac": 0.0
+        },
+        "wp_type": {
+          "n_distinct_raw": -0.11666667,
+          "ndv": 7.0,
+          "null_frac": 0.016666668
+        },
+        "wp_url": {
+          "n_distinct_raw": 1.0,
+          "ndv": 1.0,
+          "null_frac": 0.0
+        },
+        "wp_web_page_id": {
+          "n_distinct_raw": -0.5,
+          "ndv": 30.0,
+          "null_frac": 0.0
+        },
+        "wp_web_page_sk": {
+          "n_distinct_raw": -1.0,
+          "ndv": 60.0,
+          "null_frac": 0.0
+        }
+      },
+      "web_returns": {
+        "wr_account_credit": {
+          "n_distinct_raw": -0.3546535,
+          "ndv": 25450.999,
+          "null_frac": 0.04523333
+        },
+        "wr_fee": {
+          "n_distinct_raw": -0.13550158,
+          "ndv": 9724.0,
+          "null_frac": 0.045833334
+        },
+        "wr_item_sk": {
+          "n_distinct_raw": -0.21222636,
+          "ndv": 15230.0,
+          "null_frac": 0.0
+        },
+        "wr_net_loss": {
+          "n_distinct_raw": -0.63482577,
+          "ndv": 45557.002,
+          "null_frac": 0.0453
+        },
+        "wr_order_number": {
+          "n_distinct_raw": -0.5143319,
+          "ndv": 36910.0,
+          "null_frac": 0.0
+        },
+        "wr_reason_sk": {
+          "n_distinct_raw": 75.0,
+          "ndv": 75.0,
+          "null_frac": 0.048
+        },
+        "wr_refunded_addr_sk": {
+          "n_distinct_raw": -0.44839263,
+          "ndv": 32178.0,
+          "null_frac": 0.04633333
+        },
+        "wr_refunded_cash": {
+          "n_distinct_raw": -0.49924055,
+          "ndv": 35827.0,
+          "null_frac": 0.046
+        },
+        "wr_refunded_cdemo_sk": {
+          "n_distinct_raw": -0.9253097,
+          "ndv": 66403.0,
+          "null_frac": 0.04523333
+        },
+        "wr_refunded_customer_sk": {
+          "n_distinct_raw": -0.6159581,
+          "ndv": 44203.001,
+          "null_frac": 0.045966666
+        },
+        "wr_refunded_hdemo_sk": {
+          "n_distinct_raw": 7143.0,
+          "ndv": 7143.0,
+          "null_frac": 0.046533335
+        },
+        "wr_return_amt": {
+          "n_distinct_raw": -0.5822778,
+          "ndv": 41786.002,
+          "null_frac": 0.046033334
+        },
+        "wr_return_amt_inc_tax": {
+          "n_distinct_raw": -0.67897105,
+          "ndv": 48724.999,
+          "null_frac": 0.045
+        },
+        "wr_return_quantity": {
+          "n_distinct_raw": 100.0,
+          "ndv": 100.0,
+          "null_frac": 0.0441
+        },
+        "wr_return_ship_cost": {
+          "n_distinct_raw": -0.4475008,
+          "ndv": 32114.0,
+          "null_frac": 0.045833334
+        },
+        "wr_return_tax": {
+          "n_distinct_raw": -0.18120758,
+          "ndv": 13004.0,
+          "null_frac": 0.047
+        },
+        "wr_returned_date_sk": {
+          "n_distinct_raw": 2066.0,
+          "ndv": 2066.0,
+          "null_frac": 0.045566667
+        },
+        "wr_returned_time_sk": {
+          "n_distinct_raw": -0.5429957,
+          "ndv": 38967.0,
+          "null_frac": 0.0465
+        },
+        "wr_returning_addr_sk": {
+          "n_distinct_raw": -0.4483369,
+          "ndv": 32174.001,
+          "null_frac": 0.0466
+        },
+        "wr_returning_cdemo_sk": {
+          "n_distinct_raw": -0.92429245,
+          "ndv": 66329.999,
+          "null_frac": 0.045766667
+        },
+        "wr_returning_customer_sk": {
+          "n_distinct_raw": -0.61566544,
+          "ndv": 44181.999,
+          "null_frac": 0.0454
+        },
+        "wr_returning_hdemo_sk": {
+          "n_distinct_raw": 7147.0,
+          "ndv": 7147.0,
+          "null_frac": 0.0465
+        },
+        "wr_reversed_charge": {
+          "n_distinct_raw": -0.35575435,
+          "ndv": 25529.999,
+          "null_frac": 0.045766667
+        },
+        "wr_web_page_sk": {
+          "n_distinct_raw": 60.0,
+          "ndv": 60.0,
+          "null_frac": 0.045566667
+        }
+      },
+      "web_sales": {
+        "ws_bill_addr_sk": {
+          "n_distinct_raw": 29982.0,
+          "ndv": 29982.0,
+          "null_frac": 0.00036666667
+        },
+        "ws_bill_cdemo_sk": {
+          "n_distinct_raw": 56066.0,
+          "ndv": 56066.0,
+          "null_frac": 0.00033333333
+        },
+        "ws_bill_customer_sk": {
+          "n_distinct_raw": 39256.0,
+          "ndv": 39256.0,
+          "null_frac": 0.00033333333
+        },
+        "ws_bill_hdemo_sk": {
+          "n_distinct_raw": 7080.0,
+          "ndv": 7080.0,
+          "null_frac": 0.00043333333
+        },
+        "ws_coupon_amt": {
+          "n_distinct_raw": 6968.0,
+          "ndv": 6968.0,
+          "null_frac": 0.00036666667
+        },
+        "ws_ext_discount_amt": {
+          "n_distinct_raw": -0.17702506,
+          "ndv": 127348.996,
+          "null_frac": 0.0002
+        },
+        "ws_ext_list_price": {
+          "n_distinct_raw": -0.34506467,
+          "ndv": 248234.003,
+          "null_frac": 0.00033333333
+        },
+        "ws_ext_sales_price": {
+          "n_distinct_raw": -0.17754635,
+          "ndv": 127724.003,
+          "null_frac": 0.00033333333
+        },
+        "ws_ext_ship_cost": {
+          "n_distinct_raw": -0.10520807,
+          "ndv": 75685.002,
+          "null_frac": 0.00033333333
+        },
+        "ws_ext_tax": {
+          "n_distinct_raw": 21566.0,
+          "ndv": 21566.0,
+          "null_frac": 0.00026666667
+        },
+        "ws_ext_wholesale_cost": {
+          "n_distinct_raw": -0.21810605,
+          "ndv": 156902.003,
+          "null_frac": 0.00033333333
+        },
+        "ws_item_sk": {
+          "n_distinct_raw": 16432.0,
+          "ndv": 16432.0,
+          "null_frac": 0.0
+        },
+        "ws_list_price": {
+          "n_distinct_raw": 23312.0,
+          "ndv": 23312.0,
+          "null_frac": 0.00026666667
+        },
+        "ws_net_paid": {
+          "n_distinct_raw": -0.19117329,
+          "ndv": 137527.006,
+          "null_frac": 0.0003
+        },
+        "ws_net_paid_inc_ship": {
+          "n_distinct_raw": -0.28811455,
+          "ndv": 207264.997,
+          "null_frac": 0.0
+        },
+        "ws_net_paid_inc_ship_tax": {
+          "n_distinct_raw": -0.4488076,
+          "ndv": 322865.007,
+          "null_frac": 0.0
+        },
+        "ws_net_paid_inc_tax": {
+          "n_distinct_raw": -0.2663779,
+          "ndv": 191627.999,
+          "null_frac": 0.00036666667
+        },
+        "ws_net_profit": {
+          "n_distinct_raw": -0.23015107,
+          "ndv": 165566.997,
+          "null_frac": 0.0
+        },
+        "ws_order_number": {
+          "n_distinct_raw": 57340.0,
+          "ndv": 57340.0,
+          "null_frac": 0.0
+        },
+        "ws_promo_sk": {
+          "n_distinct_raw": 300.0,
+          "ndv": 300.0,
+          "null_frac": 0.00036666667
+        },
+        "ws_quantity": {
+          "n_distinct_raw": 100.0,
+          "ndv": 100.0,
+          "null_frac": 0.00036666667
+        },
+        "ws_sales_price": {
+          "n_distinct_raw": 14468.0,
+          "ndv": 14468.0,
+          "null_frac": 0.00023333334
+        },
+        "ws_ship_addr_sk": {
+          "n_distinct_raw": 29845.0,
+          "ndv": 29845.0,
+          "null_frac": 0.00033333333
+        },
+        "ws_ship_cdemo_sk": {
+          "n_distinct_raw": 56161.0,
+          "ndv": 56161.0,
+          "null_frac": 0.00026666667
+        },
+        "ws_ship_customer_sk": {
+          "n_distinct_raw": 39553.0,
+          "ndv": 39553.0,
+          "null_frac": 0.0002
+        },
+        "ws_ship_date_sk": {
+          "n_distinct_raw": 1936.0,
+          "ndv": 1936.0,
+          "null_frac": 0.0003
+        },
+        "ws_ship_hdemo_sk": {
+          "n_distinct_raw": 7058.0,
+          "ndv": 7058.0,
+          "null_frac": 0.00026666667
+        },
+        "ws_ship_mode_sk": {
+          "n_distinct_raw": 20.0,
+          "ndv": 20.0,
+          "null_frac": 0.0003
+        },
+        "ws_sold_date_sk": {
+          "n_distinct_raw": 1821.0,
+          "ndv": 1821.0,
+          "null_frac": 0.00036666667
+        },
+        "ws_sold_time_sk": {
+          "n_distinct_raw": 34891.0,
+          "ndv": 34891.0,
+          "null_frac": 0.0003
+        },
+        "ws_warehouse_sk": {
+          "n_distinct_raw": 5.0,
+          "ndv": 5.0,
+          "null_frac": 0.0004
+        },
+        "ws_web_page_sk": {
+          "n_distinct_raw": 60.0,
+          "ndv": 60.0,
+          "null_frac": 0.00036666667
+        },
+        "ws_web_site_sk": {
+          "n_distinct_raw": 30.0,
+          "ndv": 30.0,
+          "null_frac": 0.00026666667
+        },
+        "ws_wholesale_cost": {
+          "n_distinct_raw": 9863.0,
+          "ndv": 9863.0,
+          "null_frac": 0.00023333334
+        }
+      },
+      "web_site": {
+        "web_city": {
+          "n_distinct_raw": 2.0,
+          "ndv": 2.0,
+          "null_frac": 0.0
+        },
+        "web_class": {
+          "n_distinct_raw": 1.0,
+          "ndv": 1.0,
+          "null_frac": 0.0
+        },
+        "web_close_date_sk": {
+          "n_distinct_raw": -0.33333334,
+          "ndv": 10.0,
+          "null_frac": 0.16666667
+        },
+        "web_company_id": {
+          "n_distinct_raw": -0.2,
+          "ndv": 6.0,
+          "null_frac": 0.0
+        },
+        "web_company_name": {
+          "n_distinct_raw": -0.2,
+          "ndv": 6.0,
+          "null_frac": 0.0
+        },
+        "web_country": {
+          "n_distinct_raw": 1.0,
+          "ndv": 1.0,
+          "null_frac": 0.0
+        },
+        "web_county": {
+          "n_distinct_raw": 1.0,
+          "ndv": 1.0,
+          "null_frac": 0.0
+        },
+        "web_gmt_offset": {
+          "n_distinct_raw": 1.0,
+          "ndv": 1.0,
+          "null_frac": 0.0
+        },
+        "web_manager": {
+          "n_distinct_raw": -0.73333335,
+          "ndv": 22.0,
+          "null_frac": 0.0
+        },
+        "web_market_manager": {
+          "n_distinct_raw": -0.8333333,
+          "ndv": 25.0,
+          "null_frac": 0.0
+        },
+        "web_mkt_class": {
+          "n_distinct_raw": -0.73333335,
+          "ndv": 22.0,
+          "null_frac": 0.0
+        },
+        "web_mkt_desc": {
+          "n_distinct_raw": -0.6,
+          "ndv": 18.0,
+          "null_frac": 0.0
+        },
+        "web_mkt_id": {
+          "n_distinct_raw": -0.2,
+          "ndv": 6.0,
+          "null_frac": 0.0
+        },
+        "web_name": {
+          "n_distinct_raw": -0.16666667,
+          "ndv": 5.0,
+          "null_frac": 0.0
+        },
+        "web_open_date_sk": {
+          "n_distinct_raw": -0.5,
+          "ndv": 15.0,
+          "null_frac": 0.0
+        },
+        "web_rec_end_date": {
+          "n_distinct_raw": 3.0,
+          "ndv": 3.0,
+          "null_frac": 0.5
+        },
+        "web_rec_start_date": {
+          "n_distinct_raw": -0.13333334,
+          "ndv": 4.0,
+          "null_frac": 0.0
+        },
+        "web_site_id": {
+          "n_distinct_raw": -0.5,
+          "ndv": 15.0,
+          "null_frac": 0.0
+        },
+        "web_site_sk": {
+          "n_distinct_raw": -1.0,
+          "ndv": 30.0,
+          "null_frac": 0.0
+        },
+        "web_state": {
+          "n_distinct_raw": 1.0,
+          "ndv": 1.0,
+          "null_frac": 0.0
+        },
+        "web_street_name": {
+          "n_distinct_raw": -1.0,
+          "ndv": 30.0,
+          "null_frac": 0.0
+        },
+        "web_street_number": {
+          "n_distinct_raw": -0.6,
+          "ndv": 18.0,
+          "null_frac": 0.0
+        },
+        "web_street_type": {
+          "n_distinct_raw": -0.5,
+          "ndv": 15.0,
+          "null_frac": 0.0
+        },
+        "web_suite_number": {
+          "n_distinct_raw": -0.76666665,
+          "ndv": 23.0,
+          "null_frac": 0.0
+        },
+        "web_tax_percentage": {
+          "n_distinct_raw": -0.33333334,
+          "ndv": 10.0,
+          "null_frac": 0.0
+        },
+        "web_zip": {
+          "n_distinct_raw": 2.0,
+          "ndv": 2.0,
+          "null_frac": 0.0
+        }
+      }
+    },
+    "job": {
+      "aka_name": {
+        "id": {
+          "n_distinct_raw": -1.0,
+          "ndv": 901343.0,
+          "null_frac": 0.0
+        },
+        "imdb_index": {
+          "n_distinct_raw": -3.3318996e-05,
+          "ndv": 30.032,
+          "null_frac": 0.9999667
+        },
+        "md5sum": {
+          "n_distinct_raw": -0.5382002,
+          "ndv": 485102.983,
+          "null_frac": 0.0
+        },
+        "name": {
+          "n_distinct_raw": -0.5382002,
+          "ndv": 485102.983,
+          "null_frac": 0.0
+        },
+        "name_pcode_cf": {
+          "n_distinct_raw": 12234.0,
+          "ndv": 12234.0,
+          "null_frac": 0.00013333333
+        },
+        "name_pcode_nf": {
+          "n_distinct_raw": 10570.0,
+          "ndv": 10570.0,
+          "null_frac": 0.1196
+        },
+        "person_id": {
+          "n_distinct_raw": -0.42195922,
+          "ndv": 380329.989,
+          "null_frac": 0.0
+        },
+        "surname_pcode": {
+          "n_distinct_raw": 2619.0,
+          "ndv": 2619.0,
+          "null_frac": 0.30616668
+        }
+      },
+      "aka_title": {
+        "episode_nr": {
+          "n_distinct_raw": 56.0,
+          "ndv": 56.0,
+          "null_frac": 0.9927
+        },
+        "episode_of_id": {
+          "n_distinct_raw": 264.0,
+          "ndv": 264.0,
+          "null_frac": 0.99163336
+        },
+        "id": {
+          "n_distinct_raw": -1.0,
+          "ndv": 361472.0,
+          "null_frac": 0.0
+        },
+        "imdb_index": {
+          "n_distinct_raw": 6.0,
+          "ndv": 6.0,
+          "null_frac": 0.9917667
+        },
+        "kind_id": {
+          "n_distinct_raw": 6.0,
+          "ndv": 6.0,
+          "null_frac": 0.0
+        },
+        "md5sum": {
+          "n_distinct_raw": -0.92895716,
+          "ndv": 335792.003,
+          "null_frac": 0.0
+        },
+        "movie_id": {
+          "n_distinct_raw": -0.39869756,
+          "ndv": 144118.004,
+          "null_frac": 0.0
+        },
+        "note": {
+          "n_distinct_raw": 1217.0,
+          "ndv": 1217.0,
+          "null_frac": 0.07953333
+        },
+        "phonetic_code": {
+          "n_distinct_raw": 12197.0,
+          "ndv": 12197.0,
+          "null_frac": 0.013533333
+        },
+        "production_year": {
+          "n_distinct_raw": 124.0,
+          "ndv": 124.0,
+          "null_frac": 0.0087
+        },
+        "season_nr": {
+          "n_distinct_raw": 21.0,
+          "ndv": 21.0,
+          "null_frac": 0.9925333
+        },
+        "title": {
+          "n_distinct_raw": -0.70951,
+          "ndv": 256467.999,
+          "null_frac": 0.0
+        }
+      },
+      "cast_info": {
+        "id": {
+          "n_distinct_raw": -1.0,
+          "ndv": 36240300.0,
+          "null_frac": 0.0
+        },
+        "movie_id": {
+          "n_distinct_raw": 1009104.0,
+          "ndv": 1009104.0,
+          "null_frac": 0.0
+        },
+        "note": {
+          "n_distinct_raw": 3823.0,
+          "ndv": 3823.0,
+          "null_frac": 0.6051
+        },
+        "nr_order": {
+          "n_distinct_raw": 141.0,
+          "ndv": 141.0,
+          "null_frac": 0.70053333
+        },
+        "person_id": {
+          "n_distinct_raw": 71870.0,
+          "ndv": 71870.0,
+          "null_frac": 0.0
+        },
+        "person_role_id": {
+          "n_distinct_raw": 22484.0,
+          "ndv": 22484.0,
+          "null_frac": 0.5150667
+        },
+        "role_id": {
+          "n_distinct_raw": 11.0,
+          "ndv": 11.0,
+          "null_frac": 0.0
+        }
+      },
+      "char_name": {
+        "id": {
+          "n_distinct_raw": -1.0,
+          "ndv": 3140356.0,
+          "null_frac": 0.0
+        },
+        "imdb_id": {
+          "n_distinct_raw": 0.0,
+          "ndv": 1.0,
+          "null_frac": 1.0
+        },
+        "imdb_index": {
+          "n_distinct_raw": 0.0,
+          "ndv": 1.0,
+          "null_frac": 1.0
+        },
+        "md5sum": {
+          "n_distinct_raw": -1.0,
+          "ndv": 3140356.0,
+          "null_frac": 0.0
+        },
+        "name": {
+          "n_distinct_raw": -1.0,
+          "ndv": 3140356.0,
+          "null_frac": 0.0
+        },
+        "name_pcode_nf": {
+          "n_distinct_raw": 12310.0,
+          "ndv": 12310.0,
+          "null_frac": 0.00016666666
+        },
+        "surname_pcode": {
+          "n_distinct_raw": 4931.0,
+          "ndv": 4931.0,
+          "null_frac": 0.15006667
+        }
+      },
+      "comp_cast_type": {
+        "id": {
+          "n_distinct_raw": -1.0,
+          "ndv": 4.0,
+          "null_frac": 0.0
+        },
+        "kind": {
+          "n_distinct_raw": -1.0,
+          "ndv": 4.0,
+          "null_frac": 0.0
+        }
+      },
+      "company_name": {
+        "country_code": {
+          "n_distinct_raw": 155.0,
+          "ndv": 155.0,
+          "null_frac": 0.10233333
+        },
+        "id": {
+          "n_distinct_raw": -1.0,
+          "ndv": 234997.0,
+          "null_frac": 0.0
+        },
+        "imdb_id": {
+          "n_distinct_raw": 0.0,
+          "ndv": 1.0,
+          "null_frac": 1.0
+        },
+        "md5sum": {
+          "n_distinct_raw": -1.0,
+          "ndv": 234997.0,
+          "null_frac": 0.0
+        },
+        "name": {
+          "n_distinct_raw": -0.8738878,
+          "ndv": 205361.011,
+          "null_frac": 0.0
+        },
+        "name_pcode_nf": {
+          "n_distinct_raw": 11474.0,
+          "ndv": 11474.0,
+          "null_frac": 0.00023333334
+        },
+        "name_pcode_sf": {
+          "n_distinct_raw": 10634.0,
+          "ndv": 10634.0,
+          "null_frac": 0.10233333
+        }
+      },
+      "company_type": {
+        "id": {
+          "n_distinct_raw": -1.0,
+          "ndv": 4.0,
+          "null_frac": 0.0
+        },
+        "kind": {
+          "n_distinct_raw": -1.0,
+          "ndv": 4.0,
+          "null_frac": 0.0
+        }
+      },
+      "complete_cast": {
+        "id": {
+          "n_distinct_raw": -1.0,
+          "ndv": 135086.0,
+          "null_frac": 0.0
+        },
+        "movie_id": {
+          "n_distinct_raw": -0.62992465,
+          "ndv": 85094.001,
+          "null_frac": 0.0
+        },
+        "status_id": {
+          "n_distinct_raw": 2.0,
+          "ndv": 2.0,
+          "null_frac": 0.0
+        },
+        "subject_id": {
+          "n_distinct_raw": 2.0,
+          "ndv": 2.0,
+          "null_frac": 0.0
+        }
+      },
+      "info_type": {
+        "id": {
+          "n_distinct_raw": -1.0,
+          "ndv": 113.0,
+          "null_frac": 0.0
+        },
+        "info": {
+          "n_distinct_raw": -1.0,
+          "ndv": 113.0,
+          "null_frac": 0.0
+        }
+      },
+      "keyword": {
+        "id": {
+          "n_distinct_raw": -1.0,
+          "ndv": 134170.0,
+          "null_frac": 0.0
+        },
+        "keyword": {
+          "n_distinct_raw": -1.0,
+          "ndv": 134170.0,
+          "null_frac": 0.0
+        },
+        "phonetic_code": {
+          "n_distinct_raw": 10516.0,
+          "ndv": 10516.0,
+          "null_frac": 0.00026666667
+        }
+      },
+      "kind_type": {
+        "id": {
+          "n_distinct_raw": -1.0,
+          "ndv": 7.0,
+          "null_frac": 0.0
+        },
+        "kind": {
+          "n_distinct_raw": -1.0,
+          "ndv": 7.0,
+          "null_frac": 0.0
+        }
+      },
+      "link_type": {
+        "id": {
+          "n_distinct_raw": -1.0,
+          "ndv": 18.0,
+          "null_frac": 0.0
+        },
+        "link": {
+          "n_distinct_raw": -1.0,
+          "ndv": 18.0,
+          "null_frac": 0.0
+        }
+      },
+      "movie_companies": {
+        "company_id": {
+          "n_distinct_raw": 20058.0,
+          "ndv": 20058.0,
+          "null_frac": 0.0
+        },
+        "company_type_id": {
+          "n_distinct_raw": 2.0,
+          "ndv": 2.0,
+          "null_frac": 0.0
+        },
+        "id": {
+          "n_distinct_raw": -1.0,
+          "ndv": 2609129.0,
+          "null_frac": 0.0
+        },
+        "movie_id": {
+          "n_distinct_raw": -0.19395055,
+          "ndv": 506042.005,
+          "null_frac": 0.0
+        },
+        "note": {
+          "n_distinct_raw": 5880.0,
+          "ndv": 5880.0,
+          "null_frac": 0.48906666
+        }
+      },
+      "movie_info": {
+        "id": {
+          "n_distinct_raw": -1.0,
+          "ndv": 14843114.0,
+          "null_frac": 0.0
+        },
+        "info": {
+          "n_distinct_raw": 20226.0,
+          "ndv": 20226.0,
+          "null_frac": 0.0
+        },
+        "info_type_id": {
+          "n_distinct_raw": 70.0,
+          "ndv": 70.0,
+          "null_frac": 0.0
+        },
+        "movie_id": {
+          "n_distinct_raw": 360201.0,
+          "ndv": 360201.0,
+          "null_frac": 0.0
+        },
+        "note": {
+          "n_distinct_raw": 2018.0,
+          "ndv": 2018.0,
+          "null_frac": 0.9033333
+        }
+      },
+      "movie_info_idx": {
+        "id": {
+          "n_distinct_raw": -1.0,
+          "ndv": 1380035.0,
+          "null_frac": 0.0
+        },
+        "info": {
+          "n_distinct_raw": 11110.0,
+          "ndv": 11110.0,
+          "null_frac": 0.0
+        },
+        "info_type_id": {
+          "n_distinct_raw": 4.0,
+          "ndv": 4.0,
+          "null_frac": 0.0
+        },
+        "movie_id": {
+          "n_distinct_raw": -0.32195124,
+          "ndv": 444303.979,
+          "null_frac": 0.0
+        },
+        "note": {
+          "n_distinct_raw": 0.0,
+          "ndv": 1.0,
+          "null_frac": 1.0
+        }
+      },
+      "movie_keyword": {
+        "id": {
+          "n_distinct_raw": -1.0,
+          "ndv": 4523930.0,
+          "null_frac": 0.0
+        },
+        "keyword_id": {
+          "n_distinct_raw": 15280.0,
+          "ndv": 15280.0,
+          "null_frac": 0.0
+        },
+        "movie_id": {
+          "n_distinct_raw": 97555.0,
+          "ndv": 97555.0,
+          "null_frac": 0.0
+        }
+      },
+      "movie_link": {
+        "id": {
+          "n_distinct_raw": -1.0,
+          "ndv": 29997.0,
+          "null_frac": 0.0
+        },
+        "link_type_id": {
+          "n_distinct_raw": 16.0,
+          "ndv": 16.0,
+          "null_frac": 0.0
+        },
+        "linked_movie_id": {
+          "n_distinct_raw": -0.5390206,
+          "ndv": 16169.001,
+          "null_frac": 0.0
+        },
+        "movie_id": {
+          "n_distinct_raw": -0.21372136,
+          "ndv": 6411.0,
+          "null_frac": 0.0
+        }
+      },
+      "name": {
+        "gender": {
+          "n_distinct_raw": 2.0,
+          "ndv": 2.0,
+          "null_frac": 0.35536668
+        },
+        "id": {
+          "n_distinct_raw": -1.0,
+          "ndv": 4167614.0,
+          "null_frac": 0.0
+        },
+        "imdb_id": {
+          "n_distinct_raw": 0.0,
+          "ndv": 1.0,
+          "null_frac": 1.0
+        },
+        "imdb_index": {
+          "n_distinct_raw": 78.0,
+          "ndv": 78.0,
+          "null_frac": 0.7848333
+        },
+        "md5sum": {
+          "n_distinct_raw": -1.0,
+          "ndv": 4167614.0,
+          "null_frac": 0.0
+        },
+        "name": {
+          "n_distinct_raw": -0.498759,
+          "ndv": 2078634.991,
+          "null_frac": 0.0
+        },
+        "name_pcode_cf": {
+          "n_distinct_raw": 12221.0,
+          "ndv": 12221.0,
+          "null_frac": 0.0
+        },
+        "name_pcode_nf": {
+          "n_distinct_raw": 10619.0,
+          "ndv": 10619.0,
+          "null_frac": 0.023366667
+        },
+        "surname_pcode": {
+          "n_distinct_raw": 2730.0,
+          "ndv": 2730.0,
+          "null_frac": 0.22403333
+        }
+      },
+      "person_info": {
+        "id": {
+          "n_distinct_raw": -1.0,
+          "ndv": 2958748.0,
+          "null_frac": 0.0
+        },
+        "info": {
+          "n_distinct_raw": 151814.0,
+          "ndv": 151814.0,
+          "null_frac": 0.0
+        },
+        "info_type_id": {
+          "n_distinct_raw": 22.0,
+          "ndv": 22.0,
+          "null_frac": 0.0
+        },
+        "note": {
+          "n_distinct_raw": 2530.0,
+          "ndv": 2530.0,
+          "null_frac": 0.9695
+        },
+        "person_id": {
+          "n_distinct_raw": 116772.0,
+          "ndv": 116772.0,
+          "null_frac": 0.0
+        }
+      },
+      "role_type": {
+        "id": {
+          "n_distinct_raw": -1.0,
+          "ndv": 12.0,
+          "null_frac": 0.0
+        },
+        "role": {
+          "n_distinct_raw": -1.0,
+          "ndv": 12.0,
+          "null_frac": 0.0
+        }
+      },
+      "title": {
+        "episode_nr": {
+          "n_distinct_raw": 1162.0,
+          "ndv": 1162.0,
+          "null_frac": 0.5657
+        },
+        "episode_of_id": {
+          "n_distinct_raw": 14690.0,
+          "ndv": 14690.0,
+          "null_frac": 0.3913
+        },
+        "id": {
+          "n_distinct_raw": -1.0,
+          "ndv": 2528344.0,
+          "null_frac": 0.0
+        },
+        "imdb_id": {
+          "n_distinct_raw": 0.0,
+          "ndv": 1.0,
+          "null_frac": 1.0
+        },
+        "imdb_index": {
+          "n_distinct_raw": 8.0,
+          "ndv": 8.0,
+          "null_frac": 0.989
+        },
+        "kind_id": {
+          "n_distinct_raw": 6.0,
+          "ndv": 6.0,
+          "null_frac": 0.0
+        },
+        "md5sum": {
+          "n_distinct_raw": -1.0,
+          "ndv": 2528344.0,
+          "null_frac": 0.0
+        },
+        "phonetic_code": {
+          "n_distinct_raw": 11928.0,
+          "ndv": 11928.0,
+          "null_frac": 0.28306666
+        },
+        "production_year": {
+          "n_distinct_raw": 124.0,
+          "ndv": 124.0,
+          "null_frac": 0.028333334
+        },
+        "season_nr": {
+          "n_distinct_raw": 66.0,
+          "ndv": 66.0,
+          "null_frac": 0.5653333
+        },
+        "series_years": {
+          "n_distinct_raw": 230.0,
+          "ndv": 230.0,
+          "null_frac": 0.96216667
+        },
+        "title": {
+          "n_distinct_raw": 143126.0,
+          "ndv": 143126.0,
+          "null_frac": 0.0
+        }
+      }
+    }
+  }
+}

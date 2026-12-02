@@ -7,7 +7,7 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
-SCHEMA = "ggqo.record.v1"
+SCHEMA = "ggqo.record.v2"
 
 
 def sql_sha256(sql: str) -> str:
@@ -44,6 +44,10 @@ def make_record(
     cache_state: str,
     rep: int,
     run_id: str,
+    target_plan: dict | None = None,
+    actual_plan: dict | None = None,
+    logical_plan: dict | None = None,
+    split_sha256: str | None = None,
 ) -> dict:
     return {
         "schema": SCHEMA,
@@ -54,6 +58,7 @@ def make_record(
             "bench": bench,
             "id": query_id,
             "split": split,
+            "split_sha256": split_sha256,
             "db": db,
             "sql": sql,
             "sql_sha256": sql_sha256(sql),
@@ -61,12 +66,14 @@ def make_record(
         "requested": {
             "mode": mode,
             "gucs": gucs,
-            "target_plan": None,
+            "target_plan": target_plan,
         },
         "actual": {
             "plan_sha256": summary.get("plan_sha256"),
             "summary": summary,
             "nodes": nodes,
+            "plan": actual_plan,
+            "logical_plan": logical_plan,
         },
         "constraints": {"match": match, "mismatches": mismatches},
         "result": result,

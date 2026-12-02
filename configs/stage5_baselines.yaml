@@ -1,0 +1,35 @@
+# 本机阶段 5 的正式基线选择规则。
+seed: 20261130
+statement_timeout_s: 30
+repetitions: 3
+reference_profile: default-2
+tuning_queries:
+  tpch: [1, 6, 12]
+  tpcds: [3]
+  job: [14]
+common:
+  jit: "off"
+  pg_strom.cpu_fallback: "off"
+  pg_strom.cost_adapter: "off"
+  pg_strom.pinned_inner_buffer_threshold: "0"
+profiles:
+  default-2:
+    max_parallel_workers_per_gather: "2"
+    pg_strom.gpu_setup_cost: "100"
+    pg_strom.gpu_tuple_cost: "0.01"
+    pg_strom.gpu_operator_cost: "0.00015625"
+  default-0:
+    max_parallel_workers_per_gather: "0"
+    pg_strom.gpu_setup_cost: "100"
+    pg_strom.gpu_tuple_cost: "0.01"
+    pg_strom.gpu_operator_cost: "0.00015625"
+  prefer_gpu-2:
+    max_parallel_workers_per_gather: "2"
+    pg_strom.gpu_setup_cost: "0"
+    pg_strom.gpu_tuple_cost: "0"
+    pg_strom.gpu_operator_cost: "0"
+  prefer_gpu-0:
+    max_parallel_workers_per_gather: "0"
+    pg_strom.gpu_setup_cost: "0"
+    pg_strom.gpu_tuple_cost: "0"
+    pg_strom.gpu_operator_cost: "0"

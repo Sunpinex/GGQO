@@ -1,0 +1,1086 @@
+diff --git a/src/gpu_join.c b/src/gpu_join.c
+index 687831f..5a8a179 100644
+--- a/src/gpu_join.c
++++ b/src/gpu_join.c
+@@ -181,6 +181,14 @@ pgstrom_pinned_inner_buffer_partition_size(void)
+ 	return (size_t)__pinned_inner_buffer_partition_size_mb << 20;
+ }
+ 
++size_t
++pgstrom_pinned_inner_buffer_threshold(void)
++{
++	if (__pinned_inner_buffer_threshold_mb <= 0)
++		return 0;
++	return (size_t)__pinned_inner_buffer_threshold_mb << 20;
++}
++
+ /*
+  * tryPinnedInnerJoinBufferPath
+  */
+@@ -366,7 +374,8 @@ __buildGpuJoinPlanInfo(PlannerInfo *root,
+ 					   List *restrict_clauses,
+ 					   Path *outer_path,
+ 					   pgstromPlanInfo *pp_prev,
+-					   List *inner_paths_list)
++					   List *inner_paths_list,
++					   Cost *p_inner_final_cost)
+ {
+ 	pgstromPlanInfo *pp_info;
+ 	pgstromPlanInnerInfo *pp_inner;
+@@ -564,6 +573,8 @@ __buildGpuJoinPlanInfo(PlannerInfo *root,
+ 											 &inner_final_cost);
+ 	if (temp_path)
+ 		llast(inner_paths_list) = inner_path = temp_path;
++	if (p_inner_final_cost)
++		*p_inner_final_cost = inner_final_cost;
+ 
+ 	/*
+ 	 * Cost estimation
+@@ -951,6 +962,7 @@ tryAddSimpleGpuJoinPath(PlannerInfo *root,
+ 	Relids			required_outer;
+ 	List		   *inner_paths_list = NIL;
+ 	List		   *restrict_clauses = extra->restrictlist;
++	Cost			inner_final_cost = 0.0;
+ 
+ 	gpu_outer_path = pgstrom_find_custom_path(root, outer_rel, be_parallel);
+ 	if (!gpu_outer_path && join_type == JOIN_INNER &&
+@@ -1040,13 +1052,17 @@ tryAddSimpleGpuJoinPath(PlannerInfo *root,
+ 									 restrict_clauses,
+ 									 outer_path,
+ 									 pp_outer,
+-									 inner_paths_list);
++									 inner_paths_list,
++									 &inner_final_cost);
+ 	/*
+ 	 * Build a new CustomPath
+ 	 */
+ 	if (pp_info)
+ 	{
+ 		CustomPath *cpath = makeNode(CustomPath);
++		Path	   *actual_inner_path = llast(inner_paths_list);
++		pgstromPlanInnerInfo *pp_inner = &pp_info->inners[pp_info->num_inner_rels - 1];
++		pgstromCostContext cost_ctx;
+ 		Cost		original_startup;
+ 		Cost		original_total;
+ 
+@@ -1074,8 +1090,50 @@ tryAddSimpleGpuJoinPath(PlannerInfo *root,
+ 							   ? lappend(inner_paths_list, outer_tuple_path)
+ 							   : inner_paths_list);
+ 		cpath->custom_private = list_make1(pp_info);
++		memset(&cost_ctx, 0, sizeof(cost_ctx));
++		cost_ctx.has_prev = (gpu_outer_path != NULL);
++		if (pp_outer)
++		{
++			cost_ctx.prev_startup = pp_outer->startup_cost;
++			cost_ctx.prev_inner = pp_outer->inner_cost;
++			cost_ctx.prev_run = pp_outer->run_cost;
++		}
++		cost_ctx.is_hash_join = (pp_inner->hash_outer_keys != NIL &&
++								 pp_inner->hash_inner_keys != NIL);
++		cost_ctx.inner_pinned = pp_inner->inner_pinned_buffer;
++		if (gpu_outer_path != NULL)
++		{
++			cost_ctx.outer_total_rows = pp_outer->final_nrows;
++			cost_ctx.outer_width = (double)outer_path->pathtarget->width;
++		}
++		else if (outer_tuple_path)
++		{
++			cost_ctx.outer_total_rows = outer_tuple_path->rows *
++				(outer_tuple_path->parallel_aware ? pp_outer->parallel_divisor : 1.0);
++			cost_ctx.outer_width = (double)outer_tuple_path->pathtarget->width;
++			cost_ctx.outer_startup_cost = outer_tuple_path->startup_cost;
++			cost_ctx.outer_total_cost = outer_tuple_path->total_cost;
++		}
++		cost_ctx.inner_total_rows = actual_inner_path->rows;
++		if (actual_inner_path->parallel_aware)
++		{
++			double	divisor = actual_inner_path->parallel_workers;
++
++			if (parallel_leader_participation)
++			{
++				double	lc_contrib = 1.0 - (0.3 * actual_inner_path->parallel_workers);
++
++				if (lc_contrib > 0.0)
++					divisor += lc_contrib;
++			}
++			if (divisor > 0.0)
++				cost_ctx.inner_total_rows *= divisor;
++		}
++		cost_ctx.inner_width = (double)actual_inner_path->pathtarget->width;
++		cost_ctx.inner_total_cost = actual_inner_path->total_cost;
++		cost_ctx.inner_final_cost = inner_final_cost;
+ 		pgstrom_apply_cost_adapter(root, cpath, PGSTROM_COST_JOIN,
+-								   outer_path->rows, inner_path->rows);
++								   outer_path->rows, inner_path->rows, &cost_ctx);
+ 		original_startup = cpath->path.startup_cost;
+ 		original_total = cpath->path.total_cost;
+ 		pgstrom_prefer_gpu_path(
+diff --git a/src/gpu_preagg.c b/src/gpu_preagg.c
+index e0d8a1a..cd98f53 100644
+--- a/src/gpu_preagg.c
++++ b/src/gpu_preagg.c
+@@ -2164,6 +2164,7 @@ __buildXpuPreAggCustomPath(xpugroupby_build_path_context *con)
+ 	CustomPath *cpath = makeNode(CustomPath);
+ 	PathTarget *target_partial = con->target_partial;
+ 	pgstromPlanInfo *pp_info = copy_pgstrom_plan_info(con->pp_info);
++	pgstromCostContext cost_ctx;
+ 	double		input_nrows = PP_INFO_NUM_ROWS(pp_info);
+ 	double		num_group_keys;
+ 
+@@ -2209,8 +2210,14 @@ __buildXpuPreAggCustomPath(xpugroupby_build_path_context *con)
+ 	cpath->custom_paths          = con->inner_paths_list;
+ 	cpath->custom_private        = list_make3(pp_info, NULL, NULL);
+ 	cpath->methods               = &gpupreagg_path_methods;
++	memset(&cost_ctx, 0, sizeof(cost_ctx));
++	cost_ctx.has_prev = true;
++	cost_ctx.prev_startup = con->pp_info->startup_cost;
++	cost_ctx.prev_inner = con->pp_info->inner_cost;
++	cost_ctx.prev_run = con->pp_info->run_cost;
++	cost_ctx.outer_total_rows = con->pp_info->final_nrows;
+ 	pgstrom_apply_cost_adapter(con->root, cpath, PGSTROM_COST_PREAGG,
+-							   input_nrows, 0.0);
++							   input_nrows, 0.0, &cost_ctx);
+ 	return cpath;
+ }
+ 
+diff --git a/src/gpu_scan.c b/src/gpu_scan.c
+index 8c43bd6..5c25af7 100644
+--- a/src/gpu_scan.c
++++ b/src/gpu_scan.c
+@@ -341,6 +341,7 @@ __gpuScanAddCustomPathOne(PlannerInfo *root,
+ 								 baserel->relids, NULL, NULL);
+ 	CustomPath *cpath;
+ 	pgstromPlanInfo *pp_info;
++	pgstromCostContext cost_ctx;
+ 	Cost		original_startup;
+ 	Cost		original_total;
+ 
+@@ -379,8 +380,34 @@ __gpuScanAddCustomPathOne(PlannerInfo *root,
+ 	cpath->custom_paths     = NIL;
+ 	cpath->custom_private   = list_make1(pp_info);
+ 	cpath->methods          = &gpuscan_path_methods;
++	memset(&cost_ctx, 0, sizeof(cost_ctx));
++	if (scan_rels != NIL)
++	{
++		ListCell   *lc;
++		bool		all_cached = true;
++
++		foreach (lc, scan_rels)
++		{
++			RelOptInfo *__rel = lfirst(lc);
++
++			if (!baseRelHasGpuCache(root, __rel))
++			{
++				all_cached = false;
++				break;
++			}
++		}
++		cost_ctx.cache_hit = all_cached;
++	}
++	if (pp_info->host_quals != NIL)
++	{
++		QualCost	qcost;
++
++		cost_qual_eval_node(&qcost, (Node *)pp_info->host_quals, root);
++		cost_ctx.host_qual_cost = qcost.startup +
++			(qcost.per_tuple * pp_info->final_nrows / pp_info->parallel_divisor);
++	}
+ 	pgstrom_apply_cost_adapter(root, cpath, PGSTROM_COST_SCAN,
+-							   pp_info->scan_tuples, 0.0);
++							   pp_info->scan_tuples, 0.0, &cost_ctx);
+ 	original_startup = cpath->path.startup_cost;
+ 	original_total = cpath->path.total_cost;
+ 	pgstrom_prefer_gpu_path(device, &cpath->path, -1);
+diff --git a/src/main.c b/src/main.c
+index 49b72d1..c067878 100644
+--- a/src/main.c
++++ b/src/main.c
+@@ -10,6 +10,10 @@
+  * it under the terms of the PostgreSQL License.
+  */
+ #include "pg_strom.h"
++#include <ctype.h>
++#include <errno.h>
++#include <math.h>
++#include <sys/stat.h>
+ 
+ PG_MODULE_MAGIC;
+ 
+@@ -24,10 +28,12 @@ static bool	pgstrom_enable_select_into_direct;		/* GUC */
+ enum
+ {
+ 	PGSTROM_COST_ADAPTER_OFF,
+-	PGSTROM_COST_ADAPTER_NATIVE
++	PGSTROM_COST_ADAPTER_NATIVE,
++	PGSTROM_COST_ADAPTER_MODEL
+ };
+ static int	pgstrom_cost_adapter_mode;
+ static bool	pgstrom_cost_adapter_audit;
++static char *pgstrom_cost_model_config;
+ 
+ static planner_hook_type	planner_hook_next = NULL;
+ static CustomPathMethods	pgstrom_dummy_path_methods;
+@@ -105,6 +111,7 @@ pgstrom_init_gucs(void)
+ 	static const struct config_enum_entry cost_adapter_options[] = {
+ 		{"off", PGSTROM_COST_ADAPTER_OFF, false},
+ 		{"native", PGSTROM_COST_ADAPTER_NATIVE, false},
++		{"model", PGSTROM_COST_ADAPTER_MODEL, false},
+ 		{NULL, 0, false}
+ 	};
+ 
+@@ -125,6 +132,14 @@ pgstrom_init_gucs(void)
+ 							 PGC_USERSET,
+ 							 GUC_NOT_IN_SAMPLE,
+ 							 NULL, NULL, NULL);
++	DefineCustomStringVariable("pg_strom.cost_model_config",
++							   "Path to GGQO calibrated hardware_config.json for cost_adapter=model",
++							   NULL,
++							   &pgstrom_cost_model_config,
++							   "",
++							   PGC_USERSET,
++							   GUC_NOT_IN_SAMPLE,
++							   NULL, NULL, NULL);
+ 	/* Disables PG-Strom features at all */
+ 	DefineCustomBoolVariable("pg_strom.enabled",
+ 							 "Enables the planner's use of PG-Strom",
+@@ -505,8 +520,707 @@ typedef struct
+ 	double		output_rows;
+ 	double		parallel_divisor;
+ 	pgstromCostSegments native;
++	const pgstromCostContext *ctx;
+ } pgstromCostInput;
+ 
++#define GGQO_TUPLE_HEADER_BYTES		24.0
++#define GGQO_HW_REQUIRED_FIELDS		22
++#define GGQO_HW_ALL_FIELDS_MASK		((1U << GGQO_HW_REQUIRED_FIELDS) - 1U)
++#define GGQO_HW_MAX_FILE_BYTES		(1024 * 1024)
++#define GGQO_HW_MAX_JSON_DEPTH		16
++#define GGQO_MANAGED_THRESHOLD_BYTES (256.0 * 1024.0 * 1024.0)
++
++typedef struct
++{
++	double		h2d_b_per_ms;
++	double		d2h_b_per_ms;
++	double		dma_startup_ms;
++	double		gpu_scan_startup_ms;
++	double		gpu_bw_b_per_ms;
++	double		gpu_ms_per_row;
++	double		kds_d2h_ms_per_row;
++	double		kds_d2h_ms_per_byte;
++	double		cache_factor;
++	double		gpu_join_startup_ms;
++	double		gpu_join_build_ms_per_b;
++	double		gpu_join_probe_ms_per_b;
++	double		gpu_mat_ms_per_b;
++	double		nl_qual_ms_per_pair;
++	double		gpu_preagg_ms_per_row;
++	double		gpu_preagg_ms_per_group;
++	double		gpu_worker_setup_ms;
++	double		par_A;
++	double		par_b;
++	double		managed_ms_per_b;
++	double		pinned_n_gpus;
++	double		ms_per_cost;
++	uint32_t	seen_mask;
++} ggqoHwConfig;
++
++typedef struct
++{
++	bool		initialized;
++	bool		valid;
++	char		path[MAXPGPATH];
++	time_t		mtime;
++	off_t		size;
++	char		reason[64];
++	ggqoHwConfig hw;
++} ggqoHwConfigCache;
++
++static ggqoHwConfigCache ggqo_hw_cache;
++
++typedef struct
++{
++	const char *p;
++	const char *end;
++} ggqoJsonCursor;
++
++static void
++ggqo_json_skip_ws(ggqoJsonCursor *cur)
++{
++	while (cur->p < cur->end && isspace((unsigned char)*cur->p))
++		cur->p++;
++}
++
++static bool
++ggqo_json_parse_string(ggqoJsonCursor *cur, char *out, size_t out_sz)
++{
++	size_t		len = 0;
++
++	ggqo_json_skip_ws(cur);
++	if (cur->p >= cur->end || *cur->p != '"')
++		return false;
++	cur->p++;
++	while (cur->p < cur->end)
++	{
++		char	ch = *cur->p++;
++
++		if (ch == '"')
++		{
++			if (out && out_sz > 0)
++				out[len < out_sz ? len : out_sz - 1] = '\0';
++			return true;
++		}
++		if (ch == '\\')
++		{
++			if (cur->p >= cur->end)
++				return false;
++			ch = *cur->p++;
++			if (ch == 'u')
++			{
++				int		k;
++
++				for (k = 0; k < 4; k++)
++				{
++					if (cur->p >= cur->end || !isxdigit((unsigned char)*cur->p))
++						return false;
++					cur->p++;
++				}
++				ch = '?';
++			}
++		}
++		if (out && len + 1 < out_sz)
++			out[len] = ch;
++		len++;
++	}
++	return false;
++}
++
++static bool
++ggqo_json_parse_number(ggqoJsonCursor *cur, double *out_val)
++{
++	const char *start;
++	char	   *endptr = NULL;
++	double		val;
++
++	ggqo_json_skip_ws(cur);
++	start = cur->p;
++	if (start >= cur->end)
++		return false;
++	if (*start != '-' && !isdigit((unsigned char)*start))
++		return false;
++	errno = 0;
++	val = strtod(start, &endptr);
++	if (endptr == start || endptr > cur->end || errno == ERANGE)
++		return false;
++	cur->p = endptr;
++	if (out_val)
++		*out_val = val;
++	return true;
++}
++
++static void
++ggqo_hw_record_number(ggqoHwConfig *hw, const char *key_path, double val)
++{
++	if (strcmp(key_path, "pcie.h2d_b_per_ms") == 0)
++	{
++		hw->h2d_b_per_ms = val;
++		hw->seen_mask |= (1U << 0);
++	}
++	else if (strcmp(key_path, "pcie.d2h_b_per_ms") == 0)
++	{
++		hw->d2h_b_per_ms = val;
++		hw->seen_mask |= (1U << 1);
++	}
++	else if (strcmp(key_path, "pcie.dma_startup_ms") == 0)
++	{
++		hw->dma_startup_ms = val;
++		hw->seen_mask |= (1U << 2);
++	}
++	else if (strcmp(key_path, "scan.gpu_scan_startup_ms") == 0)
++	{
++		hw->gpu_scan_startup_ms = val;
++		hw->seen_mask |= (1U << 3);
++	}
++	else if (strcmp(key_path, "scan.gpu_bw_b_per_ms") == 0)
++	{
++		hw->gpu_bw_b_per_ms = val;
++		hw->seen_mask |= (1U << 4);
++	}
++	else if (strcmp(key_path, "scan.gpu_ms_per_row") == 0)
++	{
++		hw->gpu_ms_per_row = val;
++		hw->seen_mask |= (1U << 5);
++	}
++	else if (strcmp(key_path, "scan.kds_d2h_ms_per_row") == 0)
++	{
++		hw->kds_d2h_ms_per_row = val;
++		hw->seen_mask |= (1U << 6);
++	}
++	else if (strcmp(key_path, "scan.kds_d2h_ms_per_byte") == 0)
++	{
++		hw->kds_d2h_ms_per_byte = val;
++		hw->seen_mask |= (1U << 7);
++	}
++	else if (strcmp(key_path, "scan.cache_factor") == 0)
++	{
++		hw->cache_factor = val;
++		hw->seen_mask |= (1U << 8);
++	}
++	else if (strcmp(key_path, "join.gpu_join_startup_ms") == 0)
++	{
++		hw->gpu_join_startup_ms = val;
++		hw->seen_mask |= (1U << 9);
++	}
++	else if (strcmp(key_path, "join.gpu_join_build_ms_per_b") == 0)
++	{
++		hw->gpu_join_build_ms_per_b = val;
++		hw->seen_mask |= (1U << 10);
++	}
++	else if (strcmp(key_path, "join.gpu_join_probe_ms_per_b") == 0)
++	{
++		hw->gpu_join_probe_ms_per_b = val;
++		hw->seen_mask |= (1U << 11);
++	}
++	else if (strcmp(key_path, "join.gpu_mat_ms_per_b") == 0)
++	{
++		hw->gpu_mat_ms_per_b = val;
++		hw->seen_mask |= (1U << 12);
++	}
++	else if (strcmp(key_path, "join.nl_qual_ms_per_pair") == 0)
++	{
++		hw->nl_qual_ms_per_pair = val;
++		hw->seen_mask |= (1U << 13);
++	}
++	else if (strcmp(key_path, "operators.gpu_preagg_ms_per_row") == 0)
++	{
++		hw->gpu_preagg_ms_per_row = val;
++		hw->seen_mask |= (1U << 14);
++	}
++	else if (strcmp(key_path, "operators.gpu_preagg_ms_per_group") == 0)
++	{
++		hw->gpu_preagg_ms_per_group = val;
++		hw->seen_mask |= (1U << 15);
++	}
++	else if (strcmp(key_path, "operators.gpu_worker_setup_ms") == 0)
++	{
++		hw->gpu_worker_setup_ms = val;
++		hw->seen_mask |= (1U << 16);
++	}
++	else if (strcmp(key_path, "parallel.par_A") == 0)
++	{
++		hw->par_A = val;
++		hw->seen_mask |= (1U << 17);
++	}
++	else if (strcmp(key_path, "parallel.par_b") == 0)
++	{
++		hw->par_b = val;
++		hw->seen_mask |= (1U << 18);
++	}
++	else if (strcmp(key_path, "memory.managed_ms_per_b") == 0)
++	{
++		hw->managed_ms_per_b = val;
++		hw->seen_mask |= (1U << 19);
++	}
++	else if (strcmp(key_path, "memory.pinned.n_gpus") == 0)
++	{
++		hw->pinned_n_gpus = val;
++		hw->seen_mask |= (1U << 20);
++	}
++	else if (strcmp(key_path, "pg_unit.ms_per_cost") == 0)
++	{
++		hw->ms_per_cost = val;
++		hw->seen_mask |= (1U << 21);
++	}
++}
++
++static bool ggqo_json_parse_value(ggqoJsonCursor *cur, const char *prefix,
++								  ggqoHwConfig *hw, int depth);
++
++static bool
++ggqo_json_parse_object(ggqoJsonCursor *cur, const char *prefix,
++					   ggqoHwConfig *hw, int depth)
++{
++	char		key[128];
++	char		next_prefix[256];
++
++	if (depth > GGQO_HW_MAX_JSON_DEPTH)
++		return false;
++	ggqo_json_skip_ws(cur);
++	if (cur->p >= cur->end || *cur->p != '{')
++		return false;
++	cur->p++;
++	ggqo_json_skip_ws(cur);
++	if (cur->p < cur->end && *cur->p == '}')
++	{
++		cur->p++;
++		return true;
++	}
++	for (;;)
++	{
++		if (!ggqo_json_parse_string(cur, key, sizeof(key)))
++			return false;
++		ggqo_json_skip_ws(cur);
++		if (cur->p >= cur->end || *cur->p != ':')
++			return false;
++		cur->p++;
++		if (prefix && prefix[0] != '\0')
++			snprintf(next_prefix, sizeof(next_prefix), "%s.%s", prefix, key);
++		else
++			snprintf(next_prefix, sizeof(next_prefix), "%s", key);
++		if (!ggqo_json_parse_value(cur, next_prefix, hw, depth + 1))
++			return false;
++		ggqo_json_skip_ws(cur);
++		if (cur->p >= cur->end)
++			return false;
++		if (*cur->p == ',')
++		{
++			cur->p++;
++			continue;
++		}
++		if (*cur->p == '}')
++		{
++			cur->p++;
++			return true;
++		}
++		return false;
++	}
++}
++
++static bool
++ggqo_json_parse_array(ggqoJsonCursor *cur, ggqoHwConfig *hw, int depth)
++{
++	if (depth > GGQO_HW_MAX_JSON_DEPTH)
++		return false;
++	ggqo_json_skip_ws(cur);
++	if (cur->p >= cur->end || *cur->p != '[')
++		return false;
++	cur->p++;
++	ggqo_json_skip_ws(cur);
++	if (cur->p < cur->end && *cur->p == ']')
++	{
++		cur->p++;
++		return true;
++	}
++	for (;;)
++	{
++		if (!ggqo_json_parse_value(cur, "", hw, depth + 1))
++			return false;
++		ggqo_json_skip_ws(cur);
++		if (cur->p >= cur->end)
++			return false;
++		if (*cur->p == ',')
++		{
++			cur->p++;
++			continue;
++		}
++		if (*cur->p == ']')
++		{
++			cur->p++;
++			return true;
++		}
++		return false;
++	}
++}
++
++static bool
++ggqo_json_parse_value(ggqoJsonCursor *cur, const char *prefix,
++					  ggqoHwConfig *hw, int depth)
++{
++	double		val = 0.0;
++
++	if (depth > GGQO_HW_MAX_JSON_DEPTH)
++		return false;
++	ggqo_json_skip_ws(cur);
++	if (cur->p >= cur->end)
++		return false;
++	if (*cur->p == '{')
++		return ggqo_json_parse_object(cur, prefix, hw, depth);
++	if (*cur->p == '[')
++		return ggqo_json_parse_array(cur, hw, depth);
++	if (*cur->p == '"')
++		return ggqo_json_parse_string(cur, NULL, 0);
++	if (*cur->p == '-' || isdigit((unsigned char)*cur->p))
++	{
++		if (!ggqo_json_parse_number(cur, &val))
++			return false;
++		if (prefix && prefix[0] != '\0')
++			ggqo_hw_record_number(hw, prefix, val);
++		return true;
++	}
++	if ((size_t)(cur->end - cur->p) >= 4 && strncmp(cur->p, "true", 4) == 0)
++	{
++		cur->p += 4;
++		return true;
++	}
++	if ((size_t)(cur->end - cur->p) >= 5 && strncmp(cur->p, "false", 5) == 0)
++	{
++		cur->p += 5;
++		return true;
++	}
++	if ((size_t)(cur->end - cur->p) >= 4 && strncmp(cur->p, "null", 4) == 0)
++	{
++		cur->p += 4;
++		return true;
++	}
++	return false;
++}
++
++static bool
++ggqo_hw_validate(const ggqoHwConfig *hw, const char **out_reason)
++{
++	if (hw->seen_mask != GGQO_HW_ALL_FIELDS_MASK)
++	{
++		*out_reason = "config_missing_field";
++		return false;
++	}
++	if (!isfinite(hw->h2d_b_per_ms) || hw->h2d_b_per_ms <= 0.0 ||
++		!isfinite(hw->d2h_b_per_ms) || hw->d2h_b_per_ms <= 0.0 ||
++		!isfinite(hw->gpu_bw_b_per_ms) || hw->gpu_bw_b_per_ms <= 0.0 ||
++		!isfinite(hw->pinned_n_gpus) || hw->pinned_n_gpus <= 0.0 ||
++		!isfinite(hw->ms_per_cost) || hw->ms_per_cost <= 0.0)
++	{
++		*out_reason = "config_nonpositive_rate";
++		return false;
++	}
++	if (!isfinite(hw->dma_startup_ms) || hw->dma_startup_ms < 0.0 ||
++		!isfinite(hw->gpu_scan_startup_ms) || hw->gpu_scan_startup_ms < 0.0 ||
++		!isfinite(hw->gpu_ms_per_row) || hw->gpu_ms_per_row < 0.0 ||
++		!isfinite(hw->kds_d2h_ms_per_row) || hw->kds_d2h_ms_per_row < 0.0 ||
++		!isfinite(hw->kds_d2h_ms_per_byte) || hw->kds_d2h_ms_per_byte < 0.0 ||
++		!isfinite(hw->cache_factor) || hw->cache_factor < 0.0 || hw->cache_factor > 1.0 ||
++		!isfinite(hw->gpu_join_startup_ms) || hw->gpu_join_startup_ms < 0.0 ||
++		!isfinite(hw->gpu_join_build_ms_per_b) || hw->gpu_join_build_ms_per_b < 0.0 ||
++		!isfinite(hw->gpu_join_probe_ms_per_b) || hw->gpu_join_probe_ms_per_b < 0.0 ||
++		!isfinite(hw->gpu_mat_ms_per_b) || hw->gpu_mat_ms_per_b < 0.0 ||
++		!isfinite(hw->nl_qual_ms_per_pair) || hw->nl_qual_ms_per_pair < 0.0 ||
++		!isfinite(hw->gpu_preagg_ms_per_row) || hw->gpu_preagg_ms_per_row < 0.0 ||
++		!isfinite(hw->gpu_preagg_ms_per_group) || hw->gpu_preagg_ms_per_group < 0.0 ||
++		!isfinite(hw->gpu_worker_setup_ms) || hw->gpu_worker_setup_ms < 0.0 ||
++		!isfinite(hw->par_A) || hw->par_A < 0.0 ||
++		!isfinite(hw->par_b) || hw->par_b < 0.0 ||
++		!isfinite(hw->managed_ms_per_b) || hw->managed_ms_per_b < 0.0)
++	{
++		*out_reason = "config_invalid_param";
++		return false;
++	}
++	return true;
++}
++
++static bool
++ggqo_load_hw_config(const ggqoHwConfig **out_hw, const char **out_reason)
++{
++	struct stat st;
++	FILE	   *fp;
++	char	   *buf;
++	size_t		nread;
++	ggqoJsonCursor cur;
++	ggqoHwConfig parsed;
++	const char *reason = NULL;
++
++	if (!pgstrom_cost_model_config || pgstrom_cost_model_config[0] == '\0')
++	{
++		*out_reason = "config_empty";
++		return false;
++	}
++	if (stat(pgstrom_cost_model_config, &st) != 0)
++	{
++		ggqo_hw_cache.initialized = false;
++		*out_reason = "config_stat_failed";
++		return false;
++	}
++	if (ggqo_hw_cache.initialized &&
++		strcmp(ggqo_hw_cache.path, pgstrom_cost_model_config) == 0 &&
++		ggqo_hw_cache.mtime == st.st_mtime &&
++		ggqo_hw_cache.size == st.st_size)
++	{
++		if (ggqo_hw_cache.valid)
++		{
++			*out_hw = &ggqo_hw_cache.hw;
++			return true;
++		}
++		*out_reason = ggqo_hw_cache.reason;
++		return false;
++	}
++
++	memset(&ggqo_hw_cache, 0, sizeof(ggqo_hw_cache));
++	strlcpy(ggqo_hw_cache.path, pgstrom_cost_model_config, sizeof(ggqo_hw_cache.path));
++	ggqo_hw_cache.mtime = st.st_mtime;
++	ggqo_hw_cache.size = st.st_size;
++	ggqo_hw_cache.initialized = true;
++
++	if (st.st_size <= 0 || st.st_size > GGQO_HW_MAX_FILE_BYTES)
++	{
++		strlcpy(ggqo_hw_cache.reason, "config_bad_size", sizeof(ggqo_hw_cache.reason));
++		*out_reason = ggqo_hw_cache.reason;
++		return false;
++	}
++	fp = fopen(pgstrom_cost_model_config, "rb");
++	if (!fp)
++	{
++		strlcpy(ggqo_hw_cache.reason, "config_open_failed", sizeof(ggqo_hw_cache.reason));
++		*out_reason = ggqo_hw_cache.reason;
++		return false;
++	}
++	buf = malloc((size_t)st.st_size + 1);
++	if (!buf)
++	{
++		fclose(fp);
++		strlcpy(ggqo_hw_cache.reason, "config_oom", sizeof(ggqo_hw_cache.reason));
++		*out_reason = ggqo_hw_cache.reason;
++		return false;
++	}
++	nread = fread(buf, 1, (size_t)st.st_size, fp);
++	fclose(fp);
++	buf[nread] = '\0';
++
++	memset(&parsed, 0, sizeof(parsed));
++	cur.p = buf;
++	cur.end = buf + nread;
++	if (!ggqo_json_parse_object(&cur, "", &parsed, 0))
++	{
++		free(buf);
++		strlcpy(ggqo_hw_cache.reason, "config_parse_error", sizeof(ggqo_hw_cache.reason));
++		*out_reason = ggqo_hw_cache.reason;
++		return false;
++	}
++	ggqo_json_skip_ws(&cur);
++	if (cur.p != cur.end)
++	{
++		free(buf);
++		strlcpy(ggqo_hw_cache.reason, "config_trailing_data", sizeof(ggqo_hw_cache.reason));
++		*out_reason = ggqo_hw_cache.reason;
++		return false;
++	}
++	free(buf);
++
++	if (!ggqo_hw_validate(&parsed, &reason))
++	{
++		strlcpy(ggqo_hw_cache.reason, reason, sizeof(ggqo_hw_cache.reason));
++		*out_reason = ggqo_hw_cache.reason;
++		return false;
++	}
++	ggqo_hw_cache.hw = parsed;
++	ggqo_hw_cache.valid = true;
++	*out_hw = &ggqo_hw_cache.hw;
++	return true;
++}
++
++static double
++ggqo_smooth_max(double a, double b)
++{
++	double		eps = 1e-5 * (fabs(a) + fabs(b)) + 1e-6;
++	double		diff = a - b;
++
++	return 0.5 * (a + b + sqrt(diff * diff + eps * eps));
++}
++
++static double
++ggqo_cpu_speedup(const ggqoHwConfig *hw, double workers)
++{
++	if (workers <= 0.0)
++		return 1.0;
++	return 1.0 + hw->par_A * (1.0 - exp(-hw->par_b * workers));
++}
++
++static double
++ggqo_kds_d2h_final_ms(const ggqoHwConfig *hw, double rows, double bytes,
++					  double workers)
++{
++	double		speedup = ggqo_cpu_speedup(hw, workers);
++	double		d2h_wire = bytes / hw->d2h_b_per_ms;
++	double		unpack = (rows * hw->kds_d2h_ms_per_row +
++						  bytes * hw->kds_d2h_ms_per_byte) / speedup;
++
++	return d2h_wire + unpack;
++}
++
++static bool
++pgstrom_model_cost_provider(const pgstromCostInput *input,
++							const CustomPath *cpath,
++							const pgstromPlanInfo *pp_info,
++							pgstromCostSegments *out_seg,
++							const char **out_reason)
++{
++	const ggqoHwConfig *hw = NULL;
++	const pgstromCostContext *ctx = input->ctx;
++	const Path *path = &cpath->path;
++	double		workers = Max(0.0, (double)path->parallel_workers);
++	double		ms_per_cost;
++	double		r_out = Max(0.0, pp_info->final_nrows);
++	double		w_out = Max(0.0, (double)path->pathtarget->width);
++	double		b_out = r_out * (w_out + GGQO_TUPLE_HEADER_BYTES);
++	pgstromCostSegments seg;
++
++	if (!ctx)
++	{
++		*out_reason = "missing_context";
++		return false;
++	}
++	if (!ggqo_load_hw_config(&hw, out_reason))
++		return false;
++
++	ms_per_cost = hw->ms_per_cost;
++	memset(&seg, 0, sizeof(seg));
++
++	if (input->op == PGSTROM_COST_SCAN)
++	{
++		double		r_in = Max(0.0, pp_info->scan_tuples);
++		double		b_pages = Max(0.0, pp_info->scan_npages) * (double)BLCKSZ;
++		double		b_est = r_in * (w_out + GGQO_TUPLE_HEADER_BYTES);
++		double		b_in = (b_pages > 0.0) ? b_pages : b_est;
++		double		cache_scale = ctx->cache_hit ? hw->cache_factor : 1.0;
++		/* Gather node already charges parallel_setup_cost; do not double-charge per scan. */
++		double		startup_ms = hw->gpu_scan_startup_ms;
++		double		run_ms = cache_scale * ggqo_smooth_max(
++			b_in / hw->gpu_bw_b_per_ms, r_in * hw->gpu_ms_per_row);
++		double		final_ms = ggqo_kds_d2h_final_ms(hw, r_out, b_out, workers);
++
++		seg.startup = startup_ms / ms_per_cost;
++		seg.inner = 0.0;
++		seg.run = run_ms / ms_per_cost;
++		seg.final = final_ms / ms_per_cost + Max(0.0, ctx->host_qual_cost);
++	}
++	else if (input->op == PGSTROM_COST_JOIN)
++	{
++		double		r_probe = Max(0.0, ctx->outer_total_rows);
++		double		w_probe = Max(0.0, ctx->outer_width);
++		double		b_probe = r_probe * (w_probe + GGQO_TUPLE_HEADER_BYTES);
++		double		r_inner = Max(0.0, ctx->inner_total_rows);
++		double		w_inner = Max(0.0, ctx->inner_width);
++		double		b_inner = r_inner * (w_inner + GGQO_TUPLE_HEADER_BYTES);
++		double		inner_child_pg;
++		size_t		pin_thresh = pgstrom_pinned_inner_buffer_threshold();
++		bool		use_managed = (pin_thresh == 0 && b_inner >= GGQO_MANAGED_THRESHOLD_BYTES);
++		double		build_rate = use_managed ? hw->managed_ms_per_b : hw->gpu_join_build_ms_per_b;
++		double		build_ms = b_inner * build_rate;
++		double		h2d_ms = 0.0;
++		double		join_run_ms;
++		double		multipass_pg = 0.0;
++		double		final_ms = ggqo_kds_d2h_final_ms(hw, r_out, b_out, workers);
++
++		if (!ctx->inner_pinned && workers > 0.0)
++			build_ms /= ggqo_cpu_speedup(hw, workers);
++
++		inner_child_pg = ctx->inner_total_cost -
++			(ctx->inner_pinned ? ctx->inner_final_cost : 0.0);
++		if (inner_child_pg < 0.0)
++			inner_child_pg = 0.0;
++
++		if (!ctx->inner_pinned && b_inner > 0.0)
++			h2d_ms = hw->dma_startup_ms + b_inner / hw->h2d_b_per_ms;
++
++		if (ctx->has_prev)
++		{
++			seg.startup = ctx->prev_startup;
++			seg.inner = ctx->prev_inner + inner_child_pg + (build_ms + h2d_ms) / ms_per_cost;
++			seg.run = ctx->prev_run;
++		}
++		else
++		{
++			double		outer_run_pg = Max(0.0, ctx->outer_total_cost - ctx->outer_startup_cost);
++			double		outer_h2d_ms = (b_probe > 0.0)
++				? (hw->dma_startup_ms + b_probe / hw->h2d_b_per_ms)
++				: 0.0;
++
++			seg.startup = Max(0.0, ctx->outer_startup_cost) +
++				hw->gpu_join_startup_ms / ms_per_cost;
++			seg.inner = inner_child_pg + (build_ms + h2d_ms) / ms_per_cost;
++			seg.run = outer_run_pg + outer_h2d_ms / ms_per_cost;
++		}
++
++		if (ctx->inner_pinned)
++		{
++			size_t		part_sz = pgstrom_pinned_inner_buffer_partition_size();
++
++			if (part_sz > 0 && b_inner > (double)part_sz)
++			{
++				double		n_parts = ceil(b_inner / (double)part_sz);
++				double		passes = ceil(n_parts / hw->pinned_n_gpus);
++
++				if (passes > 1.0)
++					multipass_pg = (passes - 1.0) * seg.run;
++			}
++		}
++
++		if (ctx->is_hash_join)
++			join_run_ms = b_probe * hw->gpu_join_probe_ms_per_b +
++				b_out * hw->gpu_mat_ms_per_b;
++		else
++			join_run_ms = r_probe * r_inner * hw->nl_qual_ms_per_pair * 0.1 +
++				b_out * hw->gpu_mat_ms_per_b;
++
++		seg.run += join_run_ms / ms_per_cost + multipass_pg;
++		seg.final = final_ms / ms_per_cost;
++	}
++	else if (input->op == PGSTROM_COST_PREAGG)
++	{
++		double		r_in = Max(0.0, ctx->outer_total_rows);
++		double		preagg_ms = r_in * hw->gpu_preagg_ms_per_row +
++			r_out * hw->gpu_preagg_ms_per_group;
++		double		final_ms = ggqo_kds_d2h_final_ms(hw, r_out, b_out, workers);
++
++		if (!ctx->has_prev)
++		{
++			*out_reason = "preagg_missing_prev";
++			return false;
++		}
++		seg.startup = ctx->prev_startup + ctx->prev_inner + ctx->prev_run +
++			preagg_ms / ms_per_cost;
++		seg.inner = ctx->prev_inner;
++		seg.run = 0.0;
++		seg.final = final_ms / ms_per_cost;
++	}
++	else
++	{
++		*out_reason = "unknown_op";
++		return false;
++	}
++
++	if (!isfinite(seg.startup) || !isfinite(seg.inner) ||
++		!isfinite(seg.run) || !isfinite(seg.final) ||
++		seg.startup < 0.0 || seg.inner < 0.0 ||
++		seg.run < 0.0 || seg.final < 0.0)
++	{
++		*out_reason = "nonfinite_or_negative_segment";
++		return false;
++	}
++
++	*out_seg = seg;
++	return true;
++}
++
+ static void
+ pgstrom_cost_audit_relids(StringInfo buf, const Bitmapset *relids)
+ {
+@@ -568,12 +1282,14 @@ pgstrom_apply_cost_adapter(PlannerInfo *root,
+ 						   CustomPath *cpath,
+ 						   pgstromCostOperator op,
+ 						   double input_rows,
+-						   double inner_rows)
++						   double inner_rows,
++						   const pgstromCostContext *ctx)
+ {
+ 	Path	   *path = &cpath->path;
+ 	pgstromPlanInfo *pp_info;
+ 	pgstromCostInput input;
+ 	const char *status = "off";
++	const char *fallback_reason = NULL;
+ 
+ 	if (pgstrom_cost_adapter_mode == PGSTROM_COST_ADAPTER_OFF &&
+ 		!pgstrom_cost_adapter_audit)
+@@ -591,6 +1307,7 @@ pgstrom_apply_cost_adapter(PlannerInfo *root,
+ 		.run = pp_info->run_cost,
+ 		.final = pp_info->final_cost
+ 	};
++	input.ctx = ctx;
+ 
+ 	if (pgstrom_cost_adapter_mode == PGSTROM_COST_ADAPTER_NATIVE)
+ 	{
+@@ -618,6 +1335,40 @@ pgstrom_apply_cost_adapter(PlannerInfo *root,
+ 			status = "applied";
+ 		}
+ 	}
++	else if (pgstrom_cost_adapter_mode == PGSTROM_COST_ADAPTER_MODEL)
++	{
++		pgstromCostSegments result;
++
++		status = "fallback";
++		if (pgstrom_model_cost_provider(&input, cpath, pp_info, &result,
++										&fallback_reason))
++		{
++			Cost		startup = result.startup;
++			Cost		total;
++
++			if (input.op == PGSTROM_COST_JOIN)
++				startup += result.inner;
++			total = startup + result.run + result.final;
++
++			if (isfinite(startup) && isfinite(total) &&
++				startup >= 0.0 && total >= 0.0 && startup <= total + 1e-9)
++			{
++				pp_info->startup_cost = result.startup;
++				pp_info->inner_cost = result.inner;
++				pp_info->run_cost = result.run;
++				pp_info->final_cost = result.final;
++				path->startup_cost = startup;
++				path->total_cost = total;
++				status = "applied";
++				fallback_reason = NULL;
++			}
++			else
++				fallback_reason = "inconsistent_public_cost";
++		}
++		if (fallback_reason != NULL)
++			elog(WARNING, "GGQO cost_adapter fallback: op=%d reason=%s",
++				 (int)op, fallback_reason);
++	}
+ 
+ 	if (pgstrom_cost_adapter_audit)
+ 	{
+@@ -625,10 +1376,17 @@ pgstrom_apply_cost_adapter(PlannerInfo *root,
+ 
+ 		initStringInfo(&buf);
+ 		pgstrom_cost_audit_path(&buf, cpath);
+-		elog(NOTICE, "GGQO cost candidate level=%u input=%.17g inner_rows=%.17g "
+-			 "output=%.17g divisor=%.17g %s adapter=%s",
+-			 root->query_level, input.input_rows, input.inner_rows,
+-			 input.output_rows, input.parallel_divisor, buf.data, status);
++		if (fallback_reason != NULL)
++			elog(NOTICE, "GGQO cost candidate level=%u input=%.17g inner_rows=%.17g "
++				 "output=%.17g divisor=%.17g %s adapter=%s reason=%s",
++				 root->query_level, input.input_rows, input.inner_rows,
++				 input.output_rows, input.parallel_divisor, buf.data, status,
++				 fallback_reason);
++		else
++			elog(NOTICE, "GGQO cost candidate level=%u input=%.17g inner_rows=%.17g "
++				 "output=%.17g divisor=%.17g %s adapter=%s",
++				 root->query_level, input.input_rows, input.inner_rows,
++				 input.output_rows, input.parallel_divisor, buf.data, status);
+ 		pfree(buf.data);
+ 	}
+ }
+diff --git a/src/pg_strom.h b/src/pg_strom.h
+index 8d58b8f..99a108d 100644
+--- a/src/pg_strom.h
++++ b/src/pg_strom.h
+@@ -1029,6 +1029,7 @@ extern bool		pgstrom_is_gpujoin_path(const Path *path);
+ extern bool		pgstrom_is_gpujoin_plan(const Plan *plan);
+ extern bool		pgstrom_is_gpujoin_state(const PlanState *ps);
+ extern size_t	pgstrom_pinned_inner_buffer_partition_size(void);
++extern size_t	pgstrom_pinned_inner_buffer_threshold(void);
+ extern pgstromPlanInfo *try_fetch_xpujoin_planinfo(const Path *path);
+ extern void		try_add_sorted_gpujoin_path(PlannerInfo *root,
+ 											RelOptInfo *join_rel,
+@@ -1288,11 +1289,32 @@ typedef enum
+ 	PGSTROM_COST_PREAGG
+ } pgstromCostOperator;
+ 
++typedef struct
++{
++	bool		has_prev;
++	Cost		prev_startup;
++	Cost		prev_inner;
++	Cost		prev_run;
++	bool		cache_hit;
++	bool		is_hash_join;
++	bool		inner_pinned;
++	Cost		host_qual_cost;
++	double		outer_total_rows;
++	double		outer_width;
++	Cost		outer_startup_cost;
++	Cost		outer_total_cost;
++	double		inner_total_rows;
++	double		inner_width;
++	Cost		inner_total_cost;
++	Cost		inner_final_cost;
++} pgstromCostContext;
++
+ extern void		pgstrom_apply_cost_adapter(PlannerInfo *root,
+ 										   CustomPath *cpath,
+ 										   pgstromCostOperator op,
+ 										   double input_rows,
+-										   double inner_rows);
++										   double inner_rows,
++										   const pgstromCostContext *ctx);
+ extern void		pgstrom_remember_custom_path(PlannerInfo *root,
+ 											 RelOptInfo *outer_rel,
+ 											 CustomPath *cpath,

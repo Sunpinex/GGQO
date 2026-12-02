@@ -50,8 +50,10 @@ def run_psql(env, db: str, statements: list[str], timeout_s: float | None = None
         return PsqlResult(124, out, err + "\n[client timeout]", elapsed)
 
 
-def explain_json(env, db: str, sql: str, prelude: list[str]) -> tuple[dict, PsqlResult]:
-    stmt = f"EXPLAIN (ANALYZE, FORMAT JSON, VERBOSE, BUFFERS) {sql}"
+def explain_json(env, db: str, sql: str, prelude: list[str], *,
+                 analyze: bool = True) -> tuple[dict, PsqlResult]:
+    options = "ANALYZE, FORMAT JSON, VERBOSE, BUFFERS" if analyze else "FORMAT JSON, VERBOSE"
+    stmt = f"EXPLAIN ({options}) {sql}"
     res = run_psql(env, db, list(prelude) + [stmt])
     if res.rc != 0:
         raise RuntimeError(res.err.strip() or f"psql rc={res.rc}")

@@ -1,0 +1,1 @@
+SELECT count(*), sum(pg_column_size(b.payload)::bigint), sum(b.k::bigint) FROM public.lineitem p JOIN ggqo_stage4_pinned_20261128.build b ON p.l_orderkey=b.k WHERE b.k<=3900000 AND p.l_shipdate >= DATE '1996-01-01' AND p.l_shipdate < DATE '1996-01-16'

@@ -1,0 +1,293 @@
+{
+  "schema": "ggqo.stage9.index-catalog.v1",
+  "databases": {
+    "tpch": {
+      "lineitem": {
+        "l_partkey": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "partsupp": {
+        "ps_partkey": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      }
+    },
+    "tpcds": {
+      "call_center": {
+        "cc_call_center_sk": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "catalog_page": {
+        "cp_catalog_page_sk": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "catalog_returns": {
+        "cr_item_sk": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "catalog_sales": {
+        "cs_item_sk": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "customer": {
+        "c_customer_sk": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "customer_address": {
+        "ca_address_sk": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "customer_demographics": {
+        "cd_demo_sk": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "date_dim": {
+        "d_date_sk": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "household_demographics": {
+        "hd_demo_sk": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "income_band": {
+        "ib_income_band_sk": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "inventory": {
+        "inv_date_sk": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "item": {
+        "i_item_sk": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "promotion": {
+        "p_promo_sk": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "reason": {
+        "r_reason_sk": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "ship_mode": {
+        "sm_ship_mode_sk": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "store": {
+        "s_store_sk": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "store_returns": {
+        "sr_item_sk": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "store_sales": {
+        "ss_item_sk": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "time_dim": {
+        "t_time_sk": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "warehouse": {
+        "w_warehouse_sk": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "web_page": {
+        "wp_web_page_sk": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "web_returns": {
+        "wr_item_sk": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "web_sales": {
+        "ws_item_sk": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "web_site": {
+        "web_site_sk": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      }
+    },
+    "job": {
+      "aka_name": {
+        "id": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "aka_title": {
+        "id": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "cast_info": {
+        "id": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "char_name": {
+        "id": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "comp_cast_type": {
+        "id": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "company_name": {
+        "id": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "company_type": {
+        "id": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "complete_cast": {
+        "id": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "info_type": {
+        "id": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "keyword": {
+        "id": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "kind_type": {
+        "id": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "link_type": {
+        "id": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "movie_companies": {
+        "id": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "movie_info": {
+        "id": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "movie_info_idx": {
+        "id": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "movie_keyword": {
+        "id": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "movie_link": {
+        "id": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "name": {
+        "id": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "person_info": {
+        "id": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "role_type": {
+        "id": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      },
+      "title": {
+        "id": {
+          "is_pk": false,
+          "is_unique": false
+        }
+      }
+    }
+  }
+}

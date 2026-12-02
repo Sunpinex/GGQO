@@ -1,0 +1,460 @@
+{
+  "schema": "ggqo.catalog-stats.v1",
+  "captured_at": "2026-12-01T15:18:06+08:00",
+  "databases": {
+    "tpch": {
+      "ggqo_stage4_pinned_20261128.build": {
+        "schema": "ggqo_stage4_pinned_20261128",
+        "reltuples": 4040000,
+        "relbytes": 6619136000,
+        "relpages": 808000,
+        "avg_row_bytes": 1638.4
+      },
+      "ggqo_stage4_pinned_20261128.probe": {
+        "schema": "ggqo_stage4_pinned_20261128",
+        "reltuples": 16384,
+        "relbytes": 598016,
+        "relpages": 73,
+        "avg_row_bytes": 36.5
+      },
+      "ggqo_stage4_pinned_diag_20261128.build": {
+        "schema": "ggqo_stage4_pinned_diag_20261128",
+        "reltuples": 700000,
+        "relbytes": 1146880000,
+        "relpages": 140000,
+        "avg_row_bytes": 1638.4
+      },
+      "ggqo_stage4_pinned_diag_20261128.probe": {
+        "schema": "ggqo_stage4_pinned_diag_20261128",
+        "reltuples": 16384,
+        "relbytes": 598016,
+        "relpages": 73,
+        "avg_row_bytes": 36.5
+      },
+      "ggqo_stage4_wide_20261128.copies": {
+        "schema": "ggqo_stage4_wide_20261128",
+        "reltuples": 32768,
+        "relbytes": 1187840,
+        "relpages": 145,
+        "avg_row_bytes": 36.25
+      },
+      "ggqo_stage4_wide_20261128.probe": {
+        "schema": "ggqo_stage4_wide_20261128",
+        "reltuples": 65536,
+        "relbytes": 107380736,
+        "relpages": 13108,
+        "avg_row_bytes": 1638.5
+      },
+      "ggqo_stage5_residency_20261130.cache_region": {
+        "schema": "ggqo_stage5_residency_20261130",
+        "reltuples": 5,
+        "relbytes": 8192,
+        "relpages": 1,
+        "avg_row_bytes": 1638.4
+      },
+      "customer": {
+        "schema": "public",
+        "reltuples": 150000,
+        "relbytes": 29491200,
+        "relpages": 3600,
+        "avg_row_bytes": 196.61
+      },
+      "lineitem": {
+        "schema": "public",
+        "reltuples": 5999362,
+        "relbytes": 922419200,
+        "relpages": 112600,
+        "avg_row_bytes": 153.75
+      },
+      "nation": {
+        "schema": "public",
+        "reltuples": 25,
+        "relbytes": 8192,
+        "relpages": 1,
+        "avg_row_bytes": 327.68
+      },
+      "orders": {
+        "schema": "public",
+        "reltuples": 1500000,
+        "relbytes": 214106112,
+        "relpages": 26136,
+        "avg_row_bytes": 142.74
+      },
+      "part": {
+        "schema": "public",
+        "reltuples": 200000,
+        "relbytes": 33816576,
+        "relpages": 4128,
+        "avg_row_bytes": 169.08
+      },
+      "partsupp": {
+        "schema": "public",
+        "reltuples": 800000,
+        "relbytes": 143851520,
+        "relpages": 17560,
+        "avg_row_bytes": 179.81
+      },
+      "region": {
+        "schema": "public",
+        "reltuples": 5,
+        "relbytes": 8192,
+        "relpages": 1,
+        "avg_row_bytes": 1638.4
+      },
+      "supplier": {
+        "schema": "public",
+        "reltuples": 10000,
+        "relbytes": 1826816,
+        "relpages": 223,
+        "avg_row_bytes": 182.68
+      }
+    },
+    "tpcds": {
+      "ggqo_stage5_partition_20261129.calendar": {
+        "schema": "ggqo_stage5_partition_20261129",
+        "reltuples": 730,
+        "relbytes": 0,
+        "relpages": 0,
+        "avg_row_bytes": 0.0
+      },
+      "ggqo_stage5_partition_20261129.calendar_1998": {
+        "schema": "ggqo_stage5_partition_20261129",
+        "reltuples": 365,
+        "relbytes": 16384,
+        "relpages": 2,
+        "avg_row_bytes": 44.89
+      },
+      "ggqo_stage5_partition_20261129.calendar_1999": {
+        "schema": "ggqo_stage5_partition_20261129",
+        "reltuples": 365,
+        "relbytes": 16384,
+        "relpages": 2,
+        "avg_row_bytes": 44.89
+      },
+      "call_center": {
+        "schema": "public",
+        "reltuples": 6,
+        "relbytes": 8192,
+        "relpages": 1,
+        "avg_row_bytes": 1365.33
+      },
+      "catalog_page": {
+        "schema": "public",
+        "reltuples": 11718,
+        "relbytes": 1982464,
+        "relpages": 242,
+        "avg_row_bytes": 169.18
+      },
+      "catalog_returns": {
+        "schema": "public",
+        "reltuples": 144067,
+        "relbytes": 23724032,
+        "relpages": 2896,
+        "avg_row_bytes": 164.67
+      },
+      "catalog_sales": {
+        "schema": "public",
+        "reltuples": 1441548,
+        "relbytes": 306774016,
+        "relpages": 37448,
+        "avg_row_bytes": 212.81
+      },
+      "customer": {
+        "schema": "public",
+        "reltuples": 100000,
+        "relbytes": 23527424,
+        "relpages": 2872,
+        "avg_row_bytes": 235.27
+      },
+      "customer_address": {
+        "schema": "public",
+        "reltuples": 50000,
+        "relbytes": 9306112,
+        "relpages": 1136,
+        "avg_row_bytes": 186.12
+      },
+      "customer_demographics": {
+        "schema": "public",
+        "reltuples": 1920800,
+        "relbytes": 179044352,
+        "relpages": 21856,
+        "avg_row_bytes": 93.21
+      },
+      "date_dim": {
+        "schema": "public",
+        "reltuples": 73049,
+        "relbytes": 11665408,
+        "relpages": 1424,
+        "avg_row_bytes": 159.69
+      },
+      "dbgen_version": {
+        "schema": "public",
+        "reltuples": 1,
+        "relbytes": 8192,
+        "relpages": 1,
+        "avg_row_bytes": 8192.0
+      },
+      "household_demographics": {
+        "schema": "public",
+        "reltuples": 7200,
+        "relbytes": 434176,
+        "relpages": 53,
+        "avg_row_bytes": 60.3
+      },
+      "income_band": {
+        "schema": "public",
+        "reltuples": 20,
+        "relbytes": 8192,
+        "relpages": 1,
+        "avg_row_bytes": 409.6
+      },
+      "inventory": {
+        "schema": "public",
+        "reltuples": 11745000,
+        "relbytes": 520355840,
+        "relpages": 63520,
+        "avg_row_bytes": 44.3
+      },
+      "item": {
+        "schema": "public",
+        "reltuples": 18000,
+        "relbytes": 10518528,
+        "relpages": 1284,
+        "avg_row_bytes": 584.36
+      },
+      "promotion": {
+        "schema": "public",
+        "reltuples": 300,
+        "relbytes": 65536,
+        "relpages": 8,
+        "avg_row_bytes": 218.45
+      },
+      "reason": {
+        "schema": "public",
+        "reltuples": 75,
+        "relbytes": 16384,
+        "relpages": 2,
+        "avg_row_bytes": 218.45
+      },
+      "ship_mode": {
+        "schema": "public",
+        "reltuples": 20,
+        "relbytes": 8192,
+        "relpages": 1,
+        "avg_row_bytes": 409.6
+      },
+      "store": {
+        "schema": "public",
+        "reltuples": 12,
+        "relbytes": 8192,
+        "relpages": 1,
+        "avg_row_bytes": 682.67
+      },
+      "store_returns": {
+        "schema": "public",
+        "reltuples": 287514,
+        "relbytes": 39518208,
+        "relpages": 4824,
+        "avg_row_bytes": 137.45
+      },
+      "store_sales": {
+        "schema": "public",
+        "reltuples": 2880404,
+        "relbytes": 424280064,
+        "relpages": 51792,
+        "avg_row_bytes": 147.3
+      },
+      "time_dim": {
+        "schema": "public",
+        "reltuples": 86400,
+        "relbytes": 11534336,
+        "relpages": 1408,
+        "avg_row_bytes": 133.5
+      },
+      "warehouse": {
+        "schema": "public",
+        "reltuples": 5,
+        "relbytes": 8192,
+        "relpages": 1,
+        "avg_row_bytes": 1638.4
+      },
+      "web_page": {
+        "schema": "public",
+        "reltuples": 60,
+        "relbytes": 16384,
+        "relpages": 2,
+        "avg_row_bytes": 273.07
+      },
+      "web_returns": {
+        "schema": "public",
+        "reltuples": 71763,
+        "relbytes": 11141120,
+        "relpages": 1360,
+        "avg_row_bytes": 155.25
+      },
+      "web_sales": {
+        "schema": "public",
+        "reltuples": 719384,
+        "relbytes": 154206208,
+        "relpages": 18824,
+        "avg_row_bytes": 214.36
+      },
+      "web_site": {
+        "schema": "public",
+        "reltuples": 30,
+        "relbytes": 16384,
+        "relpages": 2,
+        "avg_row_bytes": 546.13
+      }
+    },
+    "job": {
+      "aka_name": {
+        "schema": "public",
+        "reltuples": 901343,
+        "relbytes": 93519872,
+        "relpages": 11416,
+        "avg_row_bytes": 103.76
+      },
+      "aka_title": {
+        "schema": "public",
+        "reltuples": 361472,
+        "relbytes": 51052544,
+        "relpages": 6232,
+        "avg_row_bytes": 141.24
+      },
+      "cast_info": {
+        "schema": "public",
+        "reltuples": 36240300,
+        "relbytes": 2070282240,
+        "relpages": 252720,
+        "avg_row_bytes": 57.13
+      },
+      "char_name": {
+        "schema": "public",
+        "reltuples": 3140356,
+        "relbytes": 298582016,
+        "relpages": 36448,
+        "avg_row_bytes": 95.08
+      },
+      "comp_cast_type": {
+        "schema": "public",
+        "reltuples": 4,
+        "relbytes": 8192,
+        "relpages": 1,
+        "avg_row_bytes": 2048.0
+      },
+      "company_name": {
+        "schema": "public",
+        "reltuples": 234997,
+        "relbytes": 24903680,
+        "relpages": 3040,
+        "avg_row_bytes": 105.97
+      },
+      "company_type": {
+        "schema": "public",
+        "reltuples": 4,
+        "relbytes": 8192,
+        "relpages": 1,
+        "avg_row_bytes": 2048.0
+      },
+      "complete_cast": {
+        "schema": "public",
+        "reltuples": 135086,
+        "relbytes": 6029312,
+        "relpages": 736,
+        "avg_row_bytes": 44.63
+      },
+      "info_type": {
+        "schema": "public",
+        "reltuples": 113,
+        "relbytes": 8192,
+        "relpages": 1,
+        "avg_row_bytes": 72.5
+      },
+      "keyword": {
+        "schema": "public",
+        "reltuples": 134170,
+        "relbytes": 8257536,
+        "relpages": 1008,
+        "avg_row_bytes": 61.55
+      },
+      "kind_type": {
+        "schema": "public",
+        "reltuples": 7,
+        "relbytes": 8192,
+        "relpages": 1,
+        "avg_row_bytes": 1170.29
+      },
+      "link_type": {
+        "schema": "public",
+        "reltuples": 18,
+        "relbytes": 8192,
+        "relpages": 1,
+        "avg_row_bytes": 455.11
+      },
+      "movie_companies": {
+        "schema": "public",
+        "reltuples": 2609129,
+        "relbytes": 154206208,
+        "relpages": 18824,
+        "avg_row_bytes": 59.1
+      },
+      "movie_info": {
+        "schema": "public",
+        "reltuples": 14843114,
+        "relbytes": 1327366144,
+        "relpages": 162032,
+        "avg_row_bytes": 89.43
+      },
+      "movie_info_idx": {
+        "schema": "public",
+        "reltuples": 1380035,
+        "relbytes": 65273856,
+        "relpages": 7968,
+        "avg_row_bytes": 47.3
+      },
+      "movie_keyword": {
+        "schema": "public",
+        "reltuples": 4523930,
+        "relbytes": 200540160,
+        "relpages": 24480,
+        "avg_row_bytes": 44.33
+      },
+      "movie_link": {
+        "schema": "public",
+        "reltuples": 29997,
+        "relbytes": 1335296,
+        "relpages": 163,
+        "avg_row_bytes": 44.51
+      },
+      "name": {
+        "schema": "public",
+        "reltuples": 4167614,
+        "relbytes": 455933952,
+        "relpages": 55656,
+        "avg_row_bytes": 109.4
+      },
+      "person_info": {
+        "schema": "public",
+        "reltuples": 2958748,
+        "relbytes": 418447360,
+        "relpages": 51080,
+        "avg_row_bytes": 141.43
+      },
+      "role_type": {
+        "schema": "public",
+        "reltuples": 12,
+        "relbytes": 8192,
+        "relpages": 1,
+        "avg_row_bytes": 682.67
+      },
+      "title": {
+        "schema": "public",
+        "reltuples": 2528344,
+        "relbytes": 294977536,
+        "relpages": 36008,
+        "avg_row_bytes": 116.67
+      }
+    }
+  }
+}

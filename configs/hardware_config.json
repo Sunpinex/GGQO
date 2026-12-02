@@ -1,0 +1,118 @@
+{
+  "schema": "ggqo.hardware-config.v1",
+  "version": "stage6-local-2026-11-30",
+  "captured_at": "2026-12-01T15:32:25+08:00",
+  "units": {
+    "size": "Byte",
+    "time": "ms",
+    "memory": "MiB"
+  },
+  "environment": {
+    "captured_at": "2026-11-27",
+    "host": "local-ubuntu",
+    "os": "Ubuntu 26.04.1 LTS",
+    "cpu": "AMD Ryzen 7 5700X 8-Core Processor",
+    "ram_gb": 16,
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "gpu_driver": "595.99.02",
+    "cuda": "13.2",
+    "pg_version": "17.12",
+    "pgstrom_version": "6.2.0",
+    "cpu_fallback": "off"
+  },
+  "sources": {
+    "stage6_calibration_dir": "results_local/calibration/stage6-20261130-2211",
+    "bandwidth_csv": "results_local/calibration/scan-join-20261127-181643.lSZVOF/bandwidth.csv",
+    "pinned_probes_summary": "results_local/acceptance/stage5-pinned-probes-20261130-103506.y3ipVy3F/summary.json",
+    "gpu_memory_summary": "results_local/acceptance/stage5-gpu-memory-20261130-102047.eqjofdPV/summary.json"
+  },
+  "pcie": {
+    "h2d_b_per_ms": 14037734.39,
+    "d2h_b_per_ms": 14401477.41,
+    "d2d_b_per_ms": 179013131.65,
+    "dma_startup_ms": 0.000781,
+    "h2d_gb_per_s": 14.0377,
+    "d2h_gb_per_s": 14.4015
+  },
+  "scan": {
+    "cpu_scan_startup_ms": 0.010493,
+    "cpu_bw_b_per_ms": 895561.61,
+    "cpu_ms_per_row": 8.003423e-05,
+    "gpu_scan_startup_ms": 1.974485,
+    "gpu_bw_b_per_ms": 5676797.91,
+    "gpu_ms_per_row": 3.476878e-05,
+    "kds_d2h_ms_per_row": 5.241372e-05,
+    "kds_d2h_ms_per_byte": 1.393184e-07,
+    "cache_factor": 0.0177,
+    "idx_probe_ms": 0.001,
+    "idx_row_ms": 0.0
+  },
+  "join": {
+    "cpu_join_startup_ms": 0.0,
+    "cpu_join_build_ms_per_b": 3.062494e-06,
+    "cpu_join_probe_ms_per_b": 5.821562e-06,
+    "cpu_mat_ms_per_b": 1.027334e-06,
+    "gpu_join_startup_ms": 1.974485,
+    "gpu_join_build_ms_per_b": 2.464282e-06,
+    "gpu_join_probe_ms_per_b": 5.286117e-10,
+    "gpu_mat_ms_per_b": 2.265479e-10,
+    "mat_write_ms_per_b": 0.0,
+    "mat_read_ms_per_row": 2.64676e-05,
+    "nl_qual_ms_per_pair": 4.233775e-05,
+    "cpu_merge_ms_per_b": 1.377407e-06
+  },
+  "operators": {
+    "cpu_agg_ms_per_row": 0.0001569938,
+    "cpu_agg_ms_per_group": 0.001968043,
+    "gpu_preagg_ms_per_row": 0.0,
+    "gpu_preagg_ms_per_group": 0.0002970223,
+    "cpu_sort_ms_per_rlogr": 1.287311e-05,
+    "cpu_sort_ms_per_b": 4.401984e-06,
+    "gather_startup_ms": 0.497,
+    "gather_ms_per_b": 1.116618e-06,
+    "gpu_worker_setup_ms": 0.661571,
+    "fusion_factor": 0.4809
+  },
+  "parallel": {
+    "par_A": 8.2928,
+    "par_b": 0.1449,
+    "max_workers": 8,
+    "default_rule_min_rows": 236145.0,
+    "default_rule_workers": 2
+  },
+  "memory": {
+    "vram_total_mib": 8151.0,
+    "vram_cap_mib": 7172.9,
+    "vram_hard_mib": 7906.5,
+    "base_mib": 2045.0,
+    "chunk_buffer_mib": 64.0,
+    "mib_per_group": 8.384278e-05,
+    "lambda_oom": 0.05,
+    "tau_mem_mib": 64.0,
+    "managed_ms_per_b": 3.565955e-06,
+    "pinned": {
+      "n_gpus": 1,
+      "min_partition_mib": 1024.0,
+      "default_partition_mib": 5778.0,
+      "max_partitions_default": 1,
+      "max_partitions_single_gpu_multipass": 2,
+      "tau_step_mib": 64.0,
+      "max_passes_J": 4,
+      "staging_h2d_overhead_factor": 1.0,
+      "verified_diag_staging_bytes": 1120320848
+    }
+  },
+  "concurrency": {
+    "rho_knee_gpu": 1.0,
+    "alpha_gpu": 0.12967,
+    "rho_knee_cpu": 1.0,
+    "alpha_cpu": 0.067621,
+    "fixed_point_damping": 0.5,
+    "fixed_point_tol": 0.001,
+    "fixed_point_max_iter_diff": 3,
+    "fixed_point_max_iter_offline": 10
+  },
+  "pg_unit": {
+    "ms_per_cost": 0.003252
+  }
+}

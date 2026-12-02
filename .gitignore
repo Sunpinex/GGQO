@@ -7,6 +7,9 @@ dist/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.idea/
+*.swp
+.DS_Store
 
 # 本机新产物和待清理归档
 /results_local/

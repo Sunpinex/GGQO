@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from ggqo.config import guc_prelude, load_env, load_env_fixed  # noqa: E402
 from ggqo.db import explain_json, run_psql  # noqa: E402
 from ggqo.plan import device, walk  # noqa: E402
-from ggqo.record import append_jsonl  # noqa: E402
+from ggqo.record import append_jsonl, new_run_id  # noqa: E402
 from ggqo.runner import MODES, record_succeeded, run_case  # noqa: E402
 from ggqo.splits import assert_allowed, load_splits  # noqa: E402
 
@@ -113,6 +113,7 @@ def execute_batch(args, env, protocol, metadata, splits, queries) -> int:
     arms = {mode: {**MODES[mode], **gucs} for mode, gucs in protocol["arms"].items()}
     rng = Random(protocol["seed"])
     cases = []
+    batch_id = new_run_id()
     indexes = []
     error = None
     interrupted = False
@@ -159,16 +160,21 @@ def execute_batch(args, env, protocol, metadata, splits, queries) -> int:
                 for rep in range(1, env.reps + 1):
                     order = list(arms)
                     rng.shuffle(order)
-                    for mode in order:
+                    for position, mode in enumerate(order, start=1):
                         (record,) = run_case(
                             env=measured, env_fixed=metadata, splits=splits, bench="tpch",
                             query_id=str(query), sql=sql, mode=mode, reps=1, gucs=settings[mode],
                         )
                         record["rep"] = rep
+                        record["pair"] = {
+                            "id": f"{batch_id}:{query}:{rep}",
+                            "position": position,
+                        }
                         warmup = warmups[mode]
                         record["cache"]["warmup"] = warmup
                         record["cache"]["state"] = {
-                            "ok": "warm", "skipped": "cold", "error": "unknown", "pending": "unknown"
+                            "ok": "warm", "skipped": "unwarmed",
+                            "error": "unknown", "pending": "unknown",
                         }[warmup["status"]]
                         append_jsonl(records_path, record)
                         records[mode].append(record)
@@ -186,6 +192,7 @@ def execute_batch(args, env, protocol, metadata, splits, queries) -> int:
 
     accepted = sum(case["accepted"] for case in cases)
     summary = {
+        "batch_id": batch_id,
         "suite": "TPC-H", "scale_factor": 1, "environment": metadata,
         "config": str(args.config.resolve()), "protocol": str(args.protocol.resolve()),
         "settings": protocol, "repetitions": env.reps, "indexes": indexes,

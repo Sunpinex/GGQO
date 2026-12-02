@@ -1,0 +1,24 @@
+{
+  "schema": "ggqo.stage5.native-tuning.v1",
+  "protocol_sha256": "2bd301f63a6df9320d8f8d2fd32f7f5fd50984b009b0b7a250f9f129d5394878",
+  "split_sha256": "df0ebf45eb318784c42e1ca832784319eacf7a2350358c9ce470a401ede5ff2a",
+  "selected_profile": "prefer_gpu-0",
+  "selected_gucs": {
+    "jit": "off",
+    "pg_strom.cpu_fallback": "off",
+    "pg_strom.cost_adapter": "off",
+    "pg_strom.pinned_inner_buffer_threshold": "0",
+    "max_parallel_workers_per_gather": "0",
+    "pg_strom.gpu_setup_cost": "0",
+    "pg_strom.gpu_tuple_cost": "0",
+    "pg_strom.gpu_operator_cost": "0"
+  },
+  "measurements": "results_local/acceptance/stage5-baseline-freeze-20261130-150158.2R1Z7f4i/tuning/summary.json",
+  "tuning_sql_sha256": {
+    "tpch:1": "aef93fac2ecb9a09e35b4df7721c4284d7efdbb1433d1b9e7e0b910e4c504b46",
+    "tpch:6": "cf21c0a4e7628efde26dcc4fa110ef97447bacd6d49886f1c3beed50fedbb94b",
+    "tpch:12": "51b1f68add3abfdf38b372429ec2cb59c0bce920c5383b6d6734d8601282e286",
+    "tpcds:3": "18b812de651b503a39b7bb9da8acf2f95c376ba479622ef0d02e2c3f5911496e",
+    "job:14": "961cf903e617c829be5f09fb29cae79825704463363f343f4487fdf9d335f534"
+  }
+}

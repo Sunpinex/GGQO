@@ -53,8 +53,33 @@ def load_env_fixed(path: str | Path) -> dict:
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
+def setting_enabled(gucs: dict, name: str) -> bool:
+    value = str(gucs.get(name, "")).strip().strip("'\"").lower()
+    return value in {"on", "1", "t", "tr", "tru", "true", "y", "ye", "yes"}
+
+
+def exact_join_order_requested(gucs: dict) -> bool:
+    return setting_enabled(gucs, "pg_strom.device_map_exact_join_order")
+
+
 def guc_prelude(gucs: dict, statement_timeout_s: int) -> list[str]:
     stmts = [f"SET statement_timeout = '{int(statement_timeout_s)}s'"]
+    required = {}
+    if "pg_strom.device_map" in gucs:
+        required["pg_strom.device_map"] = "当前 PG-Strom 未安装 GGQO 算子设备指派补丁"
+    if exact_join_order_requested(gucs):
+        required["pg_strom.device_map_exact_join_order"] = "当前 PG-Strom 未安装 GGQO 限定连接搜索补丁"
+    for setting in ("pg_strom.device_map_audit", "pg_strom.device_map_hard_prune"):
+        if setting_enabled(gucs, setting):
+            required[setting] = f"当前 PG-Strom 缺少设置 {setting}"
+    for setting, message in required.items():
+        stmts.append(
+            "DO $$ BEGIN "
+            "IF NOT EXISTS (SELECT FROM pg_catalog.pg_settings "
+            f"WHERE name = '{setting}') THEN "
+            f"RAISE EXCEPTION '{message}'; "
+            "END IF; END $$"
+        )
     for key, value in gucs.items():
         if key == "statement_timeout":
             stmts.append(f"SET statement_timeout = '{value}'")

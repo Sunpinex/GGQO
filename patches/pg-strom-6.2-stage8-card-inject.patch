@@ -1,0 +1,293 @@
+diff --git a/src/gpu_join.c b/src/gpu_join.c
+index 5a8a179..1003b3c 100644
+--- a/src/gpu_join.c
++++ b/src/gpu_join.c
+@@ -1376,6 +1376,8 @@ GpuJoinAddCustomPath(PlannerInfo *root,
+ 							   innerrel,
+ 							   join_type,
+ 							   extra);
++	/* GGQO stage 8: optional external join cardinality override (default off) */
++	pgstrom_apply_card_estimates(root, joinrel);
+ 	/* The upstream path cache has one slot per relation set and parallel mode. */
+ 	if (!pgstrom_gpu_join_allowed(root, joinrel->relids,
+ 								  outerrel->relids, innerrel->relids))
+diff --git a/src/main.c b/src/main.c
+index c067878..b278ea1 100644
+--- a/src/main.c
++++ b/src/main.c
+@@ -34,6 +34,7 @@ enum
+ static int	pgstrom_cost_adapter_mode;
+ static bool	pgstrom_cost_adapter_audit;
+ static char *pgstrom_cost_model_config;
++static char *pgstrom_card_estimates;
+ 
+ static planner_hook_type	planner_hook_next = NULL;
+ static CustomPathMethods	pgstrom_dummy_path_methods;
+@@ -140,6 +141,14 @@ pgstrom_init_gucs(void)
+ 							   PGC_USERSET,
+ 							   GUC_NOT_IN_SAMPLE,
+ 							   NULL, NULL, NULL);
++	DefineCustomStringVariable("pg_strom.card_estimates",
++							   "Optional GGQO join cardinality overrides: alias1,alias2=rows;...",
++							   NULL,
++							   &pgstrom_card_estimates,
++							   "",
++							   PGC_USERSET,
++							   GUC_NOT_IN_SAMPLE,
++							   NULL, NULL, NULL);
+ 	/* Disables PG-Strom features at all */
+ 	DefineCustomBoolVariable("pg_strom.enabled",
+ 							 "Enables the planner's use of PG-Strom",
+@@ -1391,6 +1400,239 @@ pgstrom_apply_cost_adapter(PlannerInfo *root,
+ 	}
+ }
+ 
++/*
++ * Stage 8: Optional join cardinality override for native DP planner comparison
++ * (pg_strom.card_estimates = "a,b=1234.5;a,b,c=567.8"). Default empty -> no-op.
++ */
++typedef struct
++{
++	char	   *key;
++	double		rows;
++} ggqoCardEntry;
++
++static char			   *ggqo_card_cached_raw = NULL;
++static ggqoCardEntry   *ggqo_card_entries = NULL;
++static int				ggqo_card_count = 0;
++
++static int
++ggqo_cstr_cmp(const void *a, const void *b)
++{
++	const char *sa = *(const char * const *)a;
++	const char *sb = *(const char * const *)b;
++	return strcmp(sa, sb);
++}
++
++static int
++ggqo_card_entry_cmp(const void *a, const void *b)
++{
++	const ggqoCardEntry *ea = (const ggqoCardEntry *)a;
++	const ggqoCardEntry *eb = (const ggqoCardEntry *)b;
++	return strcmp(ea->key, eb->key);
++}
++
++static void
++ggqo_card_cache_refresh(void)
++{
++	const char *raw = (pgstrom_card_estimates ? pgstrom_card_estimates : "");
++	MemoryContext oldcxt;
++	char	   *work;
++	char	   *p;
++	int			cap = 64;
++
++	if (ggqo_card_cached_raw != NULL && strcmp(ggqo_card_cached_raw, raw) == 0)
++		return;
++
++	if (ggqo_card_entries != NULL)
++	{
++		for (int i = 0; i < ggqo_card_count; i++)
++			pfree(ggqo_card_entries[i].key);
++		pfree(ggqo_card_entries);
++		ggqo_card_entries = NULL;
++		ggqo_card_count = 0;
++	}
++	if (ggqo_card_cached_raw != NULL)
++	{
++		pfree(ggqo_card_cached_raw);
++		ggqo_card_cached_raw = NULL;
++	}
++
++	oldcxt = MemoryContextSwitchTo(TopMemoryContext);
++	ggqo_card_cached_raw = pstrdup(raw);
++	if (raw[0] == '\0')
++	{
++		MemoryContextSwitchTo(oldcxt);
++		return;
++	}
++
++	ggqo_card_entries = palloc(sizeof(ggqoCardEntry) * cap);
++	work = pstrdup(raw);
++	p = work;
++	while (*p != '\0')
++	{
++		char   *semi = strchr(p, ';');
++		char   *eq;
++		char   *kstart;
++		char   *kend;
++		char   *vstart;
++		char   *vend = NULL;
++		double	val;
++
++		if (semi != NULL)
++			*semi = '\0';
++
++		kstart = p;
++		while (*kstart == ' ' || *kstart == '\t' || *kstart == '\n' || *kstart == '\r')
++			kstart++;
++		eq = strchr(kstart, '=');
++		if (eq != NULL)
++		{
++			*eq = '\0';
++			kend = eq;
++			while (kend > kstart && (kend[-1] == ' ' || kend[-1] == '\t'))
++				kend--;
++			*kend = '\0';
++
++			vstart = eq + 1;
++			while (*vstart == ' ' || *vstart == '\t')
++				vstart++;
++			val = strtod(vstart, &vend);
++			if (kstart[0] != '\0' && vend != vstart && isfinite(val) && val >= 0.0)
++			{
++				if (ggqo_card_count >= cap)
++				{
++					cap *= 2;
++					ggqo_card_entries = repalloc(ggqo_card_entries,
++												 sizeof(ggqoCardEntry) * cap);
++				}
++				ggqo_card_entries[ggqo_card_count].key = pstrdup(kstart);
++				ggqo_card_entries[ggqo_card_count].rows = clamp_row_est(val);
++				ggqo_card_count++;
++			}
++		}
++
++		if (semi == NULL)
++			break;
++		p = semi + 1;
++	}
++	pfree(work);
++
++	if (ggqo_card_count > 1)
++		qsort(ggqo_card_entries, ggqo_card_count, sizeof(ggqoCardEntry),
++			  ggqo_card_entry_cmp);
++	MemoryContextSwitchTo(oldcxt);
++}
++
++static double
++ggqo_parallel_divisor(int parallel_workers)
++{
++	double	div;
++	double	leader;
++
++	if (parallel_workers <= 0)
++		return 1.0;
++	div = (double) parallel_workers;
++	leader = 1.0 - 0.3 * (double) parallel_workers;
++	if (leader > 0.0)
++		div += leader;
++	return div;
++}
++
++void
++pgstrom_apply_card_estimates(PlannerInfo *root, RelOptInfo *joinrel)
++{
++	const char	   *aliases[64];
++	int				n_aliases = 0;
++	int				relid = -1;
++	StringInfoData	keybuf;
++	ggqoCardEntry	probe;
++	ggqoCardEntry  *found;
++	double			old_rows;
++	double			new_rows;
++	ListCell	   *lc;
++
++	if (!pgstrom_card_estimates || pgstrom_card_estimates[0] == '\0' ||
++		!root || root->query_level != 1 || !joinrel || !joinrel->relids)
++		return;
++
++	ggqo_card_cache_refresh();
++	if (ggqo_card_count <= 0)
++		return;
++
++	while ((relid = bms_next_member(joinrel->relids, relid)) >= 0)
++	{
++		RangeTblEntry  *rte;
++
++		if (n_aliases >= 64)
++			return;
++		rte = planner_rt_fetch(relid, root);
++		if (!rte || !rte->eref || !rte->eref->aliasname)
++			return;
++		aliases[n_aliases++] = rte->eref->aliasname;
++	}
++	if (n_aliases < 2)
++		return;
++
++	qsort(aliases, n_aliases, sizeof(const char *), ggqo_cstr_cmp);
++	initStringInfo(&keybuf);
++	for (int i = 0; i < n_aliases; i++)
++	{
++		if (i > 0)
++			appendStringInfoChar(&keybuf, ',');
++		appendStringInfoString(&keybuf, aliases[i]);
++	}
++
++	probe.key = keybuf.data;
++	probe.rows = 0.0;
++	found = bsearch(&probe, ggqo_card_entries, ggqo_card_count,
++					sizeof(ggqoCardEntry), ggqo_card_entry_cmp);
++	if (!found)
++	{
++		pfree(keybuf.data);
++		return;
++	}
++
++	new_rows = found->rows;
++	old_rows = joinrel->rows;
++	if (fabs(old_rows - new_rows) <= 1e-6)
++	{
++		pfree(keybuf.data);
++		return;
++	}
++
++	joinrel->rows = new_rows;
++
++	foreach (lc, joinrel->pathlist)
++	{
++		Path   *path = (Path *) lfirst(lc);
++		double	old_p = path->rows;
++		double	delta = (new_rows - old_p) * cpu_tuple_cost;
++
++		path->rows = new_rows;
++		path->total_cost += delta;
++		if (path->total_cost < path->startup_cost)
++			path->total_cost = path->startup_cost;
++	}
++	foreach (lc, joinrel->partial_pathlist)
++	{
++		Path   *path = (Path *) lfirst(lc);
++		double	old_p = path->rows;
++		double	pdiv = ggqo_parallel_divisor(path->parallel_workers);
++		double	new_p = clamp_row_est(new_rows / pdiv);
++		double	delta = (new_p - old_p) * cpu_tuple_cost;
++
++		path->rows = new_p;
++		path->total_cost += delta;
++		if (path->total_cost < path->startup_cost)
++			path->total_cost = path->startup_cost;
++	}
++
++	if (pgstrom_cost_adapter_audit)
++		elog(NOTICE, "GGQO card_override rels=%s old=%.17g new=%.17g",
++			 keybuf.data, old_rows, new_rows);
++
++	pfree(keybuf.data);
++}
++
+ /*
+  * pgstrom_plan_info_tracker
+  */
+diff --git a/src/pg_strom.h b/src/pg_strom.h
+index 99a108d..151ba38 100644
+--- a/src/pg_strom.h
++++ b/src/pg_strom.h
+@@ -1315,6 +1315,8 @@ extern void		pgstrom_apply_cost_adapter(PlannerInfo *root,
+ 										   double input_rows,
+ 										   double inner_rows,
+ 										   const pgstromCostContext *ctx);
++extern void		pgstrom_apply_card_estimates(PlannerInfo *root,
++											 RelOptInfo *joinrel);
+ extern void		pgstrom_remember_custom_path(PlannerInfo *root,
+ 											 RelOptInfo *outer_rel,
+ 											 CustomPath *cpath,

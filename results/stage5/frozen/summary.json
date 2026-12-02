@@ -1,0 +1,598 @@
+{
+  "schema": "ggqo.stage5.acceptance.v1",
+  "frozen_source": "results_local/acceptance/stage5-directed-search-20261130-182638.8fsXAK8P/original-replay/original-records.jsonl",
+  "frozen_source_sha256": "b9688a53c869f06f996ab6acbbc87909e23390de9358794b4508d52db50944e5",
+  "baseline_replay": "results_local/acceptance/stage5-placement-audit-20261130-3Y4SQb",
+  "overlays": [
+    "results_local/acceptance/stage5-203-WtkjCB/toast-sample",
+    "results_local/acceptance/stage5-203-WtkjCB/remaining-19"
+  ],
+  "attempted": 285,
+  "static_exclusions": 137,
+  "exec_status_counts": {
+    "COMPLETED": 85,
+    "TIMEOUT_30S": 35,
+    "STATIC_EXCLUSION": 82,
+    "PLANNING_FAILED": 19,
+    "SHORT_CIRCUIT": 9,
+    "TEXT_STORAGE_ERROR": 55
+  },
+  "acceptance_bucket_counts": {
+    "COMPLETED": 85,
+    "TIMEOUT_30S": 35,
+    "STATIC_EXCLUSION": 137,
+    "PLANNING_FAILED": 19,
+    "SHORT_CIRCUIT": 9
+  },
+  "static_exclusion_breakdown": {
+    "original_gpu_aggregation": 82,
+    "text_not_inlineable": 55
+  },
+  "historical_strict": {
+    "verified": 85,
+    "feasible_denominator": 203,
+    "pass_rate": 0.4187192118226601
+  },
+  "planning": {
+    "matched": 184,
+    "mismatched": 19,
+    "unverified": 0,
+    "denominator": 203,
+    "match_rate": 0.9064039408866995,
+    "threshold": 0.8,
+    "passed": true
+  },
+  "planning_without_text_storage_errors": {
+    "matched": 129,
+    "denominator": 148,
+    "match_rate": 0.8716216216216216
+  },
+  "eligible_planning": {
+    "matched": 129,
+    "mismatched": 19,
+    "denominator": 148,
+    "unverified": 0,
+    "match_rate": 0.8716216216216216,
+    "threshold": 0.8,
+    "passed": true
+  },
+  "correctness": {
+    "checked": 94,
+    "matched": 94,
+    "mismatched": 0,
+    "match_rate": 1.0
+  },
+  "stage6_labels": {
+    "measured": 94,
+    "right_censored": 35
+  },
+  "per_query": {
+    "tpch:12": {
+      "attempted": 5,
+      "static_exclusions": 0,
+      "plan_matched": 5,
+      "strict_verified": 5,
+      "denominator": 5,
+      "plan_match_rate": 1.0,
+      "strict_match_rate": 1.0
+    },
+    "job:12": {
+      "attempted": 5,
+      "static_exclusions": 2,
+      "plan_matched": 3,
+      "strict_verified": 1,
+      "denominator": 3,
+      "plan_match_rate": 1.0,
+      "strict_match_rate": 0.3333333333333333
+    },
+    "job:13": {
+      "attempted": 5,
+      "static_exclusions": 2,
+      "plan_matched": 2,
+      "strict_verified": 2,
+      "denominator": 3,
+      "plan_match_rate": 0.6666666666666666,
+      "strict_match_rate": 0.6666666666666666
+    },
+    "job:14": {
+      "attempted": 5,
+      "static_exclusions": 2,
+      "plan_matched": 3,
+      "strict_verified": 1,
+      "denominator": 3,
+      "plan_match_rate": 1.0,
+      "strict_match_rate": 0.3333333333333333
+    },
+    "job:35": {
+      "attempted": 5,
+      "static_exclusions": 2,
+      "plan_matched": 3,
+      "strict_verified": 3,
+      "denominator": 3,
+      "plan_match_rate": 1.0,
+      "strict_match_rate": 1.0
+    },
+    "job:36": {
+      "attempted": 5,
+      "static_exclusions": 2,
+      "plan_matched": 2,
+      "strict_verified": 0,
+      "denominator": 3,
+      "plan_match_rate": 0.6666666666666666,
+      "strict_match_rate": 0.0
+    },
+    "job:37": {
+      "attempted": 5,
+      "static_exclusions": 2,
+      "plan_matched": 2,
+      "strict_verified": 1,
+      "denominator": 3,
+      "plan_match_rate": 0.6666666666666666,
+      "strict_match_rate": 0.3333333333333333
+    },
+    "job:38": {
+      "attempted": 5,
+      "static_exclusions": 2,
+      "plan_matched": 3,
+      "strict_verified": 1,
+      "denominator": 3,
+      "plan_match_rate": 1.0,
+      "strict_match_rate": 0.3333333333333333
+    },
+    "job:39": {
+      "attempted": 5,
+      "static_exclusions": 2,
+      "plan_matched": 3,
+      "strict_verified": 3,
+      "denominator": 3,
+      "plan_match_rate": 1.0,
+      "strict_match_rate": 1.0
+    },
+    "job:40": {
+      "attempted": 5,
+      "static_exclusions": 2,
+      "plan_matched": 2,
+      "strict_verified": 1,
+      "denominator": 3,
+      "plan_match_rate": 0.6666666666666666,
+      "strict_match_rate": 0.3333333333333333
+    },
+    "job:41": {
+      "attempted": 5,
+      "static_exclusions": 2,
+      "plan_matched": 2,
+      "strict_verified": 1,
+      "denominator": 3,
+      "plan_match_rate": 0.6666666666666666,
+      "strict_match_rate": 0.3333333333333333
+    },
+    "job:60": {
+      "attempted": 5,
+      "static_exclusions": 2,
+      "plan_matched": 3,
+      "strict_verified": 1,
+      "denominator": 3,
+      "plan_match_rate": 1.0,
+      "strict_match_rate": 0.3333333333333333
+    },
+    "job:61": {
+      "attempted": 5,
+      "static_exclusions": 2,
+      "plan_matched": 3,
+      "strict_verified": 1,
+      "denominator": 3,
+      "plan_match_rate": 1.0,
+      "strict_match_rate": 0.3333333333333333
+    },
+    "job:62": {
+      "attempted": 5,
+      "static_exclusions": 2,
+      "plan_matched": 3,
+      "strict_verified": 1,
+      "denominator": 3,
+      "plan_match_rate": 1.0,
+      "strict_match_rate": 0.3333333333333333
+    },
+    "job:63": {
+      "attempted": 5,
+      "static_exclusions": 2,
+      "plan_matched": 3,
+      "strict_verified": 1,
+      "denominator": 3,
+      "plan_match_rate": 1.0,
+      "strict_match_rate": 0.3333333333333333
+    },
+    "job:64": {
+      "attempted": 5,
+      "static_exclusions": 2,
+      "plan_matched": 3,
+      "strict_verified": 1,
+      "denominator": 3,
+      "plan_match_rate": 1.0,
+      "strict_match_rate": 0.3333333333333333
+    },
+    "job:65": {
+      "attempted": 5,
+      "static_exclusions": 2,
+      "plan_matched": 3,
+      "strict_verified": 1,
+      "denominator": 3,
+      "plan_match_rate": 1.0,
+      "strict_match_rate": 0.3333333333333333
+    },
+    "job:79": {
+      "attempted": 5,
+      "static_exclusions": 5,
+      "plan_matched": 0,
+      "strict_verified": 0,
+      "denominator": 0,
+      "plan_match_rate": null,
+      "strict_match_rate": null
+    },
+    "job:80": {
+      "attempted": 5,
+      "static_exclusions": 5,
+      "plan_matched": 0,
+      "strict_verified": 0,
+      "denominator": 0,
+      "plan_match_rate": null,
+      "strict_match_rate": null
+    },
+    "job:81": {
+      "attempted": 5,
+      "static_exclusions": 5,
+      "plan_matched": 0,
+      "strict_verified": 0,
+      "denominator": 0,
+      "plan_match_rate": null,
+      "strict_match_rate": null
+    },
+    "job:82": {
+      "attempted": 5,
+      "static_exclusions": 4,
+      "plan_matched": 0,
+      "strict_verified": 0,
+      "denominator": 1,
+      "plan_match_rate": 0.0,
+      "strict_match_rate": 0.0
+    },
+    "job:106": {
+      "attempted": 5,
+      "static_exclusions": 5,
+      "plan_matched": 0,
+      "strict_verified": 0,
+      "denominator": 0,
+      "plan_match_rate": null,
+      "strict_match_rate": null
+    },
+    "job:107": {
+      "attempted": 5,
+      "static_exclusions": 4,
+      "plan_matched": 0,
+      "strict_verified": 0,
+      "denominator": 1,
+      "plan_match_rate": 0.0,
+      "strict_match_rate": 0.0
+    },
+    "job:108": {
+      "attempted": 5,
+      "static_exclusions": 4,
+      "plan_matched": 0,
+      "strict_verified": 0,
+      "denominator": 1,
+      "plan_match_rate": 0.0,
+      "strict_match_rate": 0.0
+    },
+    "tpcds:3": {
+      "attempted": 4,
+      "static_exclusions": 0,
+      "plan_matched": 3,
+      "strict_verified": 3,
+      "denominator": 4,
+      "plan_match_rate": 0.75,
+      "strict_match_rate": 0.75
+    },
+    "tpcds:29": {
+      "attempted": 5,
+      "static_exclusions": 0,
+      "plan_matched": 4,
+      "strict_verified": 1,
+      "denominator": 5,
+      "plan_match_rate": 0.8,
+      "strict_match_rate": 0.2
+    },
+    "tpcds:37": {
+      "attempted": 4,
+      "static_exclusions": 0,
+      "plan_matched": 3,
+      "strict_verified": 1,
+      "denominator": 4,
+      "plan_match_rate": 0.75,
+      "strict_match_rate": 0.25
+    },
+    "tpcds:43": {
+      "attempted": 5,
+      "static_exclusions": 0,
+      "plan_matched": 5,
+      "strict_verified": 5,
+      "denominator": 5,
+      "plan_match_rate": 1.0,
+      "strict_match_rate": 1.0
+    },
+    "tpch:1": {
+      "attempted": 4,
+      "static_exclusions": 0,
+      "plan_matched": 4,
+      "strict_verified": 4,
+      "denominator": 4,
+      "plan_match_rate": 1.0,
+      "strict_match_rate": 1.0
+    },
+    "tpch:3": {
+      "attempted": 5,
+      "static_exclusions": 0,
+      "plan_matched": 5,
+      "strict_verified": 5,
+      "denominator": 5,
+      "plan_match_rate": 1.0,
+      "strict_match_rate": 1.0
+    },
+    "tpch:5": {
+      "attempted": 5,
+      "static_exclusions": 0,
+      "plan_matched": 5,
+      "strict_verified": 5,
+      "denominator": 5,
+      "plan_match_rate": 1.0,
+      "strict_match_rate": 1.0
+    },
+    "tpch:6": {
+      "attempted": 4,
+      "static_exclusions": 0,
+      "plan_matched": 3,
+      "strict_verified": 3,
+      "denominator": 4,
+      "plan_match_rate": 0.75,
+      "strict_match_rate": 0.75
+    },
+    "tpch:10": {
+      "attempted": 5,
+      "static_exclusions": 0,
+      "plan_matched": 5,
+      "strict_verified": 5,
+      "denominator": 5,
+      "plan_match_rate": 1.0,
+      "strict_match_rate": 1.0
+    },
+    "tpch:14": {
+      "attempted": 5,
+      "static_exclusions": 0,
+      "plan_matched": 5,
+      "strict_verified": 5,
+      "denominator": 5,
+      "plan_match_rate": 1.0,
+      "strict_match_rate": 1.0
+    },
+    "job:49": {
+      "attempted": 5,
+      "static_exclusions": 4,
+      "plan_matched": 0,
+      "strict_verified": 0,
+      "denominator": 1,
+      "plan_match_rate": 0.0,
+      "strict_match_rate": 0.0
+    },
+    "job:50": {
+      "attempted": 5,
+      "static_exclusions": 5,
+      "plan_matched": 0,
+      "strict_verified": 0,
+      "denominator": 0,
+      "plan_match_rate": null,
+      "strict_match_rate": null
+    },
+    "job:51": {
+      "attempted": 5,
+      "static_exclusions": 4,
+      "plan_matched": 0,
+      "strict_verified": 0,
+      "denominator": 1,
+      "plan_match_rate": 0.0,
+      "strict_match_rate": 0.0
+    },
+    "job:66": {
+      "attempted": 5,
+      "static_exclusions": 2,
+      "plan_matched": 3,
+      "strict_verified": 1,
+      "denominator": 3,
+      "plan_match_rate": 1.0,
+      "strict_match_rate": 0.3333333333333333
+    },
+    "job:67": {
+      "attempted": 5,
+      "static_exclusions": 4,
+      "plan_matched": 0,
+      "strict_verified": 0,
+      "denominator": 1,
+      "plan_match_rate": 0.0,
+      "strict_match_rate": 0.0
+    },
+    "job:68": {
+      "attempted": 5,
+      "static_exclusions": 5,
+      "plan_matched": 0,
+      "strict_verified": 0,
+      "denominator": 0,
+      "plan_match_rate": null,
+      "strict_match_rate": null
+    },
+    "job:76": {
+      "attempted": 5,
+      "static_exclusions": 5,
+      "plan_matched": 0,
+      "strict_verified": 0,
+      "denominator": 0,
+      "plan_match_rate": null,
+      "strict_match_rate": null
+    },
+    "job:77": {
+      "attempted": 5,
+      "static_exclusions": 5,
+      "plan_matched": 0,
+      "strict_verified": 0,
+      "denominator": 0,
+      "plan_match_rate": null,
+      "strict_match_rate": null
+    },
+    "job:78": {
+      "attempted": 5,
+      "static_exclusions": 3,
+      "plan_matched": 2,
+      "strict_verified": 0,
+      "denominator": 2,
+      "plan_match_rate": 1.0,
+      "strict_match_rate": 0.0
+    },
+    "job:83": {
+      "attempted": 5,
+      "static_exclusions": 5,
+      "plan_matched": 0,
+      "strict_verified": 0,
+      "denominator": 0,
+      "plan_match_rate": null,
+      "strict_match_rate": null
+    },
+    "job:84": {
+      "attempted": 5,
+      "static_exclusions": 5,
+      "plan_matched": 0,
+      "strict_verified": 0,
+      "denominator": 0,
+      "plan_match_rate": null,
+      "strict_match_rate": null
+    },
+    "job:85": {
+      "attempted": 5,
+      "static_exclusions": 5,
+      "plan_matched": 0,
+      "strict_verified": 0,
+      "denominator": 0,
+      "plan_match_rate": null,
+      "strict_match_rate": null
+    },
+    "job:88": {
+      "attempted": 5,
+      "static_exclusions": 5,
+      "plan_matched": 0,
+      "strict_verified": 0,
+      "denominator": 0,
+      "plan_match_rate": null,
+      "strict_match_rate": null
+    },
+    "job:89": {
+      "attempted": 5,
+      "static_exclusions": 5,
+      "plan_matched": 0,
+      "strict_verified": 0,
+      "denominator": 0,
+      "plan_match_rate": null,
+      "strict_match_rate": null
+    },
+    "job:90": {
+      "attempted": 5,
+      "static_exclusions": 5,
+      "plan_matched": 0,
+      "strict_verified": 0,
+      "denominator": 0,
+      "plan_match_rate": null,
+      "strict_match_rate": null
+    },
+    "job:109": {
+      "attempted": 5,
+      "static_exclusions": 2,
+      "plan_matched": 3,
+      "strict_verified": 0,
+      "denominator": 3,
+      "plan_match_rate": 1.0,
+      "strict_match_rate": 0.0
+    },
+    "job:110": {
+      "attempted": 5,
+      "static_exclusions": 2,
+      "plan_matched": 3,
+      "strict_verified": 1,
+      "denominator": 3,
+      "plan_match_rate": 1.0,
+      "strict_match_rate": 0.3333333333333333
+    },
+    "tpcds:17": {
+      "attempted": 5,
+      "static_exclusions": 0,
+      "plan_matched": 4,
+      "strict_verified": 2,
+      "denominator": 5,
+      "plan_match_rate": 0.8,
+      "strict_match_rate": 0.4
+    },
+    "tpcds:25": {
+      "attempted": 5,
+      "static_exclusions": 0,
+      "plan_matched": 4,
+      "strict_verified": 1,
+      "denominator": 5,
+      "plan_match_rate": 0.8,
+      "strict_match_rate": 0.2
+    },
+    "tpcds:27": {
+      "attempted": 5,
+      "static_exclusions": 2,
+      "plan_matched": 3,
+      "strict_verified": 1,
+      "denominator": 3,
+      "plan_match_rate": 1.0,
+      "strict_match_rate": 0.3333333333333333
+    },
+    "tpcds:52": {
+      "attempted": 5,
+      "static_exclusions": 0,
+      "plan_matched": 4,
+      "strict_verified": 4,
+      "denominator": 5,
+      "plan_match_rate": 0.8,
+      "strict_match_rate": 0.8
+    },
+    "tpcds:62": {
+      "attempted": 5,
+      "static_exclusions": 0,
+      "plan_matched": 5,
+      "strict_verified": 5,
+      "denominator": 5,
+      "plan_match_rate": 1.0,
+      "strict_match_rate": 1.0
+    },
+    "tpcds:84": {
+      "attempted": 4,
+      "static_exclusions": 0,
+      "plan_matched": 3,
+      "strict_verified": 3,
+      "denominator": 4,
+      "plan_match_rate": 0.75,
+      "strict_match_rate": 0.75
+    },
+    "tpcds:99": {
+      "attempted": 5,
+      "static_exclusions": 0,
+      "plan_matched": 5,
+      "strict_verified": 5,
+      "denominator": 5,
+      "plan_match_rate": 1.0,
+      "strict_match_rate": 1.0
+    }
+  },
+  "per_query_gate": {
+    "passed": 29,
+    "below_threshold": 15,
+    "no_eligible_targets": 14
+  }
+}

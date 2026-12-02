@@ -1,0 +1,4726 @@
+diff --git a/src/Makefile b/src/Makefile
+index 4841701..a6ea89a 100644
+--- a/src/Makefile
++++ b/src/Makefile
+@@ -6,7 +6,7 @@ include ../Makefile.common
+ #
+ # Source of PG-Strom host code
+ #
+-STROM_OBJS = main.o githash.o extra.o codegen.o \
++STROM_OBJS = main.o device_map.o githash.o extra.o codegen.o \
+              executor.o fallback.o \
+              gpu_device.o gpu_service.o gpu_cache.o \
+              gpu_scan.o gpu_join.o gpu_preagg.o \
+diff --git a/src/codegen.c b/src/codegen.c
+index c885b02..0092794 100644
+--- a/src/codegen.c
++++ b/src/codegen.c
+@@ -1616,8 +1616,6 @@ create_codegen_context(PlannerInfo *root,
+ 					   pgstromPlanInfo *pp_info)
+ {
+ 	codegen_context *context;
+-	ListCell   *lc;
+-	int			depth = 1;
+ 
+ 	/* allocation with possible max length */
+ 	context = palloc0(offsetof(codegen_context, pd[pp_info->num_inner_rels +
+@@ -1629,12 +1627,12 @@ create_codegen_context(PlannerInfo *root,
+ 	context->kvecs_usage = 0;
+ 	context->base_relid = pp_info->base_relid;
+ 	context->num_inner_rels = pp_info->num_inner_rels;
+-	Assert(pp_info->num_inner_rels == list_length(cpath->custom_paths));
+-	foreach (lc, cpath->custom_paths)
++	Assert(pp_info->num_inner_rels + pp_info->cpu_outer == list_length(cpath->custom_paths));
++	for (int i = 0; i < pp_info->num_inner_rels; i++)
+ 	{
+-		Path   *ipath = lfirst(lc);
++		Path   *ipath = list_nth(cpath->custom_paths, i);
+ 
+-		context->pd[depth++].inner_target = ipath->pathtarget;
++		context->pd[i+1].inner_target = ipath->pathtarget;
+ 	}
+ 	return context;
+ }
+diff --git a/src/cuda_gpujoin.cu b/src/cuda_gpujoin.cu
+index a631d24..caa138e 100644
+--- a/src/cuda_gpujoin.cu
++++ b/src/cuda_gpujoin.cu
+@@ -985,22 +985,18 @@ loadGpuJoinRightOuter(kern_context *kcxt,
+ 		tupitem = KDS_GET_TUPITEM(kds_in, index);
+ 	}
+ 	/*
+-	 * Load the inner tuple and check JOIN qualifier in this depth.
++	 * Load the unmatched inner tuple and apply only post-join qualifiers.
+ 	 * Note that 'kcxt->kvecs_curr_buffer = NULL' means the shallower depth
+ 	 * all have NULL values.
+ 	 */
+ 	if (tupitem != NULL)
+ 	{
+-		int		status;
+-
+ 		kcxt->kvecs_curr_buffer = NULL;
+ 		kexp = SESSION_KEXP_LOAD_VARS(kcxt->session, depth);
+ 		ExecLoadVarsMinimalTuple(kcxt, kexp, depth, kds_in, tupitem);
+ 
+ 		kexp = SESSION_KEXP_JOIN_QUALS(kcxt->session, depth);
+-		if (ExecGpuJoinQuals(kcxt, kexp, &status))
+-			tuple_is_valid = (status > 0);
+-		else
++		if (!ExecGpuJoinOtherQuals(kcxt, kexp, &tuple_is_valid))
+ 			assert(kcxt->errcode != ERRCODE_STROM_SUCCESS);
+ 		//TODO: Handle GPU-Fallback case
+ 	}
+diff --git a/src/device_map.c b/src/device_map.c
+new file mode 100644
+index 0000000..398dc42
+--- /dev/null
++++ b/src/device_map.c
+@@ -0,0 +1,1877 @@
++/*
++ * Session-local placement requests for specific PG-Strom plan nodes.
++ */
++#include "pg_strom.h"
++#include "commands/explain.h"
++#include "optimizer/geqo.h"
++#include <ctype.h>
++#include <math.h>
++
++static char *device_map;
++static int	device_map_workers = -1;
++static bool device_map_exact_join_order = false;
++static bool device_map_hard_prune = false;
++static bool device_map_audit = false;
++static bool device_map_audit_explain = false;
++static bool device_map_explain_in_progress = false;
++List *pgstrom_device_map_rules = NIL;
++
++typedef struct
++{
++	PgstromDeviceOperator kind;
++	PgstromDevice device;
++	char	   *request;
++	Bitmapset  *relids;
++	Bitmapset  *outer;
++	Bitmapset  *inner;
++	NodeTag		join_plan_type;
++	unsigned int seen;
++} DeviceRule;
++
++static Bitmapset *device_logical_relids(PlannerInfo *root, Relids relids);
++
++static char *
++trim_spaces(char *str)
++{
++	char *end;
++
++	while (isspace((unsigned char)*str))
++		str++;
++	end = str + strlen(str);
++	while (end > str && isspace((unsigned char)end[-1]))
++		*--end = '\0';
++	return str;
++}
++
++static void
++invalid_map(const char *request)
++{
++	ereport(ERROR,
++			(errcode(ERRCODE_INVALID_PARAMETER_VALUE),
++			 errmsg("invalid pg_strom.device_map assignment: %s", request),
++			 errhint("Use scan:alias=cpu, join:outer+inner=gpu, or preagg:alias,alias=cpu. Separate assignments with semicolons.")));
++}
++
++static bool
++is_partition_parent(RangeTblEntry *rte)
++{
++	return rte->rtekind == RTE_RELATION && rte->relkind == RELKIND_PARTITIONED_TABLE;
++}
++
++static Index *
++planned_partition_parents(PlannedStmt *stmt)
++{
++	Index	   *parents;
++	ListCell   *lc;
++
++	if (stmt->appendRelations == NIL)
++		return NULL;
++
++	parents = palloc0((list_length(stmt->rtable) + 1) * sizeof(Index));
++	foreach (lc, stmt->appendRelations)
++	{
++		AppendRelInfo *info = lfirst_node(AppendRelInfo, lc);
++
++		if (is_partition_parent(rt_fetch(info->parent_relid, stmt->rtable)))
++			parents[info->child_relid] = info->parent_relid;
++	}
++	return parents;
++}
++
++static Index
++partition_root(const Index *parents, Index relid)
++{
++	while (parents && parents[relid] != 0)
++		relid = parents[relid];
++	return relid;
++}
++
++static Bitmapset *
++resolve_relids(char *names, List *rtable, const Index *parents, const char *request)
++{
++	Bitmapset  *relids = NULL;
++	char	   *alias;
++
++	while ((alias = strsep(&names, ",")) != NULL)
++	{
++		int			index = 0;
++		int			match = 0;
++		ListCell   *lc;
++
++		alias = trim_spaces(alias);
++		if (*alias == '\0')
++			invalid_map(request);
++		foreach (lc, rtable)
++		{
++			RangeTblEntry *rte = lfirst_node(RangeTblEntry, lc);
++
++			index++;
++			if ((parents && parents[index] != 0) ||
++				rte->rtekind != RTE_RELATION || rte->eref == NULL ||
++				strcmp(rte->eref->aliasname, alias) != 0)
++				continue;
++			if (match != 0)
++				ereport(ERROR,
++						(errcode(ERRCODE_AMBIGUOUS_ALIAS),
++						 errmsg("ambiguous SQL alias in pg_strom.device_map: %s", alias)));
++			match = index;
++		}
++		if (!match)
++			ereport(ERROR,
++					(errcode(ERRCODE_UNDEFINED_TABLE),
++					 errmsg("SQL alias not found for pg_strom.device_map: %s", alias)));
++		if (bms_is_member(match, relids))
++			invalid_map(request);
++		relids = bms_add_member(relids, match);
++	}
++	return relids;
++}
++
++#if PG_VERSION_NUM >= 170000 && PG_VERSION_NUM < 180000
++static ExplainOneQuery_hook_type explain_one_query_next = NULL;
++static join_search_hook_type join_search_next = NULL;
++static RelOptInfo *device_map_join_search(PlannerInfo *root, int levels_needed,
++										 List *initial_rels);
++
++static void
++explain_partition_scans(Query *query, int cursorOptions, IntoClause *into,
++						ExplainState *es, const char *queryString,
++						ParamListInfo params, QueryEnvironment *queryEnv)
++{
++	PlannedStmt *stmt;
++	Index	   *parents;
++	ListCell   *lc;
++	StringInfoData aliases;
++	Index		index = 0;
++	bool		saved_audit_explain = device_map_explain_in_progress;
++	bool		audit_explain = (device_map_audit && device_map_audit_explain &&
++								 !es->analyze && es->format == EXPLAIN_FORMAT_JSON &&
++								 into == NULL && query->commandType == CMD_SELECT &&
++								 !query->hasModifyingCTE && query->rowMarks == NIL &&
++								 device_map && *device_map);
++
++	device_map_explain_in_progress = audit_explain;
++	PG_TRY();
++	{
++		(explain_one_query_next ? explain_one_query_next : standard_ExplainOneQuery)
++			(query, cursorOptions, into, es, queryString, params, queryEnv);
++	}
++	PG_FINALLY();
++	{
++		device_map_explain_in_progress = saved_audit_explain;
++	}
++	PG_END_TRY();
++	stmt = es->pstmt;
++	if (!device_map || !*device_map || !stmt ||
++		(!es->analyze && !audit_explain) || es->format != EXPLAIN_FORMAT_JSON)
++		return;
++	parents = planned_partition_parents(stmt);
++	if (!parents)
++		return;
++
++	initStringInfo(&aliases);
++	appendStringInfoChar(&aliases, '{');
++	foreach (lc, es->rtable_names)
++	{
++		const char *name = lfirst(lc);
++		Index		parent;
++
++		index++;
++		parent = partition_root(parents, index);
++		if (!name || parent == index)
++			continue;
++		if (aliases.len > 1)
++			appendStringInfoChar(&aliases, ',');
++		escape_json(&aliases, name);
++		appendStringInfoChar(&aliases, ':');
++		escape_json(&aliases, rt_fetch(parent, stmt->rtable)->eref->aliasname);
++	}
++	if (aliases.len > 1)
++	{
++		appendStringInfoChar(&aliases, '}');
++		ereport(NOTICE, (errmsg_internal("GGQO partition scan aliases: %s", aliases.data)));
++	}
++	pfree(aliases.data);
++	pfree(parents);
++}
++#endif
++
++void
++pgstrom_device_map_init(void)
++{
++	DefineCustomStringVariable("pg_strom.device_map",
++							   "Requests CPU or GPU for specific scan, join or pre-aggregation nodes.",
++							   NULL, &device_map, "",
++							   PGC_USERSET, GUC_NOT_IN_SAMPLE,
++							   NULL, NULL, NULL);
++	DefineCustomIntVariable("pg_strom.device_map_workers",
++							"Prefers GPU candidates with the requested parallel worker count.",
++							NULL, &device_map_workers, -1, -1, INT_MAX,
++							PGC_USERSET, GUC_NOT_IN_SAMPLE,
++							NULL, NULL, NULL);
++	DefineCustomBoolVariable("pg_strom.device_map_hard_prune",
++							 "Keeps paths compatible with explicit placement and parallelism targets.",
++							 NULL, &device_map_hard_prune, false,
++							 PGC_USERSET, GUC_NOT_IN_SAMPLE,
++							 NULL, NULL, NULL);
++	DefineCustomBoolVariable("pg_strom.device_map_audit",
++							 "Logs planning candidates for requested placement rules.",
++							 NULL, &device_map_audit, false,
++							 PGC_USERSET, GUC_NOT_IN_SAMPLE,
++							 NULL, NULL, NULL);
++	DefineCustomBoolVariable("pg_strom.device_map_audit_explain",
++							 "Shows the selected plan despite placement mismatches in read-only EXPLAIN JSON.",
++							 NULL, &device_map_audit_explain, false,
++							 PGC_USERSET, GUC_NOT_IN_SAMPLE,
++							 NULL, NULL, NULL);
++#if PG_VERSION_NUM >= 170000 && PG_VERSION_NUM < 180000
++	DefineCustomBoolVariable("pg_strom.device_map_exact_join_order",
++							 "Restricts join enumeration to an explicitly directed inner join tree.",
++							 NULL, &device_map_exact_join_order, false,
++							 PGC_USERSET, GUC_NOT_IN_SAMPLE,
++							 NULL, NULL, NULL);
++	explain_one_query_next = ExplainOneQuery_hook;
++	ExplainOneQuery_hook = explain_partition_scans;
++	join_search_next = join_search_hook;
++	join_search_hook = device_map_join_search;
++#endif
++}
++
++List *
++pgstrom_parse_device_map(List *rtable, const Index *parents)
++{
++	List	   *rules = NIL;
++	char	   *text;
++	char	   *entry;
++
++	if (!device_map || !*device_map)
++		return NIL;
++
++	text = pstrdup(device_map);
++	while ((entry = strsep(&text, ";")) != NULL)
++	{
++		DeviceRule *rule = palloc0(sizeof(DeviceRule));
++		char	   *op = entry;
++		char	   *names;
++		char	   *choice;
++		char	   *method;
++		char	   *split;
++		ListCell   *lc;
++
++		rule->request = pstrdup(trim_spaces(entry));
++		names = strchr(op, ':');
++		if (!names)
++			invalid_map(rule->request);
++		*names++ = '\0';
++		choice = strchr(names, '=');
++		if (!choice)
++			invalid_map(rule->request);
++		*choice++ = '\0';
++		op = trim_spaces(op);
++		choice = trim_spaces(choice);
++		method = strchr(choice, '/');
++		if (method)
++			*method++ = '\0';
++
++		if (strcmp(op, "scan") == 0)
++			rule->kind = PGSTROM_DEVICE_SCAN;
++		else if (strcmp(op, "join") == 0)
++			rule->kind = PGSTROM_DEVICE_JOIN;
++		else if (strcmp(op, "preagg") == 0)
++			rule->kind = PGSTROM_DEVICE_PREAGG;
++		else
++			invalid_map(rule->request);
++
++		if (strcmp(choice, "cpu") == 0)
++			rule->device = PGSTROM_DEVICE_CPU;
++		else if (strcmp(choice, "gpu") == 0)
++		{
++			rule->device = PGSTROM_DEVICE_GPU;
++			if (pgstrom_cpu_fallback_elevel < ERROR)
++				ereport(ERROR,
++						(errcode(ERRCODE_FEATURE_NOT_SUPPORTED),
++						 errmsg("GPU assignments require pg_strom.cpu_fallback = off")));
++		}
++		else if (device_map_hard_prune && rule->kind == PGSTROM_DEVICE_JOIN &&
++				 strcmp(choice, "any") == 0)
++			rule->device = PGSTROM_DEVICE_ANY;
++		else
++			invalid_map(rule->request);
++
++		if (method)
++		{
++			if (rule->kind != PGSTROM_DEVICE_JOIN ||
++				(!device_map_hard_prune &&
++				 (!device_map_exact_join_order || rule->device != PGSTROM_DEVICE_CPU)))
++				invalid_map(rule->request);
++			if (strcmp(method, "hash") == 0)
++				rule->join_plan_type = T_HashJoin;
++			else if (strcmp(method, "merge") == 0 && rule->device != PGSTROM_DEVICE_GPU)
++				rule->join_plan_type = T_MergeJoin;
++			else if (strcmp(method, "nestloop") == 0)
++				rule->join_plan_type = T_NestLoop;
++			else
++				invalid_map(rule->request);
++		}
++
++		split = strchr(names, '+');
++		if (split)
++		{
++			if (rule->kind != PGSTROM_DEVICE_JOIN)
++				invalid_map(rule->request);
++			*split++ = '\0';
++			rule->outer = resolve_relids(names, rtable, parents, rule->request);
++			rule->inner = resolve_relids(split, rtable, parents, rule->request);
++			if (bms_overlap(rule->outer, rule->inner))
++				invalid_map(rule->request);
++			rule->relids = bms_union(rule->outer, rule->inner);
++		}
++		else
++			rule->relids = resolve_relids(names, rtable, parents, rule->request);
++
++		if ((rule->kind == PGSTROM_DEVICE_SCAN && bms_num_members(rule->relids) != 1) ||
++			(rule->kind == PGSTROM_DEVICE_JOIN && bms_num_members(rule->relids) < 2))
++			invalid_map(rule->request);
++
++		foreach (lc, rules)
++		{
++			DeviceRule *other = lfirst(lc);
++
++			if (other->kind == rule->kind && bms_equal(other->relids, rule->relids))
++				ereport(ERROR,
++						(errcode(ERRCODE_INVALID_PARAMETER_VALUE),
++						 errmsg("duplicate pg_strom.device_map assignment: %s", rule->request)));
++		}
++		rules = lappend(rules, rule);
++	}
++	return rules;
++}
++
++static bool
++matches_rule(DeviceRule *rule, PgstromDeviceOperator kind,
++			 Bitmapset *relids, Bitmapset *outer, Bitmapset *inner)
++{
++	return rule->kind == kind && bms_equal(rule->relids, relids) &&
++		(!rule->outer || (bms_equal(rule->outer, outer) && bms_equal(rule->inner, inner)));
++}
++
++#if PG_VERSION_NUM >= 170000 && PG_VERSION_NUM < 180000
++static bool
++collect_directed_joins(Relids relids, List **ordered)
++{
++	ListCell   *lc;
++
++	if (bms_membership(relids) == BMS_SINGLETON)
++		return true;
++	check_stack_depth();
++	foreach (lc, pgstrom_device_map_rules)
++	{
++		DeviceRule *rule = lfirst(lc);
++
++		if (rule->kind != PGSTROM_DEVICE_JOIN || !rule->outer || !bms_equal(rule->relids, relids))
++			continue;
++		if (!collect_directed_joins(rule->outer, ordered) ||
++			!collect_directed_joins(rule->inner, ordered))
++			return false;
++		*ordered = lappend(*ordered, rule);
++		return true;
++	}
++	return false;
++}
++
++static RelOptInfo *
++directed_input_rel(PlannerInfo *root, Relids relids)
++{
++	int		rtindex;
++
++	if (bms_get_singleton_member(relids, &rtindex))
++		return find_base_rel(root, rtindex);
++	return find_join_rel(root, relids);
++}
++
++static List *
++filter_directed_join_paths(List *paths, DeviceRule *rule)
++{
++	List	   *matched = NIL;
++	ListCell   *lc;
++
++	foreach (lc, paths)
++	{
++		Path	   *path = lfirst(lc);
++		JoinPath   *join;
++
++		if (rule->device == PGSTROM_DEVICE_GPU)
++		{
++			if (pgstrom_is_gpujoin_path(path))
++				matched = lappend(matched, path);
++			continue;
++		}
++		if (!IsA(path, NestPath) && !IsA(path, HashPath) && !IsA(path, MergePath))
++			continue;
++		join = (JoinPath *)path;
++		if ((rule->join_plan_type == T_Invalid || path->pathtype == rule->join_plan_type) &&
++			matches_rule(rule, PGSTROM_DEVICE_JOIN, path->parent->relids,
++						 join->outerjoinpath->parent->relids, join->innerjoinpath->parent->relids))
++			matched = lappend(matched, path);
++	}
++	list_free(paths);
++	return matched;
++}
++
++static List *
++filter_directed_gpu_scan_paths(List *paths)
++{
++	List	   *matched = NIL;
++	ListCell   *lc;
++
++	foreach (lc, paths)
++	{
++		Path	   *path = lfirst(lc);
++		Path	   *scan = path;
++
++		if (IsA(scan, GatherPath))
++			scan = ((GatherPath *)scan)->subpath;
++		else if (IsA(scan, GatherMergePath))
++			scan = ((GatherMergePath *)scan)->subpath;
++		if (pgstrom_is_gpuscan_path(scan))
++			matched = lappend(matched, path);
++	}
++	list_free(paths);
++	return matched;
++}
++
++/*
++ * A CPU join may otherwise choose a parameterized CPU index scan even when
++ * its input was explicitly assigned to the GPU.
++ */
++static void
++restrict_directed_scan_paths(RelOptInfo *rel)
++{
++	ListCell   *lc;
++
++	if (IS_DUMMY_REL(rel))
++		return;
++	foreach (lc, pgstrom_device_map_rules)
++	{
++		DeviceRule *rule = lfirst(lc);
++
++		if (rule->kind != PGSTROM_DEVICE_SCAN || rule->device != PGSTROM_DEVICE_GPU ||
++			!bms_equal(rule->relids, rel->relids))
++			continue;
++		rel->pathlist = filter_directed_gpu_scan_paths(rel->pathlist);
++		rel->partial_pathlist = filter_directed_gpu_scan_paths(rel->partial_pathlist);
++		if (rel->pathlist == NIL)
++			ereport(ERROR,
++					(errcode(ERRCODE_FEATURE_NOT_SUPPORTED),
++					 errmsg("query plan cannot satisfy pg_strom.device_map assignment: %s", rule->request),
++					 errdetail("No GPU scan path was generated.")));
++		set_cheapest(rel);
++		break;
++	}
++}
++
++/*
++ * A plain GpuScan has no execution-time lookup key from the outer row.
++ * Materialize that input once when a CPU Nested Loop needs to rescan it.
++ */
++static Path *
++directed_gpu_nestloop_input(PlannerInfo *root, const DeviceRule *rule,
++							RelOptInfo *inner)
++{
++	Path	   *scan = NULL;
++	ListCell   *lc;
++
++	if (!device_map_hard_prune || !enable_material ||
++		rule->device != PGSTROM_DEVICE_CPU || rule->join_plan_type != T_NestLoop ||
++		pgstrom_requested_device(root, PGSTROM_DEVICE_SCAN, inner->relids,
++								 NULL, NULL) != PGSTROM_DEVICE_GPU)
++		return NULL;
++	foreach (lc, inner->pathlist)
++	{
++		Path	   *path = lfirst(lc);
++
++		if (pgstrom_is_gpuscan_path(path) && !path->param_info &&
++			(!scan || compare_path_costs(path, scan, TOTAL_COST) < 0))
++			scan = path;
++	}
++	return scan ? (Path *)create_material_path(inner, scan) : NULL;
++}
++
++static void
++add_directed_paths(PlannerInfo *root, RelOptInfo *joinrel,
++				   RelOptInfo *outer, RelOptInfo *inner, SpecialJoinInfo *sjinfo,
++				   List *restrictlist, const DeviceRule *rule)
++{
++	bool		saved_nestloop = enable_nestloop;
++	bool		saved_hashjoin = enable_hashjoin;
++	bool		saved_mergejoin = enable_mergejoin;
++	Path	   *saved_total = inner->cheapest_total_path;
++	Path	   *saved_startup = inner->cheapest_startup_path;
++	List	   *saved_parameterized = inner->cheapest_parameterized_paths;
++	Path	   *material = directed_gpu_nestloop_input(root, rule, inner);
++	NodeTag		join_plan_type = rule->join_plan_type;
++
++	if (material)
++	{
++		inner->cheapest_total_path = material;
++		inner->cheapest_startup_path = material;
++		inner->cheapest_parameterized_paths = list_make1(material);
++	}
++	PG_TRY();
++	{
++		if (join_plan_type != T_Invalid)
++		{
++			enable_nestloop = saved_nestloop && join_plan_type == T_NestLoop;
++			enable_hashjoin = saved_hashjoin && join_plan_type == T_HashJoin;
++			enable_mergejoin = saved_mergejoin && join_plan_type == T_MergeJoin;
++		}
++		add_paths_to_joinrel(root, joinrel, outer, inner, JOIN_INNER, sjinfo, restrictlist);
++	}
++	PG_FINALLY();
++	{
++		enable_nestloop = saved_nestloop;
++		enable_hashjoin = saved_hashjoin;
++		enable_mergejoin = saved_mergejoin;
++		if (material)
++		{
++			list_free(inner->cheapest_parameterized_paths);
++			inner->cheapest_parameterized_paths = saved_parameterized;
++			inner->cheapest_total_path = saved_total;
++			inner->cheapest_startup_path = saved_startup;
++		}
++	}
++	PG_END_TRY();
++}
++
++/*
++ * Complete each level before pruning so paths proposed by every orientation
++ * have been considered. Keep PostgreSQL's native enumeration and legality checks.
++ */
++static RelOptInfo *
++device_map_native_join_search(PlannerInfo *root, int levels_needed, List *initial_rels)
++{
++	RelOptInfo *rel;
++	int			level;
++
++	if (join_search_next || (enable_geqo && levels_needed >= geqo_threshold) ||
++		!device_map_hard_prune || pgstrom_device_map_rules == NIL || root->query_level != 1)
++	{
++		if (join_search_next)
++			rel = join_search_next(root, levels_needed, initial_rels);
++		else if (enable_geqo && levels_needed >= geqo_threshold)
++			rel = geqo(root, levels_needed, initial_rels);
++		else
++			rel = standard_join_search(root, levels_needed, initial_rels);
++		pgstrom_device_hard_prune(root, PGSTROM_DEVICE_JOIN, rel);
++		return rel;
++	}
++
++	Assert(root->join_rel_level == NULL);
++	root->join_rel_level = palloc0((levels_needed + 1) * sizeof(List *));
++	root->join_rel_level[1] = initial_rels;
++	for (level = 2; level <= levels_needed; level++)
++	{
++		ListCell   *lc;
++
++		join_search_one_level(root, level);
++		foreach (lc, root->join_rel_level[level])
++		{
++			rel = lfirst(lc);
++			generate_partitionwise_join_paths(root, rel);
++			if (!bms_equal(rel->relids, root->all_query_rels))
++				generate_useful_gather_paths(root, rel, false);
++			pgstrom_device_hard_prune(root, PGSTROM_DEVICE_JOIN, rel);
++			set_cheapest(rel);
++		}
++	}
++	if (root->join_rel_level[levels_needed] == NIL)
++		elog(ERROR, "failed to build any %d-way joins", levels_needed);
++	Assert(list_length(root->join_rel_level[levels_needed]) == 1);
++	rel = linitial(root->join_rel_level[levels_needed]);
++	root->join_rel_level = NULL;
++	return rel;
++}
++
++static RelOptInfo *
++device_map_join_search(PlannerInfo *root, int levels_needed, List *initial_rels)
++{
++	List	   *ordered = NIL;
++	ListCell   *lc;
++	RelOptInfo *final_rel = NULL;
++
++	const char *unsupported = NULL;
++
++	if (!device_map_exact_join_order || pgstrom_device_map_rules == NIL || root->query_level != 1)
++		return device_map_native_join_search(root, levels_needed, initial_rels);
++	if (device_map_hard_prune)
++	{
++		bool		has_directed_rule = false;
++
++		foreach (lc, pgstrom_device_map_rules)
++		{
++			DeviceRule *rule = lfirst(lc);
++
++			if (rule->kind == PGSTROM_DEVICE_JOIN && rule->outer)
++			{
++				has_directed_rule = true;
++				break;
++			}
++		}
++		if (!has_directed_rule)
++			return device_map_native_join_search(root, levels_needed, initial_rels);
++	}
++	if (root->join_info_list != NIL || levels_needed != bms_num_members(root->all_baserels) ||
++		root->parse->commandType != CMD_SELECT || root->parse->rowMarks != NIL ||
++		root->parse->hasModifyingCTE || root->parse->cteList != NIL || root->hasLateralRTEs)
++		unsupported = "exact device-map join order requires a flat read-only inner join";
++
++	if (!unsupported)
++	{
++		foreach (lc, initial_rels)
++		{
++			RelOptInfo *rel = lfirst(lc);
++			RangeTblEntry *rte;
++
++			if (rel->reloptkind != RELOPT_BASEREL || rel->rtekind != RTE_RELATION ||
++				rel->lateral_relids)
++			{
++				unsupported = "exact device-map join order requires ordinary non-lateral tables";
++				break;
++			}
++			rte = planner_rt_fetch(rel->relid, root);
++			if (rte->inh || rte->relkind != RELKIND_RELATION || rte->tablesample)
++			{
++				unsupported = "exact device-map join order requires ordinary non-inherited tables";
++				break;
++			}
++			if (device_map_hard_prune && IS_DUMMY_REL(rel))
++			{
++				unsupported = "exact device-map join order cannot match a removed join input";
++				break;
++			}
++		}
++	}
++	if (!unsupported && !collect_directed_joins(root->all_baserels, &ordered))
++		unsupported = "exact device-map join order requires a complete directed join tree";
++	if (unsupported)
++	{
++		if (!device_map_hard_prune)
++			ereport(ERROR, (errcode(ERRCODE_FEATURE_NOT_SUPPORTED), errmsg_internal("%s", unsupported)));
++		ereport(NOTICE, (errmsg_internal("GGQO_EXACT_JOIN_ORDER_FALLBACK %s", unsupported)));
++		return device_map_native_join_search(root, levels_needed, initial_rels);
++	}
++
++	foreach (lc, initial_rels)
++	{
++		RelOptInfo *rel = lfirst(lc);
++
++		if (device_map_hard_prune)
++			pgstrom_device_hard_prune(root, PGSTROM_DEVICE_SCAN, rel);
++		else
++			restrict_directed_scan_paths(rel);
++	}
++
++	Assert(list_length(ordered) == levels_needed - 1);
++	foreach (lc, ordered)
++	{
++		DeviceRule *rule = lfirst(lc);
++		RelOptInfo *outer = directed_input_rel(root, rule->outer);
++		RelOptInfo *inner = directed_input_rel(root, rule->inner);
++		SpecialJoinInfo sjinfo;
++		List	   *restrictlist;
++		ListCell   *rc;
++
++		Assert(outer && inner);
++		if (IS_DUMMY_REL(outer) || IS_DUMMY_REL(inner))
++			ereport(ERROR,
++					(errcode(ERRCODE_FEATURE_NOT_SUPPORTED),
++					 errmsg("exact device-map join order cannot match a removed join input")));
++		init_dummy_sjinfo(&sjinfo, outer->relids, inner->relids);
++		final_rel = build_join_rel(root, rule->relids, outer, inner, &sjinfo, NIL, &restrictlist);
++		foreach (rc, restrictlist)
++		{
++			RestrictInfo *clause = lfirst(rc);
++
++			if (IsA(clause->clause, Const))
++			{
++				Const	   *value = (Const *)clause->clause;
++
++				if (value->constisnull || !DatumGetBool(value->constvalue))
++					ereport(ERROR,
++							(errcode(ERRCODE_FEATURE_NOT_SUPPORTED),
++							 errmsg("exact device-map join order cannot match a proven empty join")));
++			}
++		}
++		add_directed_paths(root, final_rel, outer, inner, &sjinfo, restrictlist, rule);
++		if (!device_map_hard_prune)
++		{
++			final_rel->pathlist = filter_directed_join_paths(final_rel->pathlist, rule);
++			final_rel->partial_pathlist = filter_directed_join_paths(final_rel->partial_pathlist, rule);
++		}
++		if (!bms_equal(rule->relids, root->all_baserels))
++			generate_useful_gather_paths(root, final_rel, false);
++		if (device_map_hard_prune)
++			pgstrom_device_hard_prune(root, PGSTROM_DEVICE_JOIN, final_rel);
++		if (final_rel->pathlist == NIL)
++			ereport(ERROR,
++					(errcode(ERRCODE_FEATURE_NOT_SUPPORTED),
++					 errmsg("query plan cannot satisfy pg_strom.device_map assignment: %s", rule->request),
++					 errdetail("No matching directed path was generated.")));
++		set_cheapest(final_rel);
++	}
++	return final_rel;
++}
++#endif
++
++PgstromDevice
++pgstrom_requested_device(PlannerInfo *root, PgstromDeviceOperator kind,
++						 Bitmapset *relids, Bitmapset *outer, Bitmapset *inner)
++{
++	ListCell   *lc;
++	int			scanrelid = 0;
++
++	if (root->query_level != 1 || pgstrom_device_map_rules == NIL)
++		return PGSTROM_DEVICE_ANY;
++	if (kind == PGSTROM_DEVICE_SCAN &&
++		bms_get_singleton_member(relids, &scanrelid) &&
++		root->append_rel_array)
++	{
++		AppendRelInfo *info;
++
++		while ((info = root->append_rel_array[scanrelid]) != NULL &&
++			   is_partition_parent(planner_rt_fetch(info->parent_relid, root)))
++			scanrelid = info->parent_relid;
++	}
++	foreach (lc, pgstrom_device_map_rules)
++	{
++		DeviceRule *rule = lfirst(lc);
++
++		if (scanrelid > 0
++			? rule->kind == kind && bms_is_member(scanrelid, rule->relids)
++			: matches_rule(rule, kind, relids, outer, inner))
++			return rule->device;
++	}
++	return PGSTROM_DEVICE_ANY;
++}
++
++static bool
++device_gpu_join_allowed(Relids relids, Relids outer, Relids inner, bool preserve_subtrees)
++{
++	ListCell   *lc;
++
++	foreach (lc, pgstrom_device_map_rules)
++	{
++		DeviceRule *rule = lfirst(lc);
++
++		if (rule->kind != PGSTROM_DEVICE_JOIN)
++			continue;
++		if (bms_equal(rule->relids, relids))
++		{
++			if (rule->device == PGSTROM_DEVICE_CPU ||
++				rule->join_plan_type == T_MergeJoin ||
++				!matches_rule(rule, PGSTROM_DEVICE_JOIN, relids, outer, inner))
++				return false;
++		}
++		else if (preserve_subtrees &&
++				 bms_overlap(rule->relids, relids) &&
++				 !bms_is_subset(relids, rule->relids) &&
++				 !bms_is_subset(rule->relids, outer) &&
++				 !bms_is_subset(rule->relids, inner))
++		{
++			/* A required subtree must stay entirely in one input. */
++			return false;
++		}
++	}
++	return true;
++}
++
++bool
++pgstrom_gpu_join_allowed(PlannerInfo *root, Bitmapset *relids,
++						 Bitmapset *outer, Bitmapset *inner)
++{
++	bool		preserve_subtrees = (root->join_info_list == NIL);
++	Relids		logical_relids;
++	Relids		logical_outer;
++	Relids		logical_inner;
++	bool		allowed;
++
++	if (root->query_level != 1 || pgstrom_device_map_rules == NIL)
++		return true;
++	if (!device_map_hard_prune || (!root->append_rel_array && preserve_subtrees))
++		return device_gpu_join_allowed(relids, outer, inner, preserve_subtrees);
++
++	/* A partitionwise GPU child must honor the parent CPU placement rule. */
++	logical_relids = device_logical_relids(root, relids);
++	logical_outer = device_logical_relids(root, outer);
++	logical_inner = device_logical_relids(root, inner);
++	allowed = device_gpu_join_allowed(logical_relids, logical_outer, logical_inner,
++									  preserve_subtrees);
++	bms_free(logical_relids);
++	bms_free(logical_outer);
++	bms_free(logical_inner);
++	return allowed;
++}
++
++bool
++pgstrom_requested_ordered_gpu_join(PlannerInfo *root, Bitmapset *relids,
++								  Bitmapset *outer, Bitmapset *inner)
++{
++	ListCell   *lc;
++
++	if (root->query_level != 1)
++		return false;
++	foreach (lc, pgstrom_device_map_rules)
++	{
++		DeviceRule *rule = lfirst(lc);
++
++		if (rule->outer && rule->device == PGSTROM_DEVICE_GPU &&
++			matches_rule(rule, PGSTROM_DEVICE_JOIN, relids, outer, inner))
++			return true;
++	}
++	return false;
++}
++
++/*
++ * A small, explicitly assigned build relation still needs a shared scan when
++ * its GPU join uses workers. Each backend must read a different set of blocks.
++ */
++int
++pgstrom_requested_gpu_build_workers(PlannerInfo *root, Relids relids)
++{
++	ListCell   *lc;
++
++	if ((!device_map_exact_join_order && !device_map_hard_prune) || root->query_level != 1 ||
++		device_map_workers <= 0 || max_parallel_workers_per_gather <= 0)
++		return 0;
++	foreach (lc, pgstrom_device_map_rules)
++	{
++		DeviceRule *rule = lfirst(lc);
++
++		if (rule->kind == PGSTROM_DEVICE_JOIN && rule->device == PGSTROM_DEVICE_GPU &&
++			rule->outer && bms_equal(rule->inner, relids))
++			return Min(device_map_workers, max_parallel_workers_per_gather);
++	}
++	return 0;
++}
++
++void
++pgstrom_prefer_gpu_path(PgstromDevice device, Path *path, int workers)
++{
++	if (device == PGSTROM_DEVICE_GPU)
++	{
++		Cost	preference_cost = 0;
++
++		/*
++		 * An individual input can be serial in a parallel plan. Rank the
++		 * complete pre-aggregation paths by their Gather worker count.
++		 */
++		if (device_map_workers > 0 && workers >= 0 &&
++			device_map_workers != workers)
++			preference_cost = 1.0e-6;
++		/* Preserve the original PG-Strom costs in its plan information. */
++		path->startup_cost = preference_cost;
++		path->total_cost = preference_cost;
++	}
++}
++
++bool
++pgstrom_device_map_audit_explain_only(void)
++{
++	return device_map_explain_in_progress;
++}
++
++static const DeviceRule *
++device_audit_rule(PlannerInfo *root, PgstromDeviceOperator kind, Relids relids)
++{
++	ListCell   *lc;
++	int			scanrelid = 0;
++
++	if (!device_map_audit || root->query_level != 1)
++		return NULL;
++	if (kind == PGSTROM_DEVICE_SCAN &&
++		bms_get_singleton_member(relids, &scanrelid) && root->append_rel_array)
++	{
++		AppendRelInfo *info;
++
++		while ((info = root->append_rel_array[scanrelid]) != NULL &&
++			   is_partition_parent(planner_rt_fetch(info->parent_relid, root)))
++			scanrelid = info->parent_relid;
++	}
++	foreach (lc, pgstrom_device_map_rules)
++	{
++		DeviceRule *rule = lfirst(lc);
++
++		if (rule->kind == kind &&
++			(scanrelid > 0 ? bms_is_member(scanrelid, rule->relids)
++						   : bms_equal(relids, rule->relids)))
++			return rule;
++	}
++	return NULL;
++}
++
++static void
++device_audit_relids(StringInfo buf, PlannerInfo *root, const char *id_key,
++					const char *alias_key, Relids relids)
++{
++	int			relid = -1;
++	const char *separator = "";
++
++	appendStringInfo(buf, ",\"%s\":[", id_key);
++	while ((relid = bms_next_member(relids, relid)) >= 0)
++	{
++		appendStringInfo(buf, "%s%d", separator, relid);
++		separator = ",";
++	}
++	appendStringInfoChar(buf, ']');
++	if (!alias_key)
++		return;
++	appendStringInfo(buf, ",\"%s\":[", alias_key);
++	relid = -1;
++	separator = "";
++	while ((relid = bms_next_member(relids, relid)) >= 0)
++	{
++		RangeTblEntry *rte = (relid > 0 && relid < root->simple_rel_array_size
++							 ? root->simple_rte_array[relid] : NULL);
++
++		appendStringInfoString(buf, separator);
++		if (rte && rte->eref && rte->eref->aliasname)
++			escape_json(buf, rte->eref->aliasname);
++		else
++			appendStringInfoString(buf, "null");
++		separator = ",";
++	}
++	appendStringInfoChar(buf, ']');
++}
++
++static const char *
++device_audit_algorithm(NodeTag tag)
++{
++	switch (tag)
++	{
++		case T_HashJoin:
++			return "hash";
++		case T_MergeJoin:
++			return "merge";
++		case T_NestLoop:
++			return "nestloop";
++		default:
++			return NULL;
++	}
++}
++
++static const char *
++device_audit_pathtype(NodeTag tag)
++{
++	switch (tag)
++	{
++		case T_SeqScan:			return "SeqScan";
++		case T_IndexScan:		return "IndexScan";
++		case T_IndexOnlyScan:	return "IndexOnlyScan";
++		case T_BitmapHeapScan:	return "BitmapHeapScan";
++		case T_TidScan:			return "TidScan";
++		case T_CustomScan:		return "CustomScan";
++		case T_HashJoin:		return "HashJoin";
++		case T_MergeJoin:		return "MergeJoin";
++		case T_NestLoop:		return "NestLoop";
++		case T_Gather:			return "Gather";
++		case T_GatherMerge:		return "GatherMerge";
++		case T_Agg:				return "Agg";
++		case T_Group:			return "Group";
++		case T_Result:			return "Result";
++		case T_Append:			return "Append";
++		case T_MergeAppend:		return "MergeAppend";
++		case T_Material:		return "Material";
++		case T_Sort:			return "Sort";
++		case T_IncrementalSort: return "IncrementalSort";
++		case T_Unique:			return "Unique";
++		case T_Memoize:			return "Memoize";
++		default:				return "Other";
++	}
++}
++
++static void
++device_audit_string(StringInfo buf, const char *value)
++{
++	if (value)
++		escape_json(buf, value);
++	else
++		appendStringInfoString(buf, "null");
++}
++
++static void
++device_audit_cost(StringInfo buf, const char *key, Cost cost)
++{
++	appendStringInfo(buf, ",\"%s\":", key);
++	if (isfinite(cost))
++		appendStringInfo(buf, "%.17g", cost);
++	else
++		appendStringInfoString(buf, "null");
++}
++
++static const Path *
++device_audit_operator_path(const Path *path, PgstromDeviceOperator kind)
++{
++	const Path *subpath;
++
++	if (!path)
++		return NULL;
++	switch (nodeTag(path))
++	{
++		case T_GatherPath:
++			subpath = ((const GatherPath *)path)->subpath;
++			break;
++		case T_GatherMergePath:
++			subpath = ((const GatherMergePath *)path)->subpath;
++			break;
++		case T_ProjectionPath:
++			subpath = ((const ProjectionPath *)path)->subpath;
++			break;
++		case T_MaterialPath:
++			subpath = ((const MaterialPath *)path)->subpath;
++			break;
++		case T_MemoizePath:
++			subpath = ((const MemoizePath *)path)->subpath;
++			break;
++		case T_SortPath:
++			subpath = ((const SortPath *)path)->subpath;
++			break;
++		case T_IncrementalSortPath:
++			subpath = ((const IncrementalSortPath *)path)->spath.subpath;
++			break;
++		case T_AggPath:
++		case T_GroupPath:
++		case T_UpperUniquePath:
++			if (kind != PGSTROM_DEVICE_PREAGG)
++				return path;
++			if (IsA(path, AggPath))
++				subpath = ((const AggPath *)path)->subpath;
++			else if (IsA(path, GroupPath))
++				subpath = ((const GroupPath *)path)->subpath;
++			else
++				subpath = ((const UpperUniquePath *)path)->subpath;
++			subpath = device_audit_operator_path(subpath, kind);
++			return subpath && pgstrom_is_gpupreagg_path(subpath) ? subpath : path;
++		case T_CustomPath:
++			if (!pgstrom_is_dummy_path(path))
++				return path;
++			subpath = linitial(((const CustomPath *)path)->custom_paths);
++			break;
++		default:
++			return path;
++	}
++	return device_audit_operator_path(subpath, kind);
++}
++
++/* Record the interface required from each immediate CPU join input. */
++static void
++device_audit_join_input(StringInfo buf, PlannerInfo *root, const char *key,
++						const Path *path)
++{
++	const Path *subject = device_audit_operator_path(path, PGSTROM_DEVICE_JOIN);
++	bool		is_gpu = (subject && (pgstrom_is_gpuscan_path(subject) ||
++									  pgstrom_is_gpujoin_path(subject) ||
++									  pgstrom_is_gpupreagg_path(subject)));
++
++	appendStringInfo(buf, ",\"%s\":{\"pathtype\":", key);
++	escape_json(buf, device_audit_pathtype(path->pathtype));
++	appendStringInfoString(buf, ",\"operator_pathtype\":");
++	escape_json(buf, device_audit_pathtype(subject->pathtype));
++	appendStringInfo(buf, ",\"device\":\"%s\",\"parallel_workers\":%d,"
++					 "\"parallel_aware\":%s,\"parallel_safe\":%s,\"pathkeys_len\":%d",
++					 is_gpu ? "gpu" : "cpu", path->parallel_workers,
++					 path->parallel_aware ? "true" : "false", path->parallel_safe ? "true" : "false",
++					 list_length(path->pathkeys));
++	device_audit_relids(buf, root, "relids", "aliases", path->parent->relids);
++	device_audit_relids(buf, root, "param_relids", "param_aliases", PATH_REQ_OUTER(path));
++	appendStringInfoChar(buf, '}');
++}
++
++static void
++device_audit_path(StringInfo buf, PlannerInfo *root, PgstromDeviceOperator kind,
++				  const Path *path, bool is_partial, Relids outer, Relids inner,
++				  const char *penalized)
++{
++	const Path *subject = device_audit_operator_path(path, kind);
++	const pgstromPlanInfo *info = NULL;
++	const JoinPath *cpu_join = NULL;
++	const char *algorithm = NULL;
++	const char *provider = NULL;
++	Relids		derived_outer = NULL;
++	bool		is_gpu = false;
++
++	if (!path || !subject)
++	{
++		appendStringInfoString(buf, "null");
++		return;
++	}
++	if (IsA(subject, CustomPath))
++	{
++		const CustomPath *custom = (const CustomPath *)subject;
++
++		provider = custom->methods->CustomName;
++		switch (kind)
++		{
++			case PGSTROM_DEVICE_SCAN:
++				is_gpu = pgstrom_is_gpuscan_path(subject);
++				break;
++			case PGSTROM_DEVICE_JOIN:
++				is_gpu = pgstrom_is_gpujoin_path(subject);
++				break;
++			case PGSTROM_DEVICE_PREAGG:
++				is_gpu = pgstrom_is_gpupreagg_path(subject);
++				break;
++		}
++		if (is_gpu)
++			info = linitial(custom->custom_private);
++		if (info && kind == PGSTROM_DEVICE_JOIN)
++		{
++			if (info->num_inner_rels > 0 &&
++				info->num_inner_rels <= list_length(custom->custom_paths))
++			{
++				const pgstromPlanInnerInfo *last = &info->inners[info->num_inner_rels - 1];
++				const Path *build = list_nth(custom->custom_paths, info->num_inner_rels - 1);
++
++				algorithm = (last->hash_outer_keys != NIL ? "hash" :
++							 OidIsValid(last->gist_index_oid) ? "gist" : "nestloop");
++				if (!inner)
++					inner = build->parent->relids;
++				if (!outer)
++					outer = derived_outer = bms_difference(subject->parent->relids, inner);
++			}
++		}
++	}
++	else if (IsA(subject, HashPath) || IsA(subject, MergePath) || IsA(subject, NestPath))
++	{
++		cpu_join = (const JoinPath *)subject;
++		algorithm = device_audit_algorithm(subject->pathtype);
++		outer = cpu_join->outerjoinpath->parent->relids;
++		inner = cpu_join->innerjoinpath->parent->relids;
++	}
++	if (!penalized && info && path == subject &&
++		kind != PGSTROM_DEVICE_PREAGG && info->gpusort_keys_expr == NIL)
++	{
++		Cost		startup = info->startup_cost + info->inner_cost;
++		Cost		total = startup + info->run_cost + info->final_cost;
++
++		penalized = (path->startup_cost != startup || path->total_cost != total
++					 ? "true" : "false");
++	}
++	if (!penalized)
++		penalized = (is_gpu ? "null" : "false");
++
++	appendStringInfoString(buf, "{\"pathtype\":");
++	escape_json(buf, device_audit_pathtype(path->pathtype));
++	appendStringInfo(buf, ",\"pathtype_id\":%d,\"operator_pathtype\":",
++					 (int)path->pathtype);
++	escape_json(buf, device_audit_pathtype(subject->pathtype));
++	appendStringInfoString(buf, ",\"provider\":");
++	device_audit_string(buf, provider);
++	appendStringInfoString(buf, ",\"algorithm\":");
++	device_audit_string(buf, algorithm);
++	device_audit_relids(buf, root, "outer_relids", "outer_aliases", outer);
++	device_audit_relids(buf, root, "inner_relids", "inner_aliases", inner);
++	device_audit_relids(buf, root, "param_relids", "param_aliases", PATH_REQ_OUTER(path));
++	appendStringInfo(buf, ",\"is_gpu\":%s,\"parallel_workers\":%d,"
++					 "\"is_partial\":%s,\"parallel_aware\":%s,\"parallel_safe\":%s,"
++					 "\"pathkeys_len\":%d,\"penalized_flag\":%s",
++					 is_gpu ? "true" : "false", Max(path->parallel_workers, subject->parallel_workers),
++					 is_partial ? "true" : "false",
++					 path->parallel_aware ? "true" : "false", path->parallel_safe ? "true" : "false",
++					 list_length(path->pathkeys), penalized);
++	device_audit_cost(buf, "startup_cost", path->startup_cost);
++	device_audit_cost(buf, "total_cost", path->total_cost);
++	if (cpu_join)
++	{
++		device_audit_join_input(buf, root, "outer_input", cpu_join->outerjoinpath);
++		device_audit_join_input(buf, root, "inner_input", cpu_join->innerjoinpath);
++	}
++	appendStringInfoChar(buf, '}');
++	bms_free(derived_outer);
++}
++
++static void
++device_audit_begin(StringInfo buf, PlannerInfo *root, const DeviceRule *rule,
++				   const char *event, Relids relids)
++{
++	const char *kind = (rule->kind == PGSTROM_DEVICE_SCAN ? "scan" :
++						rule->kind == PGSTROM_DEVICE_JOIN ? "join" : "preagg");
++
++	initStringInfo(buf);
++	appendStringInfo(buf, "{\"event\":\"%s\",\"kind\":\"%s\"", event, kind);
++	device_audit_relids(buf, root, "relids", "aliases", relids);
++	appendStringInfoString(buf, ",\"target\":{\"request\":");
++	escape_json(buf, rule->request);
++	appendStringInfo(buf, ",\"device\":\"%s\",\"workers\":%d,\"algorithm\":",
++					 rule->device == PGSTROM_DEVICE_GPU ? "gpu" :
++					 rule->device == PGSTROM_DEVICE_CPU ? "cpu" : "any",
++					 device_map_workers);
++	device_audit_string(buf, device_audit_algorithm(rule->join_plan_type));
++	device_audit_relids(buf, root, "relids", "aliases", rule->relids);
++	device_audit_relids(buf, root, "outer_relids", "outer_aliases", rule->outer);
++	device_audit_relids(buf, root, "inner_relids", "inner_aliases", rule->inner);
++	appendStringInfoChar(buf, '}');
++}
++
++static void
++device_audit_emit(StringInfo buf)
++{
++	appendStringInfoChar(buf, '}');
++	ereport(NOTICE, (errmsg_internal("GGQO_DEVICE_AUDIT %s", buf->data)));
++	pfree(buf->data);
++}
++
++void
++pgstrom_device_audit_gate(PlannerInfo *root, PgstromDeviceOperator kind,
++						  Relids relids, const char *reason)
++{
++	const DeviceRule *rule;
++	StringInfoData buf;
++
++	if (!relids && kind == PGSTROM_DEVICE_PREAGG)
++		relids = root->all_baserels;
++	rule = device_audit_rule(root, kind, relids);
++	if (!rule)
++		return;
++	device_audit_begin(&buf, root, rule, "gate", relids);
++	appendStringInfoString(&buf, ",\"reason\":");
++	escape_json(&buf, reason);
++	device_audit_emit(&buf);
++}
++
++void
++pgstrom_device_audit_candidate(PlannerInfo *root, PgstromDeviceOperator kind,
++							   const Path *path, Relids outer, Relids inner,
++							   Cost original_startup, Cost original_total)
++{
++	Relids		relids;
++	const DeviceRule *rule;
++	StringInfoData buf;
++	bool		changed_cost;
++
++	if (!device_map_audit)
++		return;
++	relids = path->parent->relids;
++	if (!relids && kind == PGSTROM_DEVICE_PREAGG)
++		relids = root->all_baserels;
++	rule = device_audit_rule(root, kind, relids);
++	if (!rule)
++		return;
++	changed_cost = (path->startup_cost != original_startup ||
++					path->total_cost != original_total);
++	device_audit_begin(&buf, root, rule, "candidate", relids);
++	appendStringInfoString(&buf, ",\"path\":");
++	device_audit_path(&buf, root, kind, path, path->parallel_aware, outer, inner,
++					  changed_cost ? "true" : "false");
++	device_audit_cost(&buf, "original_startup_cost", original_startup);
++	device_audit_cost(&buf, "original_total_cost", original_total);
++	device_audit_emit(&buf);
++}
++
++static void
++device_audit_pathlist(StringInfo buf, PlannerInfo *root, PgstromDeviceOperator kind,
++					  const char *key, List *paths, bool is_partial)
++{
++	ListCell   *lc;
++
++	appendStringInfo(buf, ",\"%s\":[", key);
++	foreach (lc, paths)
++	{
++		if (lc != list_head(paths))
++			appendStringInfoChar(buf, ',');
++		device_audit_path(buf, root, kind, lfirst(lc), is_partial, NULL, NULL, NULL);
++	}
++	appendStringInfoChar(buf, ']');
++}
++
++void
++pgstrom_device_audit_paths(PlannerInfo *root, PgstromDeviceOperator kind,
++						   RelOptInfo *rel)
++{
++	Relids		relids = rel->relids;
++	const DeviceRule *rule;
++	StringInfoData buf;
++	Path	   *total = NULL;
++	Path	   *startup = NULL;
++	ListCell   *lc;
++	bool		has_core_total;
++	bool		has_core_startup;
++
++	if (!relids && kind == PGSTROM_DEVICE_PREAGG)
++		relids = root->all_baserels;
++	rule = device_audit_rule(root, kind, relids);
++	if (!rule)
++		return;
++	/* At hook exit core may still add paths and assign cheapest paths. */
++	foreach (lc, rel->pathlist)
++	{
++		Path	   *path = lfirst(lc);
++
++		if (!total || (total->param_info && !path->param_info) ||
++			((!!total->param_info == !!path->param_info) &&
++			 compare_path_costs(path, total, TOTAL_COST) < 0))
++			total = path;
++		if (!path->param_info && (!startup || compare_path_costs(path, startup, STARTUP_COST) < 0))
++			startup = path;
++	}
++	has_core_total = list_member_ptr(rel->pathlist, rel->cheapest_total_path);
++	has_core_startup = list_member_ptr(rel->pathlist, rel->cheapest_startup_path);
++	if (has_core_total)
++		total = rel->cheapest_total_path;
++	if (has_core_startup)
++		startup = rel->cheapest_startup_path;
++	device_audit_begin(&buf, root, rule, "paths", relids);
++	device_audit_pathlist(&buf, root, kind, "pathlist", rel->pathlist, false);
++	device_audit_pathlist(&buf, root, kind, "partial_pathlist", rel->partial_pathlist, true);
++	appendStringInfoString(&buf, ",\"cheapest_total\":");
++	device_audit_path(&buf, root, kind, total, false, NULL, NULL, NULL);
++	appendStringInfoString(&buf, ",\"cheapest_startup\":");
++	device_audit_path(&buf, root, kind, startup, false, NULL, NULL, NULL);
++	appendStringInfo(&buf, ",\"cheapest_total_source\":\"%s\",\"cheapest_startup_source\":\"%s\"",
++					 has_core_total ? "core" : "snapshot",
++					 has_core_startup ? "core" : "snapshot");
++	device_audit_emit(&buf);
++}
++
++static Bitmapset *
++device_logical_relids(PlannerInfo *root, Relids relids)
++{
++	Bitmapset  *logical = NULL;
++	int			i = -1;
++
++	while ((i = bms_next_member(relids, i)) >= 0)
++	{
++		RangeTblEntry *rte;
++		int			relid = i;
++
++		if (relid <= 0 || relid >= root->simple_rel_array_size)
++			continue;
++		rte = root->simple_rte_array[relid];
++		if (!rte || rte->rtekind == RTE_JOIN)
++			continue;
++		if (root->append_rel_array)
++		{
++			AppendRelInfo *info;
++
++			while ((info = root->append_rel_array[relid]) != NULL &&
++				   is_partition_parent(planner_rt_fetch(info->parent_relid, root)))
++				relid = info->parent_relid;
++		}
++		logical = bms_add_member(logical, relid);
++	}
++	return logical;
++}
++
++static bool
++device_logical_relids_match(PlannerInfo *root, Relids actual, Relids expected)
++{
++	Bitmapset  *logical;
++	bool		match;
++
++	if (bms_equal(actual, expected))
++		return true;
++	logical = device_logical_relids(root, actual);
++	match = bms_equal(logical, expected);
++	bms_free(logical);
++	return match;
++}
++
++static NodeTag
++device_gpu_join_type(const pgstromPlanInnerInfo *inner)
++{
++	if (inner->hash_outer_keys != NIL)
++		return T_HashJoin;
++	if (OidIsValid(inner->gist_index_oid))
++		return T_Invalid;
++	return T_NestLoop;
++}
++
++static bool
++device_rule_matches_path(PlannerInfo *root, const DeviceRule *rule, const Path *path)
++{
++	const Path *op = device_audit_operator_path(path, rule->kind);
++	PgstromDevice device;
++	NodeTag		algorithm = T_Invalid;
++	Relids		outer = NULL;
++	Relids		inner = NULL;
++	Relids		derived_outer = NULL;
++	List	   *subpaths = NIL;
++	bool		match;
++
++	if (!op)
++		return false;
++	if (IsA(op, AppendPath))
++		subpaths = ((const AppendPath *)op)->subpaths;
++	else if (IsA(op, MergeAppendPath))
++		subpaths = ((const MergeAppendPath *)op)->subpaths;
++	if (subpaths)
++	{
++		ListCell   *lc;
++
++		check_stack_depth();
++		foreach (lc, subpaths)
++		{
++			if (!device_rule_matches_path(root, rule, lfirst(lc)))
++				return false;
++		}
++		return true;
++	}
++
++	switch (rule->kind)
++	{
++		case PGSTROM_DEVICE_SCAN:
++			if (pgstrom_is_gpuscan_path(op))
++				device = PGSTROM_DEVICE_GPU;
++			else if (op->pathtype == T_SeqScan || op->pathtype == T_IndexScan ||
++					 op->pathtype == T_IndexOnlyScan || op->pathtype == T_BitmapHeapScan ||
++					 op->pathtype == T_TidScan || op->pathtype == T_TidRangeScan ||
++					 op->pathtype == T_SampleScan || op->pathtype == T_ForeignScan)
++				device = PGSTROM_DEVICE_CPU;
++			else
++				return false;
++			break;
++
++		case PGSTROM_DEVICE_JOIN:
++			if (pgstrom_is_gpujoin_path(op))
++			{
++				const CustomPath *custom = (const CustomPath *)op;
++				const pgstromPlanInfo *info = linitial(custom->custom_private);
++				const Path *build;
++
++				if (!info || info->num_inner_rels <= 0 ||
++					info->num_inner_rels > list_length(custom->custom_paths))
++					return false;
++				build = list_nth(custom->custom_paths, info->num_inner_rels - 1);
++				algorithm = device_gpu_join_type(&info->inners[info->num_inner_rels - 1]);
++				inner = build->parent->relids;
++				outer = derived_outer = bms_difference(op->parent->relids, inner);
++				device = PGSTROM_DEVICE_GPU;
++			}
++			else if (IsA(op, HashPath) || IsA(op, MergePath) || IsA(op, NestPath))
++			{
++				const JoinPath *join = (const JoinPath *)op;
++
++				algorithm = op->pathtype;
++				outer = join->outerjoinpath->parent->relids;
++				inner = join->innerjoinpath->parent->relids;
++				device = PGSTROM_DEVICE_CPU;
++			}
++			else
++				return false;
++			break;
++
++		case PGSTROM_DEVICE_PREAGG:
++			if (pgstrom_is_gpupreagg_path(op))
++				device = PGSTROM_DEVICE_GPU;
++			else if (op->pathtype == T_Agg || op->pathtype == T_Group || op->pathtype == T_Unique)
++				device = PGSTROM_DEVICE_CPU;
++			else
++				return false;
++			break;
++
++		default:
++			return false;
++	}
++	match = (rule->device == PGSTROM_DEVICE_ANY || rule->device == device) &&
++		(rule->join_plan_type == T_Invalid || rule->join_plan_type == algorithm) &&
++		(!rule->outer ||
++		 (device_logical_relids_match(root, outer, rule->outer) &&
++		  device_logical_relids_match(root, inner, rule->inner)));
++	bms_free(derived_outer);
++	return match;
++}
++
++static List *
++device_matching_paths(PlannerInfo *root, const DeviceRule *rule, List *paths)
++{
++	List	   *matched = NIL;
++	ListCell   *lc;
++
++	foreach (lc, paths)
++	{
++		if (device_rule_matches_path(root, rule, lfirst(lc)))
++			matched = lappend(matched, lfirst(lc));
++	}
++	return matched;
++}
++
++static void
++device_replace_pathlists(RelOptInfo *rel, List *paths, List *partial_paths)
++{
++	list_free(rel->pathlist);
++	list_free(rel->partial_pathlist);
++	rel->pathlist = paths;
++	rel->partial_pathlist = partial_paths;
++	if (rel->cheapest_total_path)
++		set_cheapest(rel);
++}
++
++void
++pgstrom_device_hard_prune(PlannerInfo *root, PgstromDeviceOperator kind, RelOptInfo *rel)
++{
++	Relids		relids = rel->relids;
++	ListCell   *lc;
++
++	if (!device_map_hard_prune || root->query_level != 1 ||
++		pgstrom_device_map_rules == NIL || IS_DUMMY_REL(rel))
++		return;
++	if (!relids && kind == PGSTROM_DEVICE_PREAGG)
++		relids = root->all_baserels;
++	foreach (lc, pgstrom_device_map_rules)
++	{
++		const DeviceRule *rule = lfirst(lc);
++		List	   *paths;
++		List	   *partial_paths;
++
++		if (rule->kind != kind || !device_logical_relids_match(root, relids, rule->relids))
++			continue;
++		paths = device_matching_paths(root, rule, rel->pathlist);
++		partial_paths = device_matching_paths(root, rule, rel->partial_pathlist);
++		if (paths == NIL && partial_paths != NIL && kind != PGSTROM_DEVICE_PREAGG)
++		{
++			Path	   *partial = linitial(partial_paths);
++			GatherPath *gather = create_gather_path(root, rel, partial, partial->pathtarget,
++												  NULL, NULL);
++
++			paths = list_make1(&gather->path);
++		}
++		if (paths == NIL)
++		{
++			/*
++			 * A bare Gather can return partial aggregation states instead
++			 * of final rows, so it only substitutes scans or joins above.
++			 */
++			list_free(partial_paths);
++			ereport(NOTICE,
++					(errmsg_internal("HARD_PRUNE_EMPTY_FALLBACK target=%s",
++									 rule->request)));
++			return;
++		}
++		device_replace_pathlists(rel, paths, partial_paths);
++		return;
++	}
++}
++
++int
++pgstrom_device_requested_workers(PlannerInfo *root)
++{
++	if (!device_map_hard_prune || root->query_level != 1 ||
++		pgstrom_device_map_rules == NIL)
++		return -1;
++	return device_map_workers;
++}
++
++static int
++device_gather_workers(const Path *path)
++{
++	const Path *outer = NULL;
++	const Path *inner = NULL;
++	List	   *subpaths = NIL;
++	ListCell   *lc;
++	int			workers = 0;
++	int			child_workers;
++
++	if (!path)
++		return 0;
++	check_stack_depth();
++	switch (nodeTag(path))
++	{
++		case T_GatherPath:
++			workers = ((const GatherPath *)path)->num_workers;
++			outer = ((const GatherPath *)path)->subpath;
++			break;
++		case T_GatherMergePath:
++			workers = ((const GatherMergePath *)path)->num_workers;
++			outer = ((const GatherMergePath *)path)->subpath;
++			break;
++		case T_AppendPath:
++			subpaths = ((const AppendPath *)path)->subpaths;
++			break;
++		case T_MergeAppendPath:
++			subpaths = ((const MergeAppendPath *)path)->subpaths;
++			break;
++		case T_CustomPath:
++			subpaths = ((const CustomPath *)path)->custom_paths;
++			break;
++		case T_NestPath:
++		case T_HashPath:
++		case T_MergePath:
++			outer = ((const JoinPath *)path)->outerjoinpath;
++			inner = ((const JoinPath *)path)->innerjoinpath;
++			break;
++		case T_AggPath:
++			outer = ((const AggPath *)path)->subpath;
++			break;
++		case T_GroupPath:
++			outer = ((const GroupPath *)path)->subpath;
++			break;
++		case T_GroupingSetsPath:
++			outer = ((const GroupingSetsPath *)path)->subpath;
++			break;
++		case T_UpperUniquePath:
++			outer = ((const UpperUniquePath *)path)->subpath;
++			break;
++		case T_ProjectionPath:
++			outer = ((const ProjectionPath *)path)->subpath;
++			break;
++		case T_ProjectSetPath:
++			outer = ((const ProjectSetPath *)path)->subpath;
++			break;
++		case T_MaterialPath:
++			outer = ((const MaterialPath *)path)->subpath;
++			break;
++		case T_MemoizePath:
++			outer = ((const MemoizePath *)path)->subpath;
++			break;
++		case T_SortPath:
++			outer = ((const SortPath *)path)->subpath;
++			break;
++		case T_IncrementalSortPath:
++			outer = ((const IncrementalSortPath *)path)->spath.subpath;
++			break;
++		case T_SubqueryScanPath:
++			outer = ((const SubqueryScanPath *)path)->subpath;
++			break;
++		case T_UniquePath:
++			outer = ((const UniquePath *)path)->subpath;
++			break;
++		case T_WindowAggPath:
++			outer = ((const WindowAggPath *)path)->subpath;
++			break;
++		case T_LimitPath:
++			outer = ((const LimitPath *)path)->subpath;
++			break;
++		case T_SetOpPath:
++#if PG_VERSION_NUM < 180000
++			outer = ((const SetOpPath *)path)->subpath;
++#else
++			outer = ((const SetOpPath *)path)->leftpath;
++			inner = ((const SetOpPath *)path)->rightpath;
++#endif
++			break;
++		default:
++			break;
++	}
++	child_workers = device_gather_workers(outer);
++	workers = Max(workers, child_workers);
++	child_workers = device_gather_workers(inner);
++	workers = Max(workers, child_workers);
++	foreach (lc, subpaths)
++	{
++		child_workers = device_gather_workers(lfirst(lc));
++		workers = Max(workers, child_workers);
++	}
++	return workers;
++}
++
++void
++pgstrom_device_prune_workers(PlannerInfo *root, RelOptInfo *rel)
++{
++	int			target = pgstrom_device_requested_workers(root);
++	List	   *matching = NIL;
++	ListCell   *lc;
++
++	if (target < 0 || rel->pathlist == NIL)
++		return;
++	foreach (lc, rel->pathlist)
++	{
++		Path	   *path = lfirst(lc);
++
++		if (device_gather_workers(path) == target)
++			matching = lappend(matching, path);
++	}
++	if (matching != NIL)
++	{
++		list_free(rel->pathlist);
++		rel->pathlist = matching;
++		if (rel->cheapest_total_path)
++			set_cheapest(rel);
++	}
++	else
++		ereport(NOTICE,
++				(errmsg_internal("HARD_PRUNE_EMPTY_FALLBACK target=workers:%d", target)));
++}
++
++static void
++record_device(List *rules, PgstromDeviceOperator kind, PgstromDevice device,
++			  Bitmapset *relids, Bitmapset *outer, Bitmapset *inner, NodeTag plan_type)
++{
++	ListCell   *lc;
++
++	foreach (lc, rules)
++	{
++		DeviceRule *rule = lfirst(lc);
++
++		if (matches_rule(rule, kind, relids, outer, inner) &&
++			(rule->join_plan_type == T_Invalid || rule->join_plan_type == plan_type))
++			rule->seen |= device;
++	}
++}
++
++static void
++record_scan_device(List *rules, PgstromDevice device, Index scanrelid,
++				   const Index *parents)
++{
++	Bitmapset  *relids = bms_make_singleton(partition_root(parents, scanrelid));
++
++	record_device(rules, PGSTROM_DEVICE_SCAN, device, relids, NULL, NULL, T_Invalid);
++	bms_free(relids);
++}
++
++static Bitmapset *
++record_plan_devices(Plan *plan, List *rules, const Index *parents)
++{
++	Bitmapset  *left;
++	Bitmapset  *right;
++	Bitmapset  *relids;
++	List	   *children = NIL;
++	ListCell   *lc;
++
++	if (!plan)
++		return NULL;
++
++	left = record_plan_devices(outerPlan(plan), rules, parents);
++	right = record_plan_devices(innerPlan(plan), rules, parents);
++	relids = bms_union(left, right);
++
++	switch (nodeTag(plan))
++	{
++		case T_SeqScan:
++		case T_SampleScan:
++		case T_IndexScan:
++		case T_IndexOnlyScan:
++		case T_BitmapHeapScan:
++		case T_TidScan:
++		case T_TidRangeScan:
++		case T_ForeignScan:
++			if (((Scan *)plan)->scanrelid > 0)
++			{
++				Index		scanrelid = ((Scan *)plan)->scanrelid;
++
++				relids = bms_add_member(relids, device_map_hard_prune
++										? partition_root(parents, scanrelid) : scanrelid);
++				record_scan_device(rules, PGSTROM_DEVICE_CPU,
++								   ((Scan *)plan)->scanrelid, parents);
++			}
++			break;
++
++		case T_NestLoop:
++		case T_MergeJoin:
++		case T_HashJoin:
++			record_device(rules, PGSTROM_DEVICE_JOIN, PGSTROM_DEVICE_CPU,
++						  relids, left, right, nodeTag(plan));
++			break;
++
++		case T_Agg:
++		case T_Group:
++		case T_Unique:
++			record_device(rules, PGSTROM_DEVICE_PREAGG, PGSTROM_DEVICE_CPU,
++						  relids, NULL, NULL, T_Invalid);
++			break;
++
++		case T_Append:
++			children = ((Append *)plan)->appendplans;
++			break;
++
++		case T_MergeAppend:
++			children = ((MergeAppend *)plan)->mergeplans;
++			break;
++
++		case T_SubqueryScan:
++			relids = bms_add_members(relids,
++									 record_plan_devices(((SubqueryScan *)plan)->subplan, rules, parents));
++			break;
++
++		case T_CustomScan:
++		{
++			CustomScan *cscan = (CustomScan *)plan;
++			bool preagg = pgstrom_is_gpupreagg_plan(plan);
++
++			if (pgstrom_is_gpuscan_plan(plan) || pgstrom_is_gpujoin_plan(plan) || preagg)
++			{
++				pgstromPlanInfo *info = deform_pgstrom_plan_info(cscan);
++				Bitmapset  *prefix = NULL;
++				int depth = 0;
++
++				if (info->cpu_outer)
++					prefix = record_plan_devices(llast(cscan->custom_plans), rules, parents);
++				else if (cscan->scan.scanrelid > 0)
++				{
++					prefix = bms_make_singleton(device_map_hard_prune
++												? partition_root(parents, cscan->scan.scanrelid)
++												: cscan->scan.scanrelid);
++					record_scan_device(rules, PGSTROM_DEVICE_GPU,
++									   cscan->scan.scanrelid, parents);
++				}
++				foreach (lc, cscan->custom_plans)
++				{
++					Bitmapset *inner;
++					Bitmapset *combined;
++
++					if (info->cpu_outer && depth == info->num_inner_rels)
++						break;
++					inner = record_plan_devices(lfirst(lc), rules, parents);
++					combined = bms_union(prefix, inner);
++					if (depth < info->num_inner_rels)
++					{
++						record_device(rules, PGSTROM_DEVICE_JOIN, PGSTROM_DEVICE_GPU,
++									  combined, prefix, inner,
++									  device_gpu_join_type(&info->inners[depth]));
++						depth++;
++					}
++					prefix = combined;
++				}
++				if (preagg)
++					record_device(rules, PGSTROM_DEVICE_PREAGG, PGSTROM_DEVICE_GPU,
++								  prefix, NULL, NULL, T_Invalid);
++				relids = bms_add_members(relids, prefix);
++			}
++			else
++				children = cscan->custom_plans;
++			break;
++		}
++
++		default:
++			break;
++	}
++	foreach (lc, children)
++		relids = bms_add_members(relids, record_plan_devices(lfirst(lc), rules, parents));
++	return relids;
++}
++
++void
++pgstrom_check_device_plan(PlannedStmt *stmt)
++{
++	Index	   *parents;
++	List	   *rules;
++	ListCell   *lc;
++
++	if (!device_map || !*device_map)
++		return;
++	parents = planned_partition_parents(stmt);
++	rules = pgstrom_parse_device_map(stmt->rtable, parents);
++
++	record_plan_devices(stmt->planTree, rules, parents);
++	foreach (lc, stmt->subplans)
++		record_plan_devices(lfirst(lc), rules, parents);
++
++	foreach (lc, rules)
++	{
++		DeviceRule *rule = lfirst(lc);
++		unsigned int actual = rule->seen;
++
++		/* A GPU pre-aggregate may still need PostgreSQL's CPU finalization. */
++		if (rule->kind == PGSTROM_DEVICE_PREAGG &&
++			(actual & PGSTROM_DEVICE_GPU))
++			actual = PGSTROM_DEVICE_GPU;
++		if (rule->device == PGSTROM_DEVICE_ANY ? actual == 0 : actual != rule->device)
++			ereport(ERROR,
++					(errcode(ERRCODE_FEATURE_NOT_SUPPORTED),
++					 errmsg("query plan cannot satisfy pg_strom.device_map assignment: %s", rule->request),
++					 errdetail("The selected plan uses %s for the requested operator.",
++							   actual == 0 ? "no matching node" :
++							   actual == PGSTROM_DEVICE_CPU ? "CPU" :
++							   actual == PGSTROM_DEVICE_GPU ? "GPU" : "CPU and GPU")));
++	}
++	if (parents)
++		pfree(parents);
++}
+diff --git a/src/executor.c b/src/executor.c
+index fbc3519..d6317fe 100644
+--- a/src/executor.c
++++ b/src/executor.c
+@@ -29,6 +29,10 @@ struct XpuConnection
+ 	dlist_head		ready_cmds_list;	/* ready, but not fetched yet  */
+ 	dlist_head		active_cmds_list;	/* currently in-use */
+ 	kern_errorbuf	errorbuf;
++	/* Completed probes decoded by the backend from normal replies. */
++	uint64_t		pinned_outer_tasks;
++	uint64_t		pinned_partition_probes;
++	uint64_t		pinned_staging_h2d_bytes;
+ };
+ 
+ /* see xact.c */
+@@ -37,6 +41,21 @@ extern TransactionId   *ParallelCurrentXids;
+ 
+ /* static variables */
+ static dlist_head		xpu_connections_list;
++static uint32			query_buffer_serial;
++
++/*
++ * The GPU service may retain a closed session until its workers exit.
++ * Use a fresh buffer ID for every execution of a custom scan.
++ */
++static uint64
++pgstrom_next_query_buffer_id(void)
++{
++	if (query_buffer_serial == PG_UINT32_MAX)
++		ereport(ERROR,
++				(errcode(ERRCODE_PROGRAM_LIMIT_EXCEEDED),
++				 errmsg("PG-Strom query buffer ID space exhausted in this backend")));
++	return ((uint64)MyProcPid << 32) | ++query_buffer_serial;
++}
+ 
+ /*
+  * Worker thread to receive response messages
+@@ -829,6 +848,110 @@ tryExecCpuFallbackChunks(pgstromTaskState *pts)
+ 	return (nchunks - pts->curr_chunk);
+ }
+ 
++/*
++ * Pack visible, filtered tuples produced by the CPU outer child into a row KDS.
++ */
++static XpuCommand *
++pgstromCpuOuterNextChunk(pgstromTaskState *pts,
++						struct iovec *xcmd_iov, int *xcmd_iovcnt)
++{
++	TupleDesc	tupdesc = ExecGetResultType(pts->cpu_outer_ps);
++	StringInfo	cmd = &pts->xcmd_buf;
++	const Size	kds_offset = offsetof(XpuCommand, u.task.data);
++	Size		capacity = PGSTROM_CHUNK_SIZE;
++	Size		head_length;
++	XpuCommand *xcmd;
++	kern_data_store *kds;
++
++	resetStringInfo(cmd);
++	enlargeStringInfo(cmd, kds_offset + capacity);
++	xcmd = (XpuCommand *)cmd->data;
++	memset(xcmd, 0, kds_offset);
++	xcmd->magic = XpuCommandMagicNumber;
++	xcmd->tag = XpuCommandTag__XpuTaskExec;
++	xcmd->gpumask = pts->optimal_gpus;
++	xcmd->u.task.scan_relidx = 0;
++	xcmd->u.task.kds_src_offset = kds_offset;
++	kds = (kern_data_store *)(cmd->data + kds_offset);
++	setup_kern_data_store(kds, tupdesc, capacity, KDS_FORMAT_ROW);
++
++	for (;;)
++	{
++		MinimalTuple mtup;
++		Size		item_size;
++		kern_tupitem *item;
++
++		CHECK_FOR_INTERRUPTS();
++		if (!pts->cpu_outer_pending)
++		{
++			TupleTableSlot *slot = ExecProcNode(pts->cpu_outer_ps);
++			MemoryContext oldcxt;
++			Datum		values[MaxTupleAttributeNumber];
++
++			if (TupIsNull(slot))
++			{
++				pts->curr_scan_rel = pts->num_scan_rels;
++				break;
++			}
++			slot_getallattrs(slot);
++			oldcxt = MemoryContextSwitchTo(pts->cpu_outer_tuple_cxt);
++			for (int i=0; i < tupdesc->natts; i++)
++			{
++				Form_pg_attribute attr = TupleDescAttr(tupdesc, i);
++
++				values[i] = slot->tts_values[i];
++				if (!slot->tts_isnull[i] && attr->attlen == -1)
++					values[i] = PointerGetDatum(PG_DETOAST_DATUM(values[i]));
++			}
++			pts->cpu_outer_pending = heap_form_minimal_tuple(tupdesc,
++													 values, slot->tts_isnull, 0);
++			MemoryContextSwitchTo(oldcxt);
++		}
++		mtup = pts->cpu_outer_pending;
++		item_size = MAXALIGN((Size)mtup->t_len + ROWID_SIZE);
++		if (!__KDS_CHECK_OVERFLOW(kds, kds->nitems + 1, kds->usage + item_size))
++		{
++			if (kds->nitems > 0)
++				break;
++			/* An individual tuple can exceed a normal chunk. */
++			capacity = KDS_HEAD_LENGTH(kds) + sizeof(uint64_t) + item_size;
++			if (capacity >= MaxAllocSize - kds_offset)
++				ereport(ERROR,
++						(errcode(ERRCODE_PROGRAM_LIMIT_EXCEEDED),
++						 errmsg("CPU outer tuple is too large for a PG-Strom task")));
++			enlargeStringInfo(cmd, kds_offset + capacity);
++			xcmd = (XpuCommand *)cmd->data;
++			kds = (kern_data_store *)(cmd->data + kds_offset);
++			kds->length = capacity;
++		}
++		kds->usage += item_size;
++		item = (kern_tupitem *)((char *)kds + capacity - kds->usage);
++		memcpy(item, mtup, mtup->t_len);
++		item->t_len += ROWID_SIZE;
++		KERN_TUPITEM_SET_ROWID(item, kds->nitems);
++		/* Clear packet padding before sending it to the GPU service. */
++		memset((char *)item + item->t_len, 0, item_size - item->t_len);
++		KDS_GET_ROWINDEX(kds)[kds->nitems++] = kds->usage;
++		pts->cpu_outer_pending = NULL;
++		MemoryContextReset(pts->cpu_outer_tuple_cxt);
++	}
++	if (kds->nitems == 0)
++		return NULL;
++
++	/* Row indexes are relative to the tail, so omit the unused gap. */
++	head_length = KDS_HEAD_LENGTH(kds) + sizeof(uint64_t) * kds->nitems;
++	kds->length = head_length + kds->usage;
++	xcmd->length = kds_offset + kds->length;
++	xcmd_iov[0].iov_base = xcmd;
++	xcmd_iov[0].iov_len = kds_offset + head_length;
++	xcmd_iov[1].iov_base = (char *)kds + capacity - kds->usage;
++	xcmd_iov[1].iov_len = kds->usage;
++	*xcmd_iovcnt = 2;
++	pg_atomic_fetch_add_u64(&pts->ps_state->cpu_outer_rows, kds->nitems);
++	pg_atomic_fetch_add_u64(&pts->ps_state->cpu_outer_bytes, kds->length);
++	return xcmd;
++}
++
+ /*
+  * pgstromScanNextChunk
+  */
+@@ -838,6 +961,9 @@ pgstromScanNextChunk(pgstromTaskState *pts,
+ {
+ 	XpuCommand *xcmd = NULL;
+ 
++	if (pts->cpu_outer_ps)
++		return pgstromCpuOuterNextChunk(pts, xcmd_iov, xcmd_iovcnt);
++
+ 	while (pts->curr_scan_rel < pts->num_scan_rels)
+ 	{
+ 		pgstromTaskScanState *ptss = &pts->scan_rels[pts->curr_scan_rel];
+@@ -924,6 +1050,39 @@ pgstromTaskStateEndScan(pgstromTaskState *pts)
+ 	return (newval == 1);
+ }
+ 
++/*
++ * Normal replies optionally place a host-only Pinned statistic between
++ * the existing statistics and the first result chunk.
++ */
++static void
++updatePinnedProbeStats(pgstromTaskState *pts, const XpuCommand *xcmd)
++{
++	const PinnedProbeStats *stats;
++	size_t		stats_end;
++	size_t		payload_start;
++
++	if (pts->num_inner_rels != 1 ||
++		xcmd->u.results.num_rels != 1 ||
++		xcmd->u.results.scan_relidx < 0 ||
++		xcmd->u.results.final_plan_task)
++		return;
++	stats_end = MAXALIGN(offsetof(XpuCommand, u.results.stats[1]));
++	payload_start = (xcmd->u.results.chunks_nitems > 0
++					 ? xcmd->u.results.chunks_offset
++					 : xcmd->length);
++	if (payload_start != stats_end + sizeof(PinnedProbeStats) ||
++		payload_start > xcmd->length)
++		return;
++	stats = (const PinnedProbeStats *)((const char *)xcmd + stats_end);
++	if (stats->magic != PINNED_PROBE_STATS_MAGIC ||
++		stats->completed_probes != 2 ||
++		stats->staging_h2d_bytes == 0)
++		return;
++	pts->conn->pinned_outer_tasks++;
++	pts->conn->pinned_partition_probes += stats->completed_probes;
++	pts->conn->pinned_staging_h2d_bytes += stats->staging_h2d_bytes;
++}
++
+ /*
+  * __updateStatsXpuCommand
+  */
+@@ -935,6 +1094,7 @@ __updateStatsXpuCommand(pgstromTaskState *pts, const XpuCommand *xcmd)
+ 
+ 	if (xcmd->tag != XpuCommandTag__Success)
+ 		return;
++	updatePinnedProbeStats(pts, xcmd);
+ 	num_inner_rels = Min(pts->num_inner_rels,
+ 						 xcmd->u.results.num_rels);
+ 	if (xcmd->u.results.scan_relidx >= 0 &&
+@@ -1086,6 +1246,17 @@ __waitAndFetchNextXpuCommand(pgstromTaskState *pts, bool try_final_callback)
+ 	return xcmd;
+ }
+ 
++static bool
++single_gpu_pinned_multipass_active(const pgstromTaskState *pts)
++{
++	kern_buffer_partitions *partitions;
++
++	if (numGpuDevAttrs != 1 || !pts->h_kmrels)
++		return false;
++	partitions = KERN_MULTIRELS_PARTITION_DESC(pts->h_kmrels, -1);
++	return partitions && partitions->hash_divisor == 2;
++}
++
+ static XpuCommand *
+ __fetchNextXpuCommand(pgstromTaskState *pts)
+ {
+@@ -1096,6 +1267,9 @@ __fetchNextXpuCommand(pgstromTaskState *pts)
+ 	int				ev;
+ 	int				max_async_tasks = pgstrom_max_async_tasks();
+ 
++	/* Reusing a device buffer requires one in-flight command per query. */
++	if (single_gpu_pinned_multipass_active(pts))
++		max_async_tasks = 1;
+ 	while (pts->curr_scan_rel < pts->num_scan_rels)
+ 	{
+ 		CHECK_FOR_INTERRUPTS();
+@@ -1414,7 +1588,8 @@ pgstromCreateTaskState(CustomScan *cscan,
+ 	pgstromPlanInfo *pp_info = deform_pgstrom_plan_info(cscan);
+ 	pgstromTaskState *pts;
+ 
+-	Assert(pp_info->num_inner_rels == list_length(cscan->custom_plans));
++	Assert(pp_info->num_inner_rels + (pp_info->cpu_outer ? 1 : 0) ==
++		   list_length(cscan->custom_plans));
+ 	pts = palloc0(offsetof(pgstromTaskState, inners[pp_info->num_inner_rels]));
+ 	NodeSetTag(pts, T_CustomScanState);
+ 	pts->css.flags = cscan->flags;
+@@ -1450,8 +1625,11 @@ pgstromExecInitTaskState(CustomScanState *node, EState *estate, int eflags)
+ 	Assert(base_rel != NULL &&
+ 		   outerPlanState(node) == NULL &&
+ 		   innerPlanState(node) == NULL &&
+-		   pp_info->num_inner_rels == list_length(cscan->custom_plans) &&
+-		   pts->num_inner_rels == list_length(cscan->custom_plans));
++		   pp_info->num_inner_rels == pts->num_inner_rels &&
++		   pts->num_inner_rels + (pp_info->cpu_outer ? 1 : 0) ==
++		   list_length(cscan->custom_plans));
++	if (pp_info->cpu_outer && pts->num_scan_rels != 1)
++		elog(ERROR, "PG-Strom outer tuple input requires one scan relation");
+ 	/*
+ 	 * setup outer relations scan
+ 	 */
+@@ -1478,6 +1656,12 @@ pgstromExecInitTaskState(CustomScanState *node, EState *estate, int eflags)
+ 		ptss->brin_quals = pp_scan->brin_quals;
+ 		ptss->heap_vm_buffer = InvalidBuffer;
+ 
++		/* The CPU child owns visibility, filters and the table scan itself. */
++		if (pp_info->cpu_outer)
++		{
++			dindex++;
++			continue;
++		}
+ 		if (pgstromGpuCacheExecInit(ptss))
+ 		{
+ 			pts->xpu_task_flags |= DEVTASK__USED_GPUCACHE;
+@@ -1548,6 +1732,8 @@ pgstromExecInitTaskState(CustomScanState *node, EState *estate, int eflags)
+ 		Plan	   *plan = lfirst(lc);
+ 		ListCell   *cell;
+ 
++		if (dindex == pts->num_inner_rels)
++			break;		/* CPU outer child, initialized separately below */
+ 		istate->ps = ExecInitNode(plan, estate, eflags);
+ 		istate->econtext = CreateExprContext(estate);
+ 		istate->depth = dindex + 1;
+@@ -1617,6 +1803,38 @@ pgstromExecInitTaskState(CustomScanState *node, EState *estate, int eflags)
+ 		dindex++;
+ 	}
+ 	Assert(dindex == pts->num_inner_rels);
++	if (pp_info->cpu_outer)
++	{
++		Plan	   *outer_plan = llast(cscan->custom_plans);
++		TupleDesc	base_desc = RelationGetDescr(base_rel);
++		TupleDesc	child_desc;
++
++		if ((!IsA(outer_plan, SeqScan) && !pgstrom_is_gpuscan_plan(outer_plan)) ||
++			((Scan *)outer_plan)->scanrelid != cscan->scan.scanrelid)
++			elog(ERROR, "PG-Strom outer tuple input requires a scan of the outer relation");
++		if (outer_plan->parallel_aware != cscan->scan.plan.parallel_aware ||
++			(IsParallelWorker() && !outer_plan->parallel_aware))
++			elog(ERROR, "PG-Strom outer tuple input requires matching parallel scan and join");
++		pts->cpu_outer_ps = ExecInitNode(outer_plan, estate, eflags);
++		child_desc = ExecGetResultType(pts->cpu_outer_ps);
++		if (child_desc->natts != base_desc->natts)
++			elog(ERROR, "PG-Strom CPU outer input must return the physical table columns");
++		for (int i=0; i < base_desc->natts; i++)
++		{
++			Form_pg_attribute base_attr = TupleDescAttr(base_desc, i);
++			Form_pg_attribute child_attr = TupleDescAttr(child_desc, i);
++
++			if (base_attr->attisdropped || child_attr->attisdropped ||
++				base_attr->atttypid != child_attr->atttypid ||
++				base_attr->atttypmod != child_attr->atttypmod ||
++				base_attr->attcollation != child_attr->attcollation)
++				elog(ERROR, "PG-Strom CPU outer input column %d does not match the table", i+1);
++		}
++		pts->css.custom_ps = lappend(pts->css.custom_ps, pts->cpu_outer_ps);
++		pts->cpu_outer_tuple_cxt = AllocSetContextCreate(estate->es_query_cxt,
++															"PG-Strom CPU outer tuple",
++															ALLOCSET_DEFAULT_SIZES);
++	}
+ }
+ 
+ /*
+@@ -1819,6 +2037,10 @@ pgstromExecTaskState(CustomScanState *node)
+ 	ProjectionInfo *proj_info = node->ss.ps.ps_ProjInfo;
+ 	TupleTableSlot *slot;
+ 
++	if (pts->cpu_outer_ps && estate->es_epq_active)
++		ereport(ERROR,
++				(errcode(ERRCODE_FEATURE_NOT_SUPPORTED),
++				 errmsg("PG-Strom CPU outer input does not support EvalPlanQual")));
+ 	if (!pts->conn)
+ 	{
+ 		if (!__pgstromExecTaskOpenConnection(pts))
+@@ -1963,6 +2185,8 @@ pgstromExecEndTaskState(CustomScanState *node)
+ 	}
+ 	foreach (lc, pts->css.custom_ps)
+ 		ExecEndNode((PlanState *) lfirst(lc));
++	if (pts->cpu_outer_tuple_cxt)
++		MemoryContextDelete(pts->cpu_outer_tuple_cxt);
+ 	/* for performance investigation */
+ 	pgstrom_print_perf_counter();
+ }
+@@ -1979,13 +2203,18 @@ pgstromExecResetTaskState(CustomScanState *node)
+ 	TableScanDesc scan = node->ss.ss_currentScanDesc;
+ 	ListCell   *lc;
+ 
++	if (single_gpu_pinned_multipass_active(pts))
++		ereport(ERROR,
++				(errcode(ERRCODE_FEATURE_NOT_SUPPORTED),
++				 errmsg("executor rescan is unsupported for single-GPU pinned multipass")));
++
+ 	/* reset connections */
+ 	if (pts->conn)
+ 	{
+-		xpuClientCloseSession(pts->conn);
+-		pts->conn = NULL;
+ 		if (pts->curr_resp)
+ 			xpuClientPutResponse(pts->curr_resp);
++		xpuClientCloseSession(pts->conn);
++		pts->conn = NULL;
+ 		pts->curr_resp = NULL;
+ 		pts->curr_kds = NULL;
+ 		pts->curr_chunk = 0;
+@@ -2011,6 +2240,9 @@ pgstromExecResetTaskState(CustomScanState *node)
+ 	}
+ 	if (ps_state)
+ 	{
++		/* Shared scans receive their new ID before parallel workers launch. */
++		if (ps_state->ss_handle == DSM_HANDLE_INVALID)
++			ps_state->query_plan_id = pgstrom_next_query_buffer_id();
+ 		pg_atomic_write_u32(&ps_state->parallel_task_control, 0);
+ 
+ 		for (int k=0; k < pts->num_scan_rels; k++)
+@@ -2030,8 +2262,8 @@ pgstromExecResetTaskState(CustomScanState *node)
+ 			pgstromSharedInnerState *psis = pts->inners[k].dsm;
+ 
+ 			pg_atomic_write_u64(&psis->inner_nitems, 0);
+-			pg_atomic_write_u64(&psis->inner_nitems, 0);
+-			pg_atomic_write_u64(&psis->inner_nitems, 0);
++			pg_atomic_write_u64(&psis->inner_usage, 0);
++			pg_atomic_write_u64(&psis->inner_total, 0);
+ 		}
+ 		ps_state->preload_phase = 0;
+ 		ps_state->preload_nr_scanning = 0;
+@@ -2044,6 +2276,13 @@ pgstromExecResetTaskState(CustomScanState *node)
+ 		pts->h_kmrels = NULL;
+ 	}
+ 	/* reset child plans */
++	if (pts->cpu_outer_ps)
++	{
++		pts->cpu_outer_pending = NULL;
++		MemoryContextReset(pts->cpu_outer_tuple_cxt);
++		if (node->ss.ps.chgParam)
++			UpdateChangedParamSet(pts->cpu_outer_ps, node->ss.ps.chgParam);
++	}
+ 	foreach (lc, pts->css.custom_ps)
+ 		ExecReScan((PlanState *) lfirst(lc));
+ }
+@@ -2065,7 +2304,9 @@ pgstromSharedStateEstimateDSM(CustomScanState *node,
+ 	{
+ 		pgstromTaskScanState *ptss = &pts->scan_rels[k];
+ 
+-		if (ptss->arrow_state)
++		if (pts->cpu_outer_ps)
++			len += MAXALIGN(sizeof(pgstromSharedScanState));
++		else if (ptss->arrow_state)
+ 			len += pgstromArrowFdwEstimateDSM(ptss->arrow_state);
+ 		else
+ 		{
+@@ -2138,7 +2379,9 @@ pgstromSharedStateInitDSM(CustomScanState *node,
+ 		pgstromSharedScanState *psss = (pgstromSharedScanState *)dsm_addr;
+ 
+ 		ptss->dsm = psss;
+-		if (ptss->arrow_state)
++		if (pts->cpu_outer_ps)
++			dsm_addr += MAXALIGN(sizeof(pgstromSharedScanState));
++		else if (ptss->arrow_state)
+ 			dsm_addr += pgstromArrowFdwInitDSM(ptss->arrow_state, psss);
+ 		else
+ 		{
+@@ -2178,8 +2421,9 @@ pgstromSharedStateInitDSM(CustomScanState *node,
+ 		}
+ 		pts->css.ss.ss_currentScanDesc = scan;
+ 	}
+-	ps_state->query_plan_id = ((uint64_t)MyProcPid) << 32 |
+-		(uint64_t)pts->css.ss.ps.plan->plan_node_id;
++	ps_state->query_plan_id = pgstrom_next_query_buffer_id();
++	pg_atomic_init_u64(&ps_state->cpu_outer_rows, 0);
++	pg_atomic_init_u64(&ps_state->cpu_outer_bytes, 0);
+ 	pthreadCondInitShared(&ps_state->preload_cond);
+ 	pthreadMutexInitShared(&ps_state->preload_mutex);
+ 	if (pts->num_inner_rels > 0)
+@@ -2187,6 +2431,20 @@ pgstromSharedStateInitDSM(CustomScanState *node,
+ 	pts->ps_state = ps_state;
+ }
+ 
++/*
++ * Publish a fresh buffer ID before starting the next parallel scan.
++ */
++void
++pgstromSharedStateReInitDSM(CustomScanState *node,
++						   ParallelContext *pcxt,
++						   void *coordinate)
++{
++	pgstromSharedState *ps_state = coordinate;
++
++	Assert(ps_state == ((pgstromTaskState *)node)->ps_state);
++	ps_state->query_plan_id = pgstrom_next_query_buffer_id();
++}
++
+ /*
+  * pgstromSharedStateAttachDSM
+  */
+@@ -2206,7 +2464,9 @@ pgstromSharedStateAttachDSM(CustomScanState *node,
+ 		pgstromTaskScanState *ptss = &pts->scan_rels[k];
+ 
+ 		ptss->dsm = (pgstromSharedScanState *)dsm_addr;
+-		if (ptss->arrow_state)
++		if (pts->cpu_outer_ps)
++			dsm_addr += MAXALIGN(sizeof(pgstromSharedScanState));
++		else if (ptss->arrow_state)
+ 			dsm_addr += pgstromArrowFdwAttachDSM(ptss->arrow_state, ptss->dsm);
+ 		else
+ 		{
+@@ -2439,6 +2699,15 @@ pgstromExplainGpuDirect(pgstromTaskState *pts,
+ 		appendStringInfo(&buf, "%sntuples=%lu",
+ 						 (buf.len > base ? ", " : "; "),
+ 						 source_ntuples_raw);
++		if (es->verbose && !pgstrom_regression_test_mode)
++		{
++			ExplainOpenGroup("GPU Scan Counters", "GPU Scan Counters", true, es);
++			ExplainPropertyInteger("Shared Buffer Blocks", NULL, npages_buffer_read / PAGES_PER_BLOCK, es);
++			ExplainPropertyInteger("VFS Read Blocks", NULL, npages_vfs_read / PAGES_PER_BLOCK, es);
++			ExplainPropertyInteger("GPU Direct Read Blocks", NULL, npages_direct_read / PAGES_PER_BLOCK, es);
++			ExplainPropertyInteger("Source Rows", NULL, source_ntuples_raw, es);
++			ExplainCloseGroup("GPU Scan Counters", "GPU Scan Counters", true, es);
++		}
+ 	}
+ 	if (!pgstrom_regression_test_mode)
+ 		ExplainPropertyText("Scan-Engine", buf.data, es);
+@@ -2673,6 +2942,21 @@ pgstromExplainTaskState(CustomScanState *node,
+ 		appendStringInfoString(&buf, str);
+ 	}
+ 	ExplainPropertyText("GPU Projection", buf.data, es);
++	if (pp_info->cpu_outer)
++	{
++		ExplainPropertyBool("CPU Outer Input", true, es);
++		if (pgstrom_is_gpuscan_plan(llast(cscan->custom_plans)))
++			ExplainPropertyText("Outer Tuple Source", "GpuScan after host filtering", es);
++		if (es->analyze)
++		{
++			pgstromSharedState *state = pts->ps_state;
++			uint64_t	rows = state ? pg_atomic_read_u64(&state->cpu_outer_rows) : 0;
++			uint64_t	bytes = state ? pg_atomic_read_u64(&state->cpu_outer_bytes) : 0;
++
++			ExplainPropertyInteger("CPU Outer Rows", NULL, rows, es);
++			ExplainPropertyInteger("CPU Outer Serialized Bytes", "bytes", bytes, es);
++		}
++	}
+ 
+ 	/* Pinned Inner Buffer */
+ 	if ((pts->xpu_task_flags & (DEVTASK__PINNED_HASH_RESULTS |
+@@ -2681,26 +2965,31 @@ pgstromExplainTaskState(CustomScanState *node,
+ 		(pts->xpu_task_flags & DEVTASK__MERGE_FINAL_BUFFER) == 0)	/* not GPU-Sort */
+ 	{
+ 		resetStringInfo(&buf);
+-		if (!es->analyze)
++		if (!es->analyze || !ps_state)
+ 		{
+-			appendStringInfoString(&buf, "enabled");
++			appendStringInfo(&buf, "enabled");
+ 		}
+ 		else
+ 		{
+ 			uint64_t	final_nitems = pg_atomic_read_u64(&ps_state->final_nitems);
+ 			uint64_t	final_usage  = pg_atomic_read_u64(&ps_state->final_usage);
+ 			uint64_t	final_total  = pg_atomic_read_u64(&ps_state->final_total);
++			uint32_t	num_partitions = pg_atomic_read_u32(&ps_state->pinned_buffer_divisor);
+ 
+ 			appendStringInfo(&buf, "nitems: %lu, usage: %s, total: %s",
+ 							 final_nitems,
+ 							 format_bytesz(final_usage),
+ 							 format_bytesz(final_total));
+-			if (ps_state)
++			if (num_partitions > 0)
++				appendStringInfo(&buf, ", num-partitions: %d", num_partitions);
++			if (es->verbose && !pgstrom_regression_test_mode)
+ 			{
+-				uint32_t	num_partitions
+-					= pg_atomic_read_u32(&ps_state->pinned_buffer_divisor);
+-				if (num_partitions > 0)
+-					appendStringInfo(&buf, ", num-partitions: %d", num_partitions);
++				ExplainOpenGroup("GPU Pinned Counters", "GPU Pinned Counters", true, es);
++				ExplainPropertyInteger("Rows", NULL, final_nitems, es);
++				ExplainPropertyInteger("Used Bytes", "bytes", final_usage, es);
++				ExplainPropertyInteger("Allocated Bytes", "bytes", final_total, es);
++				ExplainPropertyInteger("Reported Partitions", NULL, num_partitions, es);
++				ExplainCloseGroup("GPU Pinned Counters", "GPU Pinned Counters", true, es);
+ 			}
+ 		}
+ 		ExplainPropertyText("GPU Pinned Buffer", buf.data, es);
+@@ -2972,7 +3261,7 @@ pgstromExplainTaskState(CustomScanState *node,
+ 	/*
+ 	 * Storage related info
+ 	 */
+-	if (simple_rel_scan)
++	if (simple_rel_scan && !pp_info->cpu_outer)
+ 	{
+ 		pgstromTaskScanState *ptss = &pts->scan_rels[0];
+ 
+@@ -3014,6 +3303,19 @@ pgstromExplainTaskState(CustomScanState *node,
+ 									es, dcontext);
+ 	/* entire GPU-Direct SQL statistics */
+ 	pgstromExplainGpuDirect(pts, es, dcontext);
++	if (es->analyze && es->verbose && !pgstrom_regression_test_mode &&
++		ps_state && pts->conn && pts->conn->pinned_outer_tasks > 0)
++	{
++		char plan_id[32];
++
++		snprintf(plan_id, sizeof(plan_id), "%lu", ps_state->query_plan_id);
++		ExplainOpenGroup("GPU Pinned Probe Counters", "GPU Pinned Probe Counters", true, es);
++		ExplainPropertyText("GPU Plan ID", plan_id, es);
++		ExplainPropertyInteger("Completed Outer Tasks", NULL, pts->conn->pinned_outer_tasks, es);
++		ExplainPropertyInteger("Completed Partition Probes", NULL, pts->conn->pinned_partition_probes, es);
++		ExplainPropertyInteger("Staging H2D Bytes", "bytes", pts->conn->pinned_staging_h2d_bytes, es);
++		ExplainCloseGroup("GPU Pinned Probe Counters", "GPU Pinned Probe Counters", true, es);
++	}
+ 
+ 	/*
+ 	 * GPU-Sorting
+diff --git a/src/gpu_cache.c b/src/gpu_cache.c
+index 9ab8d25..6f20acc 100644
+--- a/src/gpu_cache.c
++++ b/src/gpu_cache.c
+@@ -1794,6 +1794,22 @@ pgstromGpuCacheExplain(pgstromTaskScanState *ptss,
+ 				 format_bytesz(gc_desc->gpucache_sz),
+ 				 gc_desc->gpumask);
+ 		ExplainPropertyText(label, buf, es);
++
++		if (es->analyze && es->verbose && ptss->dsm && !pgstrom_regression_test_mode)
++		{
++			uint64_t source_rows = pg_atomic_read_u64(&ptss->dsm->source_ntuples_raw);
++
++			if (!prefix)
++				snprintf(label, sizeof(label), "GPU-Cache Counters");
++			else
++				snprintf(label, sizeof(label), "GPU-Cache Counters [%s]", prefix);
++			ExplainOpenGroup("GPU-Cache Counters", label, true, es);
++			ExplainPropertyInteger("Capacity Bytes", "bytes", gc_desc->gpucache_sz, es);
++			snprintf(buf, sizeof(buf), "%08lx", gc_desc->gpumask);
++			ExplainPropertyText("Device Mask", buf, es);
++			ExplainPropertyInteger("Source Rows", NULL, source_rows, es);
++			ExplainCloseGroup("GPU-Cache Counters", label, true, es);
++		}
+ 	}
+ }
+ 
+diff --git a/src/gpu_join.c b/src/gpu_join.c
+index b2be908..687831f 100644
+--- a/src/gpu_join.c
++++ b/src/gpu_join.c
+@@ -25,6 +25,7 @@ static bool					pgstrom_enable_gpugistindex = false;/* GUC */
+ static bool					pgstrom_enable_partitionwise_gpujoin = false;
+ static int					__pinned_inner_buffer_threshold_mb = 0; /* GUC */
+ static int					__pinned_inner_buffer_partition_size_mb = 0; /* GUC */
++static bool					enable_single_gpu_pinned_multipass = false;
+ static bool					pgstrom_debug_xpujoinpath = false;
+ 
+ /*
+@@ -248,9 +249,14 @@ tryPinnedInnerJoinBufferPath(pgstromPlanInfo *pp_info,
+ 	if (pgstrom_is_gpuscan_path(inner_path) ||
+ 		pgstrom_is_gpujoin_path(inner_path))
+ 	{
+-		CustomPath *cpath = (CustomPath *)pgstrom_copy_pathnode(inner_path);
+-		pgstromPlanInfo *pp_temp = linitial(cpath->custom_private);
++		const CustomPath *source = (const CustomPath *)inner_path;
++		pgstromPlanInfo *pp_temp = linitial(source->custom_private);
++		CustomPath *cpath;
+ 
++		/* These inputs require the normal executor to apply host quals or pack rows. */
++		if (pp_temp->host_quals != NIL || pp_temp->cpu_outer)
++			return NULL;
++		cpath = (CustomPath *)pgstrom_copy_pathnode(inner_path);
+ 		pp_temp = copy_pgstrom_plan_info(pp_temp);
+ 		pp_temp->projection_hashkeys = pp_inner->hash_inner_keys;
+ 		cpath->custom_private = list_make1(pp_temp);
+@@ -358,16 +364,16 @@ __buildGpuJoinPlanInfo(PlannerInfo *root,
+ 					   RelOptInfo *joinrel,
+ 					   JoinType join_type,
+ 					   List *restrict_clauses,
+-					   CustomPath *outer_path,
++					   Path *outer_path,
++					   pgstromPlanInfo *pp_prev,
+ 					   List *inner_paths_list)
+ {
+-	pgstromPlanInfo *pp_prev = linitial(outer_path->custom_private);
+ 	pgstromPlanInfo *pp_info;
+ 	pgstromPlanInnerInfo *pp_inner;
+ 	Path		   *inner_path = llast(inner_paths_list);
+ 	Path		   *temp_path;
+ 	RelOptInfo	   *inner_rel = inner_path->parent;
+-	RelOptInfo	   *outer_rel = outer_path->path.parent;
++	RelOptInfo	   *outer_rel = outer_path->parent;
+ 	Cardinality		outer_nrows;
+ 	Cardinality		inner_nrows;
+ 	Cost			startup_cost;
+@@ -389,7 +395,11 @@ __buildGpuJoinPlanInfo(PlannerInfo *root,
+ 
+ 	/* cross join is not welcome */
+ 	if (!restrict_clauses)
++	{
++		pgstrom_device_audit_gate(root, PGSTROM_DEVICE_JOIN, joinrel->relids,
++										  "join_no_restriction");
+ 		return NULL;
++	}
+ 
+ 	/* setup inner_target_list */
+ 	foreach (lc, inner_paths_list)
+@@ -428,6 +438,8 @@ __buildGpuJoinPlanInfo(PlannerInfo *root,
+ 									inner_target_list,
+ 									NULL))
+ 		{
++			pgstrom_device_audit_gate(root, PGSTROM_DEVICE_JOIN, joinrel->relids,
++											  "join_host_only_predicate");
+ 			return NULL;
+ 		}
+ 
+@@ -500,6 +512,14 @@ __buildGpuJoinPlanInfo(PlannerInfo *root,
+ 	{
+ 		elog(DEBUG2, "immutable join-clause is not supported: %s",
+ 			 nodeToString(restrict_clauses));
++		pgstrom_device_audit_gate(root, PGSTROM_DEVICE_JOIN, joinrel->relids,
++										  "join_constant_predicate");
++		return NULL;
++	}
++	if (pp_prev->cpu_outer && hash_outer_keys == NIL)
++	{
++		pgstrom_device_audit_gate(root, PGSTROM_DEVICE_JOIN, joinrel->relids,
++										  "join_tuple_outer_requires_hash_key");
+ 		return NULL;
+ 	}
+ 
+@@ -659,6 +679,257 @@ __buildGpuJoinPlanInfo(PlannerInfo *root,
+ 	return fixup_join_varnullingrels(joinrel, pp_info);
+ }
+ 
++/*
++ * Build an outer child that delivers rows through the host. GPU depth zero
++ * uses physical attnums, so its child must preserve the heap column layout.
++ */
++static Path *
++buildGpuJoinTupleOuterPath(PlannerInfo *root,
++						  RelOptInfo *join_rel,
++						  RelOptInfo *outer_rel,
++						  Path *inner_path,
++						  JoinType join_type,
++						  bool be_parallel,
++						  List *restrict_clauses,
++						  pgstromPlanInfo **p_info)
++{
++	RelOptInfo *inner_rel = inner_path->parent;
++	RangeTblEntry *rte;
++	RangeTblEntry *inner_rte;
++	Bitmapset  *outer_refs = NULL;
++	int			first_att;
++	Relation	relation;
++	TupleDesc	tupdesc;
++	List	   *tlist = NIL;
++	Path	   *path;
++	Path	   *filtered_scan = NULL;
++	pgstromPlanInfo *filtered_info = NULL;
++	pgstromPlanInfo *pp_info;
++	pgstromPlanScanInfo *pp_scan;
++	PgstromDevice outer_device;
++	ListCell   *lc;
++
++	if (join_type != JOIN_INNER ||
++		outer_rel->reloptkind != RELOPT_BASEREL ||
++		inner_rel->reloptkind != RELOPT_BASEREL ||
++		outer_rel->rtekind != RTE_RELATION ||
++		inner_rel->rtekind != RTE_RELATION)
++	{
++		pgstrom_device_audit_gate(root, PGSTROM_DEVICE_JOIN, join_rel->relids,
++										  "join_tuple_outer_requires_base_inner_join");
++		return NULL;
++	}
++	if (outer_rel->lateral_relids || inner_rel->lateral_relids || inner_path->param_info)
++	{
++		pgstrom_device_audit_gate(root, PGSTROM_DEVICE_JOIN, join_rel->relids,
++										  "join_tuple_outer_parameterized_input");
++		return NULL;
++	}
++	if (inner_path->parallel_aware != be_parallel ||
++		(be_parallel && !inner_path->parallel_safe))
++	{
++		pgstrom_device_audit_gate(root, PGSTROM_DEVICE_JOIN, join_rel->relids,
++										  "join_tuple_outer_parallel_input_incompatible");
++		return NULL;
++	}
++	if (root->parse->commandType != CMD_SELECT ||
++		root->parse->rowMarks || root->parse->hasWindowFuncs ||
++		root->parse->hasModifyingCTE ||
++		!pgstrom_requested_ordered_gpu_join(root, join_rel->relids,
++											outer_rel->relids, inner_rel->relids))
++	{
++		pgstrom_device_audit_gate(root, PGSTROM_DEVICE_JOIN, join_rel->relids,
++										  "join_tuple_outer_requires_directed_read_only_join");
++		return NULL;
++	}
++
++	outer_device = pgstrom_requested_device(root, PGSTROM_DEVICE_SCAN, outer_rel->relids,
++											NULL, NULL);
++	if (outer_device == PGSTROM_DEVICE_GPU)
++	{
++		List	   *paths = (be_parallel ? outer_rel->partial_pathlist : outer_rel->pathlist);
++
++		foreach (lc, paths)
++		{
++			Path	   *candidate = lfirst(lc);
++			pgstromPlanInfo *pinfo = try_fetch_xpuscan_planinfo(candidate);
++
++			if (pinfo && pinfo->host_quals && pinfo->gpusort_keys_expr == NIL &&
++				!candidate->param_info && candidate->parallel_aware == be_parallel &&
++				(!be_parallel || candidate->parallel_safe) &&
++				(!filtered_scan || compare_path_costs(candidate, filtered_scan, TOTAL_COST) < 0))
++			{
++				filtered_scan = candidate;
++				filtered_info = pinfo;
++			}
++		}
++		if (!filtered_scan)
++		{
++			pgstrom_device_audit_gate(root, PGSTROM_DEVICE_JOIN, join_rel->relids,
++									  be_parallel ? "join_tuple_outer_missing_partial_gpu_scan"
++									  : "join_tuple_outer_missing_serial_gpu_scan");
++			return NULL;
++		}
++	}
++	else if (outer_device != PGSTROM_DEVICE_CPU || be_parallel ||
++			 inner_path->parallel_workers > 0 ||
++			 !bms_equal(join_rel->relids, root->all_baserels))
++	{
++		pgstrom_device_audit_gate(root, PGSTROM_DEVICE_JOIN, join_rel->relids,
++										  "join_tuple_outer_requires_serial_top_level_cpu_scan");
++		return NULL;
++	}
++
++	rte = root->simple_rte_array[outer_rel->relid];
++	inner_rte = root->simple_rte_array[inner_rel->relid];
++	if (rte->inh || rte->tablesample || rte->relkind != RELKIND_RELATION ||
++		get_relation_am(rte->relid, true) != HEAP_TABLE_AM_OID ||
++		inner_rte->inh || inner_rte->tablesample ||
++		inner_rte->relkind != RELKIND_RELATION ||
++		get_relation_am(inner_rte->relid, true) != HEAP_TABLE_AM_OID)
++	{
++		pgstrom_device_audit_gate(root, PGSTROM_DEVICE_JOIN, join_rel->relids,
++										  "join_tuple_outer_requires_plain_heap");
++		return NULL;
++	}
++
++	pull_varattnos((Node *)outer_rel->reltarget->exprs, outer_rel->relid, &outer_refs);
++	if (filtered_scan)
++	{
++		foreach (lc, restrict_clauses)
++		{
++			RestrictInfo *clause = lfirst(lc);
++
++			pull_varattnos((Node *)clause->clause, outer_rel->relid, &outer_refs);
++		}
++	}
++	first_att = bms_next_member(outer_refs, -1);
++	if (first_att >= 0 && first_att <= -FirstLowInvalidHeapAttributeNumber)
++		return NULL;		/* system column or whole-row reference */
++
++	relation = table_open(rte->relid, NoLock);
++	tupdesc = RelationGetDescr(relation);
++	for (int i = 0; i < tupdesc->natts; i++)
++	{
++		Form_pg_attribute attr = TupleDescAttr(tupdesc, i);
++		Expr	   *expr;
++
++		if (attr->attisdropped)
++		{
++			table_close(relation, NoLock);
++			return NULL;
++		}
++		/* Do not project unused heap columns through the GPU scan. */
++		if (filtered_scan &&
++			!bms_is_member(i + 1 - FirstLowInvalidHeapAttributeNumber, outer_refs))
++			expr = (Expr *)makeNullConst(attr->atttypid, attr->atttypmod, attr->attcollation);
++		else
++			expr = (Expr *)makeVar(outer_rel->relid, i + 1, attr->atttypid,
++									attr->atttypmod, attr->attcollation, 0);
++		tlist = lappend(tlist, makeTargetEntry(expr, i + 1, NULL, false));
++	}
++	table_close(relation, NoLock);
++
++	if (filtered_scan)
++	{
++		CustomPath *child = (CustomPath *)pgstrom_copy_pathnode(filtered_scan);
++
++		child->custom_private = list_make1(copy_pgstrom_plan_info(filtered_info));
++		path = &child->path;
++	}
++	else
++		path = create_seqscan_path(root, outer_rel, NULL, 0);
++	path->pathtarget = create_pathtarget(root, tlist);
++
++	pp_info = palloc0(sizeof(pgstromPlanInfo));
++	pp_info->cpu_outer = true;
++	pp_info->xpu_task_flags = TASK_KIND__GPUSCAN;
++	pp_info->base_relid = outer_rel->relid;
++	pp_info->scan_npages = outer_rel->pages;
++	pp_info->scan_tuples = path->rows;
++	pp_info->scan_nrows = path->rows;
++	pp_info->parallel_nworkers = path->parallel_workers;
++	pp_info->parallel_divisor = (filtered_info ? filtered_info->parallel_divisor : 1.0);
++	pp_info->startup_cost = (filtered_info ? filtered_info->startup_cost : path->startup_cost);
++	pp_info->startup_cost += pgstrom_gpu_setup_cost;
++	pp_info->run_cost = (filtered_info ? filtered_info->run_cost + filtered_info->final_cost
++									 : path->total_cost - path->startup_cost);
++	pp_info->run_cost += (cpu_tuple_cost + pgstrom_gpu_tuple_cost) * path->rows;
++	pp_info->final_nrows = path->rows;
++	pp_scan = palloc0(sizeof(pgstromPlanScanInfo));
++	pp_scan->scan_relid = outer_rel->relid;
++	pp_scan->plan_ntuples_raw = path->rows;
++	pp_scan->plan_ntuples_in = path->rows;
++	pp_info->scan_rels_list = list_make1(pp_scan);
++	*p_info = pp_info;
++	return path;
++}
++
++/*
++ * Find a previously planned GPU hash join with an independent GpuScan
++ * feeding its first depth. The final child is that physical tuple source.
++ * These paths are deliberately absent from the GPU path cache.
++ */
++static CustomPath *
++findGpuJoinTupleOuterPath(RelOptInfo *rel, bool be_parallel)
++{
++	List	   *paths = be_parallel ? rel->partial_pathlist : rel->pathlist;
++	CustomPath *best = NULL;
++	ListCell   *lc;
++
++	foreach (lc, paths)
++	{
++		Path	   *path = lfirst(lc);
++		CustomPath *candidate;
++		pgstromPlanInfo *info;
++		Path	   *tuple_source;
++
++		if (!pgstrom_is_gpujoin_path(path) || path->param_info ||
++			path->parallel_aware != be_parallel ||
++			(be_parallel && !path->parallel_safe))
++			continue;
++		candidate = (CustomPath *)path;
++		info = linitial(candidate->custom_private);
++		if (!info->cpu_outer || info->num_inner_rels == 0 ||
++			list_length(candidate->custom_paths) != info->num_inner_rels + 1)
++			continue;
++		tuple_source = llast(candidate->custom_paths);
++		if (!pgstrom_is_gpuscan_path(tuple_source) ||
++			tuple_source->parallel_aware != be_parallel)
++			continue;
++		if (!best || compare_path_costs(path, &best->path, TOTAL_COST) < 0)
++			best = candidate;
++	}
++	return best;
++}
++
++/*
++ * The base scan's tuple descriptor includes typed NULLs for unprojected
++ * columns. A new depth cannot read those slots as if they held base Vars.
++ */
++static bool
++gpuJoinTupleOuterProvidesRefs(const Path *source, Index base_relid,
++							  const RelOptInfo *join_rel, List *restrict_clauses)
++{
++	Bitmapset  *available = NULL;
++	Bitmapset  *required = NULL;
++	ListCell   *lc;
++	bool		covers;
++
++	pull_varattnos((Node *)source->pathtarget->exprs, base_relid, &available);
++	pull_varattnos((Node *)join_rel->reltarget->exprs, base_relid, &required);
++	foreach (lc, restrict_clauses)
++	{
++		const RestrictInfo *clause = lfirst(lc);
++
++		pull_varattnos((Node *)clause->clause, base_relid, &required);
++	}
++	covers = bms_is_subset(required, available);
++	bms_free(required);
++	bms_free(available);
++	return covers;
++}
++
+ /*
+  * tryAddSimpleGpuJoinPath
+  */
+@@ -671,55 +942,104 @@ tryAddSimpleGpuJoinPath(PlannerInfo *root,
+ 						JoinPathExtraData *extra,
+ 						bool be_parallel)
+ {
+-	CustomPath	   *outer_path;
++	CustomPath	   *gpu_outer_path;
++	Path		   *outer_path;
++	Path		   *outer_tuple_path = NULL;
+ 	ParamPathInfo  *param_info;
+ 	pgstromPlanInfo *pp_info;
++	pgstromPlanInfo *pp_outer = NULL;
+ 	Relids			required_outer;
+-	List		   *inner_paths_list;
++	List		   *inner_paths_list = NIL;
+ 	List		   *restrict_clauses = extra->restrictlist;
+ 
+-	/* outer relation must have marginable GPU-Path */
+-	outer_path = pgstrom_find_custom_path(root, outer_rel, be_parallel);
++	gpu_outer_path = pgstrom_find_custom_path(root, outer_rel, be_parallel);
++	if (!gpu_outer_path && join_type == JOIN_INNER &&
++		!inner_path->param_info && inner_path->parallel_aware == be_parallel &&
++		(!be_parallel || inner_path->parallel_safe) &&
++		pgstrom_requested_ordered_gpu_join(root, join_rel->relids,
++										 outer_rel->relids, inner_path->parent->relids))
++		gpu_outer_path = findGpuJoinTupleOuterPath(outer_rel, be_parallel);
++	if (gpu_outer_path)
++	{
++		pp_outer = linitial(gpu_outer_path->custom_private);
++		outer_path = &gpu_outer_path->path;
++		if (pp_outer->cpu_outer)
++			outer_tuple_path = llast(gpu_outer_path->custom_paths);
++	}
++	else
++	{
++		outer_path = buildGpuJoinTupleOuterPath(root, join_rel, outer_rel,
++											  inner_path, join_type, be_parallel,
++											  restrict_clauses, &pp_outer);
++		outer_tuple_path = outer_path;
++	}
+ 	if (!outer_path)
++	{
++		pgstrom_device_audit_gate(root, PGSTROM_DEVICE_JOIN, join_rel->relids,
++								  be_parallel ? "join_missing_partial_gpu_outer"
++								  : "join_missing_serial_gpu_outer");
+ 		return;
++	}
+ 	/*
+ 	 * unless pg_strom.enable_partitionwise_gpujoin is enabled,
+ 	 * we don't make a path for partitioned outer relation.
+ 	 */
+-	if (!pgstrom_enable_partitionwise_gpujoin)
++	if (!pgstrom_enable_partitionwise_gpujoin &&
++		(pp_outer->xpu_task_flags & DEVTASK__IS_PARTITION_WISE) != 0)
+ 	{
+-		pgstromPlanInfo *pp_outer = linitial(outer_path->custom_private);
+-
+-		if ((pp_outer->xpu_task_flags & DEVTASK__IS_PARTITION_WISE) != 0)
+-			return;
++		pgstrom_device_audit_gate(root, PGSTROM_DEVICE_JOIN, join_rel->relids,
++										  "join_partitionwise_disabled");
++		return;
+ 	}
+-	required_outer = calc_non_nestloop_required_outer(&outer_path->path,
++	required_outer = calc_non_nestloop_required_outer(outer_path,
+ 													  inner_path);
+ 	if (required_outer &&
+-		!bms_overlap(required_outer, extra->param_source_rels))
++		(pp_outer->cpu_outer || !bms_overlap(required_outer, extra->param_source_rels)))
++	{
++		pgstrom_device_audit_gate(root, PGSTROM_DEVICE_JOIN, join_rel->relids,
++										  "join_required_outer_parameters");
+ 		return;
++	}
+ 	/*
+ 	 * Get param info of Join Rel
+ 	 */
+ 	param_info = get_joinrel_parampathinfo(root,
+ 										   join_rel,
+-										   &outer_path->path,
++										   outer_path,
+ 										   inner_path,
+ 										   extra->sjinfo,
+ 										   required_outer,
+ 										   &restrict_clauses);
+ 	if (restrict_clauses == NIL)
++	{
++		pgstrom_device_audit_gate(root, PGSTROM_DEVICE_JOIN, join_rel->relids,
++										  "join_no_restriction");
+ 		return;		/* cross join is not welcome */
++	}
+ 	/*
+ 	 * Build a new pgstromPlanInfo
+ 	 */
+-	inner_paths_list = list_copy(outer_path->custom_paths);
++	if (gpu_outer_path)
++	{
++		if (outer_tuple_path &&
++			!gpuJoinTupleOuterProvidesRefs(outer_tuple_path, pp_outer->base_relid,
++										  join_rel, restrict_clauses))
++		{
++			pgstrom_device_audit_gate(root, PGSTROM_DEVICE_JOIN, join_rel->relids,
++									  "join_tuple_outer_projection_missing");
++			return;
++		}
++		inner_paths_list = outer_tuple_path
++			? list_copy_head(gpu_outer_path->custom_paths, pp_outer->num_inner_rels)
++			: list_copy(gpu_outer_path->custom_paths);
++	}
+ 	inner_paths_list = lappend(inner_paths_list, inner_path);
+ 	pp_info = __buildGpuJoinPlanInfo(root,
+ 									 join_rel,
+ 									 join_type,
+ 									 restrict_clauses,
+ 									 outer_path,
++									 pp_outer,
+ 									 inner_paths_list);
+ 	/*
+ 	 * Build a new CustomPath
+@@ -727,13 +1047,16 @@ tryAddSimpleGpuJoinPath(PlannerInfo *root,
+ 	if (pp_info)
+ 	{
+ 		CustomPath *cpath = makeNode(CustomPath);
++		Cost		original_startup;
++		Cost		original_total;
+ 
+ 		cpath->path.pathtype = T_CustomScan;
+ 		cpath->path.parent = join_rel;
+ 		cpath->path.pathtarget = join_rel->reltarget;
+ 		cpath->path.param_info = param_info;
+ 		cpath->path.parallel_aware = be_parallel;
+-		cpath->path.parallel_safe = join_rel->consider_parallel;
++		cpath->path.parallel_safe = ((!pp_info->cpu_outer || be_parallel) &&
++									 join_rel->consider_parallel);
+ 		cpath->path.parallel_workers = pp_info->parallel_nworkers;
+ 		cpath->path.pathkeys = NIL;
+ 		cpath->path.rows = PP_INFO_NUM_ROWS(pp_info);
+@@ -746,18 +1069,34 @@ tryAddSimpleGpuJoinPath(PlannerInfo *root,
+ 		cpath->flags = CUSTOMPATH_SUPPORT_PROJECTION;
+ 		cpath->methods = &gpujoin_path_methods;
+ 		Assert(list_length(inner_paths_list) == pp_info->num_inner_rels);
+-		cpath->custom_paths = inner_paths_list;
++		Assert(pp_info->cpu_outer == (outer_tuple_path != NULL));
++		cpath->custom_paths = (outer_tuple_path
++							   ? lappend(inner_paths_list, outer_tuple_path)
++							   : inner_paths_list);
+ 		cpath->custom_private = list_make1(pp_info);
+-
+-		/* remember the GPU-Join path */
+-		pgstrom_remember_custom_path(root, join_rel, cpath, be_parallel);
++		pgstrom_apply_cost_adapter(root, cpath, PGSTROM_COST_JOIN,
++								   outer_path->rows, inner_path->rows);
++		original_startup = cpath->path.startup_cost;
++		original_total = cpath->path.total_cost;
++		pgstrom_prefer_gpu_path(
++			pgstrom_requested_device(root, PGSTROM_DEVICE_JOIN, join_rel->relids,
++									 outer_rel->relids, inner_path->parent->relids),
++			&cpath->path, -1);
++
++		/* Only GPU-native inputs can be reused by upper GPU paths. */
++		if (!pp_info->cpu_outer)
++			pgstrom_remember_custom_path(root, join_rel, cpath, be_parallel);
+ 		DEBUG_GpuJoinPathPrint(root,
+ 							   &cpath->path,
+ 							   outer_rel,
+ 							   inner_path->parent);
+ 		/* try attach GPU-Sorted Path, if any */
+-		try_add_sorted_gpujoin_path(root, join_rel, cpath, be_parallel);
++		if (!pp_info->cpu_outer)
++			try_add_sorted_gpujoin_path(root, join_rel, cpath, be_parallel);
+ 		/* add non-Sorted Path */
++		pgstrom_device_audit_candidate(root, PGSTROM_DEVICE_JOIN, &cpath->path,
++									   outer_rel->relids, inner_path->parent->relids,
++									   original_startup, original_total);
+ 		if (!be_parallel)
+ 			add_path(join_rel, &cpath->path);
+ 		else
+@@ -788,6 +1127,8 @@ try_add_sorted_gpujoin_path(PlannerInfo *root,
+ 	int			nattrs;
+ 	Cost		per_tuple_cost;
+ 	Cost		gpusort_cost;
++	Cost		input_cost_delta;
++	PgstromDeviceOperator audit_kind;
+ 
+ 	if (!pgstrom_enable_gpusort)
+ 	{
+@@ -909,6 +1250,11 @@ try_add_sorted_gpujoin_path(PlannerInfo *root,
+ 		Assert(list_length(sortkeys_expr) == list_length(sortkeys_kind) &&
+ 			   list_length(sortkeys_expr) == list_length(sortkeys_refs));
+ 	}
++	/* The sort's input can already carry a device-map preference. */
++	input_cost_delta = (pp_info->startup_cost + pp_info->inner_cost +
++						pp_info->run_cost + pp_info->final_cost - cpath->path.total_cost);
++	audit_kind = pgstrom_is_gpuscan_path(&cpath->path)
++		? PGSTROM_DEVICE_SCAN : PGSTROM_DEVICE_JOIN;
+ 	/* duplicate GpuScan/GpuJoin path and attach GPU-Sort */
+ 	gpusort_cost = (2.0 * pgstrom_gpu_operator_cost *
+ 					cpath->path.rows *
+@@ -930,7 +1276,12 @@ try_add_sorted_gpujoin_path(PlannerInfo *root,
+ 								+ per_tuple_cost * cpath->path.rows / 2.0);
+ 	/* add path */
+ 	if (!be_parallel)
++	{
++		pgstrom_device_audit_candidate(root, audit_kind, &cpath->path, NULL, NULL,
++									   cpath->path.startup_cost + input_cost_delta,
++									   cpath->path.total_cost + input_cost_delta);
+ 		add_path(join_rel, &cpath->path);
++	}
+ 	else
+ 	{
+ 		GatherPath *gpath = create_gather_path(root,
+@@ -941,6 +1292,9 @@ try_add_sorted_gpujoin_path(PlannerInfo *root,
+ 											   &cpath->path.rows);
+ 		gpath->path.pathkeys = sortkeys_upper;
+ 
++		pgstrom_device_audit_candidate(root, audit_kind, &gpath->path, NULL, NULL,
++									   gpath->path.startup_cost + input_cost_delta,
++									   gpath->path.total_cost + input_cost_delta);
+ 		add_path(join_rel, &gpath->path);
+ 	}
+ }
+@@ -964,6 +1318,15 @@ GpuJoinAddCustomPath(PlannerInfo *root,
+ 							   innerrel,
+ 							   join_type,
+ 							   extra);
++	/* The upstream path cache has one slot per relation set and parallel mode. */
++	if (!pgstrom_gpu_join_allowed(root, joinrel->relids,
++								  outerrel->relids, innerrel->relids))
++	{
++		pgstrom_device_audit_gate(root, PGSTROM_DEVICE_JOIN, joinrel->relids,
++										  "join_assignment_rejects_device_or_direction");
++		goto audit_done;
++	}
++
+ 	/* quick bailout if PG-Strom is not enabled */
+ 	if (pgstrom_enabled() &&
+ 		gpuserv_ready_accept() &&
+@@ -977,7 +1340,11 @@ GpuJoinAddCustomPath(PlannerInfo *root,
+ 			join_type != JOIN_FULL &&
+ 			join_type != JOIN_RIGHT &&
+ 			join_type != JOIN_LEFT)
+-			return;
++		{
++			pgstrom_device_audit_gate(root, PGSTROM_DEVICE_JOIN, joinrel->relids,
++											  "join_type_unsupported");
++			goto audit_done;
++		}
+ 		//TODO: JOIN_SEMI and JOIN_ANTI
+ 		for (int try_parallel=0; try_parallel < 2; try_parallel++)
+ 		{
+@@ -995,7 +1362,9 @@ GpuJoinAddCustomPath(PlannerInfo *root,
+ 				if (!inner_path || inner_path->total_cost > path->total_cost)
+ 					inner_path = path;
+ 			}
+-			if (!inner_path && IS_SIMPLE_REL(innerrel) && innerrel->rtekind == RTE_RELATION)
++			if (!inner_path && IS_SIMPLE_REL(innerrel) && innerrel->rtekind == RTE_RELATION &&
++				pgstrom_requested_device(root, PGSTROM_DEVICE_SCAN, innerrel->relids,
++										 NULL, NULL) != PGSTROM_DEVICE_GPU)
+ 			{
+ 				RangeTblEntry  *rte = root->simple_rte_array[innerrel->relid];
+ 				/*
+@@ -1026,12 +1395,26 @@ GpuJoinAddCustomPath(PlannerInfo *root,
+ 										extra,
+ 										try_parallel > 0);
+ 			}
++			else
++				pgstrom_device_audit_gate(root, PGSTROM_DEVICE_JOIN, joinrel->relids,
++										  try_parallel > 0 ? "join_missing_partial_inner"
++										  : "join_missing_serial_inner");
+ 			/* 2nd trial uses the partial paths */
+ 			if (!joinrel->consider_parallel)
++			{
++				pgstrom_device_audit_gate(root, PGSTROM_DEVICE_JOIN, joinrel->relids,
++												  "join_parallel_unsafe");
+ 				break;
++			}
+ 			inner_pathlist = innerrel->partial_pathlist;
+ 		}
+ 	}
++	else
++		pgstrom_device_audit_gate(root, PGSTROM_DEVICE_JOIN, joinrel->relids,
++										  "join_gpu_unavailable_or_disabled");
++
++audit_done:
++	pgstrom_device_audit_paths(root, PGSTROM_DEVICE_JOIN, joinrel);
+ }
+ 
+ /*
+@@ -1376,7 +1759,7 @@ PlanGpuJoinPathCommon(PlannerInfo *root,
+ 	List	   *hash_keys_stacked = NIL;
+ 	List	   *gist_quals_stacked = NIL;
+ 
+-	Assert(pp_info->num_inner_rels == list_length(custom_plans));
++	Assert(pp_info->num_inner_rels + pp_info->cpu_outer == list_length(custom_plans));
+ 	/* codegen for outer scan, if any */
+ 	if (pp_info->scan_quals)
+ 	{
+@@ -1812,7 +2195,33 @@ innerPreloadSetupPinnedInnerBufferPartitions(kern_multirels *h_kmrels,
+ 		int		divisor = (largest_sz + partition_sz - 1) / partition_sz;
+ 		size_t	kbuf_parts_sz = MAXALIGN(offsetof(kern_buffer_partitions,
+ 												  parts[divisor]));
+-		if (divisor > numGpuDevAttrs)
++		bool	single_gpu_multipass = false;
++
++		if (divisor > numGpuDevAttrs &&
++			enable_single_gpu_pinned_multipass &&
++			numGpuDevAttrs == 1 && divisor == 2)
++		{
++			Plan   *plan = pts->css.ss.ps.plan;
++			uint32_t flags = pts->xpu_task_flags;
++
++			if (pts->num_inner_rels != 1 ||
++				pts->inners[0].join_type != JOIN_INNER ||
++				pts->pp_info->inners[0].hash_inner_keys == NIL ||
++				(flags & DEVTASK__MASK) != DEVTASK__JOIN ||
++				(flags & (DEVTASK__PINNED_HASH_RESULTS |
++						  DEVTASK__PINNED_ROW_RESULTS |
++						  DEVTASK__SELECT_INTO_DIRECT |
++						  DEVTASK__MERGE_FINAL_BUFFER)) != 0 ||
++				plan->parallel_aware || IsParallelWorker() ||
++				pgstrom_max_async_tasks() != 1 ||
++				pgstrom_cpu_fallback_elevel < ERROR)
++				ereport(ERROR,
++						(errcode(ERRCODE_FEATURE_NOT_SUPPORTED),
++						 errmsg("single-GPU pinned multipass requires a serial single-inner hash join"),
++						 errdetail("The join must have one asynchronous task, CPU fallback off, and a regular output buffer.")));
++			single_gpu_multipass = true;
++		}
++		if (divisor > numGpuDevAttrs && !single_gpu_multipass)
+ 			elog(ERROR, "# of inner-hash-partitions (%d) is larger than GPUs (%d) [partition-sz: %s]",
+ 				 divisor, numGpuDevAttrs, format_bytesz(partition_sz));
+ 		if (h_kmrels)
+@@ -1824,8 +2233,14 @@ innerPreloadSetupPinnedInnerBufferPartitions(kern_multirels *h_kmrels,
+ 			memset(kbuf_parts, 0, kbuf_parts_sz);
+ 			kbuf_parts->inner_depth  = largest_depth;
+ 			kbuf_parts->hash_divisor = divisor;
++			/* Both partitions will reuse one device buffer in order. */
++			if (single_gpu_multipass)
++			{
++				kbuf_parts->parts[0].available_gpus = 1UL;
++				kbuf_parts->parts[1].available_gpus = 1UL;
++			}
+ 			/* assign GPUs for each partition */
+-			for (int base=0; base < divisor; base += numGpuDevAttrs)
++			for (int base=0; !single_gpu_multipass && base < divisor; base += numGpuDevAttrs)
+ 			{
+ 				gpumask_t	optimal_gpus = pts->optimal_gpus;
+ 				gpumask_t	other_gpus = (GetSystemAvailableGpus() & ~optimal_gpus);
+@@ -2167,6 +2582,19 @@ __innerPreloadSetupHashBuffer(kern_data_store *kds,
+ #define INNER_PHASE__SETUP_BUFFERS		1
+ #define INNER_PHASE__GPUJOIN_EXEC		2
+ 
++/* A parallel scan error or cancellation must interrupt the other participants. */
++static void
++waitInnerPreload(pgstromSharedState *state)
++{
++	pthreadCondWaitTimeout(&state->preload_cond, &state->preload_mutex, 100);
++	if (InterruptPending)
++	{
++		pthreadMutexUnlock(&state->preload_mutex);
++		CHECK_FOR_INTERRUPTS();
++		pthreadMutexLock(&state->preload_mutex);
++	}
++}
++
+ uint32_t
+ GpuJoinInnerPreload(pgstromTaskState *pts)
+ {
+@@ -2249,8 +2677,7 @@ GpuJoinInnerPreload(pgstromTaskState *pts)
+ 			while (ps_state->preload_phase == INNER_PHASE__SCAN_RELATIONS ||
+ 				   ps_state->preload_nr_scanning > 0)
+ 			{
+-				pthreadCondWait(&ps_state->preload_cond,
+-								&ps_state->preload_mutex);
++				waitInnerPreload(ps_state);
+ 			}
+ 
+ 			/*
+@@ -2342,8 +2769,7 @@ GpuJoinInnerPreload(pgstromTaskState *pts)
+ 				while (ps_state->preload_nr_scanning > 0 ||
+ 					   ps_state->preload_nr_setup > 0)
+ 				{
+-					pthreadCondWait(&ps_state->preload_cond,
+-									&ps_state->preload_mutex);
++					waitInnerPreload(ps_state);
+ 				}
+             }
+ 			__attribute__((fallthrough));
+@@ -2367,7 +2793,9 @@ GpuJoinInnerPreload(pgstromTaskState *pts)
+ 			break;
+ 	}
+ 	pthreadMutexUnlock(&ps_state->preload_mutex);
+-	/* release working memory */
++	/* Release the local preload buffers before a possible rescan. */
++	for (int k=0; k < pts->num_inner_rels; k++)
++		pts->inners[k].preload_buffer = NULL;
+ 	MemoryContextDelete(memcxt);
+ 	Assert(pts->h_kmrels != NULL);
+ 
+@@ -2501,6 +2929,11 @@ pgstrom_init_gpu_join(void)
+ 							PGC_SUSET,
+ 							GUC_NO_SHOW_ALL | GUC_NOT_IN_SAMPLE | GUC_UNIT_MB,
+ 							NULL, NULL, NULL);
++	DefineCustomBoolVariable("pg_strom.enable_single_gpu_pinned_multipass",
++							 "Streams two pinned inner partitions through one GPU.",
++							 NULL, &enable_single_gpu_pinned_multipass, false,
++							 PGC_SUSET, GUC_NOT_IN_SAMPLE,
++							 NULL, NULL, NULL);
+ 	/* setup path methods */
+ 	memset(&gpujoin_path_methods, 0, sizeof(CustomPathMethods));
+ 	gpujoin_path_methods.CustomName				= "GpuJoin";
+@@ -2521,6 +2954,7 @@ pgstrom_init_gpu_join(void)
+ 	gpujoin_exec_methods.ReScanCustomScan		= pgstromExecResetTaskState;
+ 	gpujoin_exec_methods.EstimateDSMCustomScan	= pgstromSharedStateEstimateDSM;
+ 	gpujoin_exec_methods.InitializeDSMCustomScan = pgstromSharedStateInitDSM;
++	gpujoin_exec_methods.ReInitializeDSMCustomScan = pgstromSharedStateReInitDSM;
+ 	gpujoin_exec_methods.InitializeWorkerCustomScan = pgstromSharedStateAttachDSM;
+ 	gpujoin_exec_methods.ShutdownCustomScan		= pgstromSharedStateShutdownDSM;
+ 	gpujoin_exec_methods.ExplainCustomScan		= pgstromExplainTaskState;
+diff --git a/src/gpu_preagg.c b/src/gpu_preagg.c
+index 93514e6..e0d8a1a 100644
+--- a/src/gpu_preagg.c
++++ b/src/gpu_preagg.c
+@@ -1391,11 +1391,7 @@ aggfunc_catalog_lookup_by_oid(Oid aggfn_oid)
+ 		}
+ 		PG_END_TRY();
+ 	}
+-	if (!entry->is_valid_entry)
+-		return NULL;
+-	if (entry->numeric_aware && !pgstrom_enable_numeric_aggfuncs)
+-		return NULL;
+-	return entry;
++	return entry->is_valid_entry ? entry : NULL;
+ }
+ 
+ static int
+@@ -1599,8 +1595,12 @@ make_alternative_aggref(xpugroupby_build_path_context *con,
+ 	 * Lookup properties of aggregate function
+ 	 */
+ 	aggfn_cat = aggfunc_catalog_lookup_by_oid(aggref->aggfnoid);
+-	if (!aggfn_cat)
++	if (!aggfn_cat || (aggfn_cat->numeric_aware && !pgstrom_enable_numeric_aggfuncs))
+ 	{
++		pgstrom_device_audit_gate(con->root, PGSTROM_DEVICE_PREAGG,
++								  con->root->all_baserels,
++								  !aggfn_cat ? "preagg_aggregate_signature_unsupported"
++								  : "preagg_numeric_aggregate_disabled");
+ 		elog(DEBUG2, "Aggregate function '%s' is not device executable",
+ 			 format_procedure(aggref->aggfnoid));
+ 		return NULL;
+@@ -2076,6 +2076,19 @@ xpugroupby_build_path_target(xpugroupby_build_path_context *con)
+ 	return true;
+ }
+ 
++static void
++add_preferred_preagg_path(PlannerInfo *root, RelOptInfo *rel, Path *path,
++						  PgstromDevice device, int workers)
++{
++	Cost		original_startup = path->startup_cost;
++	Cost		original_total = path->total_cost;
++
++	pgstrom_prefer_gpu_path(device, path, workers);
++	pgstrom_device_audit_candidate(root, PGSTROM_DEVICE_PREAGG, path,
++								   NULL, NULL, original_startup, original_total);
++	add_path(rel, path);
++}
++
+ /*
+  * try_add_final_groupby_paths
+  */
+@@ -2083,6 +2096,11 @@ static void
+ try_add_final_groupby_paths(xpugroupby_build_path_context *con, Path *part_path)
+ {
+ 	Query	   *parse = con->root->parse;
++	PgstromDevice device =
++		pgstrom_requested_device(con->root, PGSTROM_DEVICE_PREAGG,
++								 con->root->all_baserels, NULL, NULL);
++	int			workers = (IsA(part_path, GatherPath)
++						   ? ((GatherPath *)part_path)->num_workers : 0);
+ 	Path	   *__path;
+ 
+ 	if (parse->groupClause)
+@@ -2100,7 +2118,7 @@ try_add_final_groupby_paths(xpugroupby_build_path_context *con, Path *part_path)
+ 										 con->num_groups);
+ 		if (con->has_aggfuncs)
+ 			__path = pgstrom_create_dummy_path(con->root, __path);
+-		add_path(con->group_rel, __path);
++		add_preferred_preagg_path(con->root, con->group_rel, __path, device, workers);
+ 	}
+ 	else if (parse->distinctClause)
+ 	{
+@@ -2116,7 +2134,7 @@ try_add_final_groupby_paths(xpugroupby_build_path_context *con, Path *part_path)
+ 										 &con->final_agg_clause_costs,
+ 										 con->num_groups);
+ 		Assert(!con->has_aggfuncs);
+-		add_path(con->group_rel, __path);
++		add_preferred_preagg_path(con->root, con->group_rel, __path, device, workers);
+ 	}
+ 	else
+ 	{
+@@ -2132,7 +2150,7 @@ try_add_final_groupby_paths(xpugroupby_build_path_context *con, Path *part_path)
+ 										 con->num_groups);
+ 		if (con->has_aggfuncs)
+ 			__path = pgstrom_create_dummy_path(con->root, __path);
+-		add_path(con->group_rel, __path);
++		add_preferred_preagg_path(con->root, con->group_rel, __path, device, workers);
+ 	}
+ }
+ 
+@@ -2191,6 +2209,8 @@ __buildXpuPreAggCustomPath(xpugroupby_build_path_context *con)
+ 	cpath->custom_paths          = con->inner_paths_list;
+ 	cpath->custom_private        = list_make3(pp_info, NULL, NULL);
+ 	cpath->methods               = &gpupreagg_path_methods;
++	pgstrom_apply_cost_adapter(con->root, cpath, PGSTROM_COST_PREAGG,
++							   input_nrows, 0.0);
+ 	return cpath;
+ }
+ 
+@@ -2476,7 +2496,11 @@ tryAddSimpleGpuPreAggPath(PlannerInfo *root,
+ 	con.inner_target_list = inner_target_list;
+ 	/* construction of the target-list for each level */
+ 	if (!xpugroupby_build_path_target(&con))
++	{
++		pgstrom_device_audit_gate(root, PGSTROM_DEVICE_PREAGG, input_rel->relids,
++								  "preagg_target_expression_unsupported");
+ 		return;
++	}
+ 	/* build GpuPreAgg path */
+ 	cpath = __buildXpuPreAggCustomPath(&con);
+ 
+@@ -2552,7 +2576,10 @@ tryAddSimpleGpuPreAggPath(PlannerInfo *root,
+ 		if (con.has_aggfuncs)
+ 			__path = pgstrom_create_dummy_path(root, __path);
+ 		/* add fully-work */
+-		add_path(group_rel, __path);
++		add_preferred_preagg_path(root, group_rel, __path,
++								  pgstrom_requested_device(root, PGSTROM_DEVICE_PREAGG,
++														   root->all_baserels, NULL, NULL),
++								  cpath->path.parallel_workers);
+ 
+ 		/*
+ 		 * consider the Sorted GPU-PreAgg Path opportunity, if available
+@@ -2602,12 +2629,16 @@ tryGpuPreAggAddCustomPath(PlannerInfo *root,
+ 	if (parse->groupingSets != NIL)
+ 	{
+ 		elog(DEBUG2, "GROUPING SET is not supported");
++		pgstrom_device_audit_gate(root, PGSTROM_DEVICE_PREAGG, input_rel->relids,
++								  "preagg_grouping_sets_unsupported");
+ 		return;
+ 	}
+ 	else if (!grouping_is_hashable(parse->groupClause) ||
+ 			 !grouping_is_hashable(parse->distinctClause))
+ 	{
+ 		elog(DEBUG2, "GROUPING KEY is not hashable");
++		pgstrom_device_audit_gate(root, PGSTROM_DEVICE_PREAGG, input_rel->relids,
++								  "preagg_grouping_keys_not_hashable");
+ 		return;
+ 	}
+ 	else if (parse->distinctClause && (parse->groupClause ||
+@@ -2616,6 +2647,8 @@ tryGpuPreAggAddCustomPath(PlannerInfo *root,
+ 									   root->hasHavingQual))
+ 	{
+ 		elog(DEBUG2, "Unable to use GROUP BY and DISTINCT together");
++		pgstrom_device_audit_gate(root, PGSTROM_DEVICE_PREAGG, input_rel->relids,
++								  "preagg_grouping_and_distinct_unsupported");
+ 		return;
+ 	}
+ 
+@@ -2627,7 +2660,12 @@ tryGpuPreAggAddCustomPath(PlannerInfo *root,
+ 											  input_rel,
+ 											  try_parallel > 0);
+ 		if (!input_path)
++		{
++			pgstrom_device_audit_gate(root, PGSTROM_DEVICE_PREAGG, input_rel->relids,
++									  try_parallel > 0 ? "preagg_missing_partial_gpu_input"
++									  : "preagg_missing_serial_gpu_input");
+ 			continue;
++		}
+ 		/*
+ 		 * unless pg_strom.enable_partitionwise_gpupreagg is enabled,
+ 		 * we don't make a path for partitioned outer relation.
+@@ -2636,7 +2674,11 @@ tryGpuPreAggAddCustomPath(PlannerInfo *root,
+ 		{
+ 			pgstromPlanInfo *pp_input = linitial(input_path->custom_private);
+ 			if ((pp_input->xpu_task_flags & DEVTASK__IS_PARTITION_WISE) != 0)
++			{
++				pgstrom_device_audit_gate(root, PGSTROM_DEVICE_PREAGG, input_rel->relids,
++										  "preagg_partitionwise_disabled");
+ 				continue;
++			}
+ 		}
+ 		/* try add GPU-PreAgg path */
+ 		tryAddSimpleGpuPreAggPath(root,
+@@ -3310,6 +3352,25 @@ tryAddPartitionedGpuScanPath(PlannerInfo *root,
+ 		add_path(input_rel, (Path *)lfirst(lc));
+ }
+ 
++/*
++ * A required aggregate must be supported even when no GPU input path
++ * reached grouping. Inspect expressions evaluated by the current grouping.
++ */
++static bool
++preagg_required_signature_unsupported(Node *node, void *context)
++{
++	if (!node || IsA(node, Query))
++		return false;
++	if (IsA(node, Aggref))
++	{
++		Aggref	   *aggref = (Aggref *)node;
++
++		return aggref->agglevelsup == 0 &&
++			!aggfunc_catalog_lookup_by_oid(aggref->aggfnoid);
++	}
++	return expression_tree_walker(node, preagg_required_signature_unsupported, context);
++}
++
+ /*
+  * GpuPreAggAddCustomPath
+  */
+@@ -3330,12 +3391,37 @@ GpuPreAggAddCustomPath(PlannerInfo *root,
+ 								upper_rel,
+ 								extra);
+ 	if (!pgstrom_enabled())
+-		return;
++	{
++		if (upper_stage == UPPERREL_GROUP_AGG || upper_stage == UPPERREL_DISTINCT)
++			pgstrom_device_audit_gate(root, PGSTROM_DEVICE_PREAGG, input_rel->relids,
++									  "preagg_gpu_unavailable_or_disabled");
++		goto audit_done;
++	}
++
++	if (upper_stage == UPPERREL_GROUP_AGG &&
++		pgstrom_device_map_audit_explain_only() &&
++		pgstrom_requested_device(root, PGSTROM_DEVICE_PREAGG,
++								 input_rel->relids, NULL, NULL) == PGSTROM_DEVICE_GPU)
++	{
++		PathTarget *target = root->upper_targets[UPPERREL_GROUP_AGG];
++
++		if ((target && preagg_required_signature_unsupported((Node *)target->exprs, NULL)) ||
++			preagg_required_signature_unsupported(root->parse->havingQual, NULL))
++			pgstrom_device_audit_gate(root, PGSTROM_DEVICE_PREAGG, input_rel->relids,
++									  "preagg_required_signature_unsupported");
++	}
+ 
+ 	switch (upper_stage)
+ 	{
+ 		case UPPERREL_GROUP_AGG:
+ 		case UPPERREL_DISTINCT:
++			if (pgstrom_requested_device(root, PGSTROM_DEVICE_PREAGG,
++										 input_rel->relids, NULL, NULL) == PGSTROM_DEVICE_CPU)
++			{
++				pgstrom_device_audit_gate(root, PGSTROM_DEVICE_PREAGG, input_rel->relids,
++										  "preagg_assigned_cpu");
++				break;
++			}
+ 			if (pgstrom_enable_gpupreagg && gpuserv_ready_accept())
+ 			{
+ 				tryGpuPreAggAddCustomPath(root,
+@@ -3344,6 +3430,9 @@ GpuPreAggAddCustomPath(PlannerInfo *root,
+ 										  upper_rel,
+ 										  extra);
+ 			}
++			else
++				pgstrom_device_audit_gate(root, PGSTROM_DEVICE_PREAGG, input_rel->relids,
++										  "preagg_gpu_unavailable_or_disabled");
+ 			break;
+ 		case UPPERREL_WINDOW:
+ 			if (pgstrom_enable_gpusort)
+@@ -3379,6 +3468,15 @@ GpuPreAggAddCustomPath(PlannerInfo *root,
+ 		default:
+ 			break;
+ 	}
++
++audit_done:
++	if (upper_stage == UPPERREL_GROUP_AGG || upper_stage == UPPERREL_DISTINCT)
++	{
++		pgstrom_device_audit_paths(root, PGSTROM_DEVICE_PREAGG, upper_rel);
++		pgstrom_device_hard_prune(root, PGSTROM_DEVICE_PREAGG, upper_rel);
++	}
++	else if (upper_stage == UPPERREL_FINAL)
++		pgstrom_device_prune_workers(root, upper_rel);
+ }
+ 
+ /*
+@@ -3581,6 +3679,7 @@ pgstrom_init_gpu_preagg(void)
+ 	gpupreagg_exec_methods.ReScanCustomScan    = pgstromExecResetTaskState;
+ 	gpupreagg_exec_methods.EstimateDSMCustomScan = pgstromSharedStateEstimateDSM;
+ 	gpupreagg_exec_methods.InitializeDSMCustomScan = pgstromSharedStateInitDSM;
++	gpupreagg_exec_methods.ReInitializeDSMCustomScan = pgstromSharedStateReInitDSM;
+ 	gpupreagg_exec_methods.InitializeWorkerCustomScan = pgstromSharedStateAttachDSM;
+ 	gpupreagg_exec_methods.ShutdownCustomScan  = pgstromSharedStateShutdownDSM;
+ 	gpupreagg_exec_methods.ExplainCustomScan   = pgstromExplainTaskState;
+diff --git a/src/gpu_scan.c b/src/gpu_scan.c
+index a5540db..8c43bd6 100644
+--- a/src/gpu_scan.c
++++ b/src/gpu_scan.c
+@@ -42,7 +42,7 @@ pgstrom_is_gpuscan_plan(const Plan *plan)
+ {
+ 	if (IsA(plan, CustomScan))
+ 	{
+-		const CustomScan *cscan = (const CustomScan *)cscan;
++		const CustomScan *cscan = (const CustomScan *)plan;
+ 
+ 		if (cscan->methods == &gpuscan_plan_methods)
+ 			return true;
+@@ -336,8 +336,13 @@ __gpuScanAddCustomPathOne(PlannerInfo *root,
+ 						  int *p_parallel_nworkers)
+ {
+ 	int			parallel_nworkers = *p_parallel_nworkers;
++	PgstromDevice device =
++		pgstrom_requested_device(root, PGSTROM_DEVICE_SCAN,
++								 baserel->relids, NULL, NULL);
+ 	CustomPath *cpath;
+ 	pgstromPlanInfo *pp_info;
++	Cost		original_startup;
++	Cost		original_total;
+ 
+ 	pp_info = __gpuScanBuildPlanInfo(root,
+ 									 baserel,
+@@ -349,6 +354,8 @@ __gpuScanAddCustomPathOne(PlannerInfo *root,
+ 									 outer_refs,
+ 									 parallel_nworkers);
+ 	assert(pp_info->parallel_nworkers == parallel_nworkers);
++	if (device == PGSTROM_DEVICE_GPU && pp_info->scan_quals == NIL)
++		pp_info->final_cost += pgstrom_gpu_tuple_cost * pp_info->scan_tuples;
+ 
+ 	/*
+ 	 * build a CustomPath(GpuScan)
+@@ -372,6 +379,11 @@ __gpuScanAddCustomPathOne(PlannerInfo *root,
+ 	cpath->custom_paths     = NIL;
+ 	cpath->custom_private   = list_make1(pp_info);
+ 	cpath->methods          = &gpuscan_path_methods;
++	pgstrom_apply_cost_adapter(root, cpath, PGSTROM_COST_SCAN,
++							   pp_info->scan_tuples, 0.0);
++	original_startup = cpath->path.startup_cost;
++	original_total = cpath->path.total_cost;
++	pgstrom_prefer_gpu_path(device, &cpath->path, -1);
+ 	/* try attach GPU-Sorted version */
+ 	try_add_sorted_gpujoin_path(root, baserel, cpath, (parallel_nworkers > 0));
+ 
+@@ -386,13 +398,21 @@ __gpuScanAddCustomPathOne(PlannerInfo *root,
+ 	 */
+ 	if (pp_info->host_quals == NIL)
+ 		pgstrom_remember_custom_path(root, baserel, cpath, parallel_nworkers > 0);
+-	if (pp_info->scan_quals != NIL)
++	else
++		pgstrom_device_audit_gate(root, PGSTROM_DEVICE_SCAN, baserel->relids,
++								  "scan_host_quals_prevent_fusion");
++	if (pp_info->scan_quals != NIL || device == PGSTROM_DEVICE_GPU)
+ 	{
++		pgstrom_device_audit_candidate(root, PGSTROM_DEVICE_SCAN, &cpath->path,
++									   NULL, NULL, original_startup, original_total);
+ 		if (parallel_nworkers == 0)
+ 			add_path(baserel, &cpath->path);
+ 		else
+ 			add_partial_path(baserel, &cpath->path);
+ 	}
++	else
++		pgstrom_device_audit_gate(root, PGSTROM_DEVICE_SCAN, baserel->relids,
++								  "scan_no_device_quals_for_standalone_path");
+ 	/* suggest parallel_nworkers next time */
+ 	parallel_nworkers = compute_parallel_worker(baserel,
+ 												pp_info->scan_npages,
+@@ -418,6 +438,7 @@ __gpuScanAddCustomPath(PlannerInfo *root,
+ 	ListCell   *lc;
+ 	Bitmapset  *outer_refs;
+ 	int			parallel_nworkers = 0;
++	int			requested_workers;
+ 
+ 	outer_refs = pickup_outer_referenced(root, baserel);
+ 	/* Fetch device/host qualifiers */
+@@ -482,8 +503,21 @@ __gpuScanAddCustomPath(PlannerInfo *root,
+ 							  outer_refs,
+ 							  &parallel_nworkers);
+ 	/*
+-	 * Parallel GpuScanPath
++	 * Build a separate partial path at the requested size when the scan
++	 * is parallel-safe. Existing serial paths can still feed a worker
++	 * as an independent inner input.
+ 	 */
++	requested_workers = pgstrom_device_requested_workers(root);
++	if ((requested_workers > 0 || parallel_nworkers == 0) &&
++		baserel->consider_parallel &&
++		pgstrom_requested_device(root, PGSTROM_DEVICE_SCAN, baserel->relids,
++								 NULL, NULL) == PGSTROM_DEVICE_GPU)
++	{
++		if (requested_workers > 0 && !param_info)
++			parallel_nworkers = Min(requested_workers, max_parallel_workers_per_gather);
++		else if (parallel_nworkers == 0)
++			parallel_nworkers = pgstrom_requested_gpu_build_workers(root, baserel->relids);
++	}
+ 	if (baserel->consider_parallel && parallel_nworkers > 0)
+ 	{
+ 		__gpuScanAddCustomPathOne(root,
+@@ -496,6 +530,10 @@ __gpuScanAddCustomPath(PlannerInfo *root,
+ 								  outer_refs,
+ 								  &parallel_nworkers);
+ 	}
++	else
++		pgstrom_device_audit_gate(root, PGSTROM_DEVICE_SCAN, baserel->relids,
++								  baserel->consider_parallel
++								  ? "scan_parallel_workers_zero" : "scan_parallel_unsafe");
+ }
+ 
+ /*
+@@ -596,6 +634,14 @@ GpuScanAddScanPath(PlannerInfo *root,
+ 	if (set_rel_pathlist_next)
+ 		set_rel_pathlist_next(root, baserel, rtindex, rte);
+ 
++	if (pgstrom_requested_device(root, PGSTROM_DEVICE_SCAN,
++								 baserel->relids, NULL, NULL) == PGSTROM_DEVICE_CPU)
++	{
++		pgstrom_device_audit_gate(root, PGSTROM_DEVICE_SCAN, baserel->relids,
++								  "scan_assigned_cpu");
++		goto audit_done;
++	}
++
+ 	if (pgstrom_enabled() &&
+ 		gpuserv_ready_accept() &&
+ 		enable_gpuscan &&
+@@ -621,7 +667,11 @@ GpuScanAddScanPath(PlannerInfo *root,
+ 				if (!extract_partitioned_scan_rels(root,
+ 												   baserel,
+ 												   &scan_rels))
+-					return;
++				{
++					pgstrom_device_audit_gate(root, PGSTROM_DEVICE_SCAN, baserel->relids,
++											  "scan_partition_layout_incompatible");
++					goto audit_done;
++				}
+ 				break;
+ 			default:
+ 				/* not supported */
+@@ -638,7 +688,17 @@ GpuScanAddScanPath(PlannerInfo *root,
+ 								   rte,
+ 								   scan_rels);
+ 		}
++		else
++			pgstrom_device_audit_gate(root, PGSTROM_DEVICE_SCAN, baserel->relids,
++									  "scan_relation_kind_or_access_method");
+ 	}
++	else
++		pgstrom_device_audit_gate(root, PGSTROM_DEVICE_SCAN, baserel->relids,
++								  "scan_gpu_unavailable_disabled_or_dummy");
++
++audit_done:
++	pgstrom_device_audit_paths(root, PGSTROM_DEVICE_SCAN, baserel);
++	pgstrom_device_hard_prune(root, PGSTROM_DEVICE_SCAN, baserel);
+ }
+ 
+ /*
+@@ -992,6 +1052,7 @@ pgstrom_init_gpu_scan(void)
+     gpuscan_exec_methods.ReScanCustomScan	= pgstromExecResetTaskState;
+     gpuscan_exec_methods.EstimateDSMCustomScan = pgstromSharedStateEstimateDSM;
+     gpuscan_exec_methods.InitializeDSMCustomScan = pgstromSharedStateInitDSM;
++    gpuscan_exec_methods.ReInitializeDSMCustomScan = pgstromSharedStateReInitDSM;
+     gpuscan_exec_methods.InitializeWorkerCustomScan = pgstromSharedStateAttachDSM;
+     gpuscan_exec_methods.ShutdownCustomScan	= pgstromSharedStateShutdownDSM;
+     gpuscan_exec_methods.ExplainCustomScan	= pgstromExplainTaskState;
+diff --git a/src/gpu_service.c b/src/gpu_service.c
+index 8823fa6..9058bed 100644
+--- a/src/gpu_service.c
++++ b/src/gpu_service.c
+@@ -1480,6 +1480,9 @@ struct gpuQueryBuffer
+ 	CUdeviceptr		m_kmrels;		/* GpuJoin inner buffer (device) */
+ 	void		   *h_kmrels;		/* GpuJoin inner buffer (host) */
+ 	size_t			kmrels_sz;		/* GpuJoin inner buffer size */
++	CUdeviceptr		pinned_staging;	/* one device buffer for both partitions */
++	size_t			pinned_staging_bytes;
++	kern_data_store *pinned_host_parts[2];	/* disk-backed HASH KDS buffers */
+ 	pthread_rwlock_t m_kds_rwlock;	/* RWLock for the final/fallback buffer */
+ 	selectIntoState	si_state;		/* SELECT INTO Direct related */
+ 	int				gpumem_nitems;
+@@ -1628,6 +1631,23 @@ releaseGpuQueryBufferOne(gpuQueryBuffer *gq_buf,
+ static void
+ releaseGpuQueryBufferAll(gpuQueryBuffer *gq_buf)
+ {
++	if (gq_buf->pinned_staging)
++	{
++		CUresult	rc = cuMemFree(gq_buf->pinned_staging);
++
++		if (rc != CUDA_SUCCESS)
++			__FATAL("failed on cuMemFree(pinned inner staging): %s", cuStrError(rc));
++		gq_buf->pinned_staging = 0UL;
++		gq_buf->pinned_staging_bytes = 0;
++	}
++	for (int i=0; i < lengthof(gq_buf->pinned_host_parts); i++)
++	{
++		kern_data_store *kds = gq_buf->pinned_host_parts[i];
++
++		if (kds && munmap(kds, kds->length) != 0)
++			__gsLog("failed to unmap pinned inner partition %d: %m", i);
++		gq_buf->pinned_host_parts[i] = NULL;
++	}
+ 	for (int i=0; i < gq_buf->gpumem_nitems; i++)
+ 	{
+ 		if (gq_buf->gpumem_devptrs[i] != 0UL)
+@@ -1744,6 +1764,168 @@ __lookupOneRandomGpuContext(gpumask_t candidate_gpus)
+ 	return gcontexts[index];
+ }
+ 
++/*
++ * Reserve disk space before writing to the mapping so allocation failure is
++ * reported to this client instead of causing a SIGBUS in GPU Service.
++ */
++static kern_data_store *
++__mapGpuJoinPinnedHostPartition(gpuClient *gclient, size_t length)
++{
++	kern_data_store *kds;
++	int				fdesc;
++	int				err;
++
++	fdesc = open("/var/tmp", O_TMPFILE | O_RDWR | O_CLOEXEC, 0600);
++	if (fdesc < 0)
++	{
++		gpuClientELog(gclient, "failed to open pinned inner partition file in /var/tmp: %m");
++		return NULL;
++	}
++	err = posix_fallocate(fdesc, 0, length);
++	if (err != 0)
++	{
++		gpuClientELog(gclient, "failed to allocate %zu bytes for pinned inner partition: %s",
++					  length, strerror(err));
++		close(fdesc);
++		return NULL;
++	}
++	kds = mmap(NULL, length, PROT_READ | PROT_WRITE, MAP_SHARED, fdesc, 0);
++	if (kds == MAP_FAILED)
++	{
++		gpuClientELog(gclient, "failed to map pinned inner partition: %m");
++		kds = NULL;
++	}
++	close(fdesc);
++	return kds;
++}
++
++static bool
++__setupGpuJoinPinnedInnerBufferSingleGpu(gpuClient *gclient,
++										 gpuQueryBuffer *gq_buf,
++										 gpuQueryBuffer *gq_src,
++										 const kern_data_store *kds_head,
++										 kern_buffer_partitions *kbuf_parts)
++{
++	const size_t	limit = gclient->h_session->pinned_inner_buffer_partition_size;
++	const size_t	head_sz = KDS_HEAD_LENGTH(kds_head);
++	uint32_t		nitems[2] = {0, 0};
++	size_t			usage[2] = {0, 0};
++	size_t			length[2];
++	uint64_t		nslots[2];
++	size_t			staging_bytes = 0;
++	CUdeviceptr		staging;
++	CUresult		rc;
++
++	/* Count exact KDS payload before allocating any destination. */
++	for (int i=0; i < gq_src->gpumem_nitems; i++)
++	{
++		const kern_data_store *src = (const kern_data_store *)gq_src->gpumem_devptrs[i];
++
++		if (!src || gq_src->gpumem_kinds[i] != GQBUF_KIND__FINAL_PROJECTION_BUFFER)
++			continue;
++		if (src->format != KDS_FORMAT_HASH)
++		{
++			gpuClientELog(gclient, "single-GPU pinned inner partitioning requires a HASH KDS");
++			return false;
++		}
++		for (uint32_t j=0; j < src->nitems; j++)
++		{
++			const kern_tupitem *titem = KDS_GET_TUPITEM(src, j);
++			uint32_t	part;
++			size_t		tuplesz;
++
++			if (!titem || titem->t_len < ROWID_SIZE)
++			{
++				gpuClientELog(gclient, "invalid tuple in pinned inner buffer at row %u", j);
++				return false;
++			}
++			part = titem->hash % 2;
++			tuplesz = MAXALIGN(offsetof(kern_hashitem, t) + titem->t_len);
++			if (nitems[part] == UINT_MAX || tuplesz > limit - usage[part])
++			{
++				gpuClientELog(gclient, "pinned inner partition %u exceeds its capacity (%zu bytes)",
++							  part, limit);
++				return false;
++			}
++			nitems[part]++;
++			usage[part] += tuplesz;
++		}
++	}
++	for (int p=0; p < 2; p++)
++	{
++		nslots[p] = KDS_GET_HASHSLOT_WIDTH(nitems[p]);
++		length[p] = head_sz + sizeof(uint64_t) * (nslots[p] + nitems[p]) + usage[p];
++		if (length[p] > limit)
++		{
++			gpuClientELog(gclient, "pinned inner partition %d requires %zu bytes, exceeding its capacity (%zu bytes)",
++						  p, length[p], limit);
++			return false;
++		}
++		staging_bytes = Max(staging_bytes, length[p]);
++	}
++	for (int p=0; p < 2; p++)
++	{
++		kern_data_store *kds = __mapGpuJoinPinnedHostPartition(gclient, length[p]);
++
++		if (!kds)
++			return false;
++		memcpy(kds, kds_head, head_sz);
++		kds->length = length[p];
++		kds->hash_nslots = nslots[p];
++		kds->nitems = 0;
++		kds->usage = 0;
++		gq_buf->pinned_host_parts[p] = kds;
++	}
++
++	/* Rebuild the chains using the hashes calculated by the GPU child. */
++	for (int i=0; i < gq_src->gpumem_nitems; i++)
++	{
++		const kern_data_store *src = (const kern_data_store *)gq_src->gpumem_devptrs[i];
++
++		if (!src || gq_src->gpumem_kinds[i] != GQBUF_KIND__FINAL_PROJECTION_BUFFER)
++			continue;
++		for (uint32_t j=0; j < src->nitems; j++)
++		{
++			const kern_tupitem *titem = KDS_GET_TUPITEM(src, j);
++			kern_data_store *dst = gq_buf->pinned_host_parts[titem->hash % 2];
++			size_t		tuplesz = MAXALIGN(offsetof(kern_hashitem, t) + titem->t_len);
++			uint64_t   *hslot = KDS_GET_HASHSLOT(dst, titem->hash);
++			kern_hashitem *hitem;
++
++			dst->usage += tuplesz;
++			hitem = (kern_hashitem *)((char *)dst + dst->length - dst->usage);
++			hitem->next = *hslot;
++			*hslot = dst->usage;
++			memcpy(&hitem->t, titem, titem->t_len);
++			KERN_TUPITEM_SET_ROWID(&hitem->t, dst->nitems);
++			KDS_GET_ROWINDEX(dst)[dst->nitems++] = dst->usage - offsetof(kern_hashitem, t);
++		}
++		__releaseGpuQueryBufferOne(gq_src, i);
++	}
++
++	/* Release all source chunks before allocating the sole probe buffer. */
++	rc = cuMemAlloc(&staging, staging_bytes);
++	if (rc != CUDA_SUCCESS)
++	{
++		gpuClientELog(gclient, "failed to allocate %zu device bytes for pinned inner staging: %s",
++					  staging_bytes, cuStrError(rc));
++		return false;
++	}
++	gq_buf->pinned_staging = staging;
++	gq_buf->pinned_staging_bytes = staging_bytes;
++	for (int p=0; p < 2; p++)
++	{
++		Assert(gq_buf->pinned_host_parts[p]->nitems == nitems[p]);
++		Assert(gq_buf->pinned_host_parts[p]->usage == usage[p]);
++		kbuf_parts->parts[p].kds_in = (kern_data_store *)staging;
++		__gsLog("Pinned Inner Partition: query_plan_id=%lu, remainder=%d, rows=%u, bytes=%zu",
++				gq_buf->buffer_id, p, nitems[p], length[p]);
++	}
++	__gsLog("Pinned Inner Staging: query_plan_id=%lu, bytes=%zu",
++			gq_buf->buffer_id, staging_bytes);
++	return true;
++}
++
+ static bool
+ __setupGpuJoinPinnedInnerBufferPartitioned(gpuClient *gclient,
+ 										   gpuQueryBuffer *gq_buf,
+@@ -1758,6 +1940,10 @@ __setupGpuJoinPinnedInnerBufferPartitioned(gpuClient *gclient,
+ 	CUresult	rc;
+ 	struct timeval	tv1, tv2, tv3;
+ 
++	if (numGpuDevAttrs == 1 && hash_divisor == 2)
++		return __setupGpuJoinPinnedInnerBufferSingleGpu(gclient, gq_buf, gq_src,
++														  kds_head, kbuf_parts);
++
+ 	assert(hash_divisor <= numGpuDevAttrs);
+ 	/* allocation of kds_in for each partition */
+ 	gettimeofday(&tv1, NULL);
+@@ -2348,6 +2534,8 @@ error:
+ 	if (h_kmrels != NULL &&
+ 		h_kmrels != MAP_FAILED)
+ 		munmap(h_kmrels, mmap_sz);
++	gq_buf->h_kmrels = NULL;
++	gq_buf->kmrels_sz = 0;
+ 	if (fdesc >= 0)
+ 		close(fdesc);
+ 	return false;
+@@ -2891,22 +3079,27 @@ gpuClientWriteBackPartial(gpuClient  *gclient,
+ static void
+ gpuClientWriteBackNormal(gpuClient  *gclient,
+ 						 kern_exec_results *kern_stats,
+-						 kern_data_store *kds)
++						 kern_data_store *kds,
++						 const PinnedProbeStats *pinned_probe_stats)
+ {
+ 	struct iovec	iov_array[10];
+ 	struct iovec   *iov;
+ 	int				iovcnt = 0;
+ 	XpuCommand	   *resp;
++	size_t			stats_end;
+ 	size_t			resp_sz;
+ 
+-	resp_sz = MAXALIGN(offsetof(XpuCommand,
+-								u.results.stats[kern_stats->num_rels]));
++	stats_end = MAXALIGN(offsetof(XpuCommand,
++								  u.results.stats[kern_stats->num_rels]));
++	resp_sz = stats_end + (pinned_probe_stats ? sizeof(PinnedProbeStats) : 0);
+ 	resp = alloca(resp_sz);
+ 	memset(resp, 0, resp_sz);
+ 	resp->magic  = XpuCommandMagicNumber;
+ 	resp->tag    = XpuCommandTag__Success;
+ 	memcpy(&resp->u.results, kern_stats,
+ 		   offsetof(kern_exec_results, stats[kern_stats->num_rels]));
++	if (pinned_probe_stats)
++		memcpy((char *)resp + stats_end, pinned_probe_stats, sizeof(PinnedProbeStats));
+ 	/* sanity checks */
+ 	assert(resp->u.results.chunks_offset == 0 &&
+ 		   resp->u.results.chunks_nitems == 0 &&
+@@ -4187,7 +4380,7 @@ gpuservHandleGpuTaskExec(gpuContext *gcontext,
+ 		num_inner_rels = h_kmrels->num_inner_rels;
+ 
+ 		kbuf_parts = KERN_MULTIRELS_PARTITION_DESC((kern_multirels *)m_kmrels, -1);
+-		if (kbuf_parts)
++		if (kbuf_parts && !gq_buf->pinned_staging)
+ 		{
+ 			part_gcontexts = alloca(sizeof(gpuContext *) * kbuf_parts->hash_divisor);
+ 			part_reminders = alloca(sizeof(uint32_t) * kbuf_parts->hash_divisor);
+@@ -4212,6 +4405,41 @@ gpuservHandleGpuTaskExec(gpuContext *gcontext,
+ 	kern_stats->nchunks_parquet_read = nchunks_parquet_read;
+ 	kern_stats->ncaches_parquet_load = ncaches_parquet_load;
+ 
++	if (gq_buf && gq_buf->pinned_staging)
++	{
++		PinnedProbeStats pinned_probe_stats = { .magic = PINNED_PROBE_STATS_MAGIC };
++
++		for (int i=0; i < 2; i++)
++		{
++			const kern_data_store *partition = gq_buf->pinned_host_parts[i];
++
++			if (!partition || partition->length > gq_buf->pinned_staging_bytes)
++			{
++				gpuClientELog(gclient, "invalid pinned inner partition %d size", i);
++				goto bailout;
++			}
++			rc = cuMemcpyHtoD(gq_buf->pinned_staging, partition, partition->length);
++			if (rc == CUDA_SUCCESS)
++				rc = cuStreamSynchronize(CU_STREAM_LEGACY);
++			if (rc != CUDA_SUCCESS)
++			{
++				gpuClientELog(gclient, "failed to load pinned inner partition %d: %s",
++							  i, cuStrError(rc));
++				goto bailout;
++			}
++			if (!__gpuservLaunchGpuTaskExecKernel(gcontext, gclient,
++												 m_kds_src, m_kds_extra, m_kmrels,
++												 kds_dst, 2, i, 0, kern_stats))
++				goto bailout;
++			pinned_probe_stats.staging_h2d_bytes += partition->length;
++			pinned_probe_stats.completed_probes++;
++			__gsLog("Pinned Inner Probe: query_plan_id=%lu, remainder=%d, bytes=%zu",
++					gq_buf->buffer_id, i, partition->length);
++		}
++		gpuClientWriteBackNormal(gclient, kern_stats, kds_dst, &pinned_probe_stats);
++		goto bailout;
++	}
++
+ 	/* kick GPU kernel function */
+ 	if (__gpuservLaunchGpuTaskExecKernel(gcontext,
+ 										 gclient,
+@@ -4272,7 +4500,7 @@ gpuservHandleGpuTaskExec(gpuContext *gcontext,
+ 								 * so no memory leak problems.
+ 								 */
+ 		}
+-		gpuClientWriteBackNormal(gclient, kern_stats, kds_dst);
++		gpuClientWriteBackNormal(gclient, kern_stats, kds_dst, NULL);
+ 	}
+ bailout:
+ 	THREAD_GPU_CONTEXT_VALIDATION_CHECK(gcontext);
+diff --git a/src/main.c b/src/main.c
+index 788cac3..49b72d1 100644
+--- a/src/main.c
++++ b/src/main.c
+@@ -21,6 +21,14 @@ bool		pgstrom_regression_test_mode = false;	/* GUC */
+ bool		pgstrom_explain_developer_mode = false;	/* GUC */
+ static bool	pgstrom_enable_select_into_direct;		/* GUC */
+ 
++enum
++{
++	PGSTROM_COST_ADAPTER_OFF,
++	PGSTROM_COST_ADAPTER_NATIVE
++};
++static int	pgstrom_cost_adapter_mode;
++static bool	pgstrom_cost_adapter_audit;
++
+ static planner_hook_type	planner_hook_next = NULL;
+ static CustomPathMethods	pgstrom_dummy_path_methods;
+ static CustomScanMethods	pgstrom_dummy_plan_methods;
+@@ -94,6 +102,29 @@ pgstrom_init_gucs(void)
+ 		{"0",		ERROR,	true},
+ 		{NULL, 0, false}
+ 	};
++	static const struct config_enum_entry cost_adapter_options[] = {
++		{"off", PGSTROM_COST_ADAPTER_OFF, false},
++		{"native", PGSTROM_COST_ADAPTER_NATIVE, false},
++		{NULL, 0, false}
++	};
++
++	DefineCustomEnumVariable("pg_strom.cost_adapter",
++							 "Selects the cost provider used for GPU custom paths",
++							 NULL,
++							 &pgstrom_cost_adapter_mode,
++							 PGSTROM_COST_ADAPTER_OFF,
++							 cost_adapter_options,
++							 PGC_USERSET,
++							 GUC_NOT_IN_SAMPLE,
++							 NULL, NULL, NULL);
++	DefineCustomBoolVariable("pg_strom.cost_adapter_audit",
++							 "Reports GPU candidate costs and reusable path choices",
++							 NULL,
++							 &pgstrom_cost_adapter_audit,
++							 false,
++							 PGC_USERSET,
++							 GUC_NOT_IN_SAMPLE,
++							 NULL, NULL, NULL);
+ 	/* Disables PG-Strom features at all */
+ 	DefineCustomBoolVariable("pg_strom.enabled",
+ 							 "Enables the planner's use of PG-Strom",
+@@ -113,6 +144,7 @@ pgstrom_init_gucs(void)
+ 							 PGC_USERSET,
+ 							 GUC_NOT_IN_SAMPLE,
+ 							 NULL, NULL, NULL);
++	pgstrom_device_map_init();
+ 	/* disables some platform specific EXPLAIN output */
+ 	DefineCustomBoolVariable("pg_strom.regression_test_mode",
+ 							 "Disables some platform specific output in EXPLAIN; that can lead undesired test failed but harmless",
+@@ -450,10 +482,169 @@ pgstrom_removal_dummy_plans(PlannedStmt *pstmt, Plan **p_plan)
+ 		pgstrom_removal_dummy_plans(pstmt, &plan->righttree);
+ }
+ 
++/*
++ * A provider returns the cumulative segments for this candidate. A join's
++ * startup excludes its inner setup, while a preagg's startup already folds
++ * in its source's startup, inner setup and run. The retained preagg inner
++ * segment must not be charged again when publishing the Path costs.
++ */
++typedef struct
++{
++	Cost		startup;
++	Cost		inner;
++	Cost		run;
++	Cost		final;
++} pgstromCostSegments;
++
++typedef struct
++{
++	pgstromCostOperator op;
++	/* Raw scan tuples or outer input, right input for joins, and Path rows. */
++	double		input_rows;
++	double		inner_rows;
++	double		output_rows;
++	double		parallel_divisor;
++	pgstromCostSegments native;
++} pgstromCostInput;
++
++static void
++pgstrom_cost_audit_relids(StringInfo buf, const Bitmapset *relids)
++{
++	int			relid = -1;
++	const char *sep = "";
++
++	appendStringInfoChar(buf, '[');
++	while ((relid = bms_next_member(relids, relid)) >= 0)
++	{
++		appendStringInfo(buf, "%s%d", sep, relid);
++		sep = ",";
++	}
++	appendStringInfoChar(buf, ']');
++}
++
++static void
++pgstrom_cost_audit_path(StringInfo buf, const CustomPath *cpath)
++{
++	const Path *path = &cpath->path;
++	const pgstromPlanInfo *pp_info = linitial(cpath->custom_private);
++	ListCell   *lc;
++	int			depth = 0;
++
++	appendStringInfo(buf, "provider=%s base=%u cpu_outer=%d workers=%d relids=",
++					 cpath->methods->CustomName, pp_info->base_relid,
++					 pp_info->cpu_outer, path->parallel_workers);
++	pgstrom_cost_audit_relids(buf, path->parent->relids);
++	appendStringInfoString(buf, " required=");
++	pgstrom_cost_audit_relids(buf, PATH_REQ_OUTER(path));
++	appendStringInfoString(buf, " children=");
++	foreach (lc, cpath->custom_paths)
++	{
++		const Path *child = lfirst(lc);
++
++		appendStringInfo(buf, "%s%d", depth == 0 ? "" : ",", child->pathtype);
++		pgstrom_cost_audit_relids(buf, child->parent->relids);
++		if (IsA(child, CustomPath))
++			appendStringInfo(buf, "/%s", ((const CustomPath *)child)->methods->CustomName);
++		if (depth < pp_info->num_inner_rels)
++			appendStringInfo(buf, "/%d/%d", pp_info->inners[depth].join_type,
++							 pp_info->inners[depth].inner_pinned_buffer);
++		depth++;
++	}
++	appendStringInfo(buf, " s=%.17g i=%.17g r=%.17g f=%.17g "
++					 "startup=%.17g total=%.17g",
++					 pp_info->startup_cost, pp_info->inner_cost,
++					 pp_info->run_cost, pp_info->final_cost,
++					 path->startup_cost, path->total_cost);
++}
++
++static pgstromCostSegments
++pgstrom_native_cost_provider(const pgstromCostInput *input)
++{
++	return input->native;
++}
++
++void
++pgstrom_apply_cost_adapter(PlannerInfo *root,
++						   CustomPath *cpath,
++						   pgstromCostOperator op,
++						   double input_rows,
++						   double inner_rows)
++{
++	Path	   *path = &cpath->path;
++	pgstromPlanInfo *pp_info;
++	pgstromCostInput input;
++	const char *status = "off";
++
++	if (pgstrom_cost_adapter_mode == PGSTROM_COST_ADAPTER_OFF &&
++		!pgstrom_cost_adapter_audit)
++		return;
++
++	pp_info = linitial(cpath->custom_private);
++	input.op = op;
++	input.input_rows = input_rows;
++	input.inner_rows = inner_rows;
++	input.output_rows = path->rows;
++	input.parallel_divisor = pp_info->parallel_divisor;
++	input.native = (pgstromCostSegments) {
++		.startup = pp_info->startup_cost,
++		.inner = pp_info->inner_cost,
++		.run = pp_info->run_cost,
++		.final = pp_info->final_cost
++	};
++
++	if (pgstrom_cost_adapter_mode == PGSTROM_COST_ADAPTER_NATIVE)
++	{
++		pgstromCostSegments result = pgstrom_native_cost_provider(&input);
++		Cost		startup = result.startup;
++		Cost		total;
++
++		if (input.op == PGSTROM_COST_JOIN)
++			startup += result.inner;
++		total = startup + result.run + result.final;
++
++		/* Accept the native provider only if both native projections agree. */
++		status = "fallback";
++		if (isfinite(result.startup) && isfinite(result.inner) &&
++			isfinite(result.run) && isfinite(result.final) &&
++			isfinite(total) && startup == path->startup_cost &&
++			total == path->total_cost)
++		{
++			pp_info->startup_cost = result.startup;
++			pp_info->inner_cost = result.inner;
++			pp_info->run_cost = result.run;
++			pp_info->final_cost = result.final;
++			path->startup_cost = startup;
++			path->total_cost = total;
++			status = "applied";
++		}
++	}
++
++	if (pgstrom_cost_adapter_audit)
++	{
++		StringInfoData buf;
++
++		initStringInfo(&buf);
++		pgstrom_cost_audit_path(&buf, cpath);
++		elog(NOTICE, "GGQO cost candidate level=%u input=%.17g inner_rows=%.17g "
++			 "output=%.17g divisor=%.17g %s adapter=%s",
++			 root->query_level, input.input_rows, input.inner_rows,
++			 input.output_rows, input.parallel_divisor, buf.data, status);
++		pfree(buf.data);
++	}
++}
++
+ /*
+  * pgstrom_plan_info_tracker
+  */
+-static HTAB	   *pgstrom_ppinfo_htable = NULL;
++typedef struct
++{
++	dlist_node			chain;
++	MemoryContext		owner;
++	MemoryContextCallback reset_callback;
++	HTAB			   *table;
++} pgstromPlanInfoTracker;
++
++static dlist_head *pgstrom_plan_info_trackers = NULL;
+ 
+ typedef struct
+ {
+@@ -466,6 +657,8 @@ typedef struct
+ 	pgstromPlanInfoKey key;
+ 	CustomPath		cpath_single;
+ 	CustomPath		cpath_parallel;
++	unsigned int	audit_single_revision;
++	unsigned int	audit_parallel_revision;
+ } pgstromPlanInfoEntry;
+ 
+ static uint32
+@@ -491,6 +684,99 @@ pgstrom_plan_info_key_match(const void *__key1,
+ 			bms_equal(key1->relids, key2->relids) ? 0 : -1);
+ }
+ 
++static void
++pgstrom_unlink_plan_info_tracker(void *arg)
++{
++	pgstromPlanInfoTracker *tracker = arg;
++
++	if (!dlist_node_is_detached(&tracker->chain))
++		dlist_delete_thoroughly(&tracker->chain);
++}
++
++/*
++ * GEQO discards each trial's join relations and paths with their context.
++ * Track a path in its own context, and let a trial see its ancestors' paths.
++ */
++static HTAB *
++pgstrom_plan_info_table(MemoryContext owner, bool create)
++{
++	pgstromPlanInfoTracker *tracker;
++	dlist_iter	iter;
++	HASHCTL		hctl;
++
++	Assert(pgstrom_plan_info_trackers != NULL);
++	dlist_foreach(iter, pgstrom_plan_info_trackers)
++	{
++		tracker = dlist_container(pgstromPlanInfoTracker, chain, iter.cur);
++		if (tracker->owner == owner)
++			return tracker->table;
++	}
++	if (!create)
++		return NULL;
++
++	tracker = MemoryContextAllocZero(owner, sizeof(pgstromPlanInfoTracker));
++	tracker->owner = owner;
++
++	memset(&hctl, 0, sizeof(HASHCTL));
++	hctl.hcxt = owner;
++	hctl.keysize = sizeof(pgstromPlanInfoKey);
++	hctl.entrysize = sizeof(pgstromPlanInfoEntry);
++	hctl.hash = pgstrom_plan_info_key_hash;
++	hctl.match = pgstrom_plan_info_key_match;
++	tracker->table = hash_create("PG-Strom PlanInfo Tracker", 256L, &hctl,
++							 HASH_ELEM | HASH_FUNCTION | HASH_COMPARE | HASH_CONTEXT);
++	tracker->reset_callback.func = pgstrom_unlink_plan_info_tracker;
++	tracker->reset_callback.arg = tracker;
++	MemoryContextRegisterResetCallback(owner, &tracker->reset_callback);
++	dlist_push_head(pgstrom_plan_info_trackers, &tracker->chain);
++	return tracker->table;
++}
++
++static void
++pgstrom_release_plan_info_trackers(dlist_head *trackers)
++{
++	dlist_mutable_iter iter;
++
++	dlist_foreach_modify(iter, trackers)
++	{
++		pgstromPlanInfoTracker *tracker =
++			dlist_container(pgstromPlanInfoTracker, chain, iter.cur);
++
++		pgstrom_unlink_plan_info_tracker(tracker);
++		hash_destroy(tracker->table);
++	}
++}
++
++static void
++pgstrom_cost_audit_tracker(const char *event, const char *decision,
++						  const PlannerInfo *root, const RelOptInfo *rel,
++						  bool be_parallel, const CustomPath *selected,
++						  unsigned int revision, bool live_path)
++{
++	StringInfoData buf;
++
++	initStringInfo(&buf);
++	appendStringInfo(&buf, "level=%u parallel=%d decision=%s key=",
++					 root->query_level, be_parallel, decision);
++	pgstrom_cost_audit_relids(&buf, rel->relids);
++	if (selected)
++	{
++		const pgstromPlanInfo *pp_info = linitial(selected->custom_private);
++
++		appendStringInfo(&buf, " revision=%u rank=%.17g ", revision,
++						 pp_info->startup_cost + pp_info->inner_cost + pp_info->run_cost);
++		/* Describe the children while the incoming path is still live. */
++		if (live_path)
++			pgstrom_cost_audit_path(&buf, selected);
++		else
++			appendStringInfo(&buf, "provider=%s base=%u workers=%d",
++							 selected->methods->CustomName, pp_info->base_relid,
++							 selected->path.parallel_workers);
++	}
++	elog(NOTICE, "GGQO cost %s %s", event, buf.data);
++	pfree(buf.data);
++}
++
+ void
+ pgstrom_remember_custom_path(PlannerInfo *root,
+ 							 RelOptInfo *outer_rel,
+@@ -499,38 +785,26 @@ pgstrom_remember_custom_path(PlannerInfo *root,
+ {
+ 	pgstromPlanInfoKey key;
+ 	pgstromPlanInfoEntry *entry;
++	const List *previous = NULL;
++	CustomPath *slot;
+ 	bool		found;
+ 
++	HTAB	   *table;
++
+ 	Assert(IsA(cpath, CustomPath));
+-	if (!pgstrom_ppinfo_htable)
+-	{
+-		HASHCTL		hctl;
+-
+-		memset(&hctl, 0, sizeof(HASHCTL));
+-		hctl.hcxt = CurrentMemoryContext;
+-		hctl.keysize = sizeof(pgstromPlanInfoKey);
+-		hctl.entrysize = sizeof(pgstromPlanInfoEntry);
+-		hctl.hash = pgstrom_plan_info_key_hash;
+-		hctl.match = pgstrom_plan_info_key_match;
+-		pgstrom_ppinfo_htable  = hash_create("PG-Strom PlanInfo Tracker",
+-											 256L,
+-											 &hctl,
+-											 HASH_ELEM |
+-											 HASH_FUNCTION |
+-											 HASH_COMPARE |
+-											 HASH_CONTEXT);
+-	}
++	table = pgstrom_plan_info_table(GetMemoryChunkContext(cpath), true);
+ 	key.root   = root;
+ 	key.relids = outer_rel->relids;
+-	entry = (pgstromPlanInfoEntry *)
+-		hash_search(pgstrom_ppinfo_htable,
+-					&key,
+-					HASH_ENTER,
+-					&found);
++	entry = hash_search(table, &key, HASH_ENTER, &found);
+ 	Assert(entry->key.root == root &&
+ 		   bms_equal(entry->key.relids, outer_rel->relids));
++	slot = be_parallel ? &entry->cpath_parallel : &entry->cpath_single;
++	if (pgstrom_cost_adapter_audit && found && IsA(slot, CustomPath))
++		previous = slot->custom_private;
+ 	if (!found)
+ 	{
++		entry->audit_single_revision = 0;
++		entry->audit_parallel_revision = 0;
+ 		if (!be_parallel)
+ 		{
+ 			memcpy(&entry->cpath_single, cpath, sizeof(CustomPath));
+@@ -576,6 +850,21 @@ pgstrom_remember_custom_path(PlannerInfo *root,
+ 				memcpy(&entry->cpath_parallel, cpath, sizeof(CustomPath));
+ 		}
+ 	}
++	if (pgstrom_cost_adapter_audit)
++	{
++		unsigned int *revision = (be_parallel
++								  ? &entry->audit_parallel_revision
++								  : &entry->audit_single_revision);
++		bool		selected_new = previous != slot->custom_private;
++		const char *decision = "insert";
++
++		if (previous)
++			decision = selected_new ? "replace" : "retain";
++		if (selected_new)
++			++*revision;
++		pgstrom_cost_audit_tracker("remember", decision, root, outer_rel,
++								   be_parallel, slot, *revision, selected_new);
++	}
+ }
+ 
+ CustomPath *
+@@ -583,27 +872,41 @@ pgstrom_find_custom_path(PlannerInfo *root,
+ 						 RelOptInfo *outer_rel,
+ 						 bool be_parallel)
+ {
+-	if (pgstrom_ppinfo_htable)
++	CustomPath *cpath = NULL;
++	unsigned int revision = 0;
++
++	pgstromPlanInfoKey key;
++	MemoryContext owner;
++
++	key.root = root;
++	key.relids = outer_rel->relids;
++	for (owner = CurrentMemoryContext; owner; owner = MemoryContextGetParent(owner))
+ 	{
+-		pgstromPlanInfoKey key;
++		HTAB	   *table = pgstrom_plan_info_table(owner, false);
+ 		pgstromPlanInfoEntry *entry;
+-
+-		key.root = root;
+-		key.relids = outer_rel->relids;
+-		entry = (pgstromPlanInfoEntry *)
+-			hash_search(pgstrom_ppinfo_htable,
+-						&key,
+-						HASH_FIND,
+-						NULL);
+-		if (entry)
++		CustomPath *slot;
++
++		if (!table)
++			continue;
++		entry = hash_search(table, &key, HASH_FIND, NULL);
++		if (!entry)
++			continue;
++		slot = be_parallel ? &entry->cpath_parallel : &entry->cpath_single;
++		if (IsA(slot, CustomPath))
+ 		{
+-			CustomPath *cpath = (!be_parallel
+-								 ? &entry->cpath_single
+-								 : &entry->cpath_parallel);
+-			return IsA(cpath, CustomPath) ? cpath : NULL;
++			cpath = slot;
++			if (pgstrom_cost_adapter_audit)
++				revision = (be_parallel
++							? entry->audit_parallel_revision
++							: entry->audit_single_revision);
++			break;
+ 		}
+ 	}
+-	return NULL;
++	if (pgstrom_cost_adapter_audit)
++		pgstrom_cost_audit_tracker("lookup", cpath ? "hit" : "miss",
++								   root, outer_rel, be_parallel, cpath,
++								   revision, false);
++	return cpath;
+ }
+ 
+ /*
+@@ -619,13 +922,17 @@ pgstrom_post_planner(Query *parse,
+ #endif
+ 	)
+ {
+-	HTAB	   *saved_ppinfo_htable = pgstrom_ppinfo_htable;
++	dlist_head *saved_trackers = pgstrom_plan_info_trackers;
++	dlist_head *trackers = palloc(sizeof(dlist_head));
++	List	   *saved_device_map = pgstrom_device_map_rules;
+ 	PlannedStmt *pstmt;
+ 	ListCell   *lc;
+ 
++	dlist_init(trackers);
+ 	PG_TRY();
+ 	{
+-		pgstrom_ppinfo_htable = NULL;
++		pgstrom_plan_info_trackers = trackers;
++		pgstrom_device_map_rules = pgstrom_parse_device_map(parse->rtable, NULL);
+ 
+ 		pstmt = planner_hook_next(parse,
+ 								  query_string,
+@@ -639,16 +946,17 @@ pgstrom_post_planner(Query *parse,
+ 		pgstrom_removal_dummy_plans(pstmt, &pstmt->planTree);
+ 		foreach (lc, pstmt->subplans)
+ 			pgstrom_removal_dummy_plans(pstmt, (Plan **)&lfirst(lc));
++		if (!pgstrom_device_map_audit_explain_only())
++			pgstrom_check_device_plan(pstmt);
+ 	}
+-	PG_CATCH();
++	PG_FINALLY();
+ 	{
+-		hash_destroy(pgstrom_ppinfo_htable);
+-		pgstrom_ppinfo_htable = saved_ppinfo_htable;
+-		PG_RE_THROW();
++		pgstrom_release_plan_info_trackers(trackers);
++		pgstrom_plan_info_trackers = saved_trackers;
++		pgstrom_device_map_rules = saved_device_map;
++		pfree(trackers);
+ 	}
+ 	PG_END_TRY();
+-	hash_destroy(pgstrom_ppinfo_htable);
+-	pgstrom_ppinfo_htable = saved_ppinfo_htable;
+ 	return pstmt;
+ }
+ 
+@@ -708,6 +1016,10 @@ pgstrom_executor_start(QueryDesc *queryDesc, int eflags)
+ {
+ 	DR_intorel_with_pgstrom *dest = (DR_intorel_with_pgstrom *)queryDesc->dest;
+ 
++	if (!IsParallelWorker() &&
++		(!pgstrom_device_map_audit_explain_only() || !(eflags & EXEC_FLAG_EXPLAIN_ONLY)))
++		pgstrom_check_device_plan(queryDesc->plannedstmt);
++
+ 	if (executor_start_hook_next)
+ 		executor_start_hook_next(queryDesc, eflags);
+ 	else
+diff --git a/src/misc.c b/src/misc.c
+index 5ea14d8..afa2d19 100644
+--- a/src/misc.c
++++ b/src/misc.c
+@@ -112,6 +112,7 @@ form_pgstrom_plan_info(CustomScan *cscan, pgstromPlanInfo *pp_info)
+ 
+ 	privs = lappend(privs, makeInteger(pp_info->xpu_task_flags));
+ 	/* plan information */
++	privs = lappend(privs, makeBoolean(pp_info->cpu_outer));
+ 	privs = lappend(privs, bms_to_pglist(pp_info->outer_refs));
+ 	exprs = lappend(exprs, pp_info->used_params);
+ 	privs = lappend(privs, pp_info->host_quals);
+@@ -242,6 +243,7 @@ deform_pgstrom_plan_info(CustomScan *cscan)
+ 	/* device identifiers */
+ 	pp_data.xpu_task_flags = intVal(list_nth(privs, pindex++));
+ 	/* plan information */
++	pp_data.cpu_outer    = boolVal(list_nth(privs, pindex++));
+ 	pp_data.outer_refs   = bms_from_pglist(list_nth(privs, pindex++));
+ 	pp_data.used_params  = list_nth(exprs, eindex++);
+ 	pp_data.host_quals   = list_nth(privs, pindex++);
+diff --git a/src/pg_strom.h b/src/pg_strom.h
+index 048c280..8d58b8f 100644
+--- a/src/pg_strom.h
++++ b/src/pg_strom.h
+@@ -295,6 +295,7 @@ typedef struct
+ 	const Bitmapset *outer_refs;	/* referenced columns */
+ 	List	   *used_params;		/* param list in use */
+ 	List	   *host_quals;			/* host qualifiers to scan the outer */
++	bool		cpu_outer;			/* last CustomScan child supplies the outer rows */
+ 	Index		base_relid;			/* relid of this relation.
+ 									 * - for non-non-partitioned relation, it should
+ 									 *   equal to the first item of scan_relids.
+@@ -427,6 +428,8 @@ typedef struct
+ 	pg_atomic_uint32	join_reconstruction_msec;	/* usec of inner buffer reconstruction */
+ 	pg_atomic_uint32	select_into_nblocks; /* # of blocks written by SELECT INTO direct */
+ 	pg_atomic_uint32	pinned_buffer_divisor; /* # of pinned-inner-buffer partitions */
++	pg_atomic_uint64	cpu_outer_rows;		/* rows packed by the host */
++	pg_atomic_uint64	cpu_outer_bytes;	/* bytes packed by the host */
+ 	/* for join-inner-preload */
+ 	pthread_cond_t		preload_cond;		/* sync object */
+ 	pthread_mutex_t		preload_mutex;		/* mutex for inner-preloading */
+@@ -546,6 +549,10 @@ struct pgstromTaskState
+ 	int					num_scan_rels;
+ 	int					curr_scan_rel;
+ 	pgstromTaskScanState *scan_rels;
++	/* CPU outer input, if requested */
++	PlanState		   *cpu_outer_ps;
++	MemoryContext		cpu_outer_tuple_cxt;
++	MinimalTuple		cpu_outer_pending;
+ 	/* inner relations state (if JOIN) */
+ 	int					num_inner_rels;
+ 	pgstromTaskInnerState inners[FLEXIBLE_ARRAY_MEMBER];
+@@ -751,6 +758,9 @@ extern Size		pgstromSharedStateEstimateDSM(CustomScanState *node,
+ extern void		pgstromSharedStateInitDSM(CustomScanState *node,
+ 										  ParallelContext *pcxt,
+ 										  void *coordinate);
++extern void		pgstromSharedStateReInitDSM(CustomScanState *node,
++											 ParallelContext *pcxt,
++											 void *coordinate);
+ extern void		pgstromSharedStateAttachDSM(CustomScanState *node,
+ 											shm_toc *toc,
+ 											void *coordinate);
+@@ -952,6 +962,54 @@ extern bool		pgstrom_is_gpuscan_path(const Path *path);
+ extern bool		pgstrom_is_gpuscan_plan(const Plan *plan);
+ extern bool		pgstrom_is_gpuscan_state(const PlanState *ps);
+ extern pgstromPlanInfo *try_fetch_xpuscan_planinfo(const Path *path);
++
++typedef enum
++{
++	PGSTROM_DEVICE_ANY = 0,
++	PGSTROM_DEVICE_CPU = 1,
++	PGSTROM_DEVICE_GPU = 2
++} PgstromDevice;
++
++typedef enum
++{
++	PGSTROM_DEVICE_SCAN,
++	PGSTROM_DEVICE_JOIN,
++	PGSTROM_DEVICE_PREAGG
++} PgstromDeviceOperator;
++
++extern List *pgstrom_device_map_rules;
++extern void pgstrom_device_map_init(void);
++extern bool pgstrom_device_map_audit_explain_only(void);
++extern void pgstrom_device_hard_prune(PlannerInfo *root, PgstromDeviceOperator kind,
++									  RelOptInfo *rel);
++extern void pgstrom_device_prune_workers(PlannerInfo *root, RelOptInfo *rel);
++extern int pgstrom_device_requested_workers(PlannerInfo *root);
++extern void pgstrom_device_audit_gate(PlannerInfo *root, PgstromDeviceOperator kind,
++									 Relids relids, const char *reason);
++extern void pgstrom_device_audit_candidate(PlannerInfo *root, PgstromDeviceOperator kind,
++										  const Path *path, Relids outer, Relids inner,
++										  Cost original_startup, Cost original_total);
++extern void pgstrom_device_audit_paths(PlannerInfo *root, PgstromDeviceOperator kind,
++									  RelOptInfo *rel);
++/* Host-only extension after the normal GPU response statistics. */
++#define PINNED_PROBE_STATS_MAGIC		0x50494e4eU
++typedef struct
++{
++	uint64_t	staging_h2d_bytes;
++	uint32_t	completed_probes;
++	uint32_t	magic;
++} PinnedProbeStats;
++
++extern List *pgstrom_parse_device_map(List *rtable, const Index *parents);
++extern PgstromDevice pgstrom_requested_device(PlannerInfo *root, PgstromDeviceOperator kind,
++											  Bitmapset *relids, Bitmapset *outer, Bitmapset *inner);
++extern int pgstrom_requested_gpu_build_workers(PlannerInfo *root, Relids relids);
++extern void pgstrom_prefer_gpu_path(PgstromDevice device, Path *path, int workers);
++extern bool pgstrom_gpu_join_allowed(PlannerInfo *root, Bitmapset *relids,
++									Bitmapset *outer, Bitmapset *inner);
++extern bool pgstrom_requested_ordered_gpu_join(PlannerInfo *root, Bitmapset *relids,
++											   Bitmapset *outer, Bitmapset *inner);
++extern void pgstrom_check_device_plan(PlannedStmt *stmt);
+ extern List	   *assign_custom_cscan_tlist(List *tlist_dev,
+ 										  pgstromPlanInfo *pp_info);
+ extern List	   *buildOuterScanPlanInfo(PlannerInfo *root,
+@@ -1223,6 +1281,18 @@ extern bool		pgstrom_enabled(void);
+ extern int		pgstrom_cpu_fallback_elevel;
+ extern bool		pgstrom_regression_test_mode;
+ extern bool		pgstrom_explain_developer_mode;
++typedef enum
++{
++	PGSTROM_COST_SCAN,
++	PGSTROM_COST_JOIN,
++	PGSTROM_COST_PREAGG
++} pgstromCostOperator;
++
++extern void		pgstrom_apply_cost_adapter(PlannerInfo *root,
++										   CustomPath *cpath,
++										   pgstromCostOperator op,
++										   double input_rows,
++										   double inner_rows);
+ extern void		pgstrom_remember_custom_path(PlannerInfo *root,
+ 											 RelOptInfo *outer_rel,
+ 											 CustomPath *cpath,

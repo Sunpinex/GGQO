@@ -11,4 +11,4 @@ check:
 	PYTHONPATH=src $(PY) -c "import ggqo; print('ggqo', ggqo.__version__)"
 
 test:
-	$(PY) -m unittest discover -s tests -v
+	$(PY) -m pytest -v tests

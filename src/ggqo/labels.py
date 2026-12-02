@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""阶段 5：标签记录格式 v2 与字段校验、计划指标提取。"""
+"""历史标签记录格式、字段校验与 EXPLAIN 指标提取。"""
 from __future__ import annotations
 
 import hashlib
@@ -36,28 +36,6 @@ def new_run_id() -> str:
     return datetime.now(timezone.utc).strftime("r%Y%m%dT%H%M%SZ")
 
 
-def _parse_bytes(text: str) -> int:
-    m = re.match(r"\s*(\d+(?:\.\d+)?)\s*(B|KB|MB|GB)\s*$", str(text), re.I)
-    if not m:
-        return 0
-    value = float(m.group(1))
-    unit = m.group(2).upper()
-    scale = {"B": 1, "KB": 1024, "MB": 1024 ** 2, "GB": 1024 ** 3}[unit]
-    return int(value * scale)
-
-
-def plan_transfer_bytes(plan: dict) -> int:
-    total = 0
-    stack = [plan]
-    while stack:
-        node = stack.pop()
-        usage = node.get("GpuJoin buffer usage")
-        if usage:
-            total += _parse_bytes(usage)
-        stack.extend(node.get("Plans", []) or [])
-    return total
-
-
 def plan_fallback_rows(plan: dict) -> int:
     total = 0
     stack = [plan]
@@ -80,18 +58,14 @@ def plan_pinned(plan: dict) -> bool:
     return False
 
 
-def plan_intra_overlap_ms(plan: dict) -> float | None:
-    """JSON 计划的 Workers 条目没有可用时间，按记录无法测得，保留为空。"""
-    return None
-
-
 def extract_metrics(plan: dict) -> dict:
+    """从 EXPLAIN 提取可观察字段，保留外部采集指标的空值。"""
     return {
-        "transfer_bytes": plan_transfer_bytes(plan),
+        "transfer_bytes": None,
         "fallback_rows": plan_fallback_rows(plan),
         "pinned_used": plan_pinned(plan),
-        "managed_memory": bool(plan_transfer_bytes(plan)) and not plan_pinned(plan),
-        "intra_overlap_ms": plan_intra_overlap_ms(plan),
+        "managed_memory": None,
+        "intra_overlap_ms": None,
         "fusion_map": fusion_map(plan),
     }
 
@@ -147,11 +121,11 @@ def dump_schema(path: Path) -> None:
             "fusion_groups": "融合组列表",
             "node_timings": "逐节点计时，元素含 id/type/provider/ms/loops/rows",
             "concurrency_group": "并发组标识，单查询为 null",
-            "transfer_bytes": "GpuJoin buffer usage 之和",
+            "transfer_bytes": "实测传输字节数，计划输出无法提供时为空",
             "fallback_rows": "Fallback-stats 各行之和",
             "pinned_used": "计划中出现 Pinned 字段",
-            "managed_memory": "有 GPU 缓冲且未使用 Pinned",
-            "intra_overlap_ms": "并行 worker 时间之和减去节点时间的正值部分",
+            "managed_memory": "实际托管内存迁移证据，计划输出无法提供时为空",
+            "intra_overlap_ms": "同一查询内执行区间的实测重叠时长，计划输出无法提供时为空",
             "fusion_map": "逻辑节点到融合物理单元的分组",
         },
     }
