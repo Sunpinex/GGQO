@@ -23,12 +23,9 @@ stamp=$(date +%Y%m%d-%H%M%S)
 ~/venvs/ggqo/bin/python -m ggqo --bench tpch --query-id 6 \
   --sql-file data/tpch_queries/tpch-06.sql --mode gpu_on --reps 1 \
   --out "results_local/smoke/tpch-q6-$stamp.jsonl"
-
-~/venvs/ggqo/bin/python scripts/run_tpch_local.py --query 6 --reps 1 \
-  --out "results_local/batch/tpch-$stamp"
 ```
 
-批量入口使用 `configs/tpch_sf1.yaml`，交错运行纯 CPU、默认规划和偏向 GPU 三种设置。省略 `--query` 会运行全部 22 条 TPC-H 查询。写入结果时请为 `--out` 指定新路径。
+写入结果时请为 `--out` 指定 `results_local/` 下的新路径。阶段 6–11 的完整批量实验脚本见下文各节入口。
 
 ## 指定算子设备
 
